@@ -1,0 +1,84 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_heron_load_students_0800",
+   "task": "heron_load_students",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students"
+  },
+  {
+   "job_id": "job_heron_load_students_0801",
+   "task": "heron_load_students",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students"
+  },
+  {
+   "job_id": "job_heron_load_students_0802",
+   "task": "heron_load_students",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students"
+  },
+  {
+   "job_id": "job_heron_load_students_0803",
+   "task": "heron_load_students",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students"
+  },
+  {
+   "job_id": "job_heron_load_students_0804",
+   "task": "heron_load_students",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students"
+  },
+  {
+   "job_id": "job_heron_load_students_0805",
+   "task": "heron_load_students",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students"
+  },
+  {
+   "job_id": "job_heron_load_students_0806",
+   "task": "heron_load_students",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "heron_raw_students"
+   ],
+   "destination_table": "heron_students",
+   "error": {
+    "message": "null value in column \"guardian_phone\" of relation \"heron_students\" violates not-null constraint"
+   }
+  }
+ ]
+}

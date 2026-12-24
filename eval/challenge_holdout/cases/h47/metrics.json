@@ -1,0 +1,904 @@
+{
+ "samples": [
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 9931,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0018,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0033,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10073,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0029,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10176,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0025,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10030,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0038,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10078,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0029,
+   "sampled_at": "2026-12-07T05:59:00Z",
+   "batch": "2026-12-07T05:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0026,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 9930,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0031,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10093,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10164,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0022,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10183,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0013,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10195,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0018,
+   "sampled_at": "2026-12-07T06:29:00Z",
+   "batch": "2026-12-07T06:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10119,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0035,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 9978,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10027,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0036,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10097,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10159,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0022,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10137,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0018,
+   "sampled_at": "2026-12-07T06:59:00Z",
+   "batch": "2026-12-07T06:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10116,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0031,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 10041,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0022,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10187,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0031,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10203,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.004,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10086,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10256,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0037,
+   "sampled_at": "2026-12-07T07:29:00Z",
+   "batch": "2026-12-07T07:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 9937,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 9927,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0037,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10057,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0035,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10230,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0011,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10104,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0013,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.003,
+   "sampled_at": "2026-12-07T07:59:00Z",
+   "batch": "2026-12-07T07:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10093,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0025,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 9939,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.002,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10152,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0032,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10005,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10069,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.002,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10226,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0022,
+   "sampled_at": "2026-12-07T08:29:00Z",
+   "batch": "2026-12-07T08:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10029,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0014,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 10017,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0037,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10166,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0018,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10162,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0024,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10181,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0016,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10121,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-12-07T08:59:00Z",
+   "batch": "2026-12-07T08:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 9975,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0011,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 10153,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10161,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.003,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10155,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0021,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10174,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10085,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0029,
+   "sampled_at": "2026-12-07T09:29:00Z",
+   "batch": "2026-12-07T09:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10095,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.004,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 9919,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0033,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10183,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0036,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10155,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0024,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10117,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0037,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10132,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-12-07T09:59:00Z",
+   "batch": "2026-12-07T09:30:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "row_count",
+   "value": 10045,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "src_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0038,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "row_count",
+   "value": 9951,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "base_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0021,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "row_count",
+   "value": 10088,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "joined_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0022,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "row_count",
+   "value": 10185,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "clean_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "row_count",
+   "value": 10178,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "final_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0014,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "row_count",
+   "value": 10122,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "summary_saffron_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0015,
+   "sampled_at": "2026-12-07T10:29:00Z",
+   "batch": "2026-12-07T10:00:00Z"
+  }
+ ]
+}

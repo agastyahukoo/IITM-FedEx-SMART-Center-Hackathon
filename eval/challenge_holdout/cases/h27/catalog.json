@@ -1,0 +1,67 @@
+{
+ "assets": [
+  {
+   "name": "granite_payout_report",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-insights",
+   "policy_id": "pol-1"
+  },
+  {
+   "name": "granite_payout_feed_file",
+   "type": "extract",
+   "criticality": "standard",
+   "owner": "team-finance",
+   "policy_id": "pol-2"
+  },
+  {
+   "name": "svc-granite-payout",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-source",
+   "policy_id": null
+  },
+  {
+   "name": "granite-payout-flow",
+   "type": "pipeline",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "build_granite_payout_1",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "build_granite_payout_2",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "src_granite_payout",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "base_granite_payout",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "joined_granite_payout",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  }
+ ]
+}

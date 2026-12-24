@@ -1,0 +1,35 @@
+{
+ "assets": [
+  {
+   "name": "orca-ais-feed",
+   "type": "service",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "orca_raw_positions",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "orca_merge_positions",
+   "type": "task",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "orca_positions",
+   "type": "table",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "orca-fleet-board",
+   "type": "dashboard",
+   "criticality": "high",
+   "owner": "analytics",
+   "policy_id": "sla-1"
+  }
+ ]
+}

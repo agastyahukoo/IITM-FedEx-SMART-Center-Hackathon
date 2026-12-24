@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "orchid_booking_events",
+   "captured_at": "2026-12-14T08:30:10Z",
+   "version": "v3.9.7",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "fare_cents",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "orchid_booking_events",
+   "captured_at": "2026-12-14T09:00:10Z",
+   "version": "v4.0.0",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "fare_minor",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

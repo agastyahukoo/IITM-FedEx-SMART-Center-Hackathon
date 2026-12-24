@@ -1,0 +1,3 @@
+time,service,setting,old_value,new_value,note
+2026-12-16T18:00:00Z,reconcile_fx,log_level,INFO,DEBUG,more logging
+2026-12-16T18:05:00Z,finance,slot_capacity,600,100,cost review

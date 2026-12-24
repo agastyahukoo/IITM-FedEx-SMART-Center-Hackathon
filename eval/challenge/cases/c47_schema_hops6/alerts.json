@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-840e4082",
+   "fired_at": "2026-11-03T05:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "juniper-voyage-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "juniper-voyage-board is behind its delivery schedule"
+  }
+ ]
+}

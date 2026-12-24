@@ -1,0 +1,14 @@
+table_name,date,row_count
+app.logins,2026-12-03T09:00:00Z,9021
+app.logins,2026-12-04T09:00:00Z,9058
+app.logins,2026-12-05T09:00:00Z,9005
+app.logins,2026-12-06T09:00:00Z,9042
+app.logins,2026-12-07T09:00:00Z,9079
+app.logins,2026-12-08T09:00:00Z,9026
+app.logins,2026-12-09T09:00:00Z,9063
+app.logins,2026-12-10T09:00:00Z,9010
+app.logins,2026-12-11T09:00:00Z,9047
+app.logins,2026-12-12T09:00:00Z,9084
+app.logins,2026-12-13T09:00:00Z,9031
+app.logins,2026-12-14T09:00:00Z,9068
+app.logins,2026-12-15T09:00:00Z,9015

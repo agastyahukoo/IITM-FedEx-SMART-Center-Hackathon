@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-bf377668",
+   "fired_at": "2026-12-03T09:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_granite_payout_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_granite_payout_1 failed",
+   "origin_ref": "run:sch-12030900:build_granite_payout_1"
+  }
+ ]
+}

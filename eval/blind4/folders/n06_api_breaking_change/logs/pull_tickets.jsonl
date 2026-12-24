@@ -1,0 +1,2 @@
+{"time":"2026-12-16T06:00:02Z","level":"INFO","job":"pull_tickets","msg":"GET /v1/tickets 200"}
+{"time":"2026-12-17T06:00:02Z","level":"ERROR","job":"pull_tickets","msg":"GET /v1/tickets 410 Gone: API version v1 was retired on 2026-12-17, use /v2/tickets"}

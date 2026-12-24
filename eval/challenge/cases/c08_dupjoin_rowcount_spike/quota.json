@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "quarry-parcel-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 203,
+   "sampled_at": "2026-12-09T11:00:00Z"
+  }
+ ]
+}

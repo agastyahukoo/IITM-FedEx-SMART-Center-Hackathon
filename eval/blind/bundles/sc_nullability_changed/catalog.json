@@ -1,0 +1,35 @@
+{
+ "assets": [
+  {
+   "name": "heron-forms",
+   "type": "service",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "heron_raw_students",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "heron_load_students",
+   "type": "task",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "heron_students",
+   "type": "table",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "heron-enrolment-board",
+   "type": "dashboard",
+   "criticality": "high",
+   "owner": "analytics",
+   "policy_id": "sla-1"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "title": "DAG nightly failed",
+ "fired_at": "2026-12-18T02:20:00Z",
+ "dag_id": "nightly",
+ "severity": "critical"
+}

@@ -1,0 +1,9 @@
+[
+ {
+  "time": "2026-12-16T14:50:00Z",
+  "service": "badge-printer",
+  "setting": "paper_size",
+  "old": "A5",
+  "new": "A6"
+ }
+]

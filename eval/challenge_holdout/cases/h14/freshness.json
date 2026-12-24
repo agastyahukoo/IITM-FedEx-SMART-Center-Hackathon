@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "vireo_freight_report",
+   "sampled_at": "2026-10-18T12:40:00Z",
+   "latest_published_batch": "2026-10-18T12:00:00Z",
+   "latest_published_at": "2026-10-18T12:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

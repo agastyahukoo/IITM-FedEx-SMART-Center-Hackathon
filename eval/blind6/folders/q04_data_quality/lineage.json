@@ -1,0 +1,12 @@
+{
+ "edges": [
+  {
+   "source": "landing.orders",
+   "target": "build_orders_day"
+  },
+  {
+   "source": "build_orders_day",
+   "target": "mart.orders_day"
+  }
+ ]
+}

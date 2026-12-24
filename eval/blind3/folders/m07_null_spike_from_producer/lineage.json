@@ -1,0 +1,8 @@
+{
+ "edges": [
+  {
+   "from": "lead-form",
+   "to": "crm.leads"
+  }
+ ]
+}

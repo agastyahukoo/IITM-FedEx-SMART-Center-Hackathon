@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-7e3a60cc",
+   "fired_at": "2026-12-09T11:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "quarry_stg_parcel",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "row count of quarry_stg_parcel jumped well above its usual level"
+  }
+ ]
+}

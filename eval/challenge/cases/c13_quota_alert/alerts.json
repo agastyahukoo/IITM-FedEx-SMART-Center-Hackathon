@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-583a2e62",
+   "fired_at": "2026-11-23T16:05:00Z",
+   "rule": "quota_usage",
+   "threshold": "usage at 90% of limit",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "osprey-invoice-feed",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "osprey-invoice-feed is at 100% of its request quota"
+  }
+ ]
+}

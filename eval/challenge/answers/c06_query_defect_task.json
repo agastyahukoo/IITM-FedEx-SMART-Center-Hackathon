@@ -1,0 +1,19 @@
+{
+ "case": "query_defect_task",
+ "failure_class": "sql_transformation",
+ "first_failing_component": "sorrel_conform_tariff",
+ "grade": [
+  "Medium",
+  "Low",
+  "High"
+ ],
+ "mechanism": "reader_query_defect",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

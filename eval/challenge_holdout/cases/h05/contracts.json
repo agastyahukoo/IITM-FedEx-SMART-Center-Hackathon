@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-802",
+   "asset": "src_drift_claimline",
+   "version": "2.0",
+   "effective": "2026-10-20T05:51:00Z",
+   "fields": [
+    {
+     "name": "quantity_units",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "qty"
+    }
+   ],
+   "migration_note": "qty was renamed to quantity_units. Same unit, same scale and null policy."
+  }
+ ]
+}

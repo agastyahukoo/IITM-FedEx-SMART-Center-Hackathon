@@ -1,0 +1,17 @@
+[
+ {
+  "job_name": "score_leads",
+  "status": "succeeded",
+  "start": "2026-12-16T09:00:00Z",
+  "stop": "2026-12-16T09:06:00Z",
+  "commit": "2b90c44"
+ },
+ {
+  "job_name": "score_leads",
+  "status": "failed",
+  "start": "2026-12-17T09:00:00Z",
+  "stop": "2026-12-17T09:01:12Z",
+  "commit": "7f3e1aa",
+  "exception": "Traceback (most recent call last):\n  File \"scoring/features.py\", line 2, in rate\n    return won / total\nZeroDivisionError: division by zero"
+ }
+]

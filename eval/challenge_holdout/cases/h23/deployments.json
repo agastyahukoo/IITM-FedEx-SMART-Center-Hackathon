@@ -1,0 +1,26 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2781",
+   "target": "svc-drift-shipment",
+   "kind": "producer",
+   "revision": "drift-59",
+   "deployed_at": "2026-11-12T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5449",
+   "target": "drift-shipment-flow",
+   "kind": "reader",
+   "repo": "drift-sql",
+   "revision": "4b6dafb",
+   "deployed_at": "2026-11-13T15:00:00Z",
+   "files": [
+    "models/build_drift_shipment_1.sql",
+    "models/build_drift_shipment_2.sql",
+    "models/build_drift_shipment_3.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_ember_rebate",
+   "captured_at": "2026-12-24T13:00:40Z",
+   "version": "ember-42",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_ember_rebate",
+   "captured_at": "2026-12-24T14:00:40Z",
+   "version": "ember-42",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

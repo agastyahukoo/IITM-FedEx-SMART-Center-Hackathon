@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-5f50cef5",
+ "environment": "production",
+ "project": "cobalt-prod",
+ "data_cutoff": "2026-12-05T15:00:00Z",
+ "primary_alert": "al-001"
+}

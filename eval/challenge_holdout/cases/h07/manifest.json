@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-7a15ed62",
+ "environment": "production",
+ "project": "granite-prod",
+ "data_cutoff": "2026-10-19T15:45:00Z",
+ "primary_alert": "al-001"
+}

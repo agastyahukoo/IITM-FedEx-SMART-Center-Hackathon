@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1163",
+   "target": "marlin-parcel-feed",
+   "kind": "producer",
+   "revision": "v4.7.8",
+   "deployed_at": "2026-10-17T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7000",
+   "target": "marlin_parcel_dag",
+   "kind": "reader",
+   "repo": "marlin-transforms",
+   "revision": "r228",
+   "deployed_at": "2026-10-18T10:00:00Z",
+   "files": [
+    "models/marlin_stage_parcel.sql",
+    "models/marlin_enrich_parcel.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

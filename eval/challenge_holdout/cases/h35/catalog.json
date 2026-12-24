@@ -1,0 +1,116 @@
+{
+ "assets": [
+  {
+   "name": "vireo_fleet_report",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-insights",
+   "policy_id": "pol-1"
+  },
+  {
+   "name": "vireo_fleet_feed_file",
+   "type": "extract",
+   "criticality": "standard",
+   "owner": "team-finance",
+   "policy_id": "pol-2"
+  },
+  {
+   "name": "svc-vireo-fleet",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-source",
+   "policy_id": null
+  },
+  {
+   "name": "vireo-fleet-flow",
+   "type": "pipeline",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "build_vireo_fleet_1",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "build_vireo_fleet_2",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "src_vireo_fleet",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "base_vireo_fleet",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "joined_vireo_fleet",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "pelican_depot_report",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-insights",
+   "policy_id": "pol-1"
+  },
+  {
+   "name": "pelican_depot_feed_file",
+   "type": "extract",
+   "criticality": "standard",
+   "owner": "team-finance",
+   "policy_id": "pol-2"
+  },
+  {
+   "name": "svc-pelican-depot",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-source",
+   "policy_id": null
+  },
+  {
+   "name": "pelican-depot-flow",
+   "type": "pipeline",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "build_pelican_depot_1",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "src_pelican_depot",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "base_pelican_depot",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  }
+ ]
+}

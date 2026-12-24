@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job65-070900-1",
+   "task": "kestrel_stage_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:02:10Z",
+   "ended_at": "2026-12-07T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_ledger.sql",
+    "revision": "r870"
+   },
+   "referenced_tables": [
+    "kestrel_raw_ledger"
+   ]
+  },
+  {
+   "job_id": "job65-070900-2",
+   "task": "kestrel_enrich_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:08:10Z",
+   "ended_at": "2026-12-07T09:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_enrich_ledger.sql",
+    "revision": "r870"
+   },
+   "referenced_tables": [
+    "kestrel_stg_ledger"
+   ]
+  },
+  {
+   "job_id": "job65-071000-1",
+   "task": "kestrel_stage_ledger",
+   "state": "FAILED",
+   "created_at": "2026-12-07T10:02:10Z",
+   "ended_at": "2026-12-07T10:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_ledger.sql",
+    "revision": "r870"
+   },
+   "referenced_tables": [
+    "kestrel_raw_ledger"
+   ]
+  }
+ ]
+}

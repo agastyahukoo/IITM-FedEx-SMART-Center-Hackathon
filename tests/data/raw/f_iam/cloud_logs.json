@@ -1,0 +1,18 @@
+[
+ {
+  "timestamp": "2026-12-11T06:00:50Z",
+  "severity": "ERROR",
+  "insertId": "a1",
+  "logName": "projects/fin/logs/airflow",
+  "resource": {
+   "type": "cloud_composer_environment",
+   "labels": {
+    "project_id": "fin"
+   }
+  },
+  "labels": {
+   "task-id": "load_ledger"
+  },
+  "textPayload": "google.api_core.exceptions.Forbidden: 403 Access Denied: Table fin:ledger.entries: User does not have permission bigquery.tables.updateData; service account ledger-sa@fin.iam.gserviceaccount.com"
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-e40855bf",
+   "fired_at": "2026-12-23T17:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "quarry_stage_voyage",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task quarry_stage_voyage failed",
+   "origin_ref": "run:sch-12231700:quarry_stage_voyage"
+  }
+ ]
+}

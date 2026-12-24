@@ -1,0 +1,67 @@
+{
+ "assets": [
+  {
+   "name": "osprey-ledger-board",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-insights",
+   "policy_id": "pol-1"
+  },
+  {
+   "name": "osprey-ledger-export",
+   "type": "extract",
+   "criticality": "standard",
+   "owner": "team-finance",
+   "policy_id": "pol-2"
+  },
+  {
+   "name": "osprey-ledger-feed",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-source",
+   "policy_id": null
+  },
+  {
+   "name": "osprey_ledger_dag",
+   "type": "pipeline",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "osprey_stage_ledger",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "osprey_enrich_ledger",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "osprey_raw_ledger",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "osprey_stg_ledger",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "osprey_int_ledger",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_cobalt_rebate",
+   "captured_at": "2026-11-14T08:00:40Z",
+   "version": "cobalt-71",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_cobalt_rebate",
+   "captured_at": "2026-11-14T09:00:40Z",
+   "version": "cobalt-71",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

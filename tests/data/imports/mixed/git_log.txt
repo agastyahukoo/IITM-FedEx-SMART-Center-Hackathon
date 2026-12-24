@@ -1,0 +1,18 @@
+commit 4b9e2c1d7a0f3e5b8c6d2a1f0e9d8c7b6a5f4e3d
+Author: Dev One <dev.one@example.org>
+AuthorDate: Thu Dec 17 16:20:11 2026 +0100
+Commit: Dev One <dev.one@example.org>
+CommitDate: Thu Dec 17 16:22:40 2026 +0100
+
+    Rename posted_amount to amount_posted in postings export
+
+M	export/schema.py
+M	export/writer.py
+
+commit 1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d
+Author: Dev Two <dev.two@example.org>
+Date:   Mon Dec 14 10:02:00 2026 +0000
+
+    Add retry to export upload
+
+M	export/upload.py

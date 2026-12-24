@@ -1,0 +1,124 @@
+import json
+from collections.abc import AsyncIterator
+from dataclasses import dataclass
+from typing import Any
+
+import httpx
+
+
+class OllamaError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class InstalledModel:
+    name: str
+    digest: str
+    size_bytes: int
+    modified_at: str
+    family: str | None
+    parameter_size: str | None
+    quantisation: str | None
+
+
+def friendly(error: object) -> str:
+    text = str(error)
+    lowered = text.lower()
+    if any(marker in lowered for marker in ("proxyconnect", "proxy", "403", "forbidden")):
+        return "The download proxy refused the request. The model host may not be on its allowlist."
+    if any(
+        marker in lowered
+        for marker in ("no such host", "dial tcp", "connection refused", "timeout", "timed out")
+    ):
+        return "Ollama could not reach the model registry. Check the network and the egress proxy."
+    if "not found" in lowered or "file does not exist" in lowered:
+        return "The registry does not have a model with that name and tag."
+    if "no space" in lowered:
+        return "There is not enough free disk space for this model."
+    return text[:240] or "The download failed for an unknown reason."
+
+
+class OllamaAdmin:
+    def __init__(self, base_url: str, transport: httpx.AsyncBaseTransport | None = None) -> None:
+        self.client = httpx.AsyncClient(
+            base_url=base_url, transport=transport, timeout=httpx.Timeout(15, read=None)
+        )
+
+    async def get_json(self, path: str) -> dict[str, Any]:
+        try:
+            response = await self.client.get(path, timeout=10)
+            response.raise_for_status()
+        except httpx.HTTPError as error:
+            raise OllamaError(friendly(error)) from error
+        data: dict[str, Any] = response.json()
+        return data
+
+    async def version(self) -> str | None:
+        data = await self.get_json("/api/version")
+        value = data.get("version")
+        return str(value) if value else None
+
+    async def installed(self) -> list[InstalledModel]:
+        data = await self.get_json("/api/tags")
+        found = []
+        for item in data.get("models", []):
+            details = item.get("details") or {}
+            found.append(
+                InstalledModel(
+                    name=item["name"],
+                    digest=str(item.get("digest", "")),
+                    size_bytes=int(item.get("size", 0)),
+                    modified_at=str(item.get("modified_at", "")),
+                    family=details.get("family"),
+                    parameter_size=details.get("parameter_size"),
+                    quantisation=details.get("quantization_level"),
+                )
+            )
+        return found
+
+    async def delete(self, name: str) -> None:
+        try:
+            response = await self.client.request("DELETE", "/api/delete", json={"model": name}, timeout=30)
+            response.raise_for_status()
+        except httpx.HTTPError as error:
+            raise OllamaError(friendly(error)) from error
+
+    async def pull(self, name: str) -> AsyncIterator[dict[str, Any]]:
+        try:
+            async with self.client.stream(
+                "POST",
+                "/api/pull",
+                json={"model": name, "stream": True},
+                timeout=httpx.Timeout(15, read=None),
+            ) as response:
+                if response.status_code >= 400:
+                    body = (await response.aread()).decode(errors="replace")
+                    raise OllamaError(friendly(body or response.status_code))
+                async for line in response.aiter_lines():
+                    if line.strip():
+                        event = json.loads(line)
+                        if event.get("error"):
+                            raise OllamaError(friendly(event["error"]))
+                        yield event
+        except httpx.HTTPError as error:
+            raise OllamaError(friendly(error)) from error
+
+    async def chat(
+        self, name: str, messages: list[dict[str, str]], schema: dict[str, Any] | None, timeout_s: float
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "model": name,
+            "stream": False,
+            "think": False,
+            "messages": messages,
+            "options": {"seed": 42, "temperature": 0.2, "num_ctx": 8192, "num_predict": 700},
+        }
+        if schema is not None:
+            body["format"] = schema
+        try:
+            response = await self.client.post("/api/chat", json=body, timeout=timeout_s)
+            response.raise_for_status()
+        except httpx.HTTPError as error:
+            raise OllamaError(friendly(error)) from error
+        data: dict[str, Any] = response.json()
+        return data

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "quarry_raw_ledger",
+   "captured_at": "2026-12-10T14:00:40Z",
+   "version": "v4.5.7",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "quarry_raw_ledger",
+   "captured_at": "2026-12-10T15:00:40Z",
+   "version": "v4.5.7",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

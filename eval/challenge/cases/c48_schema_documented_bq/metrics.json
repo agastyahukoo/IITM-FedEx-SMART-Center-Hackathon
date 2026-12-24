@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10024,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0034,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10065,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0034,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10045,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0035,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 9993,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0029,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10054,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0016,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 9941,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0038,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10152,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0017,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10024,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10116,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0019,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10078,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0013,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10165,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0038,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10149,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-12-13T07:29:00Z",
+   "batch": "2026-12-13T07:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 9963,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10155,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0019,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10014,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0025,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10145,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0013,
+   "sampled_at": "2026-12-13T08:29:00Z",
+   "batch": "2026-12-13T08:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10119,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0024,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10070,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0015,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10152,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0011,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10209,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-12-13T09:29:00Z",
+   "batch": "2026-12-13T09:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 9931,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0015,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10007,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10039,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10062,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0023,
+   "sampled_at": "2026-12-13T10:29:00Z",
+   "batch": "2026-12-13T10:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10012,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0037,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 9982,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0012,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 9965,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0037,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10195,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0022,
+   "sampled_at": "2026-12-13T11:29:00Z",
+   "batch": "2026-12-13T11:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10063,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0021,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10111,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0017,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10186,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10033,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0031,
+   "sampled_at": "2026-12-13T12:29:00Z",
+   "batch": "2026-12-13T12:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 9928,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0029,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 10125,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0038,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10131,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0029,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10032,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-12-13T13:29:00Z",
+   "batch": "2026-12-13T13:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "row_count",
+   "value": 10039,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_raw_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0034,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "row_count",
+   "value": 9928,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_stg_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0031,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "row_count",
+   "value": 10063,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_int_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0016,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "row_count",
+   "value": 10170,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  },
+  {
+   "asset": "kestrel_core_voyage",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0027,
+   "sampled_at": "2026-12-13T14:29:00Z",
+   "batch": "2026-12-13T14:00:00Z"
+  }
+ ]
+}

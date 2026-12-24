@@ -1,0 +1,13 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "quartz-policy-admin",
+   "kind": "producer",
+   "deployed_at": "2026-12-08T05:30:00Z",
+   "revision": "v9.0.0",
+   "previous_revision": "v8.7.1",
+   "summary": "rename policy_no to policy_number"
+  }
+ ]
+}

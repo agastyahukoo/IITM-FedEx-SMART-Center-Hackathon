@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "larch_meter_report",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-12-23T06:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-23T04:30:00Z"
+  },
+  {
+   "asset": "larch_meter_feed_file",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-12-23T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-22T23:00:00Z"
+  }
+ ]
+}

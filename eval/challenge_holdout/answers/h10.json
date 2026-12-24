@@ -1,0 +1,21 @@
+{
+ "accept_component": [
+  "build_larch_payout_1",
+  "svc-larch-payout"
+ ],
+ "case": "input_stalled_pipeline",
+ "failure_class": "data_pipeline",
+ "first_failing_component": "src_larch_payout",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "input_incomplete",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "stalled",
+ "truth_known": true,
+ "verdict": "REAL"
+}

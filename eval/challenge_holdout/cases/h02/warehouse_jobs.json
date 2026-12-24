@@ -1,0 +1,38 @@
+{
+ "jobs": [
+  {
+   "job_id": "job56-191400-1",
+   "task": "build_cobalt_meter_1",
+   "state": "DONE",
+   "created_at": "2026-12-19T14:02:10Z",
+   "ended_at": "2026-12-19T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_meter_1.sql",
+    "revision": "c9edbf5"
+   },
+   "referenced_tables": [
+    "src_cobalt_meter"
+   ]
+  },
+  {
+   "job_id": "job56-191500-1",
+   "task": "build_cobalt_meter_1",
+   "state": "FAILED",
+   "created_at": "2026-12-19T15:02:10Z",
+   "ended_at": "2026-12-19T15:05:00Z",
+   "error": {
+    "message": "Unrecognized name: site_code at [30:29]"
+   },
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_meter_1.sql",
+    "revision": "c9edbf5"
+   },
+   "referenced_tables": [
+    "src_cobalt_meter"
+   ]
+  }
+ ]
+}

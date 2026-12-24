@@ -1,0 +1,42 @@
+{
+ "jobs": [
+  {
+   "job_id": "ojob-0900-stage",
+   "task": "orchid_normalise_bookings",
+   "state": "FAILED",
+   "created_at": "2026-12-14T09:00:25Z",
+   "ended_at": "2026-12-14T09:02:00Z",
+   "error": {
+    "reason": "invalidQuery",
+    "message": "partition decorator resolved to the previous calendar day: no rows matched the batch filter",
+    "line": 20,
+    "column": 3,
+    "field": "partition_date"
+   },
+   "query_file": {
+    "repo": "orchid-warehouse-sql",
+    "path": "sql/bookings_normalise.sql",
+    "revision": "rev-owh-31"
+   },
+   "referenced_tables": [
+    "orchid_booking_events"
+   ]
+  },
+  {
+   "job_id": "ojob-0830-stage",
+   "task": "orchid_normalise_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-14T08:30:25Z",
+   "ended_at": "2026-12-14T08:30:50Z",
+   "error": null,
+   "query_file": {
+    "repo": "orchid-warehouse-sql",
+    "path": "sql/bookings_normalise.sql",
+    "revision": "rev-owh-31"
+   },
+   "referenced_tables": [
+    "orchid_booking_events"
+   ]
+  }
+ ]
+}

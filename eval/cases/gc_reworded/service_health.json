@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "hv-2210",
+   "service": "basalt-sensor-hub",
+   "region": "eu",
+   "started_at": "2026-12-14T08:58:00Z",
+   "ended_at": null,
+   "summary": "elevated error rates in the eu region"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "rpt_store_margin": [
+  {
+   "started": "2026-12-17T03:10:00Z",
+   "finished": "2026-12-17T03:10:40Z",
+   "result": "pass"
+  },
+  {
+   "started": "2026-12-18T03:10:00Z",
+   "finished": "2026-12-18T03:10:20Z",
+   "result": "error",
+   "error": "Division by zero: (revenue - cost) / revenue at [4:9]"
+  }
+ ]
+}

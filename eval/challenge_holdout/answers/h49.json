@@ -1,0 +1,16 @@
+{
+ "case": "schema_documented_pg_free",
+ "failure_class": "schema_contract",
+ "first_failing_component": "build_granite_depot_1",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "proposed_not_applied"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

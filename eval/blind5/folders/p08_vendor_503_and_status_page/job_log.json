@@ -1,0 +1,15 @@
+[
+ {
+  "job": "fetch_rates",
+  "started": "2026-12-17T09:00:00Z",
+  "ended": "2026-12-17T09:01:00Z",
+  "status": "success"
+ },
+ {
+  "job": "fetch_rates",
+  "started": "2026-12-18T09:00:00Z",
+  "ended": "2026-12-18T09:04:00Z",
+  "status": "failed",
+  "error": "503 Service Unavailable from https://api.fxhub.example/v2/rates after 4 attempts"
+ }
+]

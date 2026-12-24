@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "halcyon-sensor-feed",
+   "to": "halcyon_raw_sensor",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  },
+  {
+   "from": "halcyon_raw_sensor",
+   "to": "halcyon_stage_sensor",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  },
+  {
+   "from": "halcyon_stage_sensor",
+   "to": "halcyon_stg_sensor",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  },
+  {
+   "from": "halcyon_stg_sensor",
+   "to": "halcyon_enrich_sensor",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  },
+  {
+   "from": "halcyon_enrich_sensor",
+   "to": "halcyon_int_sensor",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  },
+  {
+   "from": "halcyon_int_sensor",
+   "to": "halcyon-sensor-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  },
+  {
+   "from": "halcyon_int_sensor",
+   "to": "halcyon-sensor-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T05:00:00Z"
+  }
+ ]
+}

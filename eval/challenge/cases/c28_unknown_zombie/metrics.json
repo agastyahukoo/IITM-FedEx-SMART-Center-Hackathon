@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-12-23T08:29:00Z",
+   "batch": "2026-12-23T08:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0011,
+   "sampled_at": "2026-12-23T08:29:00Z",
+   "batch": "2026-12-23T08:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 9936,
+   "sampled_at": "2026-12-23T08:29:00Z",
+   "batch": "2026-12-23T08:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0019,
+   "sampled_at": "2026-12-23T08:29:00Z",
+   "batch": "2026-12-23T08:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-12-23T08:29:00Z",
+   "batch": "2026-12-23T08:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0019,
+   "sampled_at": "2026-12-23T08:29:00Z",
+   "batch": "2026-12-23T08:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 9985,
+   "sampled_at": "2026-12-23T09:29:00Z",
+   "batch": "2026-12-23T09:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0031,
+   "sampled_at": "2026-12-23T09:29:00Z",
+   "batch": "2026-12-23T09:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10036,
+   "sampled_at": "2026-12-23T09:29:00Z",
+   "batch": "2026-12-23T09:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0038,
+   "sampled_at": "2026-12-23T09:29:00Z",
+   "batch": "2026-12-23T09:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 10055,
+   "sampled_at": "2026-12-23T09:29:00Z",
+   "batch": "2026-12-23T09:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.002,
+   "sampled_at": "2026-12-23T09:29:00Z",
+   "batch": "2026-12-23T09:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 10033,
+   "sampled_at": "2026-12-23T10:29:00Z",
+   "batch": "2026-12-23T10:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0023,
+   "sampled_at": "2026-12-23T10:29:00Z",
+   "batch": "2026-12-23T10:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10075,
+   "sampled_at": "2026-12-23T10:29:00Z",
+   "batch": "2026-12-23T10:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0021,
+   "sampled_at": "2026-12-23T10:29:00Z",
+   "batch": "2026-12-23T10:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 10064,
+   "sampled_at": "2026-12-23T10:29:00Z",
+   "batch": "2026-12-23T10:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-23T10:29:00Z",
+   "batch": "2026-12-23T10:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 9899,
+   "sampled_at": "2026-12-23T11:29:00Z",
+   "batch": "2026-12-23T11:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0036,
+   "sampled_at": "2026-12-23T11:29:00Z",
+   "batch": "2026-12-23T11:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 9965,
+   "sampled_at": "2026-12-23T11:29:00Z",
+   "batch": "2026-12-23T11:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0017,
+   "sampled_at": "2026-12-23T11:29:00Z",
+   "batch": "2026-12-23T11:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 10163,
+   "sampled_at": "2026-12-23T11:29:00Z",
+   "batch": "2026-12-23T11:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0031,
+   "sampled_at": "2026-12-23T11:29:00Z",
+   "batch": "2026-12-23T11:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 9975,
+   "sampled_at": "2026-12-23T12:29:00Z",
+   "batch": "2026-12-23T12:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0011,
+   "sampled_at": "2026-12-23T12:29:00Z",
+   "batch": "2026-12-23T12:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10035,
+   "sampled_at": "2026-12-23T12:29:00Z",
+   "batch": "2026-12-23T12:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-23T12:29:00Z",
+   "batch": "2026-12-23T12:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 9978,
+   "sampled_at": "2026-12-23T12:29:00Z",
+   "batch": "2026-12-23T12:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.002,
+   "sampled_at": "2026-12-23T12:29:00Z",
+   "batch": "2026-12-23T12:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-12-23T13:29:00Z",
+   "batch": "2026-12-23T13:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.004,
+   "sampled_at": "2026-12-23T13:29:00Z",
+   "batch": "2026-12-23T13:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10100,
+   "sampled_at": "2026-12-23T13:29:00Z",
+   "batch": "2026-12-23T13:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0032,
+   "sampled_at": "2026-12-23T13:29:00Z",
+   "batch": "2026-12-23T13:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 9965,
+   "sampled_at": "2026-12-23T13:29:00Z",
+   "batch": "2026-12-23T13:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0037,
+   "sampled_at": "2026-12-23T13:29:00Z",
+   "batch": "2026-12-23T13:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 10055,
+   "sampled_at": "2026-12-23T14:29:00Z",
+   "batch": "2026-12-23T14:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0019,
+   "sampled_at": "2026-12-23T14:29:00Z",
+   "batch": "2026-12-23T14:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 9985,
+   "sampled_at": "2026-12-23T14:29:00Z",
+   "batch": "2026-12-23T14:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-23T14:29:00Z",
+   "batch": "2026-12-23T14:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 10070,
+   "sampled_at": "2026-12-23T14:29:00Z",
+   "batch": "2026-12-23T14:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0035,
+   "sampled_at": "2026-12-23T14:29:00Z",
+   "batch": "2026-12-23T14:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 9897,
+   "sampled_at": "2026-12-23T15:29:00Z",
+   "batch": "2026-12-23T15:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.001,
+   "sampled_at": "2026-12-23T15:29:00Z",
+   "batch": "2026-12-23T15:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10012,
+   "sampled_at": "2026-12-23T15:29:00Z",
+   "batch": "2026-12-23T15:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-23T15:29:00Z",
+   "batch": "2026-12-23T15:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 10055,
+   "sampled_at": "2026-12-23T15:29:00Z",
+   "batch": "2026-12-23T15:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0038,
+   "sampled_at": "2026-12-23T15:29:00Z",
+   "batch": "2026-12-23T15:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 10057,
+   "sampled_at": "2026-12-23T16:29:00Z",
+   "batch": "2026-12-23T16:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0015,
+   "sampled_at": "2026-12-23T16:29:00Z",
+   "batch": "2026-12-23T16:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10139,
+   "sampled_at": "2026-12-23T16:29:00Z",
+   "batch": "2026-12-23T16:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0027,
+   "sampled_at": "2026-12-23T16:29:00Z",
+   "batch": "2026-12-23T16:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 9980,
+   "sampled_at": "2026-12-23T16:29:00Z",
+   "batch": "2026-12-23T16:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0037,
+   "sampled_at": "2026-12-23T16:29:00Z",
+   "batch": "2026-12-23T16:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-12-23T17:29:00Z",
+   "batch": "2026-12-23T17:00:00Z"
+  },
+  {
+   "asset": "quarry_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0028,
+   "sampled_at": "2026-12-23T17:29:00Z",
+   "batch": "2026-12-23T17:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "row_count",
+   "value": 10060,
+   "sampled_at": "2026-12-23T17:29:00Z",
+   "batch": "2026-12-23T17:00:00Z"
+  },
+  {
+   "asset": "quarry_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0035,
+   "sampled_at": "2026-12-23T17:29:00Z",
+   "batch": "2026-12-23T17:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "row_count",
+   "value": 9962,
+   "sampled_at": "2026-12-23T17:29:00Z",
+   "batch": "2026-12-23T17:00:00Z"
+  },
+  {
+   "asset": "quarry_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0034,
+   "sampled_at": "2026-12-23T17:29:00Z",
+   "batch": "2026-12-23T17:00:00Z"
+  }
+ ]
+}

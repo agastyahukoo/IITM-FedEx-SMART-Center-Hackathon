@@ -1,0 +1,74 @@
+{
+ "edges": [
+  {
+   "from": "osprey-cargo-feed",
+   "to": "osprey_raw_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_raw_cargo",
+   "to": "osprey_stage_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_stage_cargo",
+   "to": "osprey_stg_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_stg_cargo",
+   "to": "osprey_enrich_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_enrich_cargo",
+   "to": "osprey_int_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_int_cargo",
+   "to": "osprey_conform_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_conform_cargo",
+   "to": "osprey_core_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_core_cargo",
+   "to": "osprey-cargo-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_core_cargo",
+   "to": "osprey-cargo-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  },
+  {
+   "from": "osprey_ref_cargo",
+   "to": "osprey_enrich_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-22T10:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 9895,
+   "sampled_at": "2026-10-07T22:29:00",
+   "batch": "2026-10-07T22:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0035,
+   "sampled_at": "2026-10-07T22:29:00",
+   "batch": "2026-10-07T22:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 9925,
+   "sampled_at": "2026-10-07T22:29:00",
+   "batch": "2026-10-07T22:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-10-07T22:29:00",
+   "batch": "2026-10-07T22:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10178,
+   "sampled_at": "2026-10-07T22:29:00",
+   "batch": "2026-10-07T22:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.003,
+   "sampled_at": "2026-10-07T22:29:00",
+   "batch": "2026-10-07T22:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-10-07T23:29:00",
+   "batch": "2026-10-07T23:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-10-07T23:29:00",
+   "batch": "2026-10-07T23:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 10096,
+   "sampled_at": "2026-10-07T23:29:00",
+   "batch": "2026-10-07T23:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0036,
+   "sampled_at": "2026-10-07T23:29:00",
+   "batch": "2026-10-07T23:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10090,
+   "sampled_at": "2026-10-07T23:29:00",
+   "batch": "2026-10-07T23:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0034,
+   "sampled_at": "2026-10-07T23:29:00",
+   "batch": "2026-10-07T23:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 10110,
+   "sampled_at": "2026-10-08T00:29:00",
+   "batch": "2026-10-08T00:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0029,
+   "sampled_at": "2026-10-08T00:29:00",
+   "batch": "2026-10-08T00:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 10070,
+   "sampled_at": "2026-10-08T00:29:00",
+   "batch": "2026-10-08T00:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0021,
+   "sampled_at": "2026-10-08T00:29:00",
+   "batch": "2026-10-08T00:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10071,
+   "sampled_at": "2026-10-08T00:29:00",
+   "batch": "2026-10-08T00:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0037,
+   "sampled_at": "2026-10-08T00:29:00",
+   "batch": "2026-10-08T00:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 9975,
+   "sampled_at": "2026-10-08T01:29:00",
+   "batch": "2026-10-08T01:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0028,
+   "sampled_at": "2026-10-08T01:29:00",
+   "batch": "2026-10-08T01:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 9921,
+   "sampled_at": "2026-10-08T01:29:00",
+   "batch": "2026-10-08T01:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0012,
+   "sampled_at": "2026-10-08T01:29:00",
+   "batch": "2026-10-08T01:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10169,
+   "sampled_at": "2026-10-08T01:29:00",
+   "batch": "2026-10-08T01:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0033,
+   "sampled_at": "2026-10-08T01:29:00",
+   "batch": "2026-10-08T01:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 9965,
+   "sampled_at": "2026-10-08T02:29:00",
+   "batch": "2026-10-08T02:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0019,
+   "sampled_at": "2026-10-08T02:29:00",
+   "batch": "2026-10-08T02:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 9953,
+   "sampled_at": "2026-10-08T02:29:00",
+   "batch": "2026-10-08T02:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0024,
+   "sampled_at": "2026-10-08T02:29:00",
+   "batch": "2026-10-08T02:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10173,
+   "sampled_at": "2026-10-08T02:29:00",
+   "batch": "2026-10-08T02:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0017,
+   "sampled_at": "2026-10-08T02:29:00",
+   "batch": "2026-10-08T02:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 10052,
+   "sampled_at": "2026-10-08T03:29:00",
+   "batch": "2026-10-08T03:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0013,
+   "sampled_at": "2026-10-08T03:29:00",
+   "batch": "2026-10-08T03:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 9986,
+   "sampled_at": "2026-10-08T03:29:00",
+   "batch": "2026-10-08T03:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-10-08T03:29:00",
+   "batch": "2026-10-08T03:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10163,
+   "sampled_at": "2026-10-08T03:29:00",
+   "batch": "2026-10-08T03:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-10-08T03:29:00",
+   "batch": "2026-10-08T03:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 9990,
+   "sampled_at": "2026-10-08T04:29:00",
+   "batch": "2026-10-08T04:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0031,
+   "sampled_at": "2026-10-08T04:29:00",
+   "batch": "2026-10-08T04:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 9962,
+   "sampled_at": "2026-10-08T04:29:00",
+   "batch": "2026-10-08T04:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-10-08T04:29:00",
+   "batch": "2026-10-08T04:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10172,
+   "sampled_at": "2026-10-08T04:29:00",
+   "batch": "2026-10-08T04:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0012,
+   "sampled_at": "2026-10-08T04:29:00",
+   "batch": "2026-10-08T04:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-10-08T05:29:00",
+   "batch": "2026-10-08T05:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0016,
+   "sampled_at": "2026-10-08T05:29:00",
+   "batch": "2026-10-08T05:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 10086,
+   "sampled_at": "2026-10-08T05:29:00",
+   "batch": "2026-10-08T05:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0034,
+   "sampled_at": "2026-10-08T05:29:00",
+   "batch": "2026-10-08T05:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10078,
+   "sampled_at": "2026-10-08T05:29:00",
+   "batch": "2026-10-08T05:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.002,
+   "sampled_at": "2026-10-08T05:29:00",
+   "batch": "2026-10-08T05:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 9931,
+   "sampled_at": "2026-10-08T06:29:00",
+   "batch": "2026-10-08T06:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0036,
+   "sampled_at": "2026-10-08T06:29:00",
+   "batch": "2026-10-08T06:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-10-08T06:29:00",
+   "batch": "2026-10-08T06:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-10-08T06:29:00",
+   "batch": "2026-10-08T06:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 10027,
+   "sampled_at": "2026-10-08T06:29:00",
+   "batch": "2026-10-08T06:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0023,
+   "sampled_at": "2026-10-08T06:29:00",
+   "batch": "2026-10-08T06:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "row_count",
+   "value": 10000,
+   "sampled_at": "2026-10-08T07:29:00",
+   "batch": "2026-10-08T07:00:00"
+  },
+  {
+   "asset": "juniper_raw_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.002,
+   "sampled_at": "2026-10-08T07:29:00",
+   "batch": "2026-10-08T07:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "row_count",
+   "value": 10067,
+   "sampled_at": "2026-10-08T07:29:00",
+   "batch": "2026-10-08T07:00:00"
+  },
+  {
+   "asset": "juniper_stg_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0015,
+   "sampled_at": "2026-10-08T07:29:00",
+   "batch": "2026-10-08T07:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "row_count",
+   "value": 9958,
+   "sampled_at": "2026-10-08T07:29:00",
+   "batch": "2026-10-08T07:00:00"
+  },
+  {
+   "asset": "juniper_int_parcel",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0036,
+   "sampled_at": "2026-10-08T07:29:00",
+   "batch": "2026-10-08T07:00:00"
+  }
+ ]
+}

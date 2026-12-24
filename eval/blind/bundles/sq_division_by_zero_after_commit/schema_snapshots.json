@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "pearl_sales",
+   "captured_at": "2026-12-08T05:05:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "sku",
+     "type": "STRING"
+    },
+    {
+     "name": "revenue",
+     "type": "NUMERIC"
+    },
+    {
+     "name": "cost",
+     "type": "NUMERIC"
+    },
+    {
+     "name": "units",
+     "type": "INT64"
+    }
+   ]
+  },
+  {
+   "table": "pearl_sales",
+   "captured_at": "2026-12-08T05:40:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "sku",
+     "type": "STRING"
+    },
+    {
+     "name": "revenue",
+     "type": "NUMERIC"
+    },
+    {
+     "name": "cost",
+     "type": "NUMERIC"
+    },
+    {
+     "name": "units",
+     "type": "INT64"
+    }
+   ]
+  }
+ ]
+}

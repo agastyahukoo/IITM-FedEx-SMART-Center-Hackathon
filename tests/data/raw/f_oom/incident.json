@@ -1,0 +1,8 @@
+{
+ "incident_id": "INC-501",
+ "title": "Nightly customer aggregation failed",
+ "detected_at": "2026-12-11T02:41:00Z",
+ "affected_pipeline": "customer_agg_nightly",
+ "severity": "SEV2",
+ "description": "customer_agg_nightly failed; finance dashboard is stale"
+}

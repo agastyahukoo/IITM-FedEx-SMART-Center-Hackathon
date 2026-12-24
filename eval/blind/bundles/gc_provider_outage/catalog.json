@@ -1,0 +1,35 @@
+{
+ "assets": [
+  {
+   "name": "cloud-pubsub",
+   "type": "service",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "saffron_raw_orders",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "saffron_stream_orders",
+   "type": "task",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "saffron_orders",
+   "type": "table",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "saffron-kitchen-board",
+   "type": "dashboard",
+   "criticality": "high",
+   "owner": "analytics",
+   "policy_id": "sla-1"
+  }
+ ]
+}

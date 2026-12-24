@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "kestrel-voyage-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 433,
+   "sampled_at": "2026-12-13T14:00:00Z"
+  }
+ ]
+}

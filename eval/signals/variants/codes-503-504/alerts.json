@@ -1,0 +1,16 @@
+{
+  "alerts": [
+    {
+      "alert_id": "sig-1",
+      "source_event_id": "evt-service",
+      "fired_at": "2026-12-03T14:30:00Z",
+      "resource": {
+        "type": "service",
+        "name": "berth-quote-api"
+      },
+      "environment": "staging",
+      "rule": "gateway_alarm",
+      "message": "berth-quote-api: share of HTTP 503 or 504 responses over 25% in the last 15 minutes"
+    }
+  ]
+}

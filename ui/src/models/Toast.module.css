@@ -1,0 +1,5 @@
+.region{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;border-radius:var(--radius-md);background:var(--navy-800);color:#fff;box-shadow:var(--shadow-lg);font-size:.92rem;animation:rise .25s var(--ease)}
+.toast button{background:none;border:0;color:#fff;cursor:pointer;padding:.2rem;display:inline-flex;opacity:.8}
+.toast button:hover{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

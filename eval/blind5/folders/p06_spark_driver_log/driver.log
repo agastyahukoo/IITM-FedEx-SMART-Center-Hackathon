@@ -1,0 +1,3 @@
+26/12/18 02:00:03 INFO SparkContext: Submitted application: sessionize_web
+26/12/18 02:31:47 ERROR TaskSetManager: Task 17 in stage 9.0 failed 4 times; aborting job
+26/12/18 02:31:48 ERROR ApplicationMaster: User class threw exception: org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 6 exited caused by one of the running tasks) Reason: Container killed by YARN for exceeding memory limits. 5.5 GB of 5.5 GB physical memory used

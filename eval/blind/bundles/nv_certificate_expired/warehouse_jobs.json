@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_wren_publish_feeds_0800",
+   "task": "wren_publish_feeds",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "wren_items"
+   ],
+   "destination_table": "wren_feeds"
+  },
+  {
+   "job_id": "job_wren_publish_feeds_0801",
+   "task": "wren_publish_feeds",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "wren_items"
+   ],
+   "destination_table": "wren_feeds"
+  },
+  {
+   "job_id": "job_wren_publish_feeds_0802",
+   "task": "wren_publish_feeds",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "wren_items"
+   ],
+   "destination_table": "wren_feeds"
+  },
+  {
+   "job_id": "job_wren_publish_feeds_0803",
+   "task": "wren_publish_feeds",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "wren_items"
+   ],
+   "destination_table": "wren_feeds"
+  },
+  {
+   "job_id": "job_wren_publish_feeds_0804",
+   "task": "wren_publish_feeds",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "wren_items"
+   ],
+   "destination_table": "wren_feeds"
+  },
+  {
+   "job_id": "job_wren_publish_feeds_0805",
+   "task": "wren_publish_feeds",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "wren_items"
+   ],
+   "destination_table": "wren_feeds"
+  }
+ ]
+}

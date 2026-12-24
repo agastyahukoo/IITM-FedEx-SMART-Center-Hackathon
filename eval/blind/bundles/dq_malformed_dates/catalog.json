@@ -1,0 +1,35 @@
+{
+ "assets": [
+  {
+   "name": "ivory-exchange-feed",
+   "type": "service",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "ivory_raw_trades",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "ivory_parse_trades",
+   "type": "task",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "ivory_trades",
+   "type": "table",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "ivory-desk-board",
+   "type": "dashboard",
+   "criticality": "high",
+   "owner": "analytics",
+   "policy_id": "sla-1"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+[2026-12-18T04:00:03.120+0000] {taskinstance.py:1157} INFO - Dependencies all met for <TaskInstance: stock_levels_daily.stage_stock scheduled__2026-12-17T04:00:00+00:00 [queued]>
+[2026-12-18T04:00:09.001+0000] {bigquery.py:2831} INFO - Executing: SELECT sku, qty_on_hand FROM landing.stock
+[2026-12-18T04:00:14.556+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+google.api_core.exceptions.BadRequest: 400 Unrecognized name: qty_on_hand; Did you mean qty_available? at [1:13]
+[2026-12-18T04:00:14.601+0000] {taskinstance.py:1400} INFO - Marking task as FAILED. dag_id=stock_levels_daily, task_id=stage_stock, execution_date=20261217T040000, start_date=20261218T040003, end_date=20261218T040014

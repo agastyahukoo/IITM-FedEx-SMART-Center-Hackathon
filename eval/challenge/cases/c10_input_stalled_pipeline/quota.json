@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "juniper-cargo-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 450,
+   "sampled_at": "2026-11-21T09:00:00Z"
+  }
+ ]
+}

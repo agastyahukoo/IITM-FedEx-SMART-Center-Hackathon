@@ -1,0 +1,15 @@
+[
+ {
+  "job": "balance_ledger",
+  "status": "success",
+  "start": "2026-12-17T02:30:00Z",
+  "end": "2026-12-17T02:36:00Z"
+ },
+ {
+  "job": "balance_ledger",
+  "status": "failed",
+  "start": "2026-12-18T02:30:00Z",
+  "end": "2026-12-18T02:31:00Z",
+  "error": "Resources exceeded during query execution: The query could not be executed in the allotted memory. Peak usage: 131% of limit. Top memory consumer(s): sort operations used for analytic OVER() clauses: 98%"
+ }
+]

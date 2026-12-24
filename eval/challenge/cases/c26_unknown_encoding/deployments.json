@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4359",
+   "target": "juniper-tariff-feed",
+   "kind": "producer",
+   "revision": "v2.3.5",
+   "deployed_at": "2026-11-03T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5358",
+   "target": "juniper_tariff_dag",
+   "kind": "reader",
+   "repo": "juniper-transforms",
+   "revision": "r429",
+   "deployed_at": "2026-11-04T10:00:00Z",
+   "files": [
+    "models/juniper_stage_tariff.sql",
+    "models/juniper_enrich_tariff.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

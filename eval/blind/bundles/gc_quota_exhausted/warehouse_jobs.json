@@ -1,0 +1,84 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_indigo_load_clicks_0800",
+   "task": "indigo_load_clicks",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks"
+  },
+  {
+   "job_id": "job_indigo_load_clicks_0801",
+   "task": "indigo_load_clicks",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks"
+  },
+  {
+   "job_id": "job_indigo_load_clicks_0802",
+   "task": "indigo_load_clicks",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks"
+  },
+  {
+   "job_id": "job_indigo_load_clicks_0803",
+   "task": "indigo_load_clicks",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks"
+  },
+  {
+   "job_id": "job_indigo_load_clicks_0804",
+   "task": "indigo_load_clicks",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks"
+  },
+  {
+   "job_id": "job_indigo_load_clicks_0805",
+   "task": "indigo_load_clicks",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks"
+  },
+  {
+   "job_id": "job_indigo_load_clicks_0806",
+   "task": "indigo_load_clicks",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "indigo_raw_clicks"
+   ],
+   "destination_table": "indigo_clicks",
+   "error": {
+    "message": "Quota exceeded: Your table exceeded quota for imports or query appends per table. For more information, see the troubleshooting page"
+   }
+  }
+ ]
+}

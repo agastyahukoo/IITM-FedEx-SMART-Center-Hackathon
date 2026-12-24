@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2695",
+   "target": "tundra-parcel-feed",
+   "kind": "producer",
+   "revision": "v3.9.5",
+   "deployed_at": "2026-11-21T06:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6371",
+   "target": "tundra_parcel_dag",
+   "kind": "reader",
+   "repo": "tundra-transforms",
+   "revision": "r810",
+   "deployed_at": "2026-11-22T06:00:00Z",
+   "files": [
+    "models/tundra_stage_parcel.sql",
+    "models/tundra_enrich_parcel.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-90651",
+   "deployed_at": "2026-11-24T05:45:00Z",
+   "target": "tundra_parcel_dag",
+   "kind": "config",
+   "revision": "cfg-70",
+   "summary": "move source endpoint",
+   "setting": "source_host",
+   "previous_value": "replica-old.internal",
+   "new_value": "api.partner-feed.net"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "saffron_fleet_report",
+   "type": "dashboard",
+   "schedule": "every 30 minutes",
+   "next_due": "2026-12-07T10:30:00Z",
+   "last_run_status": "stale",
+   "last_run_at": "2026-12-07T10:00:00Z"
+  },
+  {
+   "asset": "saffron_fleet_feed_file",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-12-07T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-06T23:00:00Z"
+  }
+ ]
+}

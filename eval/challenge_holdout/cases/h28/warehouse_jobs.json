@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job20-050800-1",
+   "task": "build_saffron_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-12-05T08:02:10Z",
+   "ended_at": "2026-12-05T08:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_rebate_1.sql",
+    "revision": "fc30859"
+   },
+   "referenced_tables": [
+    "src_saffron_rebate"
+   ]
+  },
+  {
+   "job_id": "job20-050800-2",
+   "task": "build_saffron_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-12-05T08:08:10Z",
+   "ended_at": "2026-12-05T08:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_rebate_2.sql",
+    "revision": "fc30859"
+   },
+   "referenced_tables": [
+    "base_saffron_rebate"
+   ]
+  },
+  {
+   "job_id": "job20-050900-1",
+   "task": "build_saffron_rebate_1",
+   "state": "FAILED",
+   "created_at": "2026-12-05T09:02:10Z",
+   "ended_at": "2026-12-05T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_rebate_1.sql",
+    "revision": "fc30859"
+   },
+   "referenced_tables": [
+    "src_saffron_rebate"
+   ]
+  }
+ ]
+}

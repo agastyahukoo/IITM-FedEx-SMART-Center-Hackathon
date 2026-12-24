@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "quarry-ledger-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 232,
+   "sampled_at": "2026-12-10T15:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "osprey-invoice-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 1200,
+   "sampled_at": "2026-11-23T16:01:00Z"
+  }
+ ]
+}

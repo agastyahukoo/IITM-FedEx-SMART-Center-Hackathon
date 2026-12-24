@@ -1,0 +1,15 @@
+[
+ {
+  "job": "pull_tickets",
+  "result": "success",
+  "start_time": "2026-12-16T06:00:00Z",
+  "end_time": "2026-12-16T06:02:00Z"
+ },
+ {
+  "job": "pull_tickets",
+  "result": "failure",
+  "start_time": "2026-12-17T06:00:00Z",
+  "end_time": "2026-12-17T06:00:03Z",
+  "error": "HTTP 410 Gone: API version v1 was retired on 2026-12-17, use /v2/tickets"
+ }
+]

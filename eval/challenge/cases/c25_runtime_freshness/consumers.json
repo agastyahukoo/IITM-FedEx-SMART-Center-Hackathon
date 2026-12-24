@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "sorrel-invoice-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-12-22T14:00:00Z",
+   "last_run_status": "stale",
+   "last_run_at": "2026-12-22T12:30:00Z"
+  },
+  {
+   "asset": "sorrel-invoice-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-12-22T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-21T23:00:00Z"
+  }
+ ]
+}

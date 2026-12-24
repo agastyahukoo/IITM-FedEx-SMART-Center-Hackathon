@@ -1,0 +1,3 @@
+job,started_at,ended_at,outcome,failure_reason
+parse_tariffs,2026-12-14T06:00:00Z,2026-12-14T06:05:00Z,completed,
+parse_tariffs,2026-12-15T06:00:00Z,2026-12-15T06:02:00Z,failed,"Bad double value: '12,50' in column unit_price of table raw.tariffs"

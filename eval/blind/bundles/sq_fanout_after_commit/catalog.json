@@ -1,0 +1,35 @@
+{
+ "assets": [
+  {
+   "name": "basil-frontdesk",
+   "type": "service",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "basil_raw_visits",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "source-team"
+  },
+  {
+   "name": "basil_enrich_visits",
+   "type": "task",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "basil_visits",
+   "type": "table",
+   "criticality": "high",
+   "owner": "data-platform"
+  },
+  {
+   "name": "basil-clinic-board",
+   "type": "dashboard",
+   "criticality": "high",
+   "owner": "analytics",
+   "policy_id": "sla-1"
+  }
+ ]
+}

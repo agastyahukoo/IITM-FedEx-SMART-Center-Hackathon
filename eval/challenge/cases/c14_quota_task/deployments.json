@@ -1,0 +1,24 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3424",
+   "target": "kestrel-ledger-feed",
+   "kind": "producer",
+   "revision": "v3.6.3",
+   "deployed_at": "2026-10-04T12:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6254",
+   "target": "kestrel_ledger_dag",
+   "kind": "reader",
+   "repo": "kestrel-transforms",
+   "revision": "r806",
+   "deployed_at": "2026-10-05T12:00:00Z",
+   "files": [
+    "models/kestrel_stage_ledger.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

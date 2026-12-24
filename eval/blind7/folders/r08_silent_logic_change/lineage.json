@@ -1,0 +1,10 @@
+[
+ {
+  "from": "mart.sales",
+  "to": "build_revenue"
+ },
+ {
+  "from": "build_revenue",
+  "to": "mart.revenue_day"
+ }
+]

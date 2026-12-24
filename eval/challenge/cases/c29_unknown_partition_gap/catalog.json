@@ -1,0 +1,67 @@
+{
+ "assets": [
+  {
+   "name": "kestrel-sensor-board",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-insights",
+   "policy_id": "pol-1"
+  },
+  {
+   "name": "kestrel-sensor-export",
+   "type": "extract",
+   "criticality": "standard",
+   "owner": "team-finance",
+   "policy_id": "pol-2"
+  },
+  {
+   "name": "kestrel-sensor-feed",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-source",
+   "policy_id": null
+  },
+  {
+   "name": "kestrel_sensor_dag",
+   "type": "pipeline",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "kestrel_stage_sensor",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "kestrel_enrich_sensor",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "kestrel_raw_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "kestrel_stg_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "kestrel_int_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  }
+ ]
+}

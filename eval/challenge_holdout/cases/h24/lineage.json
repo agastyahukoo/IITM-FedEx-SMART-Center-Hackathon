@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-granite-payout",
+   "to": "src_granite_payout",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  },
+  {
+   "from": "src_granite_payout",
+   "to": "build_granite_payout_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  },
+  {
+   "from": "build_granite_payout_1",
+   "to": "base_granite_payout",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  },
+  {
+   "from": "base_granite_payout",
+   "to": "build_granite_payout_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  },
+  {
+   "from": "build_granite_payout_2",
+   "to": "joined_granite_payout",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  },
+  {
+   "from": "joined_granite_payout",
+   "to": "granite_payout_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  },
+  {
+   "from": "joined_granite_payout",
+   "to": "granite_payout_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-01T23:00:00Z"
+  }
+ ]
+}

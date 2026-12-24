@@ -1,0 +1,15 @@
+[
+ {
+  "job": "mint_reports",
+  "status": "success",
+  "start": "2026-12-16T12:00:00Z",
+  "end": "2026-12-16T12:04:00Z"
+ },
+ {
+  "job": "mint_reports",
+  "status": "failed",
+  "start": "2026-12-17T12:00:00Z",
+  "end": "2026-12-17T12:05:00Z",
+  "error": "glyph atlas epoch 14 does not match ledger epoch 15"
+ }
+]

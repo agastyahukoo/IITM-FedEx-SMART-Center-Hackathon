@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-0b745151",
+ "environment": "production",
+ "project": "halcyon-prod",
+ "data_cutoff": "2026-10-06T05:45:00Z",
+ "primary_alert": "al-001"
+}

@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2965",
+   "target": "svc-granite-meter",
+   "kind": "producer",
+   "revision": "granite-59",
+   "deployed_at": "2026-10-16T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9770",
+   "target": "granite-meter-flow",
+   "kind": "reader",
+   "repo": "granite-sql",
+   "revision": "3da7d9e",
+   "deployed_at": "2026-10-17T15:00:00Z",
+   "files": [
+    "models/build_granite_meter_1.sql",
+    "models/build_granite_meter_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

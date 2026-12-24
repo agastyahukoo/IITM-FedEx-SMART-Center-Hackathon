@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "job_id": "job28-191300-1",
+   "task": "build_vireo_depot_1",
+   "state": "DONE",
+   "created_at": "2026-10-19T13:02:10Z",
+   "ended_at": "2026-10-19T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_depot_1.sql",
+    "revision": "a5c78f3"
+   },
+   "referenced_tables": [
+    "src_vireo_depot"
+   ]
+  },
+  {
+   "job_id": "job28-191300-2",
+   "task": "build_vireo_depot_2",
+   "state": "DONE",
+   "created_at": "2026-10-19T13:08:10Z",
+   "ended_at": "2026-10-19T13:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_depot_2.sql",
+    "revision": "a5c78f3"
+   },
+   "referenced_tables": [
+    "base_vireo_depot"
+   ]
+  },
+  {
+   "job_id": "job28-191300-3",
+   "task": "build_vireo_depot_3",
+   "state": "DONE",
+   "created_at": "2026-10-19T13:14:10Z",
+   "ended_at": "2026-10-19T13:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_depot_3.sql",
+    "revision": "a5c78f3"
+   },
+   "referenced_tables": [
+    "joined_vireo_depot"
+   ]
+  },
+  {
+   "job_id": "job28-191400-1",
+   "task": "build_vireo_depot_1",
+   "state": "FAILED",
+   "created_at": "2026-10-19T14:02:10Z",
+   "ended_at": "2026-10-19T14:05:00Z",
+   "error": {
+    "message": "Unrecognized name: qty at [10:25]",
+    "reason": "invalidQuery",
+    "line": 10,
+    "column": 25,
+    "field": "qty"
+   },
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_depot_1.sql",
+    "revision": "a5c78f3"
+   },
+   "referenced_tables": [
+    "src_vireo_depot"
+   ]
+  }
+ ]
+}

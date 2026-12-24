@@ -1,0 +1,2 @@
+time,component,change,by
+2026-12-17T17:00:00Z,extract_policies,Rotated secret policies-db-password from version 6 to version 7,secops

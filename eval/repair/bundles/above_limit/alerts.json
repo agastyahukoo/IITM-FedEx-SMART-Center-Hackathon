@@ -1,0 +1,20 @@
+{
+  "alerts": [
+    {
+      "alert_id": "signal",
+      "source_event_id": "above_limit",
+      "fired_at": "2026-12-18T10:03:00Z",
+      "rule": "row_count_above_threshold",
+      "metric": "row_count",
+      "threshold": 90,
+      "comparator": "above",
+      "resource": {
+        "name": "shipment_units",
+        "type": "table"
+      },
+      "environment": "production",
+      "message": "Alert if row_count is above 90 rows for the 10:00 batch",
+      "batch": "2026-12-18T10:00:00Z"
+    }
+  ]
+}

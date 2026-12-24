@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-quartz_claims_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "quartz_join_claims",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "quartz_join_claims failed for the 06:00 UTC batch"
+  }
+ ]
+}

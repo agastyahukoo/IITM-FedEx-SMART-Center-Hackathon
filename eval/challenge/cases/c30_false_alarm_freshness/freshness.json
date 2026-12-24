@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "osprey-tariff-board",
+   "sampled_at": "2026-12-06T14:40:00Z",
+   "latest_published_batch": "2026-12-06T14:00:00Z",
+   "latest_published_at": "2026-12-06T14:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "osprey-tariff-board",
+   "sampled_at": "2026-12-06T15:38:00Z",
+   "latest_published_batch": "2026-12-06T15:00:00Z",
+   "latest_published_at": "2026-12-06T15:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

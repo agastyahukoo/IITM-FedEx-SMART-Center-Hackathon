@@ -1,0 +1,5 @@
+{
+ "alert_name": "Extract failed",
+ "triggered_at": "2026-12-18T00:22:00Z",
+ "task": "extract_policies"
+}

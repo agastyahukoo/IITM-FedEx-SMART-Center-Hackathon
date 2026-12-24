@@ -1,0 +1,221 @@
+{
+ "summary": {
+  "verdict": "12/12",
+  "where": "10/12",
+  "class": "9/12",
+  "why": "9/12",
+  "fix": "8/12",
+  "grade": "10/12",
+  "status": "12/12",
+  "history": "12/12",
+  "safe": "12/12",
+  "every_field": "7/12",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "r01_slot_quota": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "r02_consumer_release": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure carries a stack trace or exception from application code. parcel-events-consumer reported: \u201cTypeError: unsupported operand type(s) for /: 'str' and 'int'\u201d. parcel-events-consumer deployed revision v4.2.0 (previously v4.1.9), 15 minutes before the failure."
+  },
+  "r03_loaded_twice": {
+   "fields": {
+    "verdict": true,
+    "where": false,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of dw.payments was 176480, against a usual 88120."
+  },
+  "r04_incomplete_delivery": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The input batch of landing.claims was incomplete: 17 of 24 partitions arrived and its count check is failed."
+  },
+  "r05_type_change": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "r06_region_moved": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The error matches the changed setting: the new value US of export_bucket_location appears in the failure. export_tariffs reported: \u201cCannot read and write in different locations: source: EU, destination: US\u201d. Change INF-77 set export_bucket_location on export_tariffs from EU to US, 17 hours before the failing run started."
+  },
+  "r07_rotated_secret": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an expired, revoked or invalid credential. extract_policies reported: \u201cpsycopg2.OperationalError: FATAL: password authentication failed for user \"svc_extract\"\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "r08_silent_logic_change": {
+   "fields": {
+    "verdict": true,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the sum revenue of mart.revenue_day was 31060, against a usual 50097.5."
+  },
+  "r09_retry_healed": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation reports a connection or name-resolution failure. sync_ledger reported: \u201crequests.exceptions.ReadTimeout: read timed out\u201d."
+  },
+  "r10_port_closed": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The error matches the changed setting: allowed_ports governs what failed (a connection failure). read_binlog reported: \u201cConnection to billing-db.corp:3306 timed out (connect timeout=30)\u201d. Change firewall_audit:0 set allowed_ports on vpc-data/allow-egress-db from 3306,5432 to 5432, 19 minutes before the failing run started."
+  },
+  "r11_two_changes": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure carries a stack trace or exception from application code. score_churn reported: \u201cAttributeError: module 'numpy' has no attribute 'float'\u201d. score_churn deployed revision 2.0.1 (previously 1.23.5), 5 hours before the failing run started."
+  },
+  "r12_log_lost": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  }
+ }
+}

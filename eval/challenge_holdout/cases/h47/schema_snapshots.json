@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_saffron_fleet",
+   "captured_at": "2026-12-07T09:30:40Z",
+   "version": "saffron-47",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_saffron_fleet",
+   "captured_at": "2026-12-07T10:00:40Z",
+   "version": "saffron-47-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_ref",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "assets": [
+  {
+   "name": "quarry-sensor-board",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-insights",
+   "policy_id": "pol-1"
+  },
+  {
+   "name": "quarry-sensor-export",
+   "type": "extract",
+   "criticality": "standard",
+   "owner": "team-finance",
+   "policy_id": "pol-2"
+  },
+  {
+   "name": "quarry-sensor-feed",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-source",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_sensor_dag",
+   "type": "pipeline",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_stage_sensor",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_enrich_sensor",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_conform_sensor",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_raw_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_stg_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_int_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quarry_core_sensor",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-platform",
+   "policy_id": null
+  }
+ ]
+}

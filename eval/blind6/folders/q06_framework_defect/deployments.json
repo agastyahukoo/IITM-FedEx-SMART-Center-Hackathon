@@ -1,0 +1,9 @@
+[
+ {
+  "service": "geo_tagger",
+  "version": "1.18.0",
+  "previous_version": "1.17.3",
+  "deployed_at": "2026-12-18T07:30:00Z",
+  "notes": "Bump apache-beam from 2.60.0 to 2.61.0"
+ }
+]

@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vectorize_docs
+spec:
+  template:
+    spec:
+      containers:
+        - name: main
+          image: registry.example/vectorize:2.3
+          resources:
+            limits:
+              memory: 12Gi

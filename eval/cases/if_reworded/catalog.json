@@ -1,0 +1,53 @@
+{
+ "assets": [
+  {
+   "name": "orchid-demand-view",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-demand-planning",
+   "policy_id": "pol-delivery-1"
+  },
+  {
+   "name": "orchid-billing-feed",
+   "type": "extract",
+   "criticality": "critical",
+   "owner": "team-billing-systems",
+   "policy_id": "pol-delivery-2"
+  },
+  {
+   "name": "orchid_normalise_bookings",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "orchid_release_bookings",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "orchid_booking_events",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "orchid-booking-gateway",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "orchid-kiosk-api",
+   "type": "service",
+   "criticality": "noncritical",
+   "owner": "team-people",
+   "policy_id": null
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "alert": "task failed",
+ "time": "2026-12-16T03:02:00Z",
+ "task": "pull_rates",
+ "message": "pull_rates failed"
+}

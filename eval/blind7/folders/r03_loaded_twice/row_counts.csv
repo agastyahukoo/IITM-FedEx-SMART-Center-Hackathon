@@ -1,0 +1,7 @@
+table,batch_date,row_count
+dw.payments,2026-12-12,88120
+dw.payments,2026-12-13,87955
+dw.payments,2026-12-14,88410
+dw.payments,2026-12-15,88002
+dw.payments,2026-12-16,88230
+dw.payments,2026-12-17,176480

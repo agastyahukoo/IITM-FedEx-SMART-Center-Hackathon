@@ -1,0 +1,38 @@
+{
+ "jobs": [
+  {
+   "job_id": "job39-141500-1",
+   "task": "kestrel_stage_ledger",
+   "state": "DONE",
+   "created_at": "2026-11-14T15:02:10Z",
+   "ended_at": "2026-11-14T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_ledger.sql",
+    "revision": "r865"
+   },
+   "referenced_tables": [
+    "kestrel_raw_ledger"
+   ]
+  },
+  {
+   "job_id": "job39-141600-1",
+   "task": "kestrel_stage_ledger",
+   "state": "FAILED",
+   "created_at": "2026-11-14T16:02:10Z",
+   "ended_at": "2026-11-14T16:05:00Z",
+   "error": {
+    "message": "ERROR:  column \"ts_event\" does not exist\nLINE 21: select ts_event from kestrel_raw_ledger"
+   },
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_ledger.sql",
+    "revision": "r865"
+   },
+   "referenced_tables": [
+    "kestrel_raw_ledger"
+   ]
+  }
+ ]
+}

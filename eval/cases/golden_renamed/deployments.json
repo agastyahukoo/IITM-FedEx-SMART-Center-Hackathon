@@ -1,0 +1,40 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4380",
+   "target": "quillon-sales-emitter",
+   "kind": "producer",
+   "revision": "v7.1.4",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-4411",
+   "target": "quillon-sales-emitter",
+   "kind": "producer",
+   "revision": "v7.2.0",
+   "deployed_at": "2026-12-14T08:56:00Z",
+   "summary": "emit amt_minor_units in order events"
+  },
+  {
+   "deploy_id": "dep-1190",
+   "target": "quillon_sales_flow",
+   "kind": "reader",
+   "repo": "quillon-ledger-code",
+   "revision": "rev-qlc-19",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "files": [
+    "transforms/sales_prepare.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-4420",
+   "target": "quillon-badge-service",
+   "kind": "service",
+   "revision": "v1.9.9",
+   "deployed_at": "2026-12-14T08:50:00Z",
+   "summary": "unrelated service release"
+  }
+ ]
+}

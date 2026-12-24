@@ -1,0 +1,19 @@
+{
+ "case": "runtime_freshness",
+ "failure_class": "framework_defect",
+ "first_failing_component": "build_pelican_rebate_1",
+ "grade": [
+  "Medium",
+  "Low",
+  "High"
+ ],
+ "mechanism": "code_or_runtime_defect",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "verdict": "REAL"
+}

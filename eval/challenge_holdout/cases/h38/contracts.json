@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-528",
+   "asset": "src_cobalt_fleet",
+   "version": "2.0",
+   "effective": "2026-10-22T07:51:00",
+   "fields": [
+    {
+     "name": "quantity_units",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "qty"
+    }
+   ],
+   "migration_note": "qty was renamed to quantity_units. Same unit, same scale and null policy."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "zephyr_stage_orders",
+ "failure_class": "data_pipeline",
+ "cause_grade": "High",
+ "supported_mechanism": "upstream_input_never_completed",
+ "recommendation_status": "proposed_not_applied",
+ "advice_grade": "Medium"
+}

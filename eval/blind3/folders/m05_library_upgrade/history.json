@@ -1,0 +1,15 @@
+[
+ {
+  "job": "blend_signals",
+  "status": "success",
+  "started_at": "2026-12-15T07:00:00Z",
+  "finished_at": "2026-12-15T07:09:00Z"
+ },
+ {
+  "job": "blend_signals",
+  "status": "failed",
+  "started_at": "2026-12-16T07:00:00Z",
+  "finished_at": "2026-12-16T07:01:00Z",
+  "error": "Traceback (most recent call last):\n  File \"/srv/blend/main.py\", line 88, in run\n    out = out.append(chunk)\nAttributeError: 'DataFrame' object has no attribute 'append'"
+ }
+]

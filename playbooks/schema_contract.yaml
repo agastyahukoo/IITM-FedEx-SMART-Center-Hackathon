@@ -1,0 +1,61 @@
+id: schema_contract
+version: "1.3"
+name: Schema or data contract
+description: Observed source versions, field names, types, units and nullability are compared with what the deployed reader expects. Tests whether a field was renamed or removed at the source while the reader still uses the old shape.
+failure_class: schema_contract
+applies_to:
+  resource_types: [table, task, warehouse_job]
+routing: [failed_query_after_successful_ingest, schema_change_observed, failed_task]
+minimum_observations: [task_failed_for_batch, schema_field_removed]
+first_comparison: Source schema version, field names, types, units and nullability at the healthy run against the failing run, and the reader revision that ran in each.
+mechanisms:
+  - id: field_changed_at_source_reader_unchanged
+    description: A field the reader depends on was removed or renamed at the source, and the reader code that ran in the failing batch still references it.
+    expected_observations: [schema_field_removed, failure_references_removed_field, reader_unchanged_between_runs, reader_expects_removed_field]
+    corroborating_observations: [unknown_field_error]
+    trigger_observations: [producer_change_before_failure]
+    contradicting_observations: [failure_references_name_present_in_input]
+    confirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: warehouse.job.get, role: failing_job}
+      - {capability: deploy.get, role: failing_pipeline}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}", parameters: {line: "{failure_line}"}}
+      - {capability: deploy.get, role: producer}
+      - {capability: contract.get, role: input_table}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: warehouse.job.get, role: failing_job}
+  - id: field_type_changed_at_source
+    description: A field changed its data type at the source, and the unchanged reader still treats it as the old type.
+    expected_observations: [schema_field_type_changed, failure_involves_changed_field, reader_unchanged_between_runs]
+    trigger_observations: [producer_change_before_failure]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}", parameters: {line: "{failure_line}"}}
+      - {capability: deploy.get, role: producer}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+  - id: required_field_became_optional
+    description: A field that had to be present became optional at the source, and the output still requires it.
+    expected_observations: [schema_field_became_optional, null_violation_error, failure_involves_changed_field]
+    trigger_observations: [producer_change_before_failure]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: deploy.get, role: producer}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+  - id: arriving_data_does_not_fit_table
+    description: The table refused what arrived, because its columns or their types are not the declared ones.
+    expected_observations: [schema_rejected_error]
+    contradicting_observations: [schema_field_type_changed, schema_field_removed]
+redirects:
+  - {when: failure_references_name_present_in_input, to: sql_transformation, note: the field exists in the actual input and the query uses a different name}
+allowed_capabilities: [warehouse.schema.get, warehouse.job.get, deploy.get, repo.file_at_revision, contract.get, data.profile.get, runs.list]
+fallback_checks:
+  - {capability: warehouse.schema.get, role: input_table}
+proposal:
+  allowed_response_types: [code_change, config_change, escalation, collect_evidence]
+  required_fields: [scope, target, validation, rollback]
+  safety_conditions: [verify_semantics_before_mapping, check_older_partitions]

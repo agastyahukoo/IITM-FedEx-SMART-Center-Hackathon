@@ -1,0 +1,12 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "quillon_prepare_sales",
+ "failure_class": "schema_contract",
+ "cause_grade": "High",
+ "supported_mechanism": "field_changed_at_source_reader_unchanged",
+ "advice_grade": "Medium",
+ "recommendation_status": "withheld_pending_evidence",
+ "ungrouped": [
+  "quillon-badge-service"
+ ]
+}

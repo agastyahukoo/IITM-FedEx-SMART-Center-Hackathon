@@ -1,0 +1,26 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2584",
+   "target": "osprey-cargo-feed",
+   "kind": "producer",
+   "revision": "v4.3.6",
+   "deployed_at": "2026-11-19T16:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6636",
+   "target": "osprey_cargo_dag",
+   "kind": "reader",
+   "repo": "osprey-transforms",
+   "revision": "r194",
+   "deployed_at": "2026-11-20T16:00:00Z",
+   "files": [
+    "models/osprey_stage_cargo.sql",
+    "models/osprey_enrich_cargo.sql",
+    "models/osprey_conform_cargo.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

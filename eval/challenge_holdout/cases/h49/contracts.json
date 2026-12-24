@@ -1,0 +1,35 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-466",
+   "asset": "src_granite_depot",
+   "version": "1.0",
+   "effective": "2026-11-24T14:00:00Z",
+   "fields": [
+    {
+     "name": "site_code",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false
+    }
+   ],
+   "migration_note": ""
+  },
+  {
+   "contract_id": "ct-535",
+   "asset": "src_granite_depot",
+   "version": "2.0",
+   "effective": "2026-12-03T13:51:00Z",
+   "fields": [
+    {
+     "name": "site_ref",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "site_code"
+    }
+   ],
+   "migration_note": "site_code was renamed to site_ref. Same unit, same scale and null policy."
+  }
+ ]
+}

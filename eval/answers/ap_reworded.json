@@ -1,0 +1,10 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "zephyr_stage_orders",
+ "failure_class": "api_dependency",
+ "cause_grade": "High_or_Medium",
+ "supported_mechanism": "source_unavailable_or_incomplete",
+ "ungrouped": [
+  "zephyr-hr-portal"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "basalt_shape_readings",
+ "failure_class": "infra_config",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "configuration_regression",
+ "recommendation_status": "proposed_not_applied"
+}

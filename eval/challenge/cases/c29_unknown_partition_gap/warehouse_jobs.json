@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job75-161400-1",
+   "task": "kestrel_stage_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-16T14:02:10Z",
+   "ended_at": "2026-11-16T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_sensor.sql",
+    "revision": "r100"
+   },
+   "referenced_tables": [
+    "kestrel_raw_sensor"
+   ]
+  },
+  {
+   "job_id": "job75-161400-2",
+   "task": "kestrel_enrich_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-16T14:08:10Z",
+   "ended_at": "2026-11-16T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_enrich_sensor.sql",
+    "revision": "r100"
+   },
+   "referenced_tables": [
+    "kestrel_stg_sensor"
+   ]
+  },
+  {
+   "job_id": "job75-161500-1",
+   "task": "kestrel_stage_sensor",
+   "state": "FAILED",
+   "created_at": "2026-11-16T15:02:10Z",
+   "ended_at": "2026-11-16T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_sensor.sql",
+    "revision": "r100"
+   },
+   "referenced_tables": [
+    "kestrel_raw_sensor"
+   ]
+  }
+ ]
+}

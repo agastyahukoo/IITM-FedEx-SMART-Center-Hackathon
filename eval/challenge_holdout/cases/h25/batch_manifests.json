@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-170700",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T07:00:00Z",
+   "sealed_at": "2026-11-17T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11170700"
+  },
+  {
+   "manifest_id": "mf-170800",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T08:00:00Z",
+   "sealed_at": "2026-11-17T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11170800"
+  },
+  {
+   "manifest_id": "mf-170900",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T09:00:00Z",
+   "sealed_at": "2026-11-17T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11170900"
+  },
+  {
+   "manifest_id": "mf-171000",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T10:00:00Z",
+   "sealed_at": "2026-11-17T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171000"
+  },
+  {
+   "manifest_id": "mf-171100",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T11:00:00Z",
+   "sealed_at": "2026-11-17T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171100"
+  },
+  {
+   "manifest_id": "mf-171200",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T12:00:00Z",
+   "sealed_at": "2026-11-17T12:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171200"
+  },
+  {
+   "manifest_id": "mf-171300",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T13:00:00Z",
+   "sealed_at": "2026-11-17T13:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171300"
+  },
+  {
+   "manifest_id": "mf-171400",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T14:00:00Z",
+   "sealed_at": "2026-11-17T14:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171400"
+  },
+  {
+   "manifest_id": "mf-171500",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T15:00:00Z",
+   "sealed_at": "2026-11-17T15:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171500"
+  },
+  {
+   "manifest_id": "mf-171600",
+   "asset": "src_pelican_rebate",
+   "batch": "2026-11-17T16:00:00Z",
+   "sealed_at": "2026-11-17T16:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "pelican-64",
+   "run_id": "sch-11171600"
+  }
+ ]
+}

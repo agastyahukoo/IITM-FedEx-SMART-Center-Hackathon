@@ -1,0 +1,1 @@
+[{"incident_id":"INC-7","resolved_at":"2026-10-02T09:00:00Z","title":"build_orders_daily failed after orders-api renamed a field","root_cause":"source field rename","resolution":"mapped the new field name in the SQL"}]

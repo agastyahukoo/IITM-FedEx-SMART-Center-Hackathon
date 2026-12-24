@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "name": "yard_load_manifest",
+      "type": "task",
+      "criticality": "medium",
+      "owner": "yard"
+    }
+  ]
+}

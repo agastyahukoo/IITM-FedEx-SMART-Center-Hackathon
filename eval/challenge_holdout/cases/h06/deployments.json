@@ -1,0 +1,39 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2608",
+   "target": "svc-ember-rebate",
+   "kind": "producer",
+   "revision": "ember-42",
+   "deployed_at": "2026-12-21T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7760",
+   "target": "ember-rebate-flow",
+   "kind": "reader",
+   "repo": "ember-sql",
+   "revision": "e513547",
+   "deployed_at": "2026-12-22T14:00:00Z",
+   "files": [
+    "models/build_ember_rebate_1.sql",
+    "models/build_ember_rebate_2.sql",
+    "models/build_ember_rebate_3.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-31759",
+   "deployed_at": "2026-12-24T13:40:00Z",
+   "target": "ember-rebate-flow",
+   "kind": "reader",
+   "repo": "ember-sql",
+   "revision": "e513547b",
+   "previous_revision": "e513547",
+   "files": [
+    "models/build_ember_rebate_3.sql"
+   ],
+   "summary": "refactor column list"
+  }
+ ]
+}

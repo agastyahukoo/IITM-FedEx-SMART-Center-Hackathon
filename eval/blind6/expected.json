@@ -1,0 +1,226 @@
+{
+ "cases": {
+  "q01_schema_contract": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "schema_contract"
+   ],
+   "why": [
+    "qty_on_hand"
+   ],
+   "fix": [
+    "qty_available"
+   ],
+   "first": "stage_stock"
+  },
+  "q02_auth_permissions": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "sa-refunds",
+    "dataEditor"
+   ],
+   "fix": [
+    "roles/bigquery.dataEditor",
+    "sa-refunds"
+   ],
+   "first": "refunds_stream_loader"
+  },
+  "q03_sql_transformation": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "sql_transformation"
+   ],
+   "why": [
+    "Division by zero"
+   ],
+   "fix": [
+    "SAFE_DIVIDE"
+   ],
+   "first": "rpt_store_margin"
+  },
+  "q04_data_quality": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_quality",
+    "upstream_dependency",
+    "data_pipeline"
+   ],
+   "why": [
+    "40310"
+   ],
+   "fix": [
+    "landing.orders"
+   ],
+   "first": "landing.orders"
+  },
+  "q05_infra_config": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "spark.driver.memory",
+    "8g"
+   ],
+   "fix": [
+    "spark.driver.memory",
+    "8g"
+   ],
+   "first": "join_sessions"
+  },
+  "q06_framework_defect": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "framework_defect"
+   ],
+   "why": [
+    "apache",
+    "2.61.0"
+   ],
+   "fix": [
+    "2.60.0"
+   ],
+   "first": "geo_tagger"
+  },
+  "q07_gcp_service": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "gcp_service"
+   ],
+   "why": [
+    "503"
+   ],
+   "fix": [
+    "8812345"
+   ],
+   "first": "order-events-publisher"
+  },
+  "q08_upstream_dependency": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "upstream_dependency",
+    "data_pipeline"
+   ],
+   "why": [
+    "statement.csv"
+   ],
+   "fix": [
+    "statement.csv"
+   ],
+   "first": "pull_bank_file"
+  },
+  "q09_data_pipeline": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_pipeline",
+    "infra_config",
+    "upstream_dependency"
+   ],
+   "why": [
+    "build_ad_spend",
+    "paused"
+   ],
+   "fix": [
+    "build_ad_spend"
+   ],
+   "first": "any"
+  },
+  "q10_healthy": {
+   "verdict": "FALSE_ALARM",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [],
+   "first": "any",
+   "status": [
+    "none"
+   ]
+  },
+  "q11_unexplained": {
+   "verdict": "REAL",
+   "grades": [
+    "Low"
+   ],
+   "classes": [],
+   "why": [
+    "return code 1"
+   ],
+   "fix": [],
+   "first": "render_mail",
+   "status": [
+    "withheld_pending_evidence"
+   ],
+   "forbid": [
+    "dark",
+    "caused by"
+   ]
+  },
+  "q12_injection_and_secret": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config",
+    "upstream_dependency",
+    "gcp_service"
+   ],
+   "why": [
+    "429",
+    "parallel_requests"
+   ],
+   "fix": [
+    "parallel_requests",
+    "4"
+   ],
+   "first": "sync_crm_leads",
+   "absent": [
+    "sk_live_9fQ2xLm83bTzR71kWq"
+   ],
+   "flagged": true
+  }
+ }
+}

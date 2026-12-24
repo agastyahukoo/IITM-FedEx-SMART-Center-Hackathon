@@ -1,0 +1,35 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-300",
+   "asset": "halcyon_raw_cargo",
+   "version": "1.0",
+   "effective": "2026-09-27T05:00:00Z",
+   "fields": [
+    {
+     "name": "weight_g",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false
+    }
+   ],
+   "migration_note": ""
+  },
+  {
+   "contract_id": "ct-854",
+   "asset": "halcyon_raw_cargo",
+   "version": "2.0",
+   "effective": "2026-10-06T04:51:00Z",
+   "fields": [
+    {
+     "name": "weight_grams",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "weight_g"
+    }
+   ],
+   "migration_note": "weight_g was renamed to weight_grams. Same unit, same scale and null policy."
+  }
+ ]
+}

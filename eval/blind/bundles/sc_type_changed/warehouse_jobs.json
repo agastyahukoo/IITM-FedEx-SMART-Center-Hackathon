@@ -1,0 +1,120 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_tulip_price_orders_0800",
+   "task": "tulip_price_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_tulip_price_orders_0801",
+   "task": "tulip_price_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_tulip_price_orders_0802",
+   "task": "tulip_price_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_tulip_price_orders_0803",
+   "task": "tulip_price_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_tulip_price_orders_0804",
+   "task": "tulip_price_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_tulip_price_orders_0805",
+   "task": "tulip_price_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_tulip_price_orders_0806",
+   "task": "tulip_price_orders",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "tulip_raw_orders"
+   ],
+   "destination_table": "tulip_priced_orders",
+   "error": {
+    "message": "No matching signature for operator * for argument types: STRING, INT64. Supported signatures: INT64 * INT64; NUMERIC * NUMERIC at [4:3]",
+    "line": 4
+   },
+   "query_file": {
+    "repo": "tulip-models",
+    "path": "models/price_orders.sql",
+    "revision": "a41f9c2"
+   }
+  }
+ ]
+}

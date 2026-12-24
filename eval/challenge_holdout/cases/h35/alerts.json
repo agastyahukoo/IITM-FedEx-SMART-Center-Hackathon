@@ -1,0 +1,32 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-7622e0c6",
+   "fired_at": "2026-11-17T05:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "vireo_fleet_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "vireo_fleet_report is behind its delivery schedule"
+  },
+  {
+   "alert_id": "al-002",
+   "source_event_id": "ev-dbfa9b57",
+   "fired_at": "2026-11-17T05:42:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "pelican_depot_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "pelican_depot_report is behind its delivery schedule"
+  }
+ ]
+}

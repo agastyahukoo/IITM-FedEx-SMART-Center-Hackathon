@@ -1,0 +1,7 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "basalt_shape_readings",
+ "failure_class": "sql_transformation",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "duplicate_keys_upstream"
+}

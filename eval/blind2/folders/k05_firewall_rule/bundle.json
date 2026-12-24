@@ -1,0 +1,37 @@
+{
+ "alert": [
+  {
+   "alert_id": "A-7",
+   "time": "2026-12-15T11:08:00Z",
+   "resource": "sync_inventory",
+   "summary": "sync_inventory failed"
+  }
+ ],
+ "task_history": [
+  {
+   "task": "sync_inventory",
+   "result": "ok",
+   "began_at": "2026-12-15T10:00:00Z",
+   "finished_at": "2026-12-15T10:03:00Z"
+  },
+  {
+   "task": "sync_inventory",
+   "result": "error",
+   "began_at": "2026-12-15T11:00:00Z",
+   "finished_at": "2026-12-15T11:06:00Z",
+   "exception": "psycopg2.OperationalError: could not connect to server: Connection timed out. Is the server running on host 10.4.0.12 and accepting TCP/IP connections on port 5432?"
+  }
+ ],
+ "change_history": [
+  {
+   "when": "2026-12-15T10:31:00Z",
+   "at": "2026-12-15T10:31:00Z",
+   "resource": "vpc-data-egress",
+   "change_type": "firewall",
+   "option": "egress_allow_ports",
+   "before": "443, 5432",
+   "after": "443",
+   "description": "tighten egress"
+  }
+ ]
+}

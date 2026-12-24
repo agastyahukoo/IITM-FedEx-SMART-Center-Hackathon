@@ -1,0 +1,17 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "pearl_finance_dag",
+   "kind": "code",
+   "deployed_at": "2026-12-08T05:10:00Z",
+   "repo": "pearl-sql",
+   "revision": "b77e001",
+   "previous_revision": "a41f9c2",
+   "files": [
+    "reports/margin.sql"
+   ],
+   "summary": "simplify unit margin"
+  }
+ ]
+}

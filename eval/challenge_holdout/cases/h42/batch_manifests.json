@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-062300",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-06T23:00:00Z",
+   "sealed_at": "2026-10-06T23:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10062300"
+  },
+  {
+   "manifest_id": "mf-070000",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T00:00:00Z",
+   "sealed_at": "2026-10-07T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070000"
+  },
+  {
+   "manifest_id": "mf-070100",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T01:00:00Z",
+   "sealed_at": "2026-10-07T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070100"
+  },
+  {
+   "manifest_id": "mf-070200",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T02:00:00Z",
+   "sealed_at": "2026-10-07T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070200"
+  },
+  {
+   "manifest_id": "mf-070300",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T03:00:00Z",
+   "sealed_at": "2026-10-07T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070300"
+  },
+  {
+   "manifest_id": "mf-070400",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T04:00:00Z",
+   "sealed_at": "2026-10-07T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070400"
+  },
+  {
+   "manifest_id": "mf-070500",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T05:00:00Z",
+   "sealed_at": "2026-10-07T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070500"
+  },
+  {
+   "manifest_id": "mf-070600",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T06:00:00Z",
+   "sealed_at": "2026-10-07T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070600"
+  },
+  {
+   "manifest_id": "mf-070700",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T07:00:00Z",
+   "sealed_at": "2026-10-07T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070700"
+  },
+  {
+   "manifest_id": "mf-070800",
+   "asset": "src_vireo_rebate",
+   "batch": "2026-10-07T08:00:00Z",
+   "sealed_at": "2026-10-07T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 5,
+   "count_check": "failed",
+   "producer_revision": "vireo-18",
+   "run_id": "sch-10070800"
+  }
+ ]
+}

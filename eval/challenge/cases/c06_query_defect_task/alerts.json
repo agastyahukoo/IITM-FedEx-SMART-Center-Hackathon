@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-547ac515",
+   "fired_at": "2026-12-13T06:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "sorrel_conform_tariff",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task sorrel_conform_tariff failed",
+   "origin_ref": "run:sch-12130600:sorrel_conform_tariff"
+  }
+ ]
+}

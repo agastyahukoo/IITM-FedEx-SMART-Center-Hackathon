@@ -1,0 +1,221 @@
+{
+ "summary": {
+  "verdict": "10/12",
+  "where": "10/12",
+  "class": "8/12",
+  "why": "8/12",
+  "fix": "8/12",
+  "grade": "8/12",
+  "status": "12/12",
+  "history": "11/12",
+  "safe": "12/12",
+  "every_field": "4/12",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "n01_schema_files_before_after": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "n02_single_document_quota": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "High",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an exhausted quota. export_ledger reported: \u201c403 Quota exceeded: Your project exceeded quota for extract bytes per day. reason: quotaExceeded\u201d."
+  },
+  "n03_iam_policy_diff": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation was denied by authorisation. rollup_claims reported: \u201cAccess Denied: Table northcare:care.claims: User does not have permission to query table northcare:care.claims (bigquery.tables.getData)\u201d. Not established that an identity or entitlement change preceded the failure: the recorded changes cannot be matched to the denial: the changed permission or the denied operation is not named."
+  },
+  "n04_runbook_markdown": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The error matches the changed setting: the new value sftp-old.paybridge.example of sftp_host appears in the failure. ship_payouts reported: \u201cConnectionError: could not resolve host sftp-old.paybridge.example\u201d. Change configuration_changes:0 set sftp_host on ship_payouts from sftp.paybridge.example to sftp-old.paybridge.example, 15 hours before the failing run started."
+  },
+  "n05_kubernetes_oom": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "n06_api_breaking_change": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": false,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The dependency answered and refused the request, so repeating it cannot succeed. pull_tickets reported: \u201cHTTP 410 Gone: API version v1 was retired on 2026-12-17, use /v2/tickets\u201d."
+  },
+  "n07_late_upstream_file": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. wait_store_file reported: \u201cFileSensor timed out: gs://store-drop/2026-12-17/sales.csv not found\u201d. The records rule out: auth permissions, framework defect."
+  },
+  "n08_code_regression_diff": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an error in the query itself. score_leads reported: \u201cZeroDivisionError: division by zero\u201d. 7f3e1aa deployed revision 7f3e1aa, changing scoring/features.py, 19 hours before the failing run started."
+  },
+  "n09_volume_doubled_by_rerun": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of mart.bookings was 81240, against a usual 40710.5."
+  },
+  "n10_flapping_metric_ok": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "n11_terraform_and_two_changes": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": true,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. reconcile_fx reported: \u201cQuery exceeded the time limit of 1200 seconds while waiting for slots\u201d. The records rule out: auth permissions, framework defect."
+  },
+  "n12_unknown_with_secret": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. mint_reports reported: \u201c[PERSON-1] does not match ledger epoch 15\u201d. The records rule out: auth permissions, framework defect."
+  }
+ }
+}

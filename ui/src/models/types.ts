@@ -1,0 +1,168 @@
+export type FitVerdict = "gpu" | "cpu" | "wont_fit";
+
+export interface Fit {
+  verdict: FitVerdict;
+  estimate_gb: number;
+  explanation: string;
+  disk_ok: boolean;
+  disk_needed_gb: number;
+}
+
+export interface Gpu {
+  name: string;
+  vram_total_mb: number;
+  vram_free_mb: number;
+}
+
+export interface Hardware {
+  cpu_model: string;
+  cpu_cores: number;
+  architecture: string;
+  ram_total_gb: number;
+  ram_free_gb: number;
+  disk_total_gb: number;
+  disk_free_gb: number;
+  gpu_status: string;
+  gpu_note: string;
+  gpus: Gpu[];
+  verdict: { tier: string; text: string };
+}
+
+export interface CatalogModel {
+  id: string;
+  name: string;
+  display: string;
+  family: string;
+  vendor?: string;
+  reasoning?: boolean;
+  eval_suitable?: boolean;
+  parameters_b: number;
+  quantisation: string;
+  size_gb: number;
+  context_length: number;
+  licence: string;
+  licence_url: string;
+  quality: number;
+  structured_output: "supported" | "partial" | "unknown";
+  notes: string;
+  fit: Fit;
+  installed: boolean;
+  active: boolean;
+}
+
+export interface Catalogue {
+  models: CatalogModel[];
+  recommendations: { best: string | null; faster: string | null; higher_quality: string | null };
+}
+
+export interface VerificationSummary {
+  verification_id: string;
+  passed: boolean;
+  tokens_per_second: number | null;
+  verified_at: string | null;
+}
+
+export interface InstalledModel {
+  name: string;
+  digest: string;
+  size_bytes: number;
+  modified_at: string | null;
+  family: string | null;
+  display: string;
+  licence: string | null;
+  licence_url: string | null;
+  parameter_size: string | null;
+  quantisation: string | null;
+  catalogued: boolean;
+  verification: VerificationSummary | null;
+  active: boolean;
+}
+
+export interface ActiveProfile {
+  profile_id: string;
+  name: string;
+  digest: string;
+  ollama_version: string | null;
+  tokens_per_second: number | null;
+  verified_at: string | null;
+  family: string | null;
+  licence: string | null;
+  activated_at?: string | null;
+}
+
+export interface ActiveState {
+  rules_only?: boolean;
+  active: ActiveProfile | null;
+  locked: boolean;
+}
+
+export interface ServiceStatus {
+  locked: boolean;
+  offline: boolean;
+  ollama_reachable: boolean;
+  ollama_version: string | null;
+}
+
+export type DownloadState = "queued" | "downloading" | "verifying" | "complete" | "failed" | "cancelled";
+
+export interface Download {
+  download_id: string;
+  name: string;
+  state: DownloadState;
+  phase: string;
+  total_bytes: number;
+  completed_bytes: number;
+  percent: number;
+  speed_bps: number;
+  eta_s: number | null;
+  error: string | null;
+}
+
+export interface Check {
+  check_id: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+}
+
+export interface VerificationResult {
+  name: string;
+  digest: string;
+  ollama_version: string | null;
+  passed: boolean;
+  tokens_per_second: number | null;
+  checks: Check[];
+}
+
+export interface VerificationJob {
+  verification_id: string;
+  name: string;
+  state: "running" | "done" | "error";
+  result?: VerificationResult;
+  error?: string;
+}
+
+export interface BrowseItem {
+  source: "ollama" | "huggingface";
+  name?: string;
+  repo?: string;
+  title: string;
+  tag?: string;
+  size_gb?: number | null;
+  downloads?: number;
+  likes?: number;
+  fit?: Fit | null;
+  verified: boolean;
+}
+
+export interface SetupStatus {
+  eval_locked: boolean;
+  offline: boolean;
+  needs_setup: boolean;
+}
+
+export interface SetupState {
+  step: number;
+  model_name: string | null;
+  completed: boolean;
+}

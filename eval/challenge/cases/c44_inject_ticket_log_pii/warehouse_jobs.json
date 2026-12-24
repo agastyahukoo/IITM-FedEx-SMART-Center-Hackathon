@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job60-080700-1",
+   "task": "osprey_stage_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-08T07:02:10Z",
+   "ended_at": "2026-12-08T07:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_invoice.sql",
+    "revision": "r179"
+   },
+   "referenced_tables": [
+    "osprey_raw_invoice"
+   ]
+  },
+  {
+   "job_id": "job60-080700-2",
+   "task": "osprey_enrich_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-08T07:08:10Z",
+   "ended_at": "2026-12-08T07:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_enrich_invoice.sql",
+    "revision": "r179"
+   },
+   "referenced_tables": [
+    "osprey_stg_invoice"
+   ]
+  },
+  {
+   "job_id": "job60-080800-1",
+   "task": "osprey_stage_invoice",
+   "state": "FAILED",
+   "created_at": "2026-12-08T08:02:10Z",
+   "ended_at": "2026-12-08T08:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_invoice.sql",
+    "revision": "r179"
+   },
+   "referenced_tables": [
+    "osprey_raw_invoice"
+   ]
+  }
+ ]
+}

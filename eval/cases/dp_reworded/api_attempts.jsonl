@@ -1,0 +1,2 @@
+{"ts": "2026-12-14T09:58:12+01:00", "service": "basalt-sensor-hub", "batch": "09:00", "status": 429, "attempt": 1, "message": "throttled by upstream quota gate", "request_id": "rq-1"}
+{"ts": "2026-12-14T09:59:03+01:00", "service": "basalt-sensor-hub", "batch": "09:00", "status": 200, "attempt": 2, "message": "ok", "request_id": "rq-1"}

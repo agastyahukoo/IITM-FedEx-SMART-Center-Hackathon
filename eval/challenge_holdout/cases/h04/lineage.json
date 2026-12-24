@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-vireo-rebate",
+   "to": "src_vireo_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  },
+  {
+   "from": "src_vireo_rebate",
+   "to": "build_vireo_rebate_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  },
+  {
+   "from": "build_vireo_rebate_1",
+   "to": "base_vireo_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  },
+  {
+   "from": "base_vireo_rebate",
+   "to": "build_vireo_rebate_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  },
+  {
+   "from": "build_vireo_rebate_2",
+   "to": "joined_vireo_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  },
+  {
+   "from": "joined_vireo_rebate",
+   "to": "vireo_rebate_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  },
+  {
+   "from": "joined_vireo_rebate",
+   "to": "vireo_rebate_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-16T23:00:00Z"
+  }
+ ]
+}

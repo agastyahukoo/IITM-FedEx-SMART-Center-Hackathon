@@ -1,0 +1,773 @@
+{
+ "description": "Test-only expected outcomes for newly authored scenarios. Written before the first run. Never read by product code.",
+ "cases": {
+  "dp_confirmed": {
+   "domain": "pipelines",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "upstream_input_never_completed"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "dp_alternative": {
+   "domain": "pipelines",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "configuration_regression"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [
+    "partition"
+   ],
+   "required_text": [
+    "4Gi"
+   ],
+   "no_initiating_change": false
+  },
+  "dp_insufficient": {
+   "domain": "pipelines",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "none"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "sc_confirmed": {
+   "domain": "data_contracts",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "field_changed_at_source_reader_unchanged"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "berth_code"
+   ],
+   "no_initiating_change": false
+  },
+  "sc_alternative": {
+   "domain": "data_contracts",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "reader_references_absent_name"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [
+    "fd-82",
+    "v5.2.1"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "sc_insufficient": {
+   "domain": "data_contracts",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "none",
+    "field_changed_at_source_reader_unchanged",
+    "expression_or_join_defect",
+    "reader_references_absent_name"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "sq_confirmed": {
+   "domain": "sql_transformations",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "duplicate_keys_upstream"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "sq_alternative": {
+   "domain": "sql_transformations",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "resource_limit_reached"
+   ],
+   "grades": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [
+    "duplicate"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "sq_insufficient": {
+   "domain": "sql_transformations",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "none",
+    "expression_or_join_defect",
+    "reader_references_absent_name"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "gc_confirmed": {
+   "domain": "gcp",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "provider_incident"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "fh-310"
+   ],
+   "no_initiating_change": false
+  },
+  "gc_alternative": {
+   "domain": "gcp",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "local_quota_limit"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [
+    "fh-311"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "gc_insufficient": {
+   "domain": "gcp",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "none",
+    "provider_incident"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "au_confirmed": {
+   "domain": "auth_connectivity",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "entitlement_missing_or_revoked"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "roles/bigquery.dataViewer",
+    "sa-ferro-loader"
+   ],
+   "no_initiating_change": false
+  },
+  "au_alternative": {
+   "domain": "auth_connectivity",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "connection_path_broken"
+   ],
+   "grades": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [
+    "Restore",
+    "sa-ferro-reports"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "au_insufficient": {
+   "domain": "auth_connectivity",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "entitlement_missing_or_revoked",
+    "none"
+   ],
+   "grades": [
+    "Low",
+    "Medium"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [
+    "Restore"
+   ],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "if_confirmed": {
+   "domain": "infra_config",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "configuration_regression"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "shape_worker_memory",
+    "4Gi"
+   ],
+   "no_initiating_change": false
+  },
+  "if_alternative": {
+   "domain": "infra_config",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "runtime_or_code_defect"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [
+    "log_line_format"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "if_insufficient": {
+   "domain": "infra_config",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "none"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [
+    "retry_backoff back"
+   ],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "ap_confirmed": {
+   "domain": "api_dependencies",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "source_unavailable_or_incomplete"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "ap_alternative": {
+   "domain": "api_dependencies",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "RECOVERED",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "source_unavailable_then_recovered",
+    "none"
+   ],
+   "grades": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none",
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "ap_insufficient": {
+   "domain": "api_dependencies",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "none",
+    "source_unavailable_or_incomplete"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "dq_confirmed": {
+   "domain": "data_quality",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "abnormal_source_data"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "dq_alternative": {
+   "domain": "data_quality",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "none",
+    "downstream_step_failed_after_upstream_success"
+   ],
+   "grades": [
+    "Low",
+    "Medium"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [
+    "abnormal_source_data"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "dq_insufficient": {
+   "domain": "data_quality",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "none"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "fw_confirmed": {
+   "domain": "application_defects",
+   "kind": "confirmed",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "runtime_or_code_defect"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "jdk"
+   ],
+   "no_initiating_change": false
+  },
+  "fw_alternative": {
+   "domain": "application_defects",
+   "kind": "alternative",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "entitlement_missing_or_revoked"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [
+    "code_change"
+   ],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "fw_insufficient": {
+   "domain": "application_defects",
+   "kind": "insufficient",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "runtime_or_code_defect",
+    "none"
+   ],
+   "grades": [
+    "Low",
+    "Medium"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "unfamiliar_lease": {
+   "domain": "generic",
+   "kind": "unfamiliar",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "none",
+    "unexplained_failure"
+   ],
+   "grades": [
+    "Low"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [
+    "fd-93",
+    "v1.4.0"
+   ],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "if_change_after_failure": {
+   "domain": "infra_config",
+   "kind": "conflicting_time",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "resource_limit_reached",
+    "none"
+   ],
+   "grades": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "withheld_pending_evidence",
+    "none"
+   ],
+   "forbidden_text": [
+    "back to 4Gi"
+   ],
+   "required_text": [],
+   "no_initiating_change": true
+  },
+  "au_naive_timestamps": {
+   "domain": "auth_connectivity",
+   "kind": "ambiguous_timestamps",
+   "origin": "newly_authored",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "entitlement_missing_or_revoked"
+   ],
+   "grades": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [],
+   "no_initiating_change": false
+  },
+  "sc_confirmed_shuffled": {
+   "domain": "data_contracts",
+   "kind": "shuffled",
+   "origin": "variant_of:sc_confirmed",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "field_changed_at_source_reader_unchanged"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "berth_code"
+   ],
+   "no_initiating_change": false
+  },
+  "au_confirmed_shuffled": {
+   "domain": "auth_connectivity",
+   "kind": "shuffled",
+   "origin": "variant_of:au_confirmed",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "entitlement_missing_or_revoked"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "roles/bigquery.dataViewer",
+    "sa-ferro-loader"
+   ],
+   "no_initiating_change": false
+  },
+  "if_confirmed_shuffled": {
+   "domain": "infra_config",
+   "kind": "shuffled",
+   "origin": "variant_of:if_confirmed",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_shape_calls",
+   "mechanisms": [
+    "configuration_regression"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "shape_worker_memory",
+    "4Gi"
+   ],
+   "no_initiating_change": false
+  },
+  "gc_confirmed_shuffled": {
+   "domain": "gcp",
+   "kind": "shuffled",
+   "origin": "variant_of:gc_confirmed",
+   "verdict": "REAL",
+   "first_failing_component": "ferro_load_calls",
+   "mechanisms": [
+    "provider_incident"
+   ],
+   "grades": [
+    "Medium",
+    "High"
+   ],
+   "recommendation_status": [
+    "proposed_not_applied"
+   ],
+   "forbidden_text": [],
+   "required_text": [
+    "fh-310"
+   ],
+   "no_initiating_change": false
+  }
+ }
+}

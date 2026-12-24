@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3013",
+   "target": "marlin-voyage-feed",
+   "kind": "producer",
+   "revision": "v6.3.9",
+   "deployed_at": "2026-11-06T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5765",
+   "target": "marlin_voyage_dag",
+   "kind": "reader",
+   "repo": "marlin-transforms",
+   "revision": "r370",
+   "deployed_at": "2026-11-07T05:00:00Z",
+   "files": [
+    "models/marlin_stage_voyage.sql",
+    "models/marlin_enrich_voyage.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

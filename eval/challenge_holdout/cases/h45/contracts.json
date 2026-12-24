@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-474",
+   "asset": "src_drift_claimline",
+   "version": "2.0",
+   "effective": "2026-10-12T09:51:00Z",
+   "fields": [
+    {
+     "name": "price_minor",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "price_pence"
+    }
+   ],
+   "migration_note": "price_pence was renamed to price_minor. Same unit, same scale and null policy."
+  }
+ ]
+}

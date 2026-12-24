@@ -1,0 +1,230 @@
+{
+ "cases": {
+  "r01_slot_quota": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "gcp_service",
+    "infra_config"
+   ],
+   "why": [
+    "quota"
+   ],
+   "fix": [
+    "concurrent_queries|concurrent"
+   ],
+   "first": "agg_basket"
+  },
+  "r02_consumer_release": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "framework_defect",
+    "schema_contract",
+    "data_quality",
+    "infra_config"
+   ],
+   "why": [
+    "TypeError",
+    "v4.2.0"
+   ],
+   "fix": [
+    "v4.1.9"
+   ],
+   "first": "parcel-events-consumer"
+  },
+  "r03_loaded_twice": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_quality",
+    "data_pipeline"
+   ],
+   "why": [
+    "176480|two|more than once|twice"
+   ],
+   "fix": [
+    "load_payments|dw.payments"
+   ],
+   "first": [
+    "load_payments",
+    "dw.payments"
+   ]
+  },
+  "r04_incomplete_delivery": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "upstream_dependency",
+    "data_pipeline",
+    "data_quality"
+   ],
+   "why": [
+    "17",
+    "24"
+   ],
+   "fix": [
+    "landing.claims"
+   ],
+   "first": "build_claims"
+  },
+  "r05_type_change": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "schema_contract"
+   ],
+   "why": [
+    "reading"
+   ],
+   "fix": [
+    "reading"
+   ],
+   "first": "load_meters"
+  },
+  "r06_region_moved": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config",
+    "gcp_service"
+   ],
+   "why": [
+    "locations",
+    "INF-77|export_bucket_location"
+   ],
+   "fix": [
+    "export_bucket_location",
+    "EU"
+   ],
+   "first": "export_tariffs"
+  },
+  "r07_rotated_secret": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "password authentication failed"
+   ],
+   "fix": [
+    "policies-db-password|secret|password|credential"
+   ],
+   "first": "extract_policies"
+  },
+  "r08_silent_logic_change": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "sql_transformation"
+   ],
+   "why": [
+    "9ac4e21f77|JOIN|build_revenue"
+   ],
+   "fix": [
+    "build_revenue"
+   ],
+   "first": "build_revenue"
+  },
+  "r09_retry_healed": {
+   "verdict": "RECOVERED",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [
+    "timed out"
+   ],
+   "fix": [],
+   "first": "sync_ledger",
+   "status": [
+    "proposed_not_applied",
+    "withheld_pending_evidence",
+    "none"
+   ]
+  },
+  "r10_port_closed": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config",
+    "auth_permissions"
+   ],
+   "why": [
+    "billing-db.corp",
+    "3306"
+   ],
+   "fix": [
+    "allowed_ports|3306"
+   ],
+   "first": "read_binlog"
+  },
+  "r11_two_changes": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "framework_defect"
+   ],
+   "why": [
+    "numpy",
+    "2.0.1"
+   ],
+   "fix": [
+    "numpy",
+    "1.23.5"
+   ],
+   "first": "score_churn"
+  },
+  "r12_log_lost": {
+   "verdict": "REAL",
+   "grades": [
+    "Low"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [
+    "log|error output"
+   ],
+   "first": "pack_reports",
+   "status": [
+    "withheld_pending_evidence"
+   ],
+   "forbid": [
+    "DNS"
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-orders-214",
+   "asset": "orchid_booking_events",
+   "version": "2.14",
+   "effective": "2026-12-14T08:56:00Z",
+   "fields": [
+    {
+     "name": "fare_minor",
+     "type": "integer",
+     "unit": "USD",
+     "nullable": false,
+     "replaces": "fare_cents"
+    }
+   ],
+   "migration_note": "fare_cents was renamed to fare_minor. The unit changed from cents to whole currency units, so values are scaled differently."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-140300",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T03:00:00Z",
+   "sealed_at": "2026-11-14T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140300"
+  },
+  {
+   "manifest_id": "mf-140400",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T04:00:00Z",
+   "sealed_at": "2026-11-14T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140400"
+  },
+  {
+   "manifest_id": "mf-140500",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T05:00:00Z",
+   "sealed_at": "2026-11-14T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140500"
+  },
+  {
+   "manifest_id": "mf-140600",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T06:00:00Z",
+   "sealed_at": "2026-11-14T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140600"
+  },
+  {
+   "manifest_id": "mf-140700",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T07:00:00Z",
+   "sealed_at": "2026-11-14T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140700"
+  },
+  {
+   "manifest_id": "mf-140800",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T08:00:00Z",
+   "sealed_at": "2026-11-14T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140800"
+  },
+  {
+   "manifest_id": "mf-140900",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T09:00:00Z",
+   "sealed_at": "2026-11-14T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11140900"
+  },
+  {
+   "manifest_id": "mf-141000",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T10:00:00Z",
+   "sealed_at": "2026-11-14T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11141000"
+  },
+  {
+   "manifest_id": "mf-141100",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T11:00:00Z",
+   "sealed_at": "2026-11-14T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0",
+   "run_id": "sch-11141100"
+  },
+  {
+   "manifest_id": "mf-141200",
+   "asset": "sorrel_raw_voyage",
+   "batch": "2026-11-14T12:00:00Z",
+   "sealed_at": "2026-11-14T12:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.0-next",
+   "run_id": "sch-11141200"
+  }
+ ]
+}

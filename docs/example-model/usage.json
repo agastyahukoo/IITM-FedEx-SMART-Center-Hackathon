@@ -1,0 +1,49 @@
+{
+ "run_id": "run_01MAKRM4PW4MQY5233B0V9J1DV",
+ "denials": 0,
+ "repairs": 0,
+ "retries": 0,
+ "elapsed_s": 237.7,
+ "resources": {
+  "model_memory_mb": 4176.6,
+  "worker_cpu_seconds": 1.49,
+  "model_gpu_memory_mb": 2539.0,
+  "worker_peak_memory_mb": 862
+ },
+ "cache_hits": 5,
+ "model_name": "qwen3:4b-q4_K_M",
+ "model_calls": 4,
+ "input_tokens": 9891,
+ "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+ "model_time_s": 235.8,
+ "source_calls": {
+  "alert.get": 1,
+  "asset.get": 2,
+  "quota.get": 1,
+  "runs.list": 2,
+  "deploy.get": 2,
+  "logs.query": 3,
+  "policy.get": 1,
+  "contract.get": 1,
+  "lineage.list": 6,
+  "metrics.query": 1,
+  "data.profile.get": 1,
+  "incidents.search": 1,
+  "warehouse.job.get": 1,
+  "service_health.list": 1,
+  "warehouse.schema.get": 1,
+  "repo.file_at_revision": 2
+ },
+ "token_counts": "reported",
+ "cost_statement": "local compute only; no external service",
+ "ollama_version": "0.40.25",
+ "generated_tokens": 586,
+ "hardware_profile": {
+  "gpu": "none seen by the worker",
+  "cpus": 4,
+  "memory_mb": 16087
+ },
+ "external_services": [],
+ "model_calls_failed": 0,
+ "model_calls_completed": 4
+}

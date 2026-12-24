@@ -1,0 +1,16 @@
+{
+ "case": "unknown_partition_gap",
+ "failure_class": null,
+ "first_failing_component": "kestrel_stage_sensor",
+ "grade": [
+  "Low"
+ ],
+ "mechanism": "unknown",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": false,
+ "verdict": "REAL"
+}

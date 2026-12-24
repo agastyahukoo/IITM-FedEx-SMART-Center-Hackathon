@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-9ad701a9",
+   "fired_at": "2026-12-08T08:01:00Z",
+   "rule": "api_error_rate",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "osprey-invoice-feed",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "osprey-invoice-feed error rate above 20%"
+  }
+ ]
+}

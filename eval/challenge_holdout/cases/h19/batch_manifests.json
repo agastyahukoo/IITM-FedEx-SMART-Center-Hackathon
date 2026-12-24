@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-140000",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T00:00:00Z",
+   "sealed_at": "2026-11-14T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140000"
+  },
+  {
+   "manifest_id": "mf-140100",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T01:00:00Z",
+   "sealed_at": "2026-11-14T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140100"
+  },
+  {
+   "manifest_id": "mf-140200",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T02:00:00Z",
+   "sealed_at": "2026-11-14T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140200"
+  },
+  {
+   "manifest_id": "mf-140300",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T03:00:00Z",
+   "sealed_at": "2026-11-14T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140300"
+  },
+  {
+   "manifest_id": "mf-140400",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T04:00:00Z",
+   "sealed_at": "2026-11-14T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140400"
+  },
+  {
+   "manifest_id": "mf-140500",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T05:00:00Z",
+   "sealed_at": "2026-11-14T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140500"
+  },
+  {
+   "manifest_id": "mf-140600",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T06:00:00Z",
+   "sealed_at": "2026-11-14T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140600"
+  },
+  {
+   "manifest_id": "mf-140700",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T07:00:00Z",
+   "sealed_at": "2026-11-14T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140700"
+  },
+  {
+   "manifest_id": "mf-140800",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T08:00:00Z",
+   "sealed_at": "2026-11-14T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140800"
+  },
+  {
+   "manifest_id": "mf-140900",
+   "asset": "src_cobalt_rebate",
+   "batch": "2026-11-14T09:00:00Z",
+   "sealed_at": "2026-11-14T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "cobalt-71",
+   "run_id": "sch-11140900"
+  }
+ ]
+}

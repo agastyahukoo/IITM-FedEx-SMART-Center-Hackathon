@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_onyx_fetch_scans_0800",
+   "task": "onyx_fetch_scans",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "onyx_raw_scans"
+   ],
+   "destination_table": "onyx_scans"
+  },
+  {
+   "job_id": "job_onyx_fetch_scans_0801",
+   "task": "onyx_fetch_scans",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "onyx_raw_scans"
+   ],
+   "destination_table": "onyx_scans"
+  },
+  {
+   "job_id": "job_onyx_fetch_scans_0802",
+   "task": "onyx_fetch_scans",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "onyx_raw_scans"
+   ],
+   "destination_table": "onyx_scans"
+  },
+  {
+   "job_id": "job_onyx_fetch_scans_0803",
+   "task": "onyx_fetch_scans",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "onyx_raw_scans"
+   ],
+   "destination_table": "onyx_scans"
+  },
+  {
+   "job_id": "job_onyx_fetch_scans_0804",
+   "task": "onyx_fetch_scans",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "onyx_raw_scans"
+   ],
+   "destination_table": "onyx_scans"
+  },
+  {
+   "job_id": "job_onyx_fetch_scans_0805",
+   "task": "onyx_fetch_scans",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "onyx_raw_scans"
+   ],
+   "destination_table": "onyx_scans"
+  }
+ ]
+}

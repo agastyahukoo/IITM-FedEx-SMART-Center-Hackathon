@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-02cab035",
+   "fired_at": "2026-11-14T16:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "kestrel_stage_ledger",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task kestrel_stage_ledger failed",
+   "origin_ref": "run:sch-11141600:kestrel_stage_ledger"
+  }
+ ]
+}

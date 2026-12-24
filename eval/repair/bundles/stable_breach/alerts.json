@@ -1,0 +1,19 @@
+{
+  "alerts": [
+    {
+      "alert_id": "signal",
+      "source_event_id": "stable_breach",
+      "fired_at": "2026-12-18T10:03:00Z",
+      "rule": "row_count_below_threshold",
+      "metric": "row_count",
+      "threshold": 120,
+      "comparator": "below",
+      "resource": {
+        "name": "shipment_units",
+        "type": "table"
+      },
+      "environment": "production",
+      "message": "Alert if row_count is below 120 rows for the 10:00 batch"
+    }
+  ]
+}

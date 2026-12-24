@@ -1,0 +1,20 @@
+{"ts": "2026-12-03T13:50:00Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old0", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:03Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old1", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:06Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old2", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:09Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old3", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:12Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old4", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:15Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old5", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:18Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old6", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:21Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old7", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:24Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old8", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T13:50:27Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "old9", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:24:00Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q0", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:03Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q1", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:06Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q2", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:09Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q3", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:12Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q4", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:15Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q5", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:18Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q6", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:21Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q7", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:24Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q8", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:24:27Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q9", "attempt": 1, "severity": "INFO", "message": "ok"}

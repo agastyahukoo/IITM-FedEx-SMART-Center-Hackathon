@@ -1,0 +1,23 @@
+[
+ {
+  "dataset": "landing.claims",
+  "batch_date": "2026-12-15",
+  "expected_files": 24,
+  "received_files": 24,
+  "last_file_at": "2026-12-16T00:40:00Z"
+ },
+ {
+  "dataset": "landing.claims",
+  "batch_date": "2026-12-16",
+  "expected_files": 24,
+  "received_files": 24,
+  "last_file_at": "2026-12-17T00:40:00Z"
+ },
+ {
+  "dataset": "landing.claims",
+  "batch_date": "2026-12-17",
+  "expected_files": 24,
+  "received_files": 17,
+  "last_file_at": "2026-12-18T00:40:00Z"
+ }
+]

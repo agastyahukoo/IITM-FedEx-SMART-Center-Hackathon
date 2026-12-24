@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_moss_load_refunds_0800",
+   "task": "moss_load_refunds",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "moss_raw_refunds"
+   ],
+   "destination_table": "moss_refunds"
+  },
+  {
+   "job_id": "job_moss_load_refunds_0801",
+   "task": "moss_load_refunds",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "moss_raw_refunds"
+   ],
+   "destination_table": "moss_refunds"
+  },
+  {
+   "job_id": "job_moss_load_refunds_0802",
+   "task": "moss_load_refunds",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "moss_raw_refunds"
+   ],
+   "destination_table": "moss_refunds"
+  },
+  {
+   "job_id": "job_moss_load_refunds_0803",
+   "task": "moss_load_refunds",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "moss_raw_refunds"
+   ],
+   "destination_table": "moss_refunds"
+  },
+  {
+   "job_id": "job_moss_load_refunds_0804",
+   "task": "moss_load_refunds",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "moss_raw_refunds"
+   ],
+   "destination_table": "moss_refunds"
+  },
+  {
+   "job_id": "job_moss_load_refunds_0805",
+   "task": "moss_load_refunds",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "moss_raw_refunds"
+   ],
+   "destination_table": "moss_refunds"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4930",
+   "target": "svc-granite-fleet",
+   "kind": "producer",
+   "revision": "granite-93",
+   "deployed_at": "2026-10-09T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7531",
+   "target": "granite-fleet-flow",
+   "kind": "reader",
+   "repo": "granite-sql",
+   "revision": "b96cdeb",
+   "deployed_at": "2026-10-10T15:00:00Z",
+   "files": [
+    "models/build_granite_fleet_1.sql",
+    "models/build_granite_fleet_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-93317",
+   "deployed_at": "2026-10-12T14:48:00Z",
+   "target": "granite-fleet-flow",
+   "kind": "identity",
+   "revision": "iam-34",
+   "summary": "tighten access",
+   "identity": "sa-transform",
+   "permission": "tables.getData",
+   "resource": "src_granite_fleet",
+   "change": "binding_removed"
+  }
+ ]
+}

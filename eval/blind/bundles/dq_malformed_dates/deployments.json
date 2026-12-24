@@ -1,0 +1,13 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "ivory-exchange-feed",
+   "kind": "producer",
+   "deployed_at": "2026-12-08T05:39:00Z",
+   "revision": "r58",
+   "previous_revision": "r57",
+   "summary": "localised date rendering"
+  }
+ ]
+}

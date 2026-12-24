@@ -1,0 +1,18 @@
+{
+ "case": "false_alarm_rowcount",
+ "failure_class": null,
+ "first_failing_component": null,
+ "grade": [
+  "Low",
+  "Medium",
+  "High"
+ ],
+ "mechanism": "none",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "row_count",
+ "truth_known": true,
+ "verdict": "FALSE_ALARM"
+}

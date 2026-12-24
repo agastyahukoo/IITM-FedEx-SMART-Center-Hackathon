@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-971",
+   "asset": "src_ember_payout",
+   "version": "2.0",
+   "effective": "2026-11-18T06:51:00Z",
+   "fields": [
+    {
+     "name": "event_time_utc",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "evt_time"
+    }
+   ],
+   "migration_note": "evt_time was renamed to event_time_utc. Same unit, same scale and null policy."
+  }
+ ]
+}

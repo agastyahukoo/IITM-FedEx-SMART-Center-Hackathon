@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-595",
+   "asset": "juniper_raw_voyage",
+   "version": "2.0",
+   "effective": "2026-11-03T04:51:00Z",
+   "fields": [
+    {
+     "name": "weight_grams",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "weight_g"
+    }
+   ],
+   "migration_note": "weight_g was renamed to weight_grams. Same unit, same scale and null policy."
+  }
+ ]
+}

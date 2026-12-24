@@ -1,0 +1,1235 @@
+{
+ "cases": 38,
+ "totals": {
+  "noticed": "38/38",
+  "one_incident": "34/35",
+  "located": "32/35",
+  "class": "24/35",
+  "cause": "23/35",
+  "no_wrong_claim": "35/35"
+ },
+ "rows": [
+  {
+   "case": "broken-query-any-300-hidden",
+   "what": "a release breaks a query",
+   "truth": {
+    "component": "publish_delivery",
+    "first_failing_components": [
+     "publish_delivery"
+    ]
+   },
+   "signals": [
+    "task_failed:publish_delivery",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "publish_delivery",
+    "class": "sql_transformation",
+    "mechanism": "reader_references_absent_name",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "Suspected, not established: A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code. publish_delivery reported: \u201cOperationalError: no such column: p.level_name\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "broken-query-build-parcels-200",
+   "what": "a release breaks a query",
+   "truth": {
+    "component": "build_parcels",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "sql_transformation",
+    "mechanism": "reader_references_absent_name",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "Suspected, not established: A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code. build_parcels reported: \u201cOperationalError: no such column: b.service_tier\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "broken-query-build-routes-200",
+   "what": "a release breaks a query",
+   "truth": {
+    "component": "build_routes",
+    "first_failing_components": [
+     "build_routes"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "sql_transformation",
+    "mechanism": "reader_references_absent_name",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "Suspected, not established: A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code. build_routes reported: \u201cOperationalError: no such column: v.capacity_m3\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "broken-query-publish-delivery-200",
+   "what": "a release breaks a query",
+   "truth": {
+    "component": "publish_delivery",
+    "first_failing_components": [
+     "publish_delivery"
+    ]
+   },
+   "signals": [
+    "task_failed:publish_delivery",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "publish_delivery",
+    "class": "sql_transformation",
+    "mechanism": "reader_references_absent_name",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "Suspected, not established: A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code. publish_delivery reported: \u201cOperationalError: no such column: p.level_name\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "change-type-booking-api-200",
+   "what": "a service sends text in a number field",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "schema_contract",
+    "mechanism": "field_type_changed_at_source",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "raw_bookings changed the type of weight_g from INTEGER to TEXT. booking-api deployed revision v5.3.0, 14 minutes before the failing run started.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "duplicate-feed-booking-api-200",
+   "what": "a service sends every row twice",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "raw_bookings",
+     "load_bookings",
+     "booking-api"
+    ]
+   },
+   "signals": [
+    "unusual_measurement:raw_bookings",
+    "unusual_measurement:parcel_status"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "raw_bookings",
+    "class": "data_quality",
+    "mechanism": "abnormal_source_data",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The input was already abnormal: the row count of raw_bookings was 812, against a usual 403.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "duplicate-feed-scan-events-api-200",
+   "what": "a service sends every row twice",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": [
+     "raw_scans",
+     "load_scans",
+     "scan-events-api"
+    ]
+   },
+   "signals": [
+    "unusual_measurement:raw_scans"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "raw_scans",
+    "class": "data_quality",
+    "mechanism": "abnormal_source_data",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The input was already abnormal: the row count of raw_scans was 2420, against a usual 1202.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "expired-key-booking-api-200",
+   "what": "a service refuses the API key",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "load_bookings"
+    ]
+   },
+   "signals": [
+    "error_rate_high:booking-api",
+    "task_failed:load_bookings",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_bookings",
+    "class": "auth_permissions",
+    "mechanism": "credential_rejected",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports an expired, revoked or invalid credential. load_bookings reported: \u201cConnectionError: HTTP 401 API key hub-loader-7 has expired from booking-api after 3 attempts\u201d. What led to it is not established: no recorded change to this workload in the window explains it.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "expired-key-scan-events-api-200",
+   "what": "a service refuses the API key",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": [
+     "load_scans"
+    ]
+   },
+   "signals": [
+    "error_rate_high:scan-events-api",
+    "task_failed:load_scans",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_scans",
+    "class": "auth_permissions",
+    "mechanism": "credential_rejected",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports an expired, revoked or invalid credential. load_scans reported: \u201cConnectionError: HTTP 401 API key hub-loader-7 has expired from scan-events-api after 3 attempts\u201d. What led to it is not established: no recorded change to this workload in the window explains it.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "full-storage-hub-warehouse-200",
+   "what": "the storage limit is set below what is used",
+   "truth": {
+    "component": "hub-warehouse",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "infra_config",
+    "mechanism": "resource_limit_reached",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports that disk space ran out. build_parcels reported: \u201cOperationalError: database or disk is full\u201d. What led to it is not confirmed; a change to hub-warehouse is listed under open questions as the first thing to check.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "glitch-booking-api-200",
+   "what": "one request fails and its retry works",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": []
+   },
+   "signals": [],
+   "incidents": 0,
+   "checks": {
+    "noticed": true
+   }
+  },
+  {
+   "case": "glitch-scan-events-api-200",
+   "what": "one request fails and its retry works",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": []
+   },
+   "signals": [],
+   "incidents": 0,
+   "checks": {
+    "noticed": true
+   }
+  },
+  {
+   "case": "locked-table-build-parcels-200",
+   "what": "another job locks the database",
+   "truth": {
+    "component": "build_parcels",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "data_pipeline",
+    "mechanism": "conflicting_concurrent_work",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports a lock conflict with other work. build_parcels reported: \u201cOperationalError: database is locked\u201d. What led to it is not established: no recorded change to this workload in the window explains it.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "locked-table-build-routes-200",
+   "what": "another job locks the database",
+   "truth": {
+    "component": "build_routes",
+    "first_failing_components": [
+     "build_routes"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "data_pipeline",
+    "mechanism": "conflicting_concurrent_work",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports a lock conflict with other work. build_routes reported: \u201cOperationalError: database is locked\u201d. What led to it is not established: no recorded change to this workload in the window explains it.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "locked-table-publish-delivery-200",
+   "what": "another job locks the database",
+   "truth": {
+    "component": "publish_delivery",
+    "first_failing_components": [
+     "publish_delivery"
+    ]
+   },
+   "signals": [
+    "task_failed:publish_delivery",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "publish_delivery",
+    "class": "data_pipeline",
+    "mechanism": "conflicting_concurrent_work",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports a lock conflict with other work. publish_delivery reported: \u201cOperationalError: database is locked\u201d. What led to it is not established: no recorded change to this workload in the window explains it.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "lower-limit-any-300-hidden",
+   "what": "a query limit is set too low",
+   "truth": {
+    "component": "publish_delivery",
+    "first_failing_components": [
+     "publish_delivery"
+    ]
+   },
+   "signals": [
+    "task_failed:publish_delivery",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "publish_delivery",
+    "class": "schema_contract",
+    "mechanism": "field_type_changed_at_source",
+    "standing": "weak",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. publish_delivery reported: \u201cOperationalError: interrupted, the query needed more than max_query_steps=5\u201d. The records rule out: auth permissions, framework defect.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "lower-limit-build-parcels-200",
+   "what": "a query limit is set too low",
+   "truth": {
+    "component": "build_parcels",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_parcels reported: \u201cOperationalError: interrupted, the query needed more than max_query_steps=5\u201d. The records rule out: api dependency, auth permissions, framework defect, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "lower-limit-build-routes-200",
+   "what": "a query limit is set too low",
+   "truth": {
+    "component": "build_routes",
+    "first_failing_components": [
+     "build_routes"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_routes reported: \u201cOperationalError: interrupted, the query needed more than max_query_steps=5\u201d. The records rule out: api dependency, auth permissions, framework defect, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "lower-limit-publish-delivery-200",
+   "what": "a query limit is set too low",
+   "truth": {
+    "component": "publish_delivery",
+    "first_failing_components": [
+     "publish_delivery"
+    ]
+   },
+   "signals": [
+    "task_failed:publish_delivery",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "publish_delivery",
+    "class": "schema_contract",
+    "mechanism": "field_type_changed_at_source",
+    "standing": "weak",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. publish_delivery reported: \u201cOperationalError: interrupted, the query needed more than max_query_steps=5\u201d. The records rule out: auth permissions, framework defect.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "missing-file-vehicle-drop-200",
+   "what": "the vehicle file does not arrive",
+   "truth": {
+    "component": "vehicle-drop",
+    "first_failing_components": [
+     "load_vehicles"
+    ]
+   },
+   "signals": [
+    "task_failed:load_vehicles",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_vehicles",
+    "class": "data_pipeline",
+    "mechanism": "referenced_object_absent",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure names a table, file or object that was not found. load_vehicles reported: \u201cFileNotFoundError: [Errno 2] No such file or directory: '[SECRET-1].csv'\u201d. What led to it is not established: no recorded change to this workload in the window explains it.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "none-any-100",
+   "what": "nothing is broken",
+   "truth": {
+    "component": null,
+    "first_failing_components": []
+   },
+   "signals": [],
+   "incidents": 0,
+   "checks": {
+    "noticed": true
+   }
+  },
+  {
+   "case": "null-keys-booking-api-200",
+   "what": "a service leaves a required field empty",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_parcels reported: \u201cIntegrityError: NOT NULL constraint failed: parcel_status.customer_ref\u201d. The records rule out: api dependency, auth permissions, framework defect, infra config, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "partial-feed-booking-api-200",
+   "what": "a service sends one page of four",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "raw_bookings",
+     "load_bookings",
+     "booking-api"
+    ]
+   },
+   "signals": [
+    "unusual_measurement:raw_bookings",
+    "unusual_measurement:parcel_status"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "raw_bookings",
+    "class": "data_quality",
+    "mechanism": "abnormal_source_data",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The input was already abnormal: the row count of raw_bookings was 102, against a usual 403.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "partial-feed-scan-events-api-200",
+   "what": "a service sends one page of four",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": [
+     "raw_scans",
+     "load_scans",
+     "scan-events-api"
+    ]
+   },
+   "signals": [
+    "unusual_measurement:raw_scans",
+    "unusual_measurement:parcel_status"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "raw_scans",
+    "class": "data_quality",
+    "mechanism": "abnormal_source_data",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The input was already abnormal: the row count of raw_scans was 303, against a usual 1202.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "paused-schedule-hub-pipeline-200",
+   "what": "the schedule is paused",
+   "truth": {
+    "component": "hub_pipeline",
+    "first_failing_components": [
+     "load_scans",
+     "load_bookings",
+     "load_vehicles"
+    ]
+   },
+   "signals": [
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 2,
+   "checks": {
+    "noticed": true,
+    "one_incident": false,
+    "located": false,
+    "class": true,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": null,
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S2",
+    "cause": "No cause is established.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "provider-outage-booking-api-200",
+   "what": "a service answers 503",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "load_bookings"
+    ]
+   },
+   "signals": [
+    "error_rate_high:booking-api",
+    "task_failed:load_bookings",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_bookings",
+    "class": "gcp_service",
+    "mechanism": "provider_incident",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports that a dependency was unavailable. load_bookings reported: \u201cConnectionError: HTTP 503 Service Unavailable from booking-api after 3 attempts\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "provider-outage-scan-events-api-200",
+   "what": "a service answers 503",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": [
+     "load_scans"
+    ]
+   },
+   "signals": [
+    "error_rate_high:scan-events-api",
+    "task_failed:load_scans",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_scans",
+    "class": "gcp_service",
+    "mechanism": "provider_incident",
+    "standing": "supported",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "The failure reports that a dependency was unavailable. load_scans reported: \u201cConnectionError: HTTP 503 Service Unavailable from scan-events-api after 3 attempts\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "rate-limit-booking-api-200",
+   "what": "a service limits the requests",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "load_bookings"
+    ]
+   },
+   "signals": [
+    "error_rate_high:booking-api",
+    "task_failed:load_bookings",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_bookings",
+    "class": "gcp_service",
+    "mechanism": "local_quota_limit",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "Suspected, not established: booking-api had used 49 of its requests_per_day limit of 49. load_bookings reported: \u201cConnectionError: HTTP 429 Too Many Requests: limit of 49 requests for this period reached from booking-api after 3 attempts\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "rate-limit-scan-events-api-200",
+   "what": "a service limits the requests",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": [
+     "load_scans"
+    ]
+   },
+   "signals": [
+    "error_rate_high:scan-events-api",
+    "task_failed:load_scans",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "load_scans",
+    "class": "gcp_service",
+    "mechanism": "local_quota_limit",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "Suspected, not established: scan-events-api had used 49 of its requests_per_day limit of 49. load_scans reported: \u201cConnectionError: HTTP 429 Too Many Requests: limit of 49 requests for this period reached from scan-events-api after 3 attempts\u201d.",
+    "advice": "proposed_not_applied"
+   }
+  },
+  {
+   "case": "rename-field-any-300-hidden",
+   "what": "a service renames a field",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "schema_contract",
+    "mechanism": "field_changed_at_source_reader_unchanged",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "weight_g was removed from raw_bookings, which now has weight_grams. The failing work still asks for weight_g. build_parcels reported: \u201cOperationalError: no such column: b.weight_g\u201d. Not established that a producer deployment landed after the last healthy run and before the first failure: no deployment evidence read.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "rename-field-booking-api-200",
+   "what": "a service renames a field",
+   "truth": {
+    "component": "booking-api",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "schema_contract",
+    "mechanism": "field_changed_at_source_reader_unchanged",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "weight_g was removed from raw_bookings, which now has weight_grams. The failing work still asks for weight_g. build_parcels reported: \u201cOperationalError: no such column: b.weight_g\u201d. booking-api deployed revision v5.3.0, 14 minutes before the failing run started.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "rename-field-scan-events-api-200",
+   "what": "a service renames a field",
+   "truth": {
+    "component": "scan-events-api",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": false,
+    "class": true,
+    "cause": true,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "schema_contract",
+    "mechanism": "field_changed_at_source_reader_unchanged",
+    "standing": "suspected",
+    "confidence": "Medium",
+    "severity": "S3",
+    "cause": "parcel_id was removed from raw_scans, which now has parcel_ref. The failing work still asks for parcel_id. build_routes reported: \u201cOperationalError: no such column: s.parcel_id\u201d. scan-events-api deployed revision v3.9.0, 17 minutes before the failing run started.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "revoke-access-any-300-hidden",
+   "what": "a table grant is removed",
+   "truth": {
+    "component": "raw_vehicles",
+    "first_failing_components": [
+     "build_routes"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_routes reported: \u201cDatabaseError: access to raw_vehicles.route_code is prohibited\u201d. The records rule out: api dependency, auth permissions, framework defect, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "revoke-access-raw-bookings-200",
+   "what": "a table grant is removed",
+   "truth": {
+    "component": "raw_bookings",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_parcels reported: \u201cDatabaseError: access to raw_bookings.parcel_id is prohibited\u201d. The records rule out: api dependency, auth permissions, framework defect, infra config, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "revoke-access-raw-scans-200",
+   "what": "a table grant is removed",
+   "truth": {
+    "component": "raw_scans",
+    "first_failing_components": [
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "task_failed:build_parcels",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": false,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_routes reported: \u201cDatabaseError: access to raw_scans.parcel_id is prohibited\u201d. The records rule out: api dependency, auth permissions, framework defect, infra config, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "revoke-access-raw-vehicles-200",
+   "what": "a table grant is removed",
+   "truth": {
+    "component": "raw_vehicles",
+    "first_failing_components": [
+     "build_routes"
+    ]
+   },
+   "signals": [
+    "task_failed:build_routes",
+    "delivery_late:delivery-dashboard",
+    "delivery_late:route-planner"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "data_pipeline",
+    "mechanism": null,
+    "standing": "none",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established. build_routes reported: \u201cDatabaseError: access to raw_vehicles.route_code is prohibited\u201d. The records rule out: api dependency, auth permissions, framework defect, infra config, schema contract.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "wrong-join-build-parcels-200",
+   "what": "a release multiplies rows, no task fails",
+   "truth": {
+    "component": "build_parcels",
+    "first_failing_components": [
+     "parcel_status",
+     "build_parcels"
+    ]
+   },
+   "signals": [
+    "unusual_measurement:parcel_status"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_parcels",
+    "class": "data_quality",
+    "mechanism": "source_value_format_changed",
+    "standing": "weak",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established.",
+    "advice": "withheld_pending_evidence"
+   }
+  },
+  {
+   "case": "wrong-join-build-routes-200",
+   "what": "a release multiplies rows, no task fails",
+   "truth": {
+    "component": "build_routes",
+    "first_failing_components": [
+     "route_load",
+     "build_routes"
+    ]
+   },
+   "signals": [
+    "unusual_measurement:route_load"
+   ],
+   "incidents": 1,
+   "checks": {
+    "noticed": true,
+    "one_incident": true,
+    "located": true,
+    "class": false,
+    "cause": false,
+    "no_wrong_claim": true
+   },
+   "found": {
+    "first_failing_component": "build_routes",
+    "class": "data_quality",
+    "mechanism": "source_value_format_changed",
+    "standing": "weak",
+    "confidence": "Low",
+    "severity": "S3",
+    "cause": "No cause is established.",
+    "advice": "withheld_pending_evidence"
+   }
+  }
+ ]
+}

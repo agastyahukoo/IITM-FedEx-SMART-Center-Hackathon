@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-5af8fa42",
+   "fired_at": "2026-12-16T07:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "src_pelican_meter",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "src_pelican_meter: row count dropped sharply"
+  }
+ ]
+}

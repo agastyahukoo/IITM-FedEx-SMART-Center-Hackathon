@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "fern-weather-api",
+   "to": "fern_weather_raw",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "fern_weather_raw",
+   "to": "fern_pull_weather",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "fern_pull_weather",
+   "to": "fern_weather",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "fern_weather",
+   "to": "fern-crop-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

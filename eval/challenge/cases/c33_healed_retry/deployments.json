@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2818",
+   "target": "sorrel-cargo-feed",
+   "kind": "producer",
+   "revision": "v6.8.8",
+   "deployed_at": "2026-10-19T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9366",
+   "target": "sorrel_cargo_dag",
+   "kind": "reader",
+   "repo": "sorrel-transforms",
+   "revision": "r210",
+   "deployed_at": "2026-10-20T14:00:00Z",
+   "files": [
+    "models/sorrel_stage_cargo.sql",
+    "models/sorrel_enrich_cargo.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

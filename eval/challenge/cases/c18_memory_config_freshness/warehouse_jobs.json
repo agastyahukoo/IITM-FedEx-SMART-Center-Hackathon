@@ -1,0 +1,132 @@
+{
+ "jobs": [
+  {
+   "job_id": "job12-250900-1",
+   "task": "tundra_stage_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T09:02:10Z",
+   "ended_at": "2026-11-25T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_stage_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_raw_refund"
+   ]
+  },
+  {
+   "job_id": "job12-250900-2",
+   "task": "tundra_enrich_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T09:08:10Z",
+   "ended_at": "2026-11-25T09:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_enrich_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_stg_refund"
+   ]
+  },
+  {
+   "job_id": "job12-250900-3",
+   "task": "tundra_conform_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T09:14:10Z",
+   "ended_at": "2026-11-25T09:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_conform_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_int_refund"
+   ]
+  },
+  {
+   "job_id": "job12-250900-4",
+   "task": "tundra_publish_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T09:20:10Z",
+   "ended_at": "2026-11-25T09:23:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_publish_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_core_refund"
+   ]
+  },
+  {
+   "job_id": "job12-251000-1",
+   "task": "tundra_stage_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T10:02:10Z",
+   "ended_at": "2026-11-25T10:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_stage_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_raw_refund"
+   ]
+  },
+  {
+   "job_id": "job12-251000-2",
+   "task": "tundra_enrich_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T10:08:10Z",
+   "ended_at": "2026-11-25T10:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_enrich_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_stg_refund"
+   ]
+  },
+  {
+   "job_id": "job12-251000-3",
+   "task": "tundra_conform_refund",
+   "state": "DONE",
+   "created_at": "2026-11-25T10:14:10Z",
+   "ended_at": "2026-11-25T10:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_conform_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_int_refund"
+   ]
+  },
+  {
+   "job_id": "job12-251000-4",
+   "task": "tundra_publish_refund",
+   "state": "FAILED",
+   "created_at": "2026-11-25T10:20:10Z",
+   "ended_at": "2026-11-25T10:23:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_publish_refund.sql",
+    "revision": "r916"
+   },
+   "referenced_tables": [
+    "tundra_core_refund"
+   ]
+  }
+ ]
+}

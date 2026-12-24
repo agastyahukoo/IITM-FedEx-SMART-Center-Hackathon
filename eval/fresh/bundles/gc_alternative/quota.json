@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "ferro-dock-api",
+   "metric": "requests_per_minute",
+   "limit": 600,
+   "usage": 600,
+   "sampled_at": "2026-11-03T14:01:00Z"
+  }
+ ]
+}

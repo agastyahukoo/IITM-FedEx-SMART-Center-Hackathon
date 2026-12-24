@@ -1,0 +1,24 @@
+{
+ "accept_component": [
+  "marlin-parcel-feed"
+ ],
+ "accept_verdict": [
+  "FALSE_ALARM"
+ ],
+ "case": "healed_api",
+ "failure_class": "api_dependency",
+ "first_failing_component": null,
+ "grade": [
+  "Medium",
+  "Low",
+  "Low"
+ ],
+ "mechanism": "dependency_unavailable",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "api_errors",
+ "truth_known": true,
+ "verdict": "RECOVERED"
+}

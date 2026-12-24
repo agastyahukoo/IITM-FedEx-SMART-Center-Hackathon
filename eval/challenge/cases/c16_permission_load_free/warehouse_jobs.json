@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job93-221000-1",
+   "task": "halcyon_stage_sensor",
+   "state": "DONE",
+   "created_at": "2026-12-22T10:02:10Z",
+   "ended_at": "2026-12-22T10:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "halcyon-transforms",
+    "path": "models/halcyon_stage_sensor.sql",
+    "revision": "r226"
+   },
+   "referenced_tables": [
+    "halcyon_raw_sensor"
+   ]
+  },
+  {
+   "job_id": "job93-221000-2",
+   "task": "halcyon_enrich_sensor",
+   "state": "DONE",
+   "created_at": "2026-12-22T10:08:10Z",
+   "ended_at": "2026-12-22T10:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "halcyon-transforms",
+    "path": "models/halcyon_enrich_sensor.sql",
+    "revision": "r226"
+   },
+   "referenced_tables": [
+    "halcyon_stg_sensor"
+   ]
+  },
+  {
+   "job_id": "job93-221100-1",
+   "task": "halcyon_stage_sensor",
+   "state": "FAILED",
+   "created_at": "2026-12-22T11:02:10Z",
+   "ended_at": "2026-12-22T11:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "halcyon-transforms",
+    "path": "models/halcyon_stage_sensor.sql",
+    "revision": "r226"
+   },
+   "referenced_tables": [
+    "halcyon_raw_sensor"
+   ]
+  }
+ ]
+}

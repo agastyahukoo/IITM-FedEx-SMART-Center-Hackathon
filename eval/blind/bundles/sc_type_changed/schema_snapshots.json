@@ -1,0 +1,42 @@
+{
+ "snapshots": [
+  {
+   "table": "tulip_raw_orders",
+   "captured_at": "2026-12-08T05:05:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "unit_price",
+     "type": "NUMERIC"
+    },
+    {
+     "name": "quantity",
+     "type": "INT64"
+    }
+   ]
+  },
+  {
+   "table": "tulip_raw_orders",
+   "captured_at": "2026-12-08T05:40:00Z",
+   "version": "8",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "unit_price",
+     "type": "STRING"
+    },
+    {
+     "name": "quantity",
+     "type": "INT64"
+    }
+   ]
+  }
+ ]
+}

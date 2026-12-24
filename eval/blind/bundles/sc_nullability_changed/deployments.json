@@ -1,0 +1,13 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "heron-forms",
+   "kind": "producer",
+   "deployed_at": "2026-12-08T05:20:00Z",
+   "revision": "2026.12.2",
+   "previous_revision": "2026.12.1",
+   "summary": "guardian phone is now optional on the form"
+  }
+ ]
+}

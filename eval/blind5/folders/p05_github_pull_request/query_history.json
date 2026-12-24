@@ -1,0 +1,17 @@
+[
+ {
+  "query_id": "q-1",
+  "job": "agg_branches",
+  "state": "SUCCEEDED",
+  "submitted_at": "2026-12-17T04:00:00Z",
+  "completed_at": "2026-12-17T04:01:00Z"
+ },
+ {
+  "query_id": "q-2",
+  "job": "agg_branches",
+  "state": "FAILED",
+  "submitted_at": "2026-12-18T04:00:00Z",
+  "completed_at": "2026-12-18T04:00:03Z",
+  "error_message": "Name branchid not found inside s at [3:50]"
+ }
+]

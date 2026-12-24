@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "marlin_raw_parcel",
+   "captured_at": "2026-10-20T09:00:40Z",
+   "version": "v4.7.8",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "marlin_raw_parcel",
+   "captured_at": "2026-10-20T10:00:40Z",
+   "version": "v4.7.8",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

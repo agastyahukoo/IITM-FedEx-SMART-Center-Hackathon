@@ -1,0 +1,102 @@
+{
+ "jobs": [
+  {
+   "job_id": "job28-200500-1",
+   "task": "build_drift_claimline_1",
+   "state": "DONE",
+   "created_at": "2026-10-20T05:02:10Z",
+   "ended_at": "2026-10-20T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_claimline_1.sql",
+    "revision": "91152be"
+   },
+   "referenced_tables": [
+    "src_drift_claimline"
+   ]
+  },
+  {
+   "job_id": "job28-200500-2",
+   "task": "build_drift_claimline_2",
+   "state": "DONE",
+   "created_at": "2026-10-20T05:08:10Z",
+   "ended_at": "2026-10-20T05:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_claimline_2.sql",
+    "revision": "91152be"
+   },
+   "referenced_tables": [
+    "base_drift_claimline"
+   ]
+  },
+  {
+   "job_id": "job28-200500-3",
+   "task": "build_drift_claimline_3",
+   "state": "DONE",
+   "created_at": "2026-10-20T05:14:10Z",
+   "ended_at": "2026-10-20T05:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_claimline_3.sql",
+    "revision": "91152be"
+   },
+   "referenced_tables": [
+    "joined_drift_claimline"
+   ]
+  },
+  {
+   "job_id": "job28-200500-4",
+   "task": "build_drift_claimline_4",
+   "state": "DONE",
+   "created_at": "2026-10-20T05:20:10Z",
+   "ended_at": "2026-10-20T05:23:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_claimline_4.sql",
+    "revision": "91152be"
+   },
+   "referenced_tables": [
+    "clean_drift_claimline"
+   ]
+  },
+  {
+   "job_id": "job28-200500-5",
+   "task": "build_drift_claimline_5",
+   "state": "DONE",
+   "created_at": "2026-10-20T05:26:10Z",
+   "ended_at": "2026-10-20T05:29:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_claimline_5.sql",
+    "revision": "91152be"
+   },
+   "referenced_tables": [
+    "final_drift_claimline"
+   ]
+  },
+  {
+   "job_id": "job28-200600-1",
+   "task": "build_drift_claimline_1",
+   "state": "FAILED",
+   "created_at": "2026-10-20T06:02:10Z",
+   "ended_at": "2026-10-20T06:05:00Z",
+   "error": {
+    "message": "Unrecognized name: qty at [30:27]"
+   },
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_claimline_1.sql",
+    "revision": "91152be"
+   },
+   "referenced_tables": [
+    "src_drift_claimline"
+   ]
+  }
+ ]
+}

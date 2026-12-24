@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "quarry-parcel-board",
+   "sampled_at": "2026-12-09T10:40:00Z",
+   "latest_published_batch": "2026-12-09T10:00:00Z",
+   "latest_published_at": "2026-12-09T10:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

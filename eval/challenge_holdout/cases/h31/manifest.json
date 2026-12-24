@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-74f76eff",
+ "environment": "production",
+ "project": "larch-prod",
+ "data_cutoff": "2026-12-24T11:45:00Z",
+ "primary_alert": "al-001"
+}

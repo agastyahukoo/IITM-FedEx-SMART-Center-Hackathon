@@ -1,0 +1,8 @@
+.screen{min-height:100vh;display:flex;flex-direction:column;background:var(--canvas)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink)}
+.tag{font-size:.82rem;font-weight:600;color:var(--ink-muted)}
+.stage{width:min(52rem,100%);margin:0 auto;padding:.5rem 1.25rem 3rem;display:grid;gap:1.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2rem 2.2rem}
+@media (max-width:760px){.card{padding:1.4rem 1.1rem}}
+@media (max-height:800px){.stage{gap:1rem}.card{padding:1.5rem 2rem}}

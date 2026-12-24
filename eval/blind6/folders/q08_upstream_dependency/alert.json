@@ -1,0 +1,7 @@
+{
+ "alert_name": "SLA miss",
+ "triggered_at": "2026-12-18T07:00:00Z",
+ "dag_id": "finance_close",
+ "task_id": "close_books",
+ "message": "close_books did not finish by 07:00 UTC"
+}

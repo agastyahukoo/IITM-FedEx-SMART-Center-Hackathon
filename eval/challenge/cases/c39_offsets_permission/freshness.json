@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "kestrel-voyage-board",
+   "sampled_at": "2026-10-13T13:10:00+05:30",
+   "latest_published_batch": "2026-10-13T12:30:00+05:30",
+   "latest_published_at": "2026-10-13T13:00:00+05:30",
+   "state": "fresh"
+  },
+  {
+   "asset": "kestrel-voyage-board",
+   "sampled_at": "2026-10-13T14:10:00+05:30",
+   "latest_published_batch": "2026-10-13T12:30:00+05:30",
+   "latest_published_at": "2026-10-13T13:00:00+05:30",
+   "state": "stale"
+  }
+ ]
+}

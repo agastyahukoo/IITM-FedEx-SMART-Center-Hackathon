@@ -1,0 +1,133 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cache_hits": {
+      "title": "Cache Hits",
+      "type": "integer"
+    },
+    "cost_statement": {
+      "title": "Cost Statement",
+      "type": "string"
+    },
+    "denials": {
+      "title": "Denials",
+      "type": "integer"
+    },
+    "elapsed_s": {
+      "title": "Elapsed S",
+      "type": "number"
+    },
+    "external_services": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Services",
+      "type": "array"
+    },
+    "generated_tokens": {
+      "title": "Generated Tokens",
+      "type": "integer"
+    },
+    "hardware_profile": {
+      "additionalProperties": true,
+      "title": "Hardware Profile",
+      "type": "object"
+    },
+    "input_tokens": {
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "model_calls": {
+      "title": "Model Calls",
+      "type": "integer"
+    },
+    "model_calls_completed": {
+      "default": 0,
+      "title": "Model Calls Completed",
+      "type": "integer"
+    },
+    "model_calls_failed": {
+      "default": 0,
+      "title": "Model Calls Failed",
+      "type": "integer"
+    },
+    "model_digest": {
+      "title": "Model Digest",
+      "type": "string"
+    },
+    "model_name": {
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_time_s": {
+      "title": "Model Time S",
+      "type": "number"
+    },
+    "ollama_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ollama Version"
+    },
+    "repairs": {
+      "title": "Repairs",
+      "type": "integer"
+    },
+    "resources": {
+      "additionalProperties": true,
+      "title": "Resources",
+      "type": "object"
+    },
+    "retries": {
+      "title": "Retries",
+      "type": "integer"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_calls": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Source Calls",
+      "type": "object"
+    },
+    "token_counts": {
+      "default": "none",
+      "title": "Token Counts",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "model_name",
+    "model_digest",
+    "input_tokens",
+    "generated_tokens",
+    "model_calls",
+    "repairs",
+    "source_calls",
+    "cache_hits",
+    "retries",
+    "denials",
+    "elapsed_s",
+    "model_time_s",
+    "hardware_profile",
+    "external_services",
+    "cost_statement"
+  ],
+  "title": "Usage",
+  "type": "object"
+}

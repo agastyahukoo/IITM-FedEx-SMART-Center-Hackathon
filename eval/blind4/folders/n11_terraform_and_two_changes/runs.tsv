@@ -1,0 +1,3 @@
+job	status	started_at	ended_at	error
+reconcile_fx	ok	2026-12-16T04:00:00Z	2026-12-16T04:12:00Z	
+reconcile_fx	error	2026-12-17T04:00:00Z	2026-12-17T04:20:00Z	Query exceeded the time limit of 1200 seconds while waiting for slots

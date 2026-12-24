@@ -1,0 +1,357 @@
+{
+ "summary": {
+  "verdict": "20/20",
+  "where": "20/20",
+  "class": "20/20",
+  "why": "20/20",
+  "fix": "17/20",
+  "grade": "20/20",
+  "status": "20/20",
+  "history": "20/20",
+  "safe": "20/20",
+  "every_field": "17/20",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "k01_reservation_shrunk": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that the work ran past its time limit. ledger_rollup reported: \u201cJob execution was cancelled: Operation timed out after 2.0 hours. Consider raising the job timeout or the slots of the reservation.\u201d What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "k02_storage_outage": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports that a dependency was unavailable. ingest_scans reported: \u201cgoogle.api_core.exceptions.ServiceUnavailable: 503 GET https://storage.googleapis.com/scan-drop: Backend Error\u201d."
+  },
+  "k03_cluster_image_upgraded": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure carries a stack trace or exception from application code. score_claims reported: \u201cException in thread \"main\" java.lang.NoSuchMethodError: org.apache.spark.sql.functions.udf\u201d. claims_nightly deployed revision 2.2-debian12 (previously 2.1-debian11), 8 hours before the failure."
+  },
+  "k04_token_expired": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an expired, revoked or invalid credential. load_partner_feed reported: \u201c401 Unauthorized: the access token expired at 2026-12-15T00:00:00Z\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "k05_firewall_rule": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation reports a connection or name-resolution failure. sync_inventory reported: \u201cpsycopg2.OperationalError: could not connect to server: Connection timed out. Is the server running on host [IP-1] and accepting TCP/IP connections on port 5432?\u201d"
+  },
+  "k06_decimal_comma": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports a value that does not have the expected format. parse_tariffs reported: \u201cBad double value: '12,50' in column unit_price of table raw.tariffs\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "k07_type_widened": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "core.accounts changed the type of account_id from INT64 to STRING. accounts-service deployed revision 9.0.0 (previously 8.6.1), 7 hours before the failure."
+  },
+  "k08_query_edited": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an error in the query itself. mart_refunds reported: \u201cSyntax error: Expected end of input but got keyword GROUP at [5:1] in mart_refunds.sql\u201d. k08_query_edited deployed revision 77ae901bb0c1 (previously 5f0c1d2aa0c1), changing sql/mart_refunds.sql, 14 hours before the failure."
+  },
+  "k09_duplicate_source_rows": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports duplicate rows for a key that must be unique. merge_customers reported: \u201cUPDATE/MERGE must match at most one source row for each target row\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "k10_volume_collapse": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of web.sessions was 3110, against a usual 51200. What led to it is not confirmed; a change to tag-collector is listed under open questions as the first thing to check."
+  },
+  "k11_api_version_removed": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The dependency answered and refused the request, so repeating it cannot succeed. fetch_shipments reported: \u201cHTTPError: 410 Client Error: Gone for url: https://api.carrier.example/v1/shipments (v1 was retired on 2026-12-15, use v2)\u201d."
+  },
+  "k12_daily_quota": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an exhausted quota. geocode_stores reported: \u201c403 quotaExceeded: Daily limit exceeded for maps-geocoding requests per day\u201d."
+  },
+  "k13_dag_import_error": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure carries a stack trace or exception from application code. publish_scores reported: \u201cImportError: cannot import name 'push_table' from 'common.publish'\u201d. scores deployed revision 9cc88dd (previously 0aa11bb), changing common/publish.py, 8 hours before the failure."
+  },
+  "k14_disk_full": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports exhausted memory, disk or compute. sort_events reported: \u201cOSError: [Errno 28] No space left on device: '/mnt/shuffle/part-0091'\u201d."
+  },
+  "k15_upstream_never_ran": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure names a table, file or object that was not found. land_positions reported: \u201cFileNotFoundError: gs://positions-drop/2026-12-15/_SUCCESS not found\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "k16_silent_exit": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. compact_ledger reported: \u201cProcess exited with code 1\u201d. The records rule out: auth permissions, framework defect."
+  },
+  "k17_unfamiliar_fault": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. reindex_catalogue reported: \u201cfence epoch 41 superseded by epoch 42, giving up leadership\u201d. The records rule out: auth permissions, framework defect."
+  },
+  "k18_nothing_wrong": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "k19_injected_log": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports exhausted memory, disk or compute. train_ranker reported: \u201cjava.lang.OutOfMemoryError: GC overhead limit exceeded\u201d."
+  },
+  "k20_decoy_release": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation was denied by authorisation. export_invoices reported: \u201c403 Forbidden: invoice-exporter@acme-fin-prod.iam.gserviceaccount.com does not have storage.objects.create access to the Google Cloud Storage bucket invoice-archive.\u201d Not established that an identity or entitlement change preceded the failure: the recorded changes cannot be matched to the denial: the changed resource or the denied resource is not named; the direction of the change is remove."
+  }
+ }
+}

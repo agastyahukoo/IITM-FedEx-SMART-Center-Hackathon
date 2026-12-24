@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1192",
+   "target": "kestrel-parcel-feed",
+   "kind": "producer",
+   "revision": "v4.0.3",
+   "deployed_at": "2026-10-15T17:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7002",
+   "target": "kestrel_parcel_dag",
+   "kind": "reader",
+   "repo": "kestrel-transforms",
+   "revision": "r736",
+   "deployed_at": "2026-10-16T17:00:00Z",
+   "files": [
+    "models/kestrel_stage_parcel.sql",
+    "models/kestrel_enrich_parcel.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

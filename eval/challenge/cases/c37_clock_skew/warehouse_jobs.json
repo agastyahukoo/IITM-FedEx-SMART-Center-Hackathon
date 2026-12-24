@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job50-141100-1",
+   "task": "sorrel_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-11-14T11:02:10Z",
+   "ended_at": "2026-11-14T11:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_voyage.sql",
+    "revision": "r832"
+   },
+   "referenced_tables": [
+    "sorrel_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job50-141100-2",
+   "task": "sorrel_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-11-14T11:08:10Z",
+   "ended_at": "2026-11-14T11:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_voyage.sql",
+    "revision": "r832"
+   },
+   "referenced_tables": [
+    "sorrel_stg_voyage"
+   ]
+  },
+  {
+   "job_id": "job50-141200-1",
+   "task": "sorrel_stage_voyage",
+   "state": "FAILED",
+   "created_at": "2026-11-14T12:02:10Z",
+   "ended_at": "2026-11-14T12:05:00Z",
+   "error": {
+    "message": "Unrecognized name: cust_id at [12:6]",
+    "reason": "invalidQuery",
+    "line": 12,
+    "column": 6,
+    "field": "cust_id"
+   },
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_voyage.sql",
+    "revision": "r832"
+   },
+   "referenced_tables": [
+    "sorrel_raw_voyage"
+   ]
+  }
+ ]
+}

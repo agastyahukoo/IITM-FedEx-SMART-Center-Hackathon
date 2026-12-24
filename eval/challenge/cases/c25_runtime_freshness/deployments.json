@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3017",
+   "target": "sorrel-invoice-feed",
+   "kind": "producer",
+   "revision": "v2.5.9",
+   "deployed_at": "2026-12-19T13:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8271",
+   "target": "sorrel_invoice_dag",
+   "kind": "reader",
+   "repo": "sorrel-transforms",
+   "revision": "r799",
+   "deployed_at": "2026-12-20T13:00:00Z",
+   "files": [
+    "models/sorrel_stage_invoice.sql",
+    "models/sorrel_enrich_invoice.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-94926",
+   "deployed_at": "2026-12-22T12:30:00Z",
+   "target": "sorrel_invoice_dag",
+   "kind": "dependency",
+   "revision": "framelib 3.1.0",
+   "previous_revision": "framelib 3.0.4",
+   "summary": "dependency upgrade"
+  }
+ ]
+}

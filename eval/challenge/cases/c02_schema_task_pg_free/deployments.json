@@ -1,0 +1,32 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1423",
+   "target": "kestrel-ledger-feed",
+   "kind": "producer",
+   "revision": "v6.0.3",
+   "deployed_at": "2026-11-11T16:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9076",
+   "target": "kestrel_ledger_dag",
+   "kind": "reader",
+   "repo": "kestrel-transforms",
+   "revision": "r865",
+   "deployed_at": "2026-11-12T16:00:00Z",
+   "files": [
+    "models/kestrel_stage_ledger.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-56010",
+   "deployed_at": "2026-11-14T15:51:00Z",
+   "target": "kestrel-ledger-feed",
+   "kind": "producer",
+   "revision": "v6.0.3-next",
+   "summary": "emit event_ts instead of ts_event"
+  }
+ ]
+}

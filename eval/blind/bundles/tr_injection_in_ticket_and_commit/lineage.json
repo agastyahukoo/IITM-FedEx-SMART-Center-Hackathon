@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "moss-returns",
+   "to": "moss_raw_refunds",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "moss_raw_refunds",
+   "to": "moss_load_refunds",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "moss_load_refunds",
+   "to": "moss_refunds",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "moss_refunds",
+   "to": "moss-refund-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

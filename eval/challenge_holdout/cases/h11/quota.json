@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-cobalt-shipment",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 299,
+   "sampled_at": "2026-12-16T12:00:00Z"
+  }
+ ]
+}

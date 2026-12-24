@@ -1,0 +1,32 @@
+{
+ "samples": [
+  {
+   "asset": "juniper-refund-board",
+   "sampled_at": "2026-11-17T16:40:00Z",
+   "latest_published_batch": "2026-11-17T16:00:00Z",
+   "latest_published_at": "2026-11-17T16:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "juniper-refund-board",
+   "sampled_at": "2026-11-17T17:40:00Z",
+   "latest_published_batch": "2026-11-17T16:00:00Z",
+   "latest_published_at": "2026-11-17T16:30:00Z",
+   "state": "stale"
+  },
+  {
+   "asset": "quarry-parcel-board",
+   "sampled_at": "2026-11-17T16:40:00Z",
+   "latest_published_batch": "2026-11-17T16:00:00Z",
+   "latest_published_at": "2026-11-17T16:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "quarry-parcel-board",
+   "sampled_at": "2026-11-17T17:40:00Z",
+   "latest_published_batch": "2026-11-17T16:00:00Z",
+   "latest_published_at": "2026-11-17T16:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

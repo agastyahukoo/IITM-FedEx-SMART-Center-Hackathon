@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3303",
+   "target": "quarry-parcel-feed",
+   "kind": "producer",
+   "revision": "v2.6.4",
+   "deployed_at": "2026-12-06T11:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8402",
+   "target": "quarry_parcel_dag",
+   "kind": "reader",
+   "repo": "quarry-transforms",
+   "revision": "r722",
+   "deployed_at": "2026-12-07T11:00:00Z",
+   "files": [
+    "models/quarry_stage_parcel.sql",
+    "models/quarry_enrich_parcel.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

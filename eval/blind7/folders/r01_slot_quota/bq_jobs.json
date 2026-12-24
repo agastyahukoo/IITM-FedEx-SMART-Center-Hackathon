@@ -1,0 +1,13 @@
+[
+ {
+  "job_id": "bqjob_r19",
+  "task_id": "agg_basket",
+  "state": "DONE",
+  "creation_time": "2026-12-18T02:05:10Z",
+  "end_time": "2026-12-18T02:05:50Z",
+  "error_result": {
+   "reason": "quotaExceeded",
+   "message": "Quota exceeded: Your project exceeded quota for concurrent queries that use the BigQuery API."
+  }
+ }
+]

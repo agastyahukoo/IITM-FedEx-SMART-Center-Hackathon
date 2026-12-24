@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-ba8ac38d",
+   "fired_at": "2026-10-07T08:01:00Z",
+   "rule": "api_error_rate",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "svc-vireo-rebate",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "svc-vireo-rebate error rate above 20%"
+  }
+ ]
+}

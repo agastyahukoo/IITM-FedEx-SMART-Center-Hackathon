@@ -1,0 +1,4 @@
+[2026-12-16T06:00:01Z] {taskinstance.py:1332} INFO - Starting attempt 2 of 2
+[2026-12-16T06:00:03Z] {bigquery.py:510} INFO - Inserting into planning.forecast as forecast-writer@acme-plan.iam.gserviceaccount.com
+[2026-12-16T06:00:09Z] {taskinstance.py:1482} ERROR - Task failed with exception: google.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-plan:planning.forecast: Permission bigquery.tables.updateData denied on table planning.forecast
+[2026-12-16T06:00:10Z] {taskinstance.py:1345} INFO - Marking task as FAILED. dag_id=demand_daily, task_id=write_forecast

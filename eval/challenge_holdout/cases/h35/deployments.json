@@ -1,0 +1,65 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1845",
+   "target": "svc-vireo-fleet",
+   "kind": "producer",
+   "revision": "vireo-35",
+   "deployed_at": "2026-11-14T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7888",
+   "target": "vireo-fleet-flow",
+   "kind": "reader",
+   "repo": "vireo-sql",
+   "revision": "d268e6c",
+   "deployed_at": "2026-11-15T05:00:00Z",
+   "files": [
+    "models/build_vireo_fleet_1.sql",
+    "models/build_vireo_fleet_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-12132",
+   "deployed_at": "2026-11-17T04:51:00Z",
+   "target": "svc-vireo-fleet",
+   "kind": "producer",
+   "revision": "vireo-35-next",
+   "summary": "emit price_minor instead of price_pence"
+  },
+  {
+   "deploy_id": "dep-2144",
+   "target": "svc-pelican-depot",
+   "kind": "producer",
+   "revision": "pelican-88",
+   "deployed_at": "2026-11-14T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5529",
+   "target": "pelican-depot-flow",
+   "kind": "reader",
+   "repo": "pelican-sql",
+   "revision": "d818013",
+   "deployed_at": "2026-11-15T05:00:00Z",
+   "files": [
+    "models/build_pelican_depot_1.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-47465",
+   "deployed_at": "2026-11-17T04:48:00Z",
+   "target": "pelican-depot-flow",
+   "kind": "identity",
+   "revision": "iam-9",
+   "summary": "tighten access",
+   "identity": "sa-transform",
+   "permission": "tables.getData",
+   "resource": "src_pelican_depot",
+   "change": "binding_removed"
+  }
+ ]
+}

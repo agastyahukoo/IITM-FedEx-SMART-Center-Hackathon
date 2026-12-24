@@ -1,0 +1,15 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "fd-90",
+   "target": "ferro_calls_flow",
+   "kind": "identity",
+   "deployed_at": "2026-11-03 13:20:00",
+   "identity": "sa-ferro-loader",
+   "permission": "roles/bigquery.dataViewer",
+   "resource": "ferro_raw_calls",
+   "change": "removed",
+   "summary": "least-privilege sweep"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "jade_ledger_dag",
+   "kind": "config",
+   "deployed_at": "2026-12-08T04:50:00Z",
+   "setting": "dataset_location",
+   "previous_value": "EU",
+   "new_value": "US",
+   "summary": "align datasets"
+  }
+ ]
+}

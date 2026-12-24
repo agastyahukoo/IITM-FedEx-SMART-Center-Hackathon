@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-c22a58cc",
+   "fired_at": "2026-10-15T12:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "osprey_enrich_ledger",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task osprey_enrich_ledger failed",
+   "origin_ref": "run:sch-10151200:osprey_enrich_ledger"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "kestrel-sensor-board",
+   "sampled_at": "2026-11-16T14:40:00Z",
+   "latest_published_batch": "2026-11-16T14:00:00Z",
+   "latest_published_at": "2026-11-16T14:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "kestrel-sensor-board",
+   "sampled_at": "2026-11-16T15:40:00Z",
+   "latest_published_batch": "2026-11-16T14:00:00Z",
+   "latest_published_at": "2026-11-16T14:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

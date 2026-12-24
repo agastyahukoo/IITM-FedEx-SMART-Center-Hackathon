@@ -1,0 +1,59 @@
+id: auth_permissions
+version: "1.1"
+name: Authentication, permissions or connectivity
+description: Effective identity, resource, denied operation, credential lifecycle and connection telemetry are examined. Tests whether the request reached authorisation and was denied, or never reached it because of routing or name resolution.
+failure_class: auth_permissions
+applies_to:
+  resource_types: [task, service, warehouse_job]
+routing: [permission_error, connection_error, failed_task]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Effective identity and entitlements on the exact failing operation against the last healthy run.
+mechanisms:
+  - id: entitlement_missing_or_revoked
+    description: The failing operation was denied by authorisation, and an identity or entitlement change preceded it.
+    expected_observations: [permission_denied_error, identity_changed_before_failure]
+    contradicting_observations: [connection_failure_error]
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+    disconfirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: connection_path_broken
+    description: The request never reached authorisation because the connection or name resolution failed.
+    expected_observations: [connection_failure_error]
+    contradicting_observations: [permission_denied_error]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+    disconfirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: access_missing_without_recorded_change
+    description: The identity lacks the access the operation needs, and no recorded change removed it.
+    expected_observations: [permission_denied_error]
+    contradicting_observations: [identity_changed_before_failure]
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: credential_replaced_by_change
+    description: The credential was rejected after a configuration change replaced or altered it.
+    expected_observations: [credential_rejected_error, config_change_before_failure, task_failed_for_batch]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: credential_rejected
+    description: The service rejected the credential itself, because it expired, was revoked or was replaced.
+    expected_observations: [credential_rejected_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: certificate_rejected
+    description: The connection was refused because a certificate expired or could not be verified.
+    expected_observations: [certificate_rejected_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+redirects: []
+allowed_capabilities: [deploy.get, runs.list, logs.query]
+fallback_checks:
+  - {capability: deploy.get, role: failing_pipeline}
+proposal:
+  allowed_response_types: [permission_review, infrastructure_correction, escalation, collect_evidence]
+  required_fields: [scope, owner]
+  safety_conditions: [never_broad_admin_access]

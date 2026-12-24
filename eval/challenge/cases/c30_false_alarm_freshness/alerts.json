@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-f390d6b6",
+   "fired_at": "2026-12-06T15:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "osprey-tariff-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "osprey-tariff-board may be stale"
+  }
+ ]
+}

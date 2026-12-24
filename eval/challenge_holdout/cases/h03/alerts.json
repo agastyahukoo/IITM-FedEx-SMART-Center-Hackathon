@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-4a349a48",
+   "fired_at": "2026-10-02T07:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "base_cobalt_rebate",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "base_cobalt_rebate received 0 rows for the latest batch"
+  }
+ ]
+}

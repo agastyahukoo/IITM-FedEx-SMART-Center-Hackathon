@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "pearl-pos",
+   "to": "pearl_sales",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "pearl_sales",
+   "to": "pearl_margin_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "pearl_margin_report",
+   "to": "pearl_margins",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "pearl_margins",
+   "to": "pearl-margin-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

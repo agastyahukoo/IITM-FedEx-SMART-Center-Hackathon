@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "marlin-parcel-feed",
+   "to": "marlin_raw_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  },
+  {
+   "from": "marlin_raw_parcel",
+   "to": "marlin_stage_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  },
+  {
+   "from": "marlin_stage_parcel",
+   "to": "marlin_stg_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  },
+  {
+   "from": "marlin_stg_parcel",
+   "to": "marlin_enrich_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  },
+  {
+   "from": "marlin_enrich_parcel",
+   "to": "marlin_int_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  },
+  {
+   "from": "marlin_int_parcel",
+   "to": "marlin-parcel-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  },
+  {
+   "from": "marlin_int_parcel",
+   "to": "marlin-parcel-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-06T17:00:00-08:00"
+  }
+ ]
+}

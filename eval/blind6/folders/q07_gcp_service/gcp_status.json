@@ -1,0 +1,11 @@
+[
+ {
+  "service_name": "Cloud Pub/Sub",
+  "location": "asia-south1",
+  "begin": "2026-12-18T11:02:00Z",
+  "end": null,
+  "status_impact": "SERVICE_OUTAGE",
+  "external_desc": "Publish requests fail with UNAVAILABLE in asia-south1",
+  "number": "8812345"
+ }
+]

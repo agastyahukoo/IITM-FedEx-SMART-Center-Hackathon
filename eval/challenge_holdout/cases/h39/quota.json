@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-cobalt-claimline",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 383,
+   "sampled_at": "2026-11-05T19:30:00+05:30"
+  }
+ ]
+}

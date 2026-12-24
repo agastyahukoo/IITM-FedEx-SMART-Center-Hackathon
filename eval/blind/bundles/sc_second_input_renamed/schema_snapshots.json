@@ -1,0 +1,72 @@
+{
+ "snapshots": [
+  {
+   "table": "quartz_raw_claims",
+   "captured_at": "2026-12-08T05:05:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "claim_id",
+     "type": "STRING"
+    },
+    {
+     "name": "policy_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "amount",
+     "type": "NUMERIC"
+    }
+   ]
+  },
+  {
+   "table": "quartz_raw_claims",
+   "captured_at": "2026-12-08T05:40:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "claim_id",
+     "type": "STRING"
+    },
+    {
+     "name": "policy_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "amount",
+     "type": "NUMERIC"
+    }
+   ]
+  },
+  {
+   "table": "quartz_raw_policies",
+   "captured_at": "2026-12-08T05:05:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "policy_no",
+     "type": "STRING"
+    },
+    {
+     "name": "holder",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "quartz_raw_policies",
+   "captured_at": "2026-12-08T05:40:00Z",
+   "version": "8",
+   "columns": [
+    {
+     "name": "policy_number",
+     "type": "STRING"
+    },
+    {
+     "name": "holder",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

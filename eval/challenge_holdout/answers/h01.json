@@ -1,0 +1,17 @@
+{
+ "case": "schema_freshness_bq",
+ "failure_class": "schema_contract",
+ "first_failing_component": "build_larch_shipment_1",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "verdict": "REAL"
+}

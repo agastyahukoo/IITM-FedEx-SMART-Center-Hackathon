@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "GCP-88214",
+   "service": "cloud-pubsub",
+   "region": "asia-south1",
+   "started_at": "2026-12-08T05:48:00Z",
+   "ended_at": null,
+   "summary": "Elevated latency and errors for Pub/Sub subscribers in asia-south1"
+  }
+ ]
+}

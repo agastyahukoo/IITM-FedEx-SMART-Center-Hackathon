@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4925",
+   "target": "svc-pelican-meter",
+   "kind": "producer",
+   "revision": "pelican-19",
+   "deployed_at": "2026-12-16T08:00:00-08:00",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7760",
+   "target": "pelican-meter-flow",
+   "kind": "reader",
+   "repo": "pelican-sql",
+   "revision": "6b2509b",
+   "deployed_at": "2026-12-17T08:00:00-08:00",
+   "files": [
+    "models/build_pelican_meter_1.sql",
+    "models/build_pelican_meter_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-60131",
+   "deployed_at": "2026-12-19T07:30:00-08:00",
+   "target": "pelican-meter-flow",
+   "kind": "dependency",
+   "revision": "framelib 3.1.0",
+   "previous_revision": "framelib 3.0.4",
+   "summary": "dependency upgrade"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+source,target
+crm_export_api,crm.contacts
+crm.contacts,campaign_dashboard

@@ -1,0 +1,33 @@
+{
+ "dag_runs": [
+  {
+   "dag": "margins",
+   "task": "extract_costs",
+   "state": "success",
+   "start_date": "2026-12-17T06:00:00Z",
+   "end_date": "2026-12-17T06:05:00Z"
+  },
+  {
+   "dag": "margins",
+   "task": "load_margins",
+   "state": "success",
+   "start_date": "2026-12-17T06:10:00Z",
+   "end_date": "2026-12-17T06:20:00Z"
+  },
+  {
+   "dag": "margins",
+   "task": "extract_costs",
+   "state": "failed",
+   "start_date": "2026-12-18T06:00:00Z",
+   "end_date": "2026-12-18T06:00:40Z",
+   "exception": "psycopg2.OperationalError: connection to server at \"erp-db.int\", port 5432 failed: Connection refused"
+  },
+  {
+   "dag": "margins",
+   "task": "load_margins",
+   "state": "upstream_failed",
+   "start_date": "2026-12-18T06:01:00Z",
+   "end_date": "2026-12-18T06:01:00Z"
+  }
+ ]
+}

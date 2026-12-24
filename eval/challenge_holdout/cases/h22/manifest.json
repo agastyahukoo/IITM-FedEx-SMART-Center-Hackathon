@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-c139eab2",
+ "environment": "production",
+ "project": "pelican-prod",
+ "data_cutoff": "2026-12-16T07:45:00Z",
+ "primary_alert": "al-001"
+}

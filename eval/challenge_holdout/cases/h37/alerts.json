@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-b6ebaa7d",
+   "fired_at": "2026-11-18T07:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "ember_payout_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "ember_payout_report is behind its delivery schedule"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-ecee51f7",
+   "fired_at": "2026-10-18T14:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "sorrel_stg_voyage",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "sorrel_stg_voyage received 0 rows for the latest batch"
+  }
+ ]
+}

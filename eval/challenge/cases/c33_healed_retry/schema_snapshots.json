@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "sorrel_raw_cargo",
+   "captured_at": "2026-10-22T13:00:40Z",
+   "version": "v6.8.8",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "sorrel_raw_cargo",
+   "captured_at": "2026-10-22T14:00:40Z",
+   "version": "v6.8.8",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

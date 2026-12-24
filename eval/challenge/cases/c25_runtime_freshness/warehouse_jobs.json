@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job38-221200-1",
+   "task": "sorrel_stage_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-22T12:02:10Z",
+   "ended_at": "2026-12-22T12:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_invoice.sql",
+    "revision": "r799"
+   },
+   "referenced_tables": [
+    "sorrel_raw_invoice"
+   ]
+  },
+  {
+   "job_id": "job38-221200-2",
+   "task": "sorrel_enrich_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-22T12:08:10Z",
+   "ended_at": "2026-12-22T12:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_invoice.sql",
+    "revision": "r799"
+   },
+   "referenced_tables": [
+    "sorrel_stg_invoice"
+   ]
+  },
+  {
+   "job_id": "job38-221300-1",
+   "task": "sorrel_stage_invoice",
+   "state": "FAILED",
+   "created_at": "2026-12-22T13:02:10Z",
+   "ended_at": "2026-12-22T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_invoice.sql",
+    "revision": "r799"
+   },
+   "referenced_tables": [
+    "sorrel_raw_invoice"
+   ]
+  }
+ ]
+}

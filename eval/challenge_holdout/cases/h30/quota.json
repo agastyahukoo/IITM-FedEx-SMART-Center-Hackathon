@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-vireo-payout",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 419,
+   "sampled_at": "2026-10-16T10:00:00Z"
+  }
+ ]
+}

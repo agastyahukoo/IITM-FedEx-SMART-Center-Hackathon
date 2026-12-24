@@ -1,0 +1,21 @@
+{
+ "accept_component": [
+  "svc-drift-fleet"
+ ],
+ "case": "ratelimit_api_errors",
+ "failure_class": "api_dependency",
+ "first_failing_component": "build_drift_fleet_1",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "dependency_unavailable",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "api_errors",
+ "truth_known": true,
+ "verdict": "REAL"
+}

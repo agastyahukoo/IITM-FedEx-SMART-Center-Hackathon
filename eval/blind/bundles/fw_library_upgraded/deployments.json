@@ -1,0 +1,13 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "pandas",
+   "kind": "dependency",
+   "deployed_at": "2026-12-08T05:00:00Z",
+   "revision": "2.2.3",
+   "previous_revision": "1.5.3",
+   "summary": "base image refresh"
+  }
+ ]
+}

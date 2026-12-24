@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4231",
+   "target": "svc-larch-payout",
+   "kind": "producer",
+   "revision": "larch-53",
+   "deployed_at": "2026-11-02T16:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9644",
+   "target": "larch-payout-flow",
+   "kind": "reader",
+   "repo": "larch-sql",
+   "revision": "2256bd0",
+   "deployed_at": "2026-11-03T16:00:00Z",
+   "files": [
+    "models/build_larch_payout_1.sql",
+    "models/build_larch_payout_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-75076",
+   "deployed_at": "2026-11-05T15:45:00Z",
+   "target": "larch-payout-flow",
+   "kind": "config",
+   "revision": "cfg-90",
+   "summary": "move source endpoint",
+   "setting": "source_host",
+   "previous_value": "replica-old.internal",
+   "new_value": "files.store.internal"
+  }
+ ]
+}

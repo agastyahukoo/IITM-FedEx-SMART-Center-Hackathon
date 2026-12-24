@@ -1,0 +1,37 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4910",
+   "target": "kestrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v5.9.3",
+   "deployed_at": "2026-10-10T13:30:00+05:30",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9206",
+   "target": "kestrel_voyage_dag",
+   "kind": "reader",
+   "repo": "kestrel-transforms",
+   "revision": "r435",
+   "deployed_at": "2026-10-11T13:30:00+05:30",
+   "files": [
+    "models/kestrel_stage_voyage.sql",
+    "models/kestrel_enrich_voyage.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-64339",
+   "deployed_at": "2026-10-13T13:18:00+05:30",
+   "target": "kestrel_voyage_dag",
+   "kind": "identity",
+   "revision": "iam-90",
+   "summary": "tighten access",
+   "identity": "sa-etl-runner",
+   "permission": "tables.getData",
+   "resource": "kestrel_raw_voyage",
+   "change": "binding_removed"
+  }
+ ]
+}

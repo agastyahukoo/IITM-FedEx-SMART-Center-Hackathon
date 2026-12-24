@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "pelican_rebate_report",
+   "sampled_at": "2026-10-08T07:40:00Z",
+   "latest_published_batch": "2026-10-08T07:00:00Z",
+   "latest_published_at": "2026-10-08T07:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "pelican_rebate_report",
+   "sampled_at": "2026-10-08T08:40:00Z",
+   "latest_published_batch": "2026-10-08T07:00:00Z",
+   "latest_published_at": "2026-10-08T07:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "alerts": [
+  {
+   "alert_id": "signal",
+   "source_event_id": "above_limit",
+   "fired_at": "2026-12-18T10:03:00Z",
+   "rule": "column_quality",
+   "metric": "null_rate",
+   "threshold": 0.1,
+   "comparator": "above",
+   "resource": {
+    "name": "shipment_units",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "Tracking code nulls exceed 10 percent",
+   "batch": "2026-12-18T10:00:00Z",
+   "column": "tracking_code"
+  }
+ ]
+}

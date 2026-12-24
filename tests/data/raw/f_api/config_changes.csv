@@ -1,0 +1,2 @@
+changed_at,component,setting,old_value,new_value
+2026-12-10T18:00:00Z,fx_rates_fetch,max_parallel_requests,2,8

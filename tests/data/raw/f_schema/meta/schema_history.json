@@ -1,0 +1,2 @@
+{"tables":[{"table_name":"raw.orders","snapshot_time":"2026-12-09T03:10:00Z","columns":[{"name":"order_id","type":"STRING"},{"name":"order_ts","type":"TIMESTAMP"},{"name":"amount","type":"NUMERIC"},{"name":"customer_ref","type":"STRING"},{"name":"region","type":"STRING"}]},
+{"table_name":"raw.orders","snapshot_time":"2026-12-10T03:09:00Z","columns":[{"name":"order_id","type":"STRING"},{"name":"order_ts","type":"TIMESTAMP"},{"name":"amount","type":"NUMERIC"},{"name":"customer_reference","type":"STRING"},{"name":"region","type":"STRING"}]}]}

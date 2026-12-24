@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2276",
+   "target": "marlin-invoice-feed",
+   "kind": "producer",
+   "revision": "v6.1.4",
+   "deployed_at": "2026-12-16T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5808",
+   "target": "marlin_invoice_dag",
+   "kind": "reader",
+   "repo": "marlin-transforms",
+   "revision": "r386",
+   "deployed_at": "2026-12-17T14:00:00Z",
+   "files": [
+    "models/marlin_stage_invoice.sql",
+    "models/marlin_enrich_invoice.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-49224",
+   "deployed_at": "2026-12-19T13:51:00Z",
+   "target": "marlin-invoice-feed",
+   "kind": "producer",
+   "revision": "v6.1.4-next",
+   "summary": "emit event_ts instead of ts_event"
+  }
+ ]
+}

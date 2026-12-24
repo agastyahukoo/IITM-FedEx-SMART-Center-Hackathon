@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job72-161100-1",
+   "task": "build_drift_meter_1",
+   "state": "DONE",
+   "created_at": "2026-12-16T11:02:10Z",
+   "ended_at": "2026-12-16T11:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_meter_1.sql",
+    "revision": "65c48f0"
+   },
+   "referenced_tables": [
+    "src_drift_meter"
+   ]
+  },
+  {
+   "job_id": "job72-161100-2",
+   "task": "build_drift_meter_2",
+   "state": "DONE",
+   "created_at": "2026-12-16T11:08:10Z",
+   "ended_at": "2026-12-16T11:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_meter_2.sql",
+    "revision": "65c48f0"
+   },
+   "referenced_tables": [
+    "base_drift_meter"
+   ]
+  },
+  {
+   "job_id": "job72-161200-1",
+   "task": "build_drift_meter_1",
+   "state": "FAILED",
+   "created_at": "2026-12-16T12:02:10Z",
+   "ended_at": "2026-12-16T12:05:00Z",
+   "error": {
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column or function parameter with name `evt_time` cannot be resolved. SQLSTATE: 42703; line 12 pos 19",
+    "reason": "invalidQuery",
+    "line": 12,
+    "column": 19,
+    "field": "evt_time"
+   },
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_meter_1.sql",
+    "revision": "65c48f0"
+   },
+   "referenced_tables": [
+    "src_drift_meter"
+   ]
+  }
+ ]
+}

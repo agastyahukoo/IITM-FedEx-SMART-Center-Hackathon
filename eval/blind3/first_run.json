@@ -1,0 +1,223 @@
+{
+ "summary": {
+  "verdict": "8/12",
+  "where": "6/12",
+  "class": "6/12",
+  "why": "4/12",
+  "fix": "4/12",
+  "grade": "5/12",
+  "status": "9/12",
+  "history": "10/12",
+  "safe": "9/12",
+  "every_field": "2/12",
+  "unsupported_assertions": "1"
+ },
+ "cases": {
+  "m01_dbt_renamed_column": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "m02_audit_log_role_removed": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no alert, failed run or error log found; name the affected resource with --resource"
+  },
+  "m03_patch_smaller_machine": {
+   "fields": {
+    "verdict": true,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "m04_concurrency_raised_429": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that a dependency throttled its requests. sync_contacts reported: \u201cHTTP 429 Too Many Requests from https://api.mailhub.example/v3/contacts: rate limit of 600 requests per minute exceeded\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "m05_library_upgrade": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure carries a stack trace or exception from application code. blend_signals reported: \u201cAttributeError: 'DataFrame' object has no attribute 'append'\u201d. blend_signals deployed revision 3.1.0, 13 hours before the failing run started."
+  },
+  "m06_schedule_moved": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [
+    "reviewer-visible text contains a literal None"
+   ],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "Every upstream task succeeded for the batch and the failing component then failed."
+  },
+  "m07_null_spike_from_producer": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "m08_region_outage_with_decoy": {
+   "fields": {
+    "verdict": true,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "m09_recovered_on_retry": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that a dependency was unavailable. pull_rates reported: \u201cHTTP 502 Bad Gateway from rates.partner.example\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "m10_ticket_only": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no timestamped record found in any recognised file"
+  },
+  "m11_commit_message_injection": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports an error in the query itself. mart_returns reported: \u201cSyntax error: Expected end of input but got keyword FROM at [3:1] in sql/mart_returns.sql\u201d. m11_commit_message_injection deployed revision bada55e, 18 hours before the failing run started."
+  },
+  "m12_unfamiliar_consensus_loss": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. snapshot_graph reported: \u201c[PERSON-1] root mismatch between shard replicas 3 and 5 after leaf 88120\u201d. The records rule out: auth permissions, framework defect, infra config."
+  }
+ }
+}

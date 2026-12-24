@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2195",
+   "target": "svc-pelican-meter",
+   "kind": "producer",
+   "revision": "pelican-31",
+   "deployed_at": "2026-12-13T07:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9282",
+   "target": "pelican-meter-flow",
+   "kind": "reader",
+   "repo": "pelican-sql",
+   "revision": "e3eec73",
+   "deployed_at": "2026-12-14T07:00:00Z",
+   "files": [
+    "models/build_pelican_meter_1.sql",
+    "models/build_pelican_meter_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-8ce94273",
+   "fired_at": "2026-11-17T16:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "pelican_rebate_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "pelican_rebate_report is behind its delivery schedule"
+  }
+ ]
+}

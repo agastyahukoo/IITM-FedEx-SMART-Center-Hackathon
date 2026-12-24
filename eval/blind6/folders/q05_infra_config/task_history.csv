@@ -1,0 +1,4 @@
+task_id,start_time,end_time,status
+join_sessions,2026-12-16T01:41:00Z,2026-12-16T01:58:00Z,SUCCESS
+join_sessions,2026-12-17T01:41:00Z,2026-12-17T01:57:00Z,SUCCESS
+join_sessions,2026-12-18T01:41:00Z,2026-12-18T01:43:51Z,FAILED

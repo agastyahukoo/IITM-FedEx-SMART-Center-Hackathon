@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "metro_ridership_dag",
+ "environment": "production",
+ "project": "acme-data-prod",
+ "data_cutoff": "2026-12-08T06:45:00Z",
+ "primary_alert": "alrt-1"
+}

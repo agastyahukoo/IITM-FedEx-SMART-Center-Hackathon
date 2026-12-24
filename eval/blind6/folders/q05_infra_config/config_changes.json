@@ -1,0 +1,10 @@
+[
+ {
+  "timestamp": "2026-12-17T18:05:00Z",
+  "component": "join_sessions",
+  "parameter": "spark.driver.memory",
+  "old_value": "8g",
+  "new_value": "2g",
+  "change_id": "CHG-812"
+ }
+]

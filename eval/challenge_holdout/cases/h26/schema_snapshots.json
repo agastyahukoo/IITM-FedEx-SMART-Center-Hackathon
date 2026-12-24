@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_larch_meter",
+   "captured_at": "2026-12-23T04:00:40Z",
+   "version": "larch-58",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_larch_meter",
+   "captured_at": "2026-12-23T05:00:40Z",
+   "version": "larch-58",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

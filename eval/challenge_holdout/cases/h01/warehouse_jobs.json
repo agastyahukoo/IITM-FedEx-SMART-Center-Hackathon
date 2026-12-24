@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "job_id": "job14-230400-1",
+   "task": "build_larch_shipment_1",
+   "state": "DONE",
+   "created_at": "2026-12-23T04:02:10Z",
+   "ended_at": "2026-12-23T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_shipment_1.sql",
+    "revision": "9e7b629"
+   },
+   "referenced_tables": [
+    "src_larch_shipment"
+   ]
+  },
+  {
+   "job_id": "job14-230400-2",
+   "task": "build_larch_shipment_2",
+   "state": "DONE",
+   "created_at": "2026-12-23T04:08:10Z",
+   "ended_at": "2026-12-23T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_shipment_2.sql",
+    "revision": "9e7b629"
+   },
+   "referenced_tables": [
+    "base_larch_shipment"
+   ]
+  },
+  {
+   "job_id": "job14-230400-3",
+   "task": "build_larch_shipment_3",
+   "state": "DONE",
+   "created_at": "2026-12-23T04:14:10Z",
+   "ended_at": "2026-12-23T04:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_shipment_3.sql",
+    "revision": "9e7b629"
+   },
+   "referenced_tables": [
+    "joined_larch_shipment"
+   ]
+  },
+  {
+   "job_id": "job14-230500-1",
+   "task": "build_larch_shipment_1",
+   "state": "FAILED",
+   "created_at": "2026-12-23T05:02:10Z",
+   "ended_at": "2026-12-23T05:05:00Z",
+   "error": {
+    "message": "Unrecognized name: price_pence at [31:10]",
+    "reason": "invalidQuery",
+    "line": 31,
+    "column": 10,
+    "field": "price_pence"
+   },
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_shipment_1.sql",
+    "revision": "9e7b629"
+   },
+   "referenced_tables": [
+    "src_larch_shipment"
+   ]
+  }
+ ]
+}

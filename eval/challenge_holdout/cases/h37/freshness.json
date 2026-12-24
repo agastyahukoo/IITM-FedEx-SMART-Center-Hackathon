@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "ember_payout_report",
+   "sampled_at": "2026-11-18T06:40:00Z",
+   "latest_published_batch": "2026-11-18T06:00:00Z",
+   "latest_published_at": "2026-11-18T06:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "ember_payout_report",
+   "sampled_at": "2026-11-18T07:40:00Z",
+   "latest_published_batch": "2026-11-18T06:00:00Z",
+   "latest_published_at": "2026-11-18T06:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

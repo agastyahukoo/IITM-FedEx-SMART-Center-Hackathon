@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job52-231300-1",
+   "task": "halcyon_stage_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-23T13:02:10Z",
+   "ended_at": "2026-11-23T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "halcyon-transforms",
+    "path": "models/halcyon_stage_sensor.sql",
+    "revision": "r794"
+   },
+   "referenced_tables": [
+    "halcyon_raw_sensor"
+   ]
+  },
+  {
+   "job_id": "job52-231300-2",
+   "task": "halcyon_enrich_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-23T13:08:10Z",
+   "ended_at": "2026-11-23T13:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "halcyon-transforms",
+    "path": "models/halcyon_enrich_sensor.sql",
+    "revision": "r794"
+   },
+   "referenced_tables": [
+    "halcyon_stg_sensor"
+   ]
+  },
+  {
+   "job_id": "job52-231400-1",
+   "task": "halcyon_stage_sensor",
+   "state": "FAILED",
+   "created_at": "2026-11-23T14:02:10Z",
+   "ended_at": "2026-11-23T14:05:00Z",
+   "error": {
+    "message": "Unrecognized name: weight_g at [24:17]",
+    "reason": "invalidQuery",
+    "line": 24,
+    "column": 17,
+    "field": "weight_g"
+   },
+   "query_file": {
+    "repo": "halcyon-transforms",
+    "path": "models/halcyon_stage_sensor.sql",
+    "revision": "r794"
+   },
+   "referenced_tables": [
+    "halcyon_raw_sensor"
+   ]
+  }
+ ]
+}

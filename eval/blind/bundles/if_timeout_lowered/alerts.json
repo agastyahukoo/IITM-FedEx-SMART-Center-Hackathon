@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-coral_reco_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "coral_train_reco",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "coral_train_reco failed for the 06:00 UTC batch"
+  }
+ ]
+}

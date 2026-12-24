@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job82-141400-1",
+   "task": "osprey_stage_ledger",
+   "state": "DONE",
+   "created_at": "2026-10-14T14:02:10Z",
+   "ended_at": "2026-10-14T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_ledger.sql",
+    "revision": "r656"
+   },
+   "referenced_tables": [
+    "osprey_raw_ledger"
+   ]
+  },
+  {
+   "job_id": "job82-141400-2",
+   "task": "osprey_enrich_ledger",
+   "state": "DONE",
+   "created_at": "2026-10-14T14:08:10Z",
+   "ended_at": "2026-10-14T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_enrich_ledger.sql",
+    "revision": "r656"
+   },
+   "referenced_tables": [
+    "osprey_stg_ledger"
+   ]
+  },
+  {
+   "job_id": "job82-141500-1",
+   "task": "osprey_stage_ledger",
+   "state": "FAILED",
+   "created_at": "2026-10-14T15:02:10Z",
+   "ended_at": "2026-10-14T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_ledger.sql",
+    "revision": "r656"
+   },
+   "referenced_tables": [
+    "osprey_raw_ledger"
+   ]
+  }
+ ]
+}

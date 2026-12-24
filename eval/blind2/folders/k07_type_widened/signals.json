@@ -1,0 +1,10 @@
+{
+ "alerts": [
+  {
+   "name": "failed job",
+   "time": "2026-12-15T05:18:00Z",
+   "resource": "join_accounts",
+   "message": "join_accounts failed"
+  }
+ ]
+}

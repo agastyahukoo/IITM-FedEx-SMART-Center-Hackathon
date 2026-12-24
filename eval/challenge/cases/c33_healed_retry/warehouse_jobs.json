@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job33-221300-1",
+   "task": "sorrel_stage_cargo",
+   "state": "DONE",
+   "created_at": "2026-10-22T13:02:10Z",
+   "ended_at": "2026-10-22T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_cargo.sql",
+    "revision": "r210"
+   },
+   "referenced_tables": [
+    "sorrel_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job33-221300-2",
+   "task": "sorrel_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-10-22T13:08:10Z",
+   "ended_at": "2026-10-22T13:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_cargo.sql",
+    "revision": "r210"
+   },
+   "referenced_tables": [
+    "sorrel_stg_cargo"
+   ]
+  },
+  {
+   "job_id": "job33-221400-1",
+   "task": "sorrel_stage_cargo",
+   "state": "FAILED",
+   "created_at": "2026-10-22T14:02:10Z",
+   "ended_at": "2026-10-22T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_cargo.sql",
+    "revision": "r210"
+   },
+   "referenced_tables": [
+    "sorrel_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job33-221400-2",
+   "task": "sorrel_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-10-22T14:08:10Z",
+   "ended_at": "2026-10-22T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_cargo.sql",
+    "revision": "r210"
+   },
+   "referenced_tables": [
+    "sorrel_stg_cargo"
+   ]
+  }
+ ]
+}

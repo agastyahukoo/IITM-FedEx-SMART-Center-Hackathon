@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_vireo_depot",
+   "captured_at": "2026-10-19T13:00:40Z",
+   "version": "vireo-48",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_vireo_depot",
+   "captured_at": "2026-10-19T14:00:40Z",
+   "version": "vireo-48-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "quantity_units",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

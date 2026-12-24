@@ -1,0 +1,10 @@
+{"ts": "2026-12-03T14:22:00Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "f0", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:22:03Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "f1", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:22:06Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "f2", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:22:09Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "f3", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:22:12Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "f4", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:22:15Z", "service": "berth-quote-api", "status": 503, "latency_ms": 50, "request_id": "f5", "attempt": 1, "severity": "ERROR", "message": "request failed"}
+{"ts": "2026-12-03T14:28:00Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "g0", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:28:03Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "g1", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:28:06Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "g2", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:28:09Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "g3", "attempt": 1, "severity": "INFO", "message": "ok"}

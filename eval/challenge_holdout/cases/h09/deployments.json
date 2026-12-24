@@ -1,0 +1,26 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1387",
+   "target": "svc-pelican-fleet",
+   "kind": "producer",
+   "revision": "pelican-29",
+   "deployed_at": "2026-11-23T13:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9279",
+   "target": "pelican-fleet-flow",
+   "kind": "reader",
+   "repo": "pelican-sql",
+   "revision": "a977450",
+   "deployed_at": "2026-11-24T13:00:00Z",
+   "files": [
+    "models/build_pelican_fleet_1.sql",
+    "models/build_pelican_fleet_2.sql",
+    "models/build_pelican_fleet_3.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

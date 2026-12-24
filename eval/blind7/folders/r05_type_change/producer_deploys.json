@@ -1,0 +1,9 @@
+[
+ {
+  "service": "meter-gateway",
+  "version": "7.0.0",
+  "previous_version": "6.4.2",
+  "deployed_at": "2026-12-17T19:00:00Z",
+  "notes": "Send readings with their unit, e.g. '12.4 kWh'"
+ }
+]

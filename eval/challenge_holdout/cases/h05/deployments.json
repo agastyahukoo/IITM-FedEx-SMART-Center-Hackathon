@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3540",
+   "target": "svc-drift-claimline",
+   "kind": "producer",
+   "revision": "drift-51",
+   "deployed_at": "2026-10-17T06:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5126",
+   "target": "drift-claimline-flow",
+   "kind": "reader",
+   "repo": "drift-sql",
+   "revision": "91152be",
+   "deployed_at": "2026-10-18T06:00:00Z",
+   "files": [
+    "models/build_drift_claimline_1.sql",
+    "models/build_drift_claimline_2.sql",
+    "models/build_drift_claimline_3.sql",
+    "models/build_drift_claimline_4.sql",
+    "models/build_drift_claimline_5.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-91837",
+   "deployed_at": "2026-10-20T05:51:00Z",
+   "target": "svc-drift-claimline",
+   "kind": "producer",
+   "revision": "drift-51-next",
+   "summary": "emit quantity_units instead of qty"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Terraform will perform the following actions:
+
+  # google_bigquery_reservation.finance will be updated in-place
+  ~ resource "google_bigquery_reservation" "finance" {
+        name          = "finance"
+      ~ slot_capacity = 600 -> 100
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.

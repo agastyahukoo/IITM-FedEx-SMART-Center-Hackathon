@@ -1,0 +1,106 @@
+{
+ "jobs": [
+  {
+   "job_id": "job83-070930-1",
+   "task": "build_saffron_fleet_1",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:32:10Z",
+   "ended_at": "2026-12-07T09:35:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_fleet_1.sql",
+    "revision": "020bf2b"
+   },
+   "referenced_tables": [
+    "src_saffron_fleet"
+   ]
+  },
+  {
+   "job_id": "job83-070930-2",
+   "task": "build_saffron_fleet_2",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:38:10Z",
+   "ended_at": "2026-12-07T09:41:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_fleet_2.sql",
+    "revision": "020bf2b"
+   },
+   "referenced_tables": [
+    "base_saffron_fleet"
+   ]
+  },
+  {
+   "job_id": "job83-070930-3",
+   "task": "build_saffron_fleet_3",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:44:10Z",
+   "ended_at": "2026-12-07T09:47:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_fleet_3.sql",
+    "revision": "020bf2b"
+   },
+   "referenced_tables": [
+    "joined_saffron_fleet"
+   ]
+  },
+  {
+   "job_id": "job83-070930-4",
+   "task": "build_saffron_fleet_4",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:50:10Z",
+   "ended_at": "2026-12-07T09:53:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_fleet_4.sql",
+    "revision": "020bf2b"
+   },
+   "referenced_tables": [
+    "clean_saffron_fleet"
+   ]
+  },
+  {
+   "job_id": "job83-070930-5",
+   "task": "build_saffron_fleet_5",
+   "state": "DONE",
+   "created_at": "2026-12-07T09:56:10Z",
+   "ended_at": "2026-12-07T09:59:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_fleet_5.sql",
+    "revision": "020bf2b"
+   },
+   "referenced_tables": [
+    "final_saffron_fleet"
+   ]
+  },
+  {
+   "job_id": "job83-071000-1",
+   "task": "build_saffron_fleet_1",
+   "state": "FAILED",
+   "created_at": "2026-12-07T10:02:10Z",
+   "ended_at": "2026-12-07T10:05:00Z",
+   "error": {
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column or function parameter with name `site_code` cannot be resolved. SQLSTATE: 42703; line 14 pos 19",
+    "reason": "invalidQuery",
+    "line": 14,
+    "column": 19,
+    "field": "site_code"
+   },
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_fleet_1.sql",
+    "revision": "020bf2b"
+   },
+   "referenced_tables": [
+    "src_saffron_fleet"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "juniper_raw_voyage",
+   "captured_at": "2026-11-03T04:30:40Z",
+   "version": "v2.8.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "juniper_raw_voyage",
+   "captured_at": "2026-11-03T05:00:40Z",
+   "version": "v2.8.1-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_grams",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

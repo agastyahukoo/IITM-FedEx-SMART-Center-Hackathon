@@ -1,0 +1,19 @@
+{
+ "case": "quota_task",
+ "failure_class": "gcp_service",
+ "first_failing_component": "build_vireo_freight_1",
+ "grade": [
+  "Medium",
+  "Low",
+  "High"
+ ],
+ "mechanism": "quota_exhausted",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

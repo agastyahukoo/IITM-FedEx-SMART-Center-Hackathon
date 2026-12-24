@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10019,
+   "sampled_at": "2026-11-14T00:29:00Z",
+   "batch": "2026-11-14T00:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0012,
+   "sampled_at": "2026-11-14T00:29:00Z",
+   "batch": "2026-11-14T00:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10031,
+   "sampled_at": "2026-11-14T00:29:00Z",
+   "batch": "2026-11-14T00:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.003,
+   "sampled_at": "2026-11-14T00:29:00Z",
+   "batch": "2026-11-14T00:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10065,
+   "sampled_at": "2026-11-14T00:29:00Z",
+   "batch": "2026-11-14T00:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0039,
+   "sampled_at": "2026-11-14T00:29:00Z",
+   "batch": "2026-11-14T00:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9881,
+   "sampled_at": "2026-11-14T01:29:00Z",
+   "batch": "2026-11-14T01:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0031,
+   "sampled_at": "2026-11-14T01:29:00Z",
+   "batch": "2026-11-14T01:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10021,
+   "sampled_at": "2026-11-14T01:29:00Z",
+   "batch": "2026-11-14T01:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0034,
+   "sampled_at": "2026-11-14T01:29:00Z",
+   "batch": "2026-11-14T01:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10051,
+   "sampled_at": "2026-11-14T01:29:00Z",
+   "batch": "2026-11-14T01:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.002,
+   "sampled_at": "2026-11-14T01:29:00Z",
+   "batch": "2026-11-14T01:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10037,
+   "sampled_at": "2026-11-14T02:29:00Z",
+   "batch": "2026-11-14T02:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0013,
+   "sampled_at": "2026-11-14T02:29:00Z",
+   "batch": "2026-11-14T02:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10017,
+   "sampled_at": "2026-11-14T02:29:00Z",
+   "batch": "2026-11-14T02:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0026,
+   "sampled_at": "2026-11-14T02:29:00Z",
+   "batch": "2026-11-14T02:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10192,
+   "sampled_at": "2026-11-14T02:29:00Z",
+   "batch": "2026-11-14T02:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-11-14T02:29:00Z",
+   "batch": "2026-11-14T02:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10024,
+   "sampled_at": "2026-11-14T03:29:00Z",
+   "batch": "2026-11-14T03:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0037,
+   "sampled_at": "2026-11-14T03:29:00Z",
+   "batch": "2026-11-14T03:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10038,
+   "sampled_at": "2026-11-14T03:29:00Z",
+   "batch": "2026-11-14T03:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0032,
+   "sampled_at": "2026-11-14T03:29:00Z",
+   "batch": "2026-11-14T03:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10158,
+   "sampled_at": "2026-11-14T03:29:00Z",
+   "batch": "2026-11-14T03:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0018,
+   "sampled_at": "2026-11-14T03:29:00Z",
+   "batch": "2026-11-14T03:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10086,
+   "sampled_at": "2026-11-14T04:29:00Z",
+   "batch": "2026-11-14T04:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0027,
+   "sampled_at": "2026-11-14T04:29:00Z",
+   "batch": "2026-11-14T04:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10079,
+   "sampled_at": "2026-11-14T04:29:00Z",
+   "batch": "2026-11-14T04:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0017,
+   "sampled_at": "2026-11-14T04:29:00Z",
+   "batch": "2026-11-14T04:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10165,
+   "sampled_at": "2026-11-14T04:29:00Z",
+   "batch": "2026-11-14T04:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-11-14T04:29:00Z",
+   "batch": "2026-11-14T04:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9930,
+   "sampled_at": "2026-11-14T05:29:00Z",
+   "batch": "2026-11-14T05:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0023,
+   "sampled_at": "2026-11-14T05:29:00Z",
+   "batch": "2026-11-14T05:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10032,
+   "sampled_at": "2026-11-14T05:29:00Z",
+   "batch": "2026-11-14T05:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0014,
+   "sampled_at": "2026-11-14T05:29:00Z",
+   "batch": "2026-11-14T05:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10042,
+   "sampled_at": "2026-11-14T05:29:00Z",
+   "batch": "2026-11-14T05:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0016,
+   "sampled_at": "2026-11-14T05:29:00Z",
+   "batch": "2026-11-14T05:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9919,
+   "sampled_at": "2026-11-14T06:29:00Z",
+   "batch": "2026-11-14T06:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0016,
+   "sampled_at": "2026-11-14T06:29:00Z",
+   "batch": "2026-11-14T06:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10034,
+   "sampled_at": "2026-11-14T06:29:00Z",
+   "batch": "2026-11-14T06:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0012,
+   "sampled_at": "2026-11-14T06:29:00Z",
+   "batch": "2026-11-14T06:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10128,
+   "sampled_at": "2026-11-14T06:29:00Z",
+   "batch": "2026-11-14T06:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0029,
+   "sampled_at": "2026-11-14T06:29:00Z",
+   "batch": "2026-11-14T06:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9969,
+   "sampled_at": "2026-11-14T07:29:00Z",
+   "batch": "2026-11-14T07:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0013,
+   "sampled_at": "2026-11-14T07:29:00Z",
+   "batch": "2026-11-14T07:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-11-14T07:29:00Z",
+   "batch": "2026-11-14T07:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0022,
+   "sampled_at": "2026-11-14T07:29:00Z",
+   "batch": "2026-11-14T07:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10033,
+   "sampled_at": "2026-11-14T07:29:00Z",
+   "batch": "2026-11-14T07:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-11-14T07:29:00Z",
+   "batch": "2026-11-14T07:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9928,
+   "sampled_at": "2026-11-14T08:29:00Z",
+   "batch": "2026-11-14T08:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0028,
+   "sampled_at": "2026-11-14T08:29:00Z",
+   "batch": "2026-11-14T08:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9939,
+   "sampled_at": "2026-11-14T08:29:00Z",
+   "batch": "2026-11-14T08:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-11-14T08:29:00Z",
+   "batch": "2026-11-14T08:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10049,
+   "sampled_at": "2026-11-14T08:29:00Z",
+   "batch": "2026-11-14T08:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0013,
+   "sampled_at": "2026-11-14T08:29:00Z",
+   "batch": "2026-11-14T08:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "row_count",
+   "value": 10106,
+   "sampled_at": "2026-11-14T09:29:00Z",
+   "batch": "2026-11-14T09:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.001,
+   "sampled_at": "2026-11-14T09:29:00Z",
+   "batch": "2026-11-14T09:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "row_count",
+   "value": 30066,
+   "sampled_at": "2026-11-14T09:29:00Z",
+   "batch": "2026-11-14T09:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0019,
+   "sampled_at": "2026-11-14T09:29:00Z",
+   "batch": "2026-11-14T09:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "row_count",
+   "value": 9983,
+   "sampled_at": "2026-11-14T09:29:00Z",
+   "batch": "2026-11-14T09:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_rebate",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0019,
+   "sampled_at": "2026-11-14T09:29:00Z",
+   "batch": "2026-11-14T09:00:00Z"
+  }
+ ]
+}

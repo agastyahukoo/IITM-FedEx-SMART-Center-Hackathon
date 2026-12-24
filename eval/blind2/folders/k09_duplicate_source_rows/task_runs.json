@@ -1,0 +1,15 @@
+[
+ {
+  "task": "merge_customers",
+  "status": "success",
+  "started_at": "2026-12-14T02:00:00Z",
+  "ended_at": "2026-12-14T02:09:00Z"
+ },
+ {
+  "task": "merge_customers",
+  "status": "failed",
+  "started_at": "2026-12-15T02:00:00Z",
+  "ended_at": "2026-12-15T02:04:00Z",
+  "error": "UPDATE/MERGE must match at most one source row for each target row"
+ }
+]

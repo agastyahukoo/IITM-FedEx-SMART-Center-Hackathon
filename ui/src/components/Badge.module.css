@@ -1,0 +1,6 @@
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.neutral{background:#eef1f5;color:var(--ink-muted)}
+.blue{background:var(--blue-50);color:var(--blue-600)}
+.green{background:var(--green-50);color:var(--green-700)}
+.amber{background:var(--amber-50);color:var(--amber-800)}
+.red{background:var(--red-50);color:var(--red-700)}

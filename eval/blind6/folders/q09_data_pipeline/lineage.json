@@ -1,0 +1,6 @@
+[
+ {
+  "from": "build_ad_spend",
+  "to": "mart.ad_spend"
+ }
+]

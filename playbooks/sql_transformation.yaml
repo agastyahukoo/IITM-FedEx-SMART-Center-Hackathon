@@ -1,0 +1,81 @@
+id: sql_transformation
+version: "1.1"
+name: SQL or transformation
+description: Executed SQL, warehouse job error, joins, filters and key cardinality are examined, with row counts before and after the suspect step. Tests whether a stable query broke against a changed contract, or whether duplicate keys already exist upstream.
+failure_class: sql_transformation
+applies_to:
+  resource_types: [task, warehouse_job, table]
+routing: [failed_query_after_successful_ingest, duplicate_keys, failed_task, data_anomaly]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Executed SQL, join keys and row counts before and after the suspect step against the last healthy run.
+mechanisms:
+  - id: expression_or_join_defect
+    description: The failing query references a name that exists in the actual input, or joins on keys that are not unique, so the defect is in the transformation itself.
+    expected_observations: [failure_references_name_present_in_input, reader_expects_removed_field]
+    contradicting_observations: [schema_field_removed]
+    confirming_checks:
+      - {capability: warehouse.job.get, role: failing_job}
+      - {capability: warehouse.schema.get, role: input_table}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+  - id: reader_references_absent_name
+    description: A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code.
+    expected_observations: [reader_changed_between_runs, reader_line_names_failing_field, failure_names_field_absent_from_input, input_schema_unchanged]
+    contradicting_observations: [schema_field_removed]
+    confirming_checks:
+      - {capability: warehouse.job.get, role: failing_job}
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}"}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+  - id: duplicate_keys_upstream
+    description: Duplicate keys already exist in the upstream input, which multiplies rows in a join.
+    expected_observations: [duplicate_keys_in_input]
+    corroborating_observations: [duplicate_key_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: data.profile.get, role: input_table}
+    disconfirming_checks:
+      - {capability: data.profile.get, role: input_table}
+  - id: query_change_introduced_failure
+    description: The warehouse rejected the query, and a release had changed the query after the last healthy run.
+    expected_observations: [query_rejected_error, code_release_before_failure, failing_line_changed_in_release]
+    contradicting_observations: [schema_field_removed, schema_field_type_changed]
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}"}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{previous_revision}"}
+  - id: query_error_in_unchanged_code
+    description: The warehouse rejected the query although its code did not change, so the data now reaches a case the query does not handle.
+    expected_observations: [query_rejected_error, reader_unchanged_between_runs]
+    contradicting_observations: [code_release_before_failure, statement_malformed_error]
+  - id: query_change_altered_output
+    description: The output became abnormal while the input stayed normal, and a release had changed the transformation.
+    expected_observations: [code_release_before_failure, output_anomaly_with_normal_input]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}"}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{previous_revision}"}
+  - id: commit_altered_output
+    description: The output became abnormal while the input stayed normal, and a commit had changed the transformation; no record says which revision ran.
+    expected_observations: [commit_before_failure, output_anomaly_with_normal_input]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}"}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{previous_revision}"}
+  - id: key_not_unique_in_statement
+    description: The statement found more than one row for a key it requires to be unique.
+    expected_observations: [duplicate_key_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: data.profile.get, role: input_table}
+redirects: []
+allowed_capabilities: [warehouse.job.get, warehouse.schema.get, data.profile.get, repo.file_at_revision, runs.list, deploy.get]
+fallback_checks:
+  - {capability: warehouse.job.get, role: failing_job}
+proposal:
+  allowed_response_types: [code_change, escalation, collect_evidence]
+  required_fields: [scope, target, validation, rollback]
+  safety_conditions: [validate_totals_and_uniqueness_on_known_batches]

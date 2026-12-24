@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "heron-forms",
+   "to": "heron_raw_students",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "heron_raw_students",
+   "to": "heron_load_students",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "heron_load_students",
+   "to": "heron_students",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "heron_students",
+   "to": "heron-enrolment-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

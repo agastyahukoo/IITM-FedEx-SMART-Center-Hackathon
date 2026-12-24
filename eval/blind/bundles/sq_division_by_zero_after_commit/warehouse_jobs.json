@@ -1,0 +1,120 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_pearl_margin_report_0800",
+   "task": "pearl_margin_report",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_pearl_margin_report_0801",
+   "task": "pearl_margin_report",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_pearl_margin_report_0802",
+   "task": "pearl_margin_report",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_pearl_margin_report_0803",
+   "task": "pearl_margin_report",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_pearl_margin_report_0804",
+   "task": "pearl_margin_report",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_pearl_margin_report_0805",
+   "task": "pearl_margin_report",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_pearl_margin_report_0806",
+   "task": "pearl_margin_report",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "pearl_sales"
+   ],
+   "destination_table": "pearl_margins",
+   "error": {
+    "message": "division by zero: 0 / 0 at [3:3]",
+    "line": 3
+   },
+   "query_file": {
+    "repo": "pearl-sql",
+    "path": "reports/margin.sql",
+    "revision": "b77e001"
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+pipeline,task,status,started_at,ended_at,commit,error
+refunds,mart_refunds,success,2026-12-14T08:00:00Z,2026-12-14T08:03:00Z,5f0c1d2,
+refunds,mart_refunds,failed,2026-12-15T08:00:00Z,2026-12-15T08:01:00Z,77ae901,Syntax error: Expected end of input but got keyword GROUP at [5:1] in mart_refunds.sql

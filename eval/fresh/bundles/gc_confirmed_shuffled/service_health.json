@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "fh-310",
+   "service": "ferro-dock-api",
+   "region": "eu",
+   "started_at": "2026-11-03T13:55:00Z",
+   "ended_at": null,
+   "summary": "elevated errors in eu"
+  }
+ ]
+}

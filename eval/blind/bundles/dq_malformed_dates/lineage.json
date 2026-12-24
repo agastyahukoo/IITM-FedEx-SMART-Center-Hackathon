@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "ivory-exchange-feed",
+   "to": "ivory_raw_trades",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "ivory_raw_trades",
+   "to": "ivory_parse_trades",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "ivory_parse_trades",
+   "to": "ivory_trades",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "ivory_trades",
+   "to": "ivory-desk-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

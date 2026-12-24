@@ -1,0 +1,70 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-ferro_raw_calls-09",
+   "asset": "ferro_raw_calls",
+   "batch": "2026-11-03T09:00:00Z",
+   "sealed_at": "2026-11-03T09:00:40Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v5.2.0",
+   "run_id": "r-0900"
+  },
+  {
+   "manifest_id": "mf-ferro_raw_calls-10",
+   "asset": "ferro_raw_calls",
+   "batch": "2026-11-03T10:00:00Z",
+   "sealed_at": "2026-11-03T10:00:40Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v5.2.0",
+   "run_id": "r-1000"
+  },
+  {
+   "manifest_id": "mf-ferro_raw_calls-11",
+   "asset": "ferro_raw_calls",
+   "batch": "2026-11-03T11:00:00Z",
+   "sealed_at": "2026-11-03T11:00:40Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v5.2.0",
+   "run_id": "r-1100"
+  },
+  {
+   "manifest_id": "mf-ferro_raw_calls-12",
+   "asset": "ferro_raw_calls",
+   "batch": "2026-11-03T12:00:00Z",
+   "sealed_at": "2026-11-03T12:00:40Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v5.2.0",
+   "run_id": "r-1200"
+  },
+  {
+   "manifest_id": "mf-ferro_raw_calls-13",
+   "asset": "ferro_raw_calls",
+   "batch": "2026-11-03T13:00:00Z",
+   "sealed_at": "2026-11-03T13:00:40Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v5.2.0",
+   "run_id": "r-1300"
+  },
+  {
+   "manifest_id": "mf-ferro_raw_calls-14",
+   "asset": "ferro_raw_calls",
+   "batch": "2026-11-03T14:00:00Z",
+   "sealed_at": "2026-11-03T14:00:40Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v5.2.0",
+   "run_id": "r-1400"
+  }
+ ]
+}

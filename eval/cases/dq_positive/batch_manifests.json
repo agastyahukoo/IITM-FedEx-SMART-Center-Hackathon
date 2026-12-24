@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-h0",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T04:00:00Z",
+   "sealed_at": "2026-12-14T04:00:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0400"
+  },
+  {
+   "manifest_id": "mf-h1",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T04:30:00Z",
+   "sealed_at": "2026-12-14T04:30:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0430"
+  },
+  {
+   "manifest_id": "mf-h2",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T05:00:00Z",
+   "sealed_at": "2026-12-14T05:00:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0500"
+  },
+  {
+   "manifest_id": "mf-h3",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T05:30:00Z",
+   "sealed_at": "2026-12-14T05:30:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0530"
+  },
+  {
+   "manifest_id": "mf-h4",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T06:00:00Z",
+   "sealed_at": "2026-12-14T06:00:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0600"
+  },
+  {
+   "manifest_id": "mf-h5",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T06:30:00Z",
+   "sealed_at": "2026-12-14T06:30:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0630"
+  },
+  {
+   "manifest_id": "mf-h6",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T07:00:00Z",
+   "sealed_at": "2026-12-14T07:00:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0700"
+  },
+  {
+   "manifest_id": "mf-h7",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T07:30:00Z",
+   "sealed_at": "2026-12-14T07:30:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0730"
+  },
+  {
+   "manifest_id": "mf-h8",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T08:00:00Z",
+   "sealed_at": "2026-12-14T08:00:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0800"
+  },
+  {
+   "manifest_id": "mf-0900",
+   "asset": "zephyr_raw_orders",
+   "batch": "2026-12-14T09:00:00Z",
+   "sealed_at": "2026-12-14T09:00:00Z",
+   "partitions_expected": 48,
+   "partitions_arrived": 48,
+   "count_check": "passed",
+   "producer_revision": "v2.13.2",
+   "run_id": "sched-0900"
+  }
+ ]
+}

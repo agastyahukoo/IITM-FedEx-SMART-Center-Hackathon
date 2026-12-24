@@ -1,0 +1,33 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-1001",
+   "source_event_id": "evt-sq_positive-1",
+   "fired_at": "2026-12-14T09:30:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": "data age above 45 minutes",
+   "reporting_interval": "PT30M",
+   "resource": {
+    "name": "basalt-fleet-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "basalt-fleet-board has not refreshed since the 08:30 batch"
+  },
+  {
+   "alert_id": "al-1002",
+   "source_event_id": "evt-sq_positive-2",
+   "fired_at": "2026-12-14T09:03:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT1M",
+   "resource": {
+    "name": "basalt_shape_readings",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task basalt_shape_readings failed for batch 09:00",
+   "origin_ref": "run:sched-0900:basalt_shape_readings"
+  }
+ ]
+}

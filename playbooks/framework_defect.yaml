@@ -1,0 +1,37 @@
+id: framework_defect
+version: "1.2"
+name: Framework or application defect
+description: Stack frames and runtime versions are compared with deployed code and the same input shape on the last working release. Tests whether code is unchanged while a runtime dependency, configuration or malformed input explains the failure.
+failure_class: framework_defect
+applies_to:
+  resource_types: [task, service, pipeline]
+routing: [stack_trace, runtime_change, failed_task]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Stack frames, runtime versions and code revision of the failing run against the last working release.
+mechanisms:
+  - id: runtime_or_code_defect
+    description: The failure carries an application stack trace and a runtime or dependency version changed while the code stayed the same, or the code itself changed.
+    expected_observations: [stack_trace_in_error, runtime_or_dependency_changed]
+    corroborating_observations: [program_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+    disconfirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: code_release_introduced_failure
+    description: The application raised an exception and a code release had reached it after the last healthy run.
+    expected_observations: [stack_trace_in_error, code_release_before_failure]
+    corroborating_observations: [program_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}"}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{previous_revision}"}
+redirects: []
+allowed_capabilities: [deploy.get, runs.list, repo.file_at_revision]
+fallback_checks:
+  - {capability: deploy.get, role: failing_pipeline}
+proposal:
+  allowed_response_types: [code_change, config_change, escalation, collect_evidence]
+  required_fields: [scope, target, validation, rollback]
+  safety_conditions: [add_regression_case, compatible_rollback]

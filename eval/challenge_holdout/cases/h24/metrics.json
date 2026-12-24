@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 10002,
+   "sampled_at": "2026-12-01T20:29:00Z",
+   "batch": "2026-12-01T20:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-12-01T20:29:00Z",
+   "batch": "2026-12-01T20:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10077,
+   "sampled_at": "2026-12-01T20:29:00Z",
+   "batch": "2026-12-01T20:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0029,
+   "sampled_at": "2026-12-01T20:29:00Z",
+   "batch": "2026-12-01T20:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 10109,
+   "sampled_at": "2026-12-01T20:29:00Z",
+   "batch": "2026-12-01T20:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0024,
+   "sampled_at": "2026-12-01T20:29:00Z",
+   "batch": "2026-12-01T20:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 10108,
+   "sampled_at": "2026-12-01T21:29:00Z",
+   "batch": "2026-12-01T21:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0036,
+   "sampled_at": "2026-12-01T21:29:00Z",
+   "batch": "2026-12-01T21:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10092,
+   "sampled_at": "2026-12-01T21:29:00Z",
+   "batch": "2026-12-01T21:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-12-01T21:29:00Z",
+   "batch": "2026-12-01T21:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 10136,
+   "sampled_at": "2026-12-01T21:29:00Z",
+   "batch": "2026-12-01T21:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0023,
+   "sampled_at": "2026-12-01T21:29:00Z",
+   "batch": "2026-12-01T21:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 9905,
+   "sampled_at": "2026-12-01T22:29:00Z",
+   "batch": "2026-12-01T22:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0025,
+   "sampled_at": "2026-12-01T22:29:00Z",
+   "batch": "2026-12-01T22:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 9971,
+   "sampled_at": "2026-12-01T22:29:00Z",
+   "batch": "2026-12-01T22:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0015,
+   "sampled_at": "2026-12-01T22:29:00Z",
+   "batch": "2026-12-01T22:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 10078,
+   "sampled_at": "2026-12-01T22:29:00Z",
+   "batch": "2026-12-01T22:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0017,
+   "sampled_at": "2026-12-01T22:29:00Z",
+   "batch": "2026-12-01T22:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 9993,
+   "sampled_at": "2026-12-01T23:29:00Z",
+   "batch": "2026-12-01T23:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0033,
+   "sampled_at": "2026-12-01T23:29:00Z",
+   "batch": "2026-12-01T23:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10039,
+   "sampled_at": "2026-12-01T23:29:00Z",
+   "batch": "2026-12-01T23:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-12-01T23:29:00Z",
+   "batch": "2026-12-01T23:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-12-01T23:29:00Z",
+   "batch": "2026-12-01T23:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-12-01T23:29:00Z",
+   "batch": "2026-12-01T23:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 10085,
+   "sampled_at": "2026-12-02T00:29:00Z",
+   "batch": "2026-12-02T00:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0012,
+   "sampled_at": "2026-12-02T00:29:00Z",
+   "batch": "2026-12-02T00:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10112,
+   "sampled_at": "2026-12-02T00:29:00Z",
+   "batch": "2026-12-02T00:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0028,
+   "sampled_at": "2026-12-02T00:29:00Z",
+   "batch": "2026-12-02T00:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 9964,
+   "sampled_at": "2026-12-02T00:29:00Z",
+   "batch": "2026-12-02T00:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0035,
+   "sampled_at": "2026-12-02T00:29:00Z",
+   "batch": "2026-12-02T00:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 10067,
+   "sampled_at": "2026-12-02T01:29:00Z",
+   "batch": "2026-12-02T01:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0024,
+   "sampled_at": "2026-12-02T01:29:00Z",
+   "batch": "2026-12-02T01:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 9920,
+   "sampled_at": "2026-12-02T01:29:00Z",
+   "batch": "2026-12-02T01:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-12-02T01:29:00Z",
+   "batch": "2026-12-02T01:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 10091,
+   "sampled_at": "2026-12-02T01:29:00Z",
+   "batch": "2026-12-02T01:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-12-02T01:29:00Z",
+   "batch": "2026-12-02T01:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 9984,
+   "sampled_at": "2026-12-02T02:29:00Z",
+   "batch": "2026-12-02T02:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0031,
+   "sampled_at": "2026-12-02T02:29:00Z",
+   "batch": "2026-12-02T02:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 9951,
+   "sampled_at": "2026-12-02T02:29:00Z",
+   "batch": "2026-12-02T02:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-12-02T02:29:00Z",
+   "batch": "2026-12-02T02:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-12-02T02:29:00Z",
+   "batch": "2026-12-02T02:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0014,
+   "sampled_at": "2026-12-02T02:29:00Z",
+   "batch": "2026-12-02T02:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 9921,
+   "sampled_at": "2026-12-02T03:29:00Z",
+   "batch": "2026-12-02T03:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0027,
+   "sampled_at": "2026-12-02T03:29:00Z",
+   "batch": "2026-12-02T03:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10045,
+   "sampled_at": "2026-12-02T03:29:00Z",
+   "batch": "2026-12-02T03:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-12-02T03:29:00Z",
+   "batch": "2026-12-02T03:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 10124,
+   "sampled_at": "2026-12-02T03:29:00Z",
+   "batch": "2026-12-02T03:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0016,
+   "sampled_at": "2026-12-02T03:29:00Z",
+   "batch": "2026-12-02T03:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 10061,
+   "sampled_at": "2026-12-02T04:29:00Z",
+   "batch": "2026-12-02T04:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0027,
+   "sampled_at": "2026-12-02T04:29:00Z",
+   "batch": "2026-12-02T04:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10075,
+   "sampled_at": "2026-12-02T04:29:00Z",
+   "batch": "2026-12-02T04:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0028,
+   "sampled_at": "2026-12-02T04:29:00Z",
+   "batch": "2026-12-02T04:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 9979,
+   "sampled_at": "2026-12-02T04:29:00Z",
+   "batch": "2026-12-02T04:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0026,
+   "sampled_at": "2026-12-02T04:29:00Z",
+   "batch": "2026-12-02T04:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "row_count",
+   "value": 10013,
+   "sampled_at": "2026-12-02T05:29:00Z",
+   "batch": "2026-12-02T05:00:00Z"
+  },
+  {
+   "asset": "src_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0024,
+   "sampled_at": "2026-12-02T05:29:00Z",
+   "batch": "2026-12-02T05:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "row_count",
+   "value": 10143,
+   "sampled_at": "2026-12-02T05:29:00Z",
+   "batch": "2026-12-02T05:00:00Z"
+  },
+  {
+   "asset": "base_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0036,
+   "sampled_at": "2026-12-02T05:29:00Z",
+   "batch": "2026-12-02T05:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "row_count",
+   "value": 9987,
+   "sampled_at": "2026-12-02T05:29:00Z",
+   "batch": "2026-12-02T05:00:00Z"
+  },
+  {
+   "asset": "joined_granite_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-12-02T05:29:00Z",
+   "batch": "2026-12-02T05:00:00Z"
+  }
+ ]
+}

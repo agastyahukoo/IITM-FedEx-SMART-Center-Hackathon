@@ -1,0 +1,4 @@
+{"ts": "2026-12-08T06:01:00Z", "service": "fern-weather-api", "batch": "2026-12-08T06:00:00Z", "status": 200, "severity": "INFO", "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 180}
+{"ts": "2026-12-08T06:02:00Z", "service": "fern-weather-api", "batch": "2026-12-08T06:00:00Z", "status": 429, "severity": "ERROR", "attempt": 2, "message": "rate limit exceeded, retry after 60s", "request_id": "rq-2", "latency_ms": 180}
+{"ts": "2026-12-08T06:04:00Z", "service": "fern-weather-api", "batch": "2026-12-08T06:00:00Z", "status": 429, "severity": "ERROR", "attempt": 3, "message": "rate limit exceeded, retry after 120s", "request_id": "rq-3", "latency_ms": 180}
+{"ts": "2026-12-08T06:08:00Z", "service": "fern-weather-api", "batch": "2026-12-08T06:00:00Z", "status": 429, "severity": "ERROR", "attempt": 4, "message": "rate limit exceeded, retry after 240s", "request_id": "rq-4", "latency_ms": 180}

@@ -1,0 +1,37 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2256",
+   "target": "svc-vireo-freight",
+   "kind": "producer",
+   "revision": "vireo-81",
+   "deployed_at": "2026-10-17T12:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5488",
+   "target": "vireo-freight-flow",
+   "kind": "reader",
+   "repo": "vireo-sql",
+   "revision": "eba6ee3",
+   "deployed_at": "2026-10-18T12:00:00Z",
+   "files": [
+    "models/build_vireo_freight_1.sql",
+    "models/build_vireo_freight_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-32444",
+   "deployed_at": "2026-10-20T11:48:00Z",
+   "target": "vireo-freight-flow",
+   "kind": "identity",
+   "revision": "iam-83",
+   "summary": "tighten access",
+   "identity": "sa-transform",
+   "permission": "tables.getData",
+   "resource": "src_vireo_freight",
+   "change": "binding_removed"
+  }
+ ]
+}

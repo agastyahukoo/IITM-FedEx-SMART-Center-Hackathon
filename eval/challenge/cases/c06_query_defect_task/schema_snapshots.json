@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "sorrel_raw_tariff",
+   "captured_at": "2026-12-13T05:00:40Z",
+   "version": "v4.8.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "sorrel_raw_tariff",
+   "captured_at": "2026-12-13T06:00:40Z",
+   "version": "v4.8.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

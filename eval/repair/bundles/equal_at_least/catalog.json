@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "name": "shipment_units",
+      "type": "table",
+      "criticality": "critical",
+      "owner": "ops"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-0830",
+   "asset": "quillon_sales_intake",
+   "batch": "2026-12-14T08:30:00Z",
+   "sealed_at": "2026-12-14T08:31:00Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v7.1.4",
+   "run_id": "sched-0830"
+  },
+  {
+   "manifest_id": "mf-0900",
+   "asset": "quillon_sales_intake",
+   "batch": "2026-12-14T09:00:00Z",
+   "sealed_at": "2026-12-14T09:01:00Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v7.2.0",
+   "run_id": "sched-0900"
+  }
+ ]
+}

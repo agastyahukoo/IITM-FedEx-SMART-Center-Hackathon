@@ -1,0 +1,47 @@
+id: gcp_service
+version: "1.1"
+name: Cloud service degradation or misconfiguration
+description: Service, project, region, quota usage, service-health events and unrelated workloads are compared. Tests whether a provider incident overlaps the failure or whether one project hit a verified local limit while comparable projects succeed. A blank status feed cannot rule out an outage.
+failure_class: gcp_service
+applies_to:
+  resource_types: [service, task]
+routing: [cloud_error, quota_error, provider_incident]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Service health events and quota usage for the failing service and region against a comparable healthy window.
+mechanisms:
+  - id: provider_incident
+    description: A confirmed provider incident overlaps the failure window for the service and region in use.
+    expected_observations: [provider_incident_overlaps_failure, task_failed_for_batch]
+    corroborating_observations: [dependency_unavailable_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: service_health.list, role: producer}
+    disconfirming_checks:
+      - {capability: service_health.list, role: producer}
+  - id: local_quota_limit
+    description: Usage reached a verified quota limit for this project while the provider reports no incident.
+    expected_observations: [quota_exhausted, task_failed_for_batch]
+    corroborating_observations: [quota_limit_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: quota.get, role: producer}
+    disconfirming_checks:
+      - {capability: quota.get, role: producer}
+  - id: quota_refusal_without_usage_record
+    description: The service refused the work because of a quota, and no usage record shows how close to the limit the project was.
+    expected_observations: [quota_limit_error]
+    contradicting_observations: [quota_exhausted]
+    confirming_checks:
+      - {capability: quota.get, role: producer}
+  - id: resources_in_different_locations
+    description: The operation spans resources in different locations, which the service does not allow.
+    expected_observations: [location_mismatch_error]
+    contradicting_observations: []
+redirects: []
+allowed_capabilities: [service_health.list, quota.get, runs.list, logs.query]
+fallback_checks:
+  - {capability: service_health.list, role: producer}
+proposal:
+  allowed_response_types: [wait_and_recheck, infrastructure_correction, escalation, collect_evidence]
+  required_fields: [scope, owner]
+  safety_conditions: [state_cost_implications]

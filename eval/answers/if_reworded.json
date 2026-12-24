@@ -1,0 +1,11 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "orchid_normalise_bookings",
+ "failure_class": "infra_config",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "configuration_regression",
+ "recommendation_status": "proposed_not_applied",
+ "ungrouped": [
+  "orchid-kiosk-api"
+ ]
+}

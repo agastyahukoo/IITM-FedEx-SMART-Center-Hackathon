@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "osprey-ledger-board",
+   "sampled_at": "2026-10-14T14:40:00Z",
+   "latest_published_batch": "2026-10-14T14:00:00Z",
+   "latest_published_at": "2026-10-14T14:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

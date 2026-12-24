@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "tundra-refund-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-11-25T11:00:00Z",
+   "last_run_status": "stale",
+   "last_run_at": "2026-11-25T09:30:00Z"
+  },
+  {
+   "asset": "tundra-refund-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-11-25T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-11-24T23:00:00Z"
+  }
+ ]
+}

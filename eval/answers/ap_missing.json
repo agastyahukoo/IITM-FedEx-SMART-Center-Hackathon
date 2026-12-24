@@ -1,0 +1,5 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "quillon_prepare_sales",
+ "cause_grade": "Low_or_Medium"
+}

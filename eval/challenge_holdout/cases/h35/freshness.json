@@ -1,0 +1,32 @@
+{
+ "samples": [
+  {
+   "asset": "vireo_fleet_report",
+   "sampled_at": "2026-11-17T04:40:00Z",
+   "latest_published_batch": "2026-11-17T04:00:00Z",
+   "latest_published_at": "2026-11-17T04:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "vireo_fleet_report",
+   "sampled_at": "2026-11-17T05:40:00Z",
+   "latest_published_batch": "2026-11-17T04:00:00Z",
+   "latest_published_at": "2026-11-17T04:30:00Z",
+   "state": "stale"
+  },
+  {
+   "asset": "pelican_depot_report",
+   "sampled_at": "2026-11-17T04:40:00Z",
+   "latest_published_batch": "2026-11-17T04:00:00Z",
+   "latest_published_at": "2026-11-17T04:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "pelican_depot_report",
+   "sampled_at": "2026-11-17T05:40:00Z",
+   "latest_published_batch": "2026-11-17T04:00:00Z",
+   "latest_published_at": "2026-11-17T04:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "budgets": {
+      "additionalProperties": true,
+      "title": "Budgets",
+      "type": "object"
+    },
+    "catalogue_version": {
+      "title": "Catalogue Version",
+      "type": "string"
+    },
+    "data_cutoff": {
+      "format": "date-time",
+      "title": "Data Cutoff",
+      "type": "string"
+    },
+    "git_revision": {
+      "title": "Git Revision",
+      "type": "string"
+    },
+    "hardware_profile": {
+      "additionalProperties": true,
+      "title": "Hardware Profile",
+      "type": "object"
+    },
+    "image_digests": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Image Digests",
+      "type": "object"
+    },
+    "incident_id": {
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "inference_server_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Inference Server Version"
+    },
+    "input_fingerprint": {
+      "title": "Input Fingerprint",
+      "type": "string"
+    },
+    "lockfile_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Lockfile Hashes",
+      "type": "object"
+    },
+    "model_digest": {
+      "title": "Model Digest",
+      "type": "string"
+    },
+    "model_name": {
+      "title": "Model Name",
+      "type": "string"
+    },
+    "playbook_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Playbook Versions",
+      "type": "object"
+    },
+    "prompt_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Prompt Hashes",
+      "type": "object"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "sampling": {
+      "additionalProperties": true,
+      "title": "Sampling",
+      "type": "object"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "incident_id",
+    "revision",
+    "input_fingerprint",
+    "data_cutoff",
+    "image_digests",
+    "lockfile_hashes",
+    "model_name",
+    "model_digest",
+    "inference_server_version",
+    "seed",
+    "sampling",
+    "prompt_hashes",
+    "playbook_versions",
+    "catalogue_version",
+    "budgets",
+    "hardware_profile",
+    "git_revision"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

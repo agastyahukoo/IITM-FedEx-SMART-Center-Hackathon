@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "marlin-voyage-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 314,
+   "sampled_at": "2026-12-05T14:00:00Z"
+  }
+ ]
+}

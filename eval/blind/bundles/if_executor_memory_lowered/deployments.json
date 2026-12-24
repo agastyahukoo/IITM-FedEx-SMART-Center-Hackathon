@@ -1,0 +1,14 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "amber_scores_dag",
+   "kind": "config",
+   "deployed_at": "2026-12-08T03:50:00Z",
+   "setting": "spark_executor_memory",
+   "previous_value": "8g",
+   "new_value": "2g",
+   "summary": "cut cluster cost"
+  }
+ ]
+}

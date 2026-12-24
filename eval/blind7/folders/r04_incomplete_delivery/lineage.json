@@ -1,0 +1,12 @@
+{
+ "edges": [
+  {
+   "from": "landing.claims",
+   "to": "build_claims"
+  },
+  {
+   "from": "build_claims",
+   "to": "dw.claims"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job50-130700-1",
+   "task": "kestrel_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-10-13T12:32:10+05:30",
+   "ended_at": "2026-10-13T12:35:00+05:30",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_voyage.sql",
+    "revision": "r435"
+   },
+   "referenced_tables": [
+    "kestrel_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job50-130700-2",
+   "task": "kestrel_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-10-13T12:38:10+05:30",
+   "ended_at": "2026-10-13T12:41:00+05:30",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_enrich_voyage.sql",
+    "revision": "r435"
+   },
+   "referenced_tables": [
+    "kestrel_stg_voyage"
+   ]
+  },
+  {
+   "job_id": "job50-130800-1",
+   "task": "kestrel_stage_voyage",
+   "state": "FAILED",
+   "created_at": "2026-10-13T13:32:10+05:30",
+   "ended_at": "2026-10-13T13:35:00+05:30",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_voyage.sql",
+    "revision": "r435"
+   },
+   "referenced_tables": [
+    "kestrel_raw_voyage"
+   ]
+  }
+ ]
+}

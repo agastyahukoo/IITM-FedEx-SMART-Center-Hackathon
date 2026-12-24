@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-vireo-rebate",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 200,
+   "sampled_at": "2026-12-17T05:00:00Z"
+  }
+ ]
+}

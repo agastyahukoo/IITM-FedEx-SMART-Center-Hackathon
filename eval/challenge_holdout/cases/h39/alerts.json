@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-6c8f434e",
+   "fired_at": "2026-11-05T20:10:00+05:30",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "cobalt_claimline_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "cobalt_claimline_report is behind its delivery schedule"
+  }
+ ]
+}

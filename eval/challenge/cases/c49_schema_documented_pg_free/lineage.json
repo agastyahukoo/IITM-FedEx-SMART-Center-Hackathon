@@ -1,0 +1,39 @@
+{
+ "edges": [
+  {
+   "from": "halcyon-cargo-feed",
+   "to": "halcyon_raw_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-05T23:00:00Z"
+  },
+  {
+   "from": "halcyon_raw_cargo",
+   "to": "halcyon_stage_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-05T23:00:00Z"
+  },
+  {
+   "from": "halcyon_stage_cargo",
+   "to": "halcyon_stg_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-05T23:00:00Z"
+  },
+  {
+   "from": "halcyon_stg_cargo",
+   "to": "halcyon-cargo-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-05T23:00:00Z"
+  },
+  {
+   "from": "halcyon_stg_cargo",
+   "to": "halcyon-cargo-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-05T23:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+alert:
+  alert_name: null rate high
+  fired_at: 2026-12-11T08:15:00Z
+  table: crm.contacts
+  message: null rate of email in crm.contacts is far above normal

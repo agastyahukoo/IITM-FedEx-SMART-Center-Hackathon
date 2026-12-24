@@ -1,0 +1,6 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "zephyr_stage_orders",
+ "cause_grade": "Low_or_Medium",
+ "recommendation_status": "withheld_pending_evidence"
+}

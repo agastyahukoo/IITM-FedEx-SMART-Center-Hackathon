@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-12-18T23:29:00-08:00",
+   "batch": "2026-12-18T23:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0025,
+   "sampled_at": "2026-12-18T23:29:00-08:00",
+   "batch": "2026-12-18T23:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 9989,
+   "sampled_at": "2026-12-18T23:29:00-08:00",
+   "batch": "2026-12-18T23:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0032,
+   "sampled_at": "2026-12-18T23:29:00-08:00",
+   "batch": "2026-12-18T23:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10010,
+   "sampled_at": "2026-12-18T23:29:00-08:00",
+   "batch": "2026-12-18T23:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0011,
+   "sampled_at": "2026-12-18T23:29:00-08:00",
+   "batch": "2026-12-18T23:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 10015,
+   "sampled_at": "2026-12-19T00:29:00-08:00",
+   "batch": "2026-12-19T00:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0037,
+   "sampled_at": "2026-12-19T00:29:00-08:00",
+   "batch": "2026-12-19T00:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10067,
+   "sampled_at": "2026-12-19T00:29:00-08:00",
+   "batch": "2026-12-19T00:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.001,
+   "sampled_at": "2026-12-19T00:29:00-08:00",
+   "batch": "2026-12-19T00:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10043,
+   "sampled_at": "2026-12-19T00:29:00-08:00",
+   "batch": "2026-12-19T00:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0017,
+   "sampled_at": "2026-12-19T00:29:00-08:00",
+   "batch": "2026-12-19T00:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 9910,
+   "sampled_at": "2026-12-19T01:29:00-08:00",
+   "batch": "2026-12-19T01:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0029,
+   "sampled_at": "2026-12-19T01:29:00-08:00",
+   "batch": "2026-12-19T01:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10047,
+   "sampled_at": "2026-12-19T01:29:00-08:00",
+   "batch": "2026-12-19T01:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0026,
+   "sampled_at": "2026-12-19T01:29:00-08:00",
+   "batch": "2026-12-19T01:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10194,
+   "sampled_at": "2026-12-19T01:29:00-08:00",
+   "batch": "2026-12-19T01:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0019,
+   "sampled_at": "2026-12-19T01:29:00-08:00",
+   "batch": "2026-12-19T01:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 10015,
+   "sampled_at": "2026-12-19T02:29:00-08:00",
+   "batch": "2026-12-19T02:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0031,
+   "sampled_at": "2026-12-19T02:29:00-08:00",
+   "batch": "2026-12-19T02:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-12-19T02:29:00-08:00",
+   "batch": "2026-12-19T02:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0017,
+   "sampled_at": "2026-12-19T02:29:00-08:00",
+   "batch": "2026-12-19T02:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-12-19T02:29:00-08:00",
+   "batch": "2026-12-19T02:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0019,
+   "sampled_at": "2026-12-19T02:29:00-08:00",
+   "batch": "2026-12-19T02:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 10067,
+   "sampled_at": "2026-12-19T03:29:00-08:00",
+   "batch": "2026-12-19T03:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0039,
+   "sampled_at": "2026-12-19T03:29:00-08:00",
+   "batch": "2026-12-19T03:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10028,
+   "sampled_at": "2026-12-19T03:29:00-08:00",
+   "batch": "2026-12-19T03:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0031,
+   "sampled_at": "2026-12-19T03:29:00-08:00",
+   "batch": "2026-12-19T03:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10137,
+   "sampled_at": "2026-12-19T03:29:00-08:00",
+   "batch": "2026-12-19T03:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0033,
+   "sampled_at": "2026-12-19T03:29:00-08:00",
+   "batch": "2026-12-19T03:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 9941,
+   "sampled_at": "2026-12-19T04:29:00-08:00",
+   "batch": "2026-12-19T04:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0018,
+   "sampled_at": "2026-12-19T04:29:00-08:00",
+   "batch": "2026-12-19T04:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10093,
+   "sampled_at": "2026-12-19T04:29:00-08:00",
+   "batch": "2026-12-19T04:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0038,
+   "sampled_at": "2026-12-19T04:29:00-08:00",
+   "batch": "2026-12-19T04:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10017,
+   "sampled_at": "2026-12-19T04:29:00-08:00",
+   "batch": "2026-12-19T04:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0017,
+   "sampled_at": "2026-12-19T04:29:00-08:00",
+   "batch": "2026-12-19T04:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 9904,
+   "sampled_at": "2026-12-19T05:29:00-08:00",
+   "batch": "2026-12-19T05:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.001,
+   "sampled_at": "2026-12-19T05:29:00-08:00",
+   "batch": "2026-12-19T05:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10083,
+   "sampled_at": "2026-12-19T05:29:00-08:00",
+   "batch": "2026-12-19T05:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0025,
+   "sampled_at": "2026-12-19T05:29:00-08:00",
+   "batch": "2026-12-19T05:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10006,
+   "sampled_at": "2026-12-19T05:29:00-08:00",
+   "batch": "2026-12-19T05:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.003,
+   "sampled_at": "2026-12-19T05:29:00-08:00",
+   "batch": "2026-12-19T05:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 9970,
+   "sampled_at": "2026-12-19T06:29:00-08:00",
+   "batch": "2026-12-19T06:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0032,
+   "sampled_at": "2026-12-19T06:29:00-08:00",
+   "batch": "2026-12-19T06:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10157,
+   "sampled_at": "2026-12-19T06:29:00-08:00",
+   "batch": "2026-12-19T06:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0018,
+   "sampled_at": "2026-12-19T06:29:00-08:00",
+   "batch": "2026-12-19T06:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10036,
+   "sampled_at": "2026-12-19T06:29:00-08:00",
+   "batch": "2026-12-19T06:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0025,
+   "sampled_at": "2026-12-19T06:29:00-08:00",
+   "batch": "2026-12-19T06:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 9907,
+   "sampled_at": "2026-12-19T07:29:00-08:00",
+   "batch": "2026-12-19T07:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.002,
+   "sampled_at": "2026-12-19T07:29:00-08:00",
+   "batch": "2026-12-19T07:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10029,
+   "sampled_at": "2026-12-19T07:29:00-08:00",
+   "batch": "2026-12-19T07:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0021,
+   "sampled_at": "2026-12-19T07:29:00-08:00",
+   "batch": "2026-12-19T07:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 9978,
+   "sampled_at": "2026-12-19T07:29:00-08:00",
+   "batch": "2026-12-19T07:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0029,
+   "sampled_at": "2026-12-19T07:29:00-08:00",
+   "batch": "2026-12-19T07:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "row_count",
+   "value": 9977,
+   "sampled_at": "2026-12-19T08:29:00-08:00",
+   "batch": "2026-12-19T08:00:00-08:00"
+  },
+  {
+   "asset": "src_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0011,
+   "sampled_at": "2026-12-19T08:29:00-08:00",
+   "batch": "2026-12-19T08:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "row_count",
+   "value": 10082,
+   "sampled_at": "2026-12-19T08:29:00-08:00",
+   "batch": "2026-12-19T08:00:00-08:00"
+  },
+  {
+   "asset": "base_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0039,
+   "sampled_at": "2026-12-19T08:29:00-08:00",
+   "batch": "2026-12-19T08:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "row_count",
+   "value": 10130,
+   "sampled_at": "2026-12-19T08:29:00-08:00",
+   "batch": "2026-12-19T08:00:00-08:00"
+  },
+  {
+   "asset": "joined_pelican_meter",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0022,
+   "sampled_at": "2026-12-19T08:29:00-08:00",
+   "batch": "2026-12-19T08:00:00-08:00"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+dag_id,task_id,state,start_date,end_date,log
+costs,land_costs,success,2026-12-15T03:00:00Z,2026-12-15T03:20:00Z,
+margin,build_margin,success,2026-12-15T05:00:00Z,2026-12-15T05:10:00Z,
+margin,build_margin,failed,2026-12-16T05:00:00Z,2026-12-16T05:02:00Z,Not found: partition costs$20261216 of table finance.costs
+costs,land_costs,success,2026-12-16T06:00:00Z,2026-12-16T06:21:00Z,

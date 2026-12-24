@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "same_time_b",
+ "project": "north",
+ "environment": "production",
+ "primary_alert": "signal",
+ "data_cutoff": "2026-12-18T10:03:00Z"
+}

@@ -1,0 +1,18 @@
+{
+  "alerts": [
+    {
+      "alert_id": "incident-1",
+      "source_event_id": "rate-70-above-50",
+      "rule": "api_error_rate",
+      "fired_at": "2026-11-26T10:10:00Z",
+      "resource": {
+        "type": "service",
+        "name": "parcel-lookup"
+      },
+      "environment": "production",
+      "message": "parcel-lookup HTTP 5xx rate above 50% over the 10 minutes before 10:10 UTC.",
+      "reporting_interval": "PT10M",
+      "threshold": "HTTP 5xx rate above 50%"
+    }
+  ]
+}

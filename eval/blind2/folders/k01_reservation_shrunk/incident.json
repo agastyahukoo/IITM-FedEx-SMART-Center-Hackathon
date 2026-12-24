@@ -1,0 +1,46 @@
+{
+ "incident": {
+  "id": "PRB-9001",
+  "summary": "ledger_rollup exceeded its deadline",
+  "detected_at": "2026-12-15T07:05:00Z",
+  "affected_job": "ledger_rollup",
+  "priority": "P2"
+ },
+ "executions": [
+  {
+   "job_name": "ledger_rollup",
+   "state": "SUCCEEDED",
+   "start_time": "2026-12-12T05:00:00Z",
+   "end_time": "2026-12-12T05:41:00Z"
+  },
+  {
+   "job_name": "ledger_rollup",
+   "state": "SUCCEEDED",
+   "start_time": "2026-12-13T05:00:00Z",
+   "end_time": "2026-12-13T05:41:00Z"
+  },
+  {
+   "job_name": "ledger_rollup",
+   "state": "SUCCEEDED",
+   "start_time": "2026-12-14T05:00:00Z",
+   "end_time": "2026-12-14T05:41:00Z"
+  },
+  {
+   "job_name": "ledger_rollup",
+   "state": "FAILED",
+   "start_time": "2026-12-15T05:00:00Z",
+   "end_time": "2026-12-15T07:00:00Z",
+   "error_message": "Job execution was cancelled: Operation timed out after 2.0 hours. Consider raising the job timeout or the slots of the reservation."
+  }
+ ],
+ "config_changes": [
+  {
+   "changed_at": "2026-12-14T16:20:00Z",
+   "component": "ledger_rollup",
+   "parameter": "reservation_slots",
+   "old_value": 800,
+   "new_value": 200,
+   "reason": "slot rebalancing"
+  }
+ ]
+}

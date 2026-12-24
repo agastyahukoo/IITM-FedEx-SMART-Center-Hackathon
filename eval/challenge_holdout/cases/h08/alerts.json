@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-00dc8195",
+   "fired_at": "2026-11-12T15:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "base_ember_shipment",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "row count of base_ember_shipment jumped well above its usual level"
+  }
+ ]
+}

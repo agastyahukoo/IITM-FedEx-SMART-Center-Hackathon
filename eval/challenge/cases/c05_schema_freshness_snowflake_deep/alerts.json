@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-cf5d3737",
+   "fired_at": "2026-11-21T08:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "marlin-cargo-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "marlin-cargo-board is behind its delivery schedule"
+  }
+ ]
+}

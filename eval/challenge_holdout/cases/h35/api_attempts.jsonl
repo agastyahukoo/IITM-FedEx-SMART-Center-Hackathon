@@ -1,0 +1,6 @@
+{"ts": "2026-11-17T04:57:00Z", "service": "svc-vireo-fleet", "batch": "05:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 151}
+{"ts": "2026-11-17T04:57:07Z", "service": "svc-vireo-fleet", "batch": "05:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 95}
+{"ts": "2026-11-17T04:57:14Z", "service": "svc-vireo-fleet", "batch": "05:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 108}
+{"ts": "2026-11-17T04:57:00Z", "service": "svc-pelican-depot", "batch": "05:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 123}
+{"ts": "2026-11-17T04:57:07Z", "service": "svc-pelican-depot", "batch": "05:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 101}
+{"ts": "2026-11-17T04:57:14Z", "service": "svc-pelican-depot", "batch": "05:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 147}

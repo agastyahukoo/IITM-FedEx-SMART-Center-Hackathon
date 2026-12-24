@@ -1,0 +1,10 @@
+{"ts": "2026-11-26T10:05:00Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-0", "attempt": 1, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:01Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-1", "attempt": 2, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:02Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-2", "attempt": 3, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:03Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-3", "attempt": 4, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:04Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-4", "attempt": 5, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:05Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-5", "attempt": 6, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:06Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-6", "attempt": 7, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:07Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-7", "attempt": 8, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:08Z", "service": "parcel-lookup", "batch": "10:00", "severity": "ERROR", "status": 503, "request_id": "harbor-8", "attempt": 9, "message": "Service Unavailable"}
+{"ts": "2026-11-26T10:05:09Z", "service": "parcel-lookup", "batch": "10:00", "severity": "INFO", "status": 200, "request_id": "harbor-9", "attempt": 10, "message": "OK"}

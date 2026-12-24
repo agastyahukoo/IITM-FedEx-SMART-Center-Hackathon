@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4380",
+   "target": "basalt-sensor-hub",
+   "kind": "producer",
+   "revision": "v12.0.3",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-1190",
+   "target": "basalt_readings_chain",
+   "kind": "reader",
+   "repo": "basalt-analytics-models",
+   "revision": "rev-bam-8",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "files": [
+    "models/readings_shape.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-4520",
+   "target": "basalt_readings_chain",
+   "kind": "dependency",
+   "revision": "tabular-lib 4.2.0",
+   "previous_revision": "tabular-lib 4.1.9",
+   "deployed_at": "2026-12-14T08:00:00Z",
+   "summary": "dependency version bump"
+  }
+ ]
+}

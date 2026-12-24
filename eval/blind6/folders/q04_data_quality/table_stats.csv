@@ -1,0 +1,11 @@
+table,date,row_count,null_pct_customer
+mart.orders_day,2026-12-13,201220,0.1
+mart.orders_day,2026-12-14,199804,0.1
+mart.orders_day,2026-12-15,204110,0.1
+mart.orders_day,2026-12-16,203377,0.1
+mart.orders_day,2026-12-17,40310,0.1
+landing.orders,2026-12-13,201220,0.1
+landing.orders,2026-12-14,199804,0.1
+landing.orders,2026-12-15,204110,0.1
+landing.orders,2026-12-16,203377,0.1
+landing.orders,2026-12-17,40310,0.1

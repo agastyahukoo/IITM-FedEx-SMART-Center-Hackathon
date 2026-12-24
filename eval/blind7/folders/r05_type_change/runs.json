@@ -1,0 +1,14 @@
+[
+ {
+  "task": "load_meters",
+  "start": "2026-12-17T01:30:00Z",
+  "end": "2026-12-17T01:33:00Z",
+  "state": "success"
+ },
+ {
+  "task": "load_meters",
+  "start": "2026-12-18T01:30:00Z",
+  "end": "2026-12-18T01:30:41Z",
+  "state": "failed"
+ }
+]

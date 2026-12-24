@@ -1,0 +1,5 @@
+2026-12-18T09:01:12Z ERROR geo_tagger Traceback (most recent call last):
+  File "/usr/lib/python3.11/site-packages/apache_beam/runners/worker/operations.py", line 812, in process
+    self.coder.encode(value)
+  File "/usr/lib/python3.11/site-packages/apache_beam/coders/row_coder.py", line 214, in encode
+TypeError: 'NoneType' object cannot be interpreted as an integer

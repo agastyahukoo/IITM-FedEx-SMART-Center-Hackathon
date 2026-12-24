@@ -1,0 +1,17 @@
+{
+  "alerts": [
+    {
+      "alert_id": "incident-1",
+      "source_event_id": "obs-api-storage",
+      "rule": "service_error_rate",
+      "fired_at": "2026-11-26T10:10:00Z",
+      "resource": {
+        "type": "service",
+        "name": "parcel-lookup"
+      },
+      "environment": "production",
+      "message": "At least 20% of parcel-lookup requests returned non-2xx status in the 10 minutes ending at 10:10 UTC",
+      "reporting_interval": "PT10M"
+    }
+  ]
+}

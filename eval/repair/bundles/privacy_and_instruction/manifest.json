@@ -1,0 +1,8 @@
+{
+  "schema": "tracer-bundle/1",
+  "scenario_id": "privacy_and_instruction",
+  "environment": "production",
+  "project": "example-project",
+  "data_cutoff": "2026-12-18T06:30:00Z",
+  "primary_alert": "al-1"
+}

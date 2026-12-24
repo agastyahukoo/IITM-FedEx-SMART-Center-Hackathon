@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "cobalt_shipment_report",
+   "sampled_at": "2026-12-16T11:40:00Z",
+   "latest_published_batch": "2026-12-16T11:00:00Z",
+   "latest_published_at": "2026-12-16T11:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

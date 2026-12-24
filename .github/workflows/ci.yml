@@ -1,0 +1,60 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: migrator
+          POSTGRES_PASSWORD: migrator
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U migrator" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run python -m tracer.playbooks playbooks
+      - run: uv run pytest -q
+      - run: cd ui && npm ci && npm run licences && npm run typecheck && npm run build && npm test
+      - run: cd ui && npx playwright install --with-deps chromium && npm run e2e
+      - run: sudo apt-get install -y pandoc && cd ui && npm run design-pages
+  compose:
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE: docker compose -f compose.yaml -f compose.cpu.yaml
+      MODEL_ENABLED: "false"
+      EVAL_LOCK: "false"
+      DEMO_REVIEWER: ci-reviewer:ci-${{ github.run_id }}-reviewer
+      ADMIN_ACCOUNT: ci-admin:ci-${{ github.run_id }}-administrator
+      SESSION_SECRET: ci-${{ github.run_id }}-session
+      GATEWAY_TOKEN: ci-${{ github.run_id }}-gateway
+      INTERNAL_TOKEN: ci-${{ github.run_id }}-internal
+      WEBHOOK_SECRET: ci-${{ github.run_id }}-webhook
+      SMOKE_USER: ci-reviewer
+      SMOKE_PASSWORD: ci-${{ github.run_id }}-reviewer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync
+      - run: $COMPOSE config --quiet
+      - run: $COMPOSE up --build --detach --wait --wait-timeout 300 postgres gateway worker api proxy
+      - run: uv run python -m eval.smoke --bundle golden_documented --output runs/smoke
+      - name: Network isolation inside the running containers
+        run: |
+          plan=$(uv run python eval/net_probe.py --plan compose.yaml postgres,gateway,worker,api,proxy)
+          for service in api gateway worker; do
+            $COMPOSE exec -T "$service" python - "$service" "$plan" < eval/net_probe.py
+          done
+      - if: failure()
+        run: $COMPOSE logs --no-color --tail 200
+      - if: always()
+        run: $COMPOSE down --volumes

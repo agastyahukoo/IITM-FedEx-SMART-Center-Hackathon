@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3049",
+   "target": "svc-cobalt-rebate",
+   "kind": "producer",
+   "revision": "cobalt-71",
+   "deployed_at": "2026-11-11T09:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7891",
+   "target": "cobalt-rebate-flow",
+   "kind": "reader",
+   "repo": "cobalt-sql",
+   "revision": "d3aeda7",
+   "deployed_at": "2026-11-12T09:00:00Z",
+   "files": [
+    "models/build_cobalt_rebate_1.sql",
+    "models/build_cobalt_rebate_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

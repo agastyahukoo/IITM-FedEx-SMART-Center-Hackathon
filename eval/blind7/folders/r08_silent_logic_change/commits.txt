@@ -1,0 +1,15 @@
+commit 9ac4e21f77
+Author: dev <dev@acme.example>
+Date:   Thu Dec 17 16:40:00 2026 +0000
+
+    Use inner join for stores
+
+diff --git a/sql/build_revenue.sql b/sql/build_revenue.sql
+--- a/sql/build_revenue.sql
++++ b/sql/build_revenue.sql
+@@ -1,5 +1,5 @@
+ SELECT s.day, SUM(s.amount) AS revenue
+ FROM mart.sales s
+-LEFT JOIN ref.stores r ON r.id = s.store_id
++JOIN ref.stores r ON r.id = s.store_id
+ GROUP BY s.day

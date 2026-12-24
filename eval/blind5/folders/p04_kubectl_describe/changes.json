@@ -1,0 +1,10 @@
+[
+ {
+  "applied_at": "2026-12-17T14:00:00Z",
+  "object": "render-tiles",
+  "field": "resources.limits.memory",
+  "from": "6Gi",
+  "to": "1Gi",
+  "by": "cost-tuning"
+ }
+]

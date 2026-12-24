@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "quarry-voyage-feed",
+   "to": "quarry_raw_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  },
+  {
+   "from": "quarry_raw_voyage",
+   "to": "quarry_stage_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  },
+  {
+   "from": "quarry_stage_voyage",
+   "to": "quarry_stg_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  },
+  {
+   "from": "quarry_stg_voyage",
+   "to": "quarry_enrich_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  },
+  {
+   "from": "quarry_enrich_voyage",
+   "to": "quarry_int_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  },
+  {
+   "from": "quarry_int_voyage",
+   "to": "quarry-voyage-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  },
+  {
+   "from": "quarry_int_voyage",
+   "to": "quarry-voyage-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T11:00:00Z"
+  }
+ ]
+}

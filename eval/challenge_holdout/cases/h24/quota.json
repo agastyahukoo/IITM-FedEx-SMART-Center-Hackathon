@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-granite-payout",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 218,
+   "sampled_at": "2026-12-02T05:00:00Z"
+  }
+ ]
+}

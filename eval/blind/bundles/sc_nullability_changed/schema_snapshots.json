@@ -1,0 +1,38 @@
+{
+ "snapshots": [
+  {
+   "table": "heron_raw_students",
+   "captured_at": "2026-12-08T05:05:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "student_id",
+     "type": "STRING",
+     "mode": "REQUIRED"
+    },
+    {
+     "name": "guardian_phone",
+     "type": "STRING",
+     "mode": "REQUIRED"
+    }
+   ]
+  },
+  {
+   "table": "heron_raw_students",
+   "captured_at": "2026-12-08T05:40:00Z",
+   "version": "8",
+   "columns": [
+    {
+     "name": "student_id",
+     "type": "STRING",
+     "mode": "REQUIRED"
+    },
+    {
+     "name": "guardian_phone",
+     "type": "STRING",
+     "mode": "NULLABLE"
+    }
+   ]
+  }
+ ]
+}

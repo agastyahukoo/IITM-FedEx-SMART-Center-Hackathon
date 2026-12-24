@@ -1,0 +1,20 @@
+{
+ "accept_component": [
+  "svc-pelican-meter"
+ ],
+ "case": "source_rowcount_drop",
+ "failure_class": "data_quality",
+ "first_failing_component": "src_pelican_meter",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "abnormal_source_data",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "row_count",
+ "truth_known": true,
+ "verdict": "REAL"
+}

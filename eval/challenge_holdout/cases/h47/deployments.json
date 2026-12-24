@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2355",
+   "target": "svc-saffron-fleet",
+   "kind": "producer",
+   "revision": "saffron-47",
+   "deployed_at": "2026-12-04T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8145",
+   "target": "saffron-fleet-flow",
+   "kind": "reader",
+   "repo": "saffron-sql",
+   "revision": "020bf2b",
+   "deployed_at": "2026-12-05T10:00:00Z",
+   "files": [
+    "models/build_saffron_fleet_1.sql",
+    "models/build_saffron_fleet_2.sql",
+    "models/build_saffron_fleet_3.sql",
+    "models/build_saffron_fleet_4.sql",
+    "models/build_saffron_fleet_5.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-77436",
+   "deployed_at": "2026-12-07T09:51:00Z",
+   "target": "svc-saffron-fleet",
+   "kind": "producer",
+   "revision": "saffron-47-next",
+   "summary": "emit site_ref instead of site_code"
+  }
+ ]
+}

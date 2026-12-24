@@ -1,0 +1,5 @@
+job: customer_agg_nightly
+spark:
+  executor:
+    memory: 8g
+    cores: 4

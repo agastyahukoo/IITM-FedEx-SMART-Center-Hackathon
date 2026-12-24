@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-larch-fleet",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 216,
+   "sampled_at": "2026-12-24T11:00:00Z"
+  }
+ ]
+}

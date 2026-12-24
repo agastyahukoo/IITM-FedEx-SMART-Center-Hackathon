@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "halcyon-cargo-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 200,
+   "sampled_at": "2026-10-06T05:00:00Z"
+  }
+ ]
+}

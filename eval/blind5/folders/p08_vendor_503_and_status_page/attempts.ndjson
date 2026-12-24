@@ -1,0 +1,4 @@
+{"at": "2026-12-18T09:00:00Z", "client": "fetch_rates", "url": "https://api.fxhub.example/v2/rates", "http_status": 503, "body": "Service Unavailable"}
+{"at": "2026-12-18T09:01:00Z", "client": "fetch_rates", "url": "https://api.fxhub.example/v2/rates", "http_status": 503, "body": "Service Unavailable"}
+{"at": "2026-12-18T09:02:00Z", "client": "fetch_rates", "url": "https://api.fxhub.example/v2/rates", "http_status": 503, "body": "Service Unavailable"}
+{"at": "2026-12-18T09:03:00Z", "client": "fetch_rates", "url": "https://api.fxhub.example/v2/rates", "http_status": 503, "body": "Service Unavailable"}

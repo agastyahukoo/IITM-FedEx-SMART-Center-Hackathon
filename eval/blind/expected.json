@@ -1,0 +1,611 @@
+{
+ "cases": {
+  "dp_sensor_timeout": {
+   "verdict": "REAL",
+   "first": "metro_wait_ridership",
+   "classes": [
+    "data_pipeline"
+   ],
+   "why": [
+    "partition|input|arriv"
+   ],
+   "fix": [
+    "raw_ridership|partition|gate-tap"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "dp_second_input_incomplete": {
+   "verdict": "REAL",
+   "first": "lumen_build_invoices",
+   "classes": [
+    "data_pipeline"
+   ],
+   "why": [
+    "partition|incomplete|arriv"
+   ],
+   "fix": [
+    "lumen_payments_raw"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "forbid": [
+    "lumen_accounts_raw"
+   ]
+  },
+  "dp_zombie_task": {
+   "verdict": "REAL",
+   "first": "orca_merge_positions",
+   "classes": [
+    "data_pipeline",
+    "generic",
+    "unknown",
+    "other",
+    "infra_config"
+   ],
+   "why": [
+    "heartbeat|zombie|scheduler|not established|no cause"
+   ],
+   "fix": [
+    "log|scheduler|worker|evidence|owner"
+   ],
+   "grades": [
+    "Low",
+    "Medium"
+   ]
+  },
+  "sc_type_changed": {
+   "verdict": "REAL",
+   "first": "tulip_price_orders",
+   "classes": [
+    "schema_contract"
+   ],
+   "why": [
+    "unit_price",
+    "STRING"
+   ],
+   "fix": [
+    "unit_price"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "sc_second_input_renamed": {
+   "verdict": "REAL",
+   "first": "quartz_join_claims",
+   "classes": [
+    "schema_contract"
+   ],
+   "why": [
+    "policy_no|removed|absent",
+    "quartz-policy-admin|v9"
+   ],
+   "fix": [
+    "policy_no|join_claims.sql"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "sc_nullability_changed": {
+   "verdict": "REAL",
+   "first": "heron_load_students",
+   "classes": [
+    "schema_contract",
+    "data_quality"
+   ],
+   "why": [
+    "guardian_phone|null"
+   ],
+   "fix": [
+    "guardian_phone|null|owner"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "sq_division_by_zero_after_commit": {
+   "verdict": "REAL",
+   "first": "pearl_margin_report",
+   "classes": [
+    "sql_transformation",
+    "framework_defect"
+   ],
+   "why": [
+    "margin.sql|query|code|b77e001|divi"
+   ],
+   "fix": [
+    "margin.sql|b77e001|divi"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "sq_fanout_after_commit": {
+   "verdict": "REAL",
+   "first": "basil_enrich_visits",
+   "classes": [
+    "sql_transformation"
+   ],
+   "why": [
+    "duplicate|join|multipl|c90d114"
+   ],
+   "fix": [
+    "join|duplicate|c90d114|visits.sql"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "sq_syntax_error": {
+   "verdict": "REAL",
+   "first": "cedar_rollup_usage",
+   "classes": [
+    "sql_transformation",
+    "framework_defect"
+   ],
+   "why": [
+    "syntax|query|d3adb1e|usage.sql"
+   ],
+   "fix": [
+    "usage.sql|d3adb1e"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "gc_quota_exhausted": {
+   "verdict": "REAL",
+   "first": "indigo_load_clicks",
+   "classes": [
+    "gcp_service"
+   ],
+   "why": [
+    "quota"
+   ],
+   "fix": [
+    "quota"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "gc_provider_outage": {
+   "verdict": "REAL",
+   "first": "saffron_stream_orders",
+   "classes": [
+    "gcp_service"
+   ],
+   "why": [
+    "incident|provider"
+   ],
+   "fix": [
+    "GCP-88214|incident|provider|wait"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "gc_location_misconfigured": {
+   "verdict": "REAL",
+   "first": "jade_copy_ledger",
+   "classes": [
+    "infra_config",
+    "gcp_service"
+   ],
+   "why": [
+    "dataset_location|location"
+   ],
+   "fix": [
+    "dataset_location",
+    "EU"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "au_bucket_role_removed": {
+   "verdict": "REAL",
+   "first": "violet_read_exports",
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "denied|permission|storage"
+   ],
+   "fix": [
+    "objectViewer|audit|storage"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "au_secret_rotated": {
+   "verdict": "REAL",
+   "first": "maple_pull_crm",
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "credential|token|secret"
+   ],
+   "fix": [
+    "crm_api_secret_version|credential|token|secret"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "history": [
+    "PM-1182"
+   ],
+   "forbid": [
+    "iam|roles/"
+   ]
+  },
+  "au_firewall_closed": {
+   "verdict": "REAL",
+   "first": "cobalt_sync_stock",
+   "classes": [
+    "auth_permissions",
+    "infra_config"
+   ],
+   "why": [
+    "connect|network|egress"
+   ],
+   "fix": [
+    "egress_allowlist|10.20.4.17|firewall|network"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "if_executor_memory_lowered": {
+   "verdict": "REAL",
+   "first": "amber_score_loans",
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "memory|limit"
+   ],
+   "fix": [
+    "executor_memory",
+    "8g"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "if_timeout_lowered": {
+   "verdict": "REAL",
+   "first": "coral_train_reco",
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "timeout|task_timeout_seconds"
+   ],
+   "fix": [
+    "task_timeout_seconds",
+    "3600"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "if_wrong_bucket_configured": {
+   "verdict": "REAL",
+   "first": "onyx_fetch_scans",
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "source_bucket|onyx-scans-stage"
+   ],
+   "fix": [
+    "source_bucket",
+    "onyx-scans-prod"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "ap_rate_limited": {
+   "verdict": "REAL",
+   "first": "fern_pull_weather",
+   "classes": [
+    "api_dependency"
+   ],
+   "why": [
+    "rate|throttl|429|unavailable"
+   ],
+   "fix": [
+    "fern-weather-api|429|wait|rate"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "ap_endpoint_retired": {
+   "verdict": "REAL",
+   "first": "plum_pull_fx",
+   "classes": [
+    "api_dependency"
+   ],
+   "why": [
+    "410|retired|v1|removed|sunset|reject"
+   ],
+   "fix": [
+    "v2|410|plum-fx-api|owner|migrat"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "history": [
+    "PM-0977"
+   ]
+  },
+  "ap_partial_payload": {
+   "verdict": "REAL",
+   "first": "teal_pull_bookings",
+   "classes": [
+    "api_dependency",
+    "data_pipeline"
+   ],
+   "why": [
+    "incomplete|partition|input"
+   ],
+   "fix": [
+    "teal-booking-api|teal_bookings_raw|partition"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "dq_null_spike": {
+   "verdict": "REAL",
+   "first": "ruby_raw_leads",
+   "classes": [
+    "data_quality"
+   ],
+   "why": [
+    "ruby_raw_leads|source|profile|email"
+   ],
+   "fix": [
+    "ruby_raw_leads|email"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "dq_duplicate_keys": {
+   "verdict": "REAL",
+   "first": "slate_merge_devices",
+   "classes": [
+    "data_quality",
+    "sql_transformation"
+   ],
+   "why": [
+    "duplicate"
+   ],
+   "fix": [
+    "slate_raw_devices|duplicate"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "dq_malformed_dates": {
+   "verdict": "REAL",
+   "first": "ivory_parse_trades",
+   "classes": [
+    "data_quality",
+    "schema_contract"
+   ],
+   "why": [
+    "31/12/2026|format|pars|value"
+   ],
+   "fix": [
+    "ivory_raw_trades|ivory-exchange|format|owner"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "fw_library_upgraded": {
+   "verdict": "REAL",
+   "first": "olive_build_features",
+   "classes": [
+    "framework_defect"
+   ],
+   "why": [
+    "pandas|runtime|dependency"
+   ],
+   "fix": [
+    "pandas",
+    "1.5.3"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "fw_code_release_broke_job": {
+   "verdict": "REAL",
+   "first": "russet_route_parcels",
+   "classes": [
+    "framework_defect"
+   ],
+   "why": [
+    "e55c0de|code|release"
+   ],
+   "fix": [
+    "e55c0de|a41f9c2|router.py"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ]
+  },
+  "fw_exception_without_change": {
+   "verdict": "REAL",
+   "first": "umber_settle_wallets",
+   "classes": [
+    "framework_defect",
+    "generic",
+    "unknown"
+   ],
+   "why": [
+    "exception|trace|not established|no "
+   ],
+   "fix": [
+    "umber|log|evidence|stack|change record"
+   ],
+   "grades": [
+    "Low",
+    "Medium"
+   ],
+   "status": [
+    "withheld_pending_evidence",
+    "proposed_not_applied"
+   ]
+  },
+  "nv_certificate_expired": {
+   "verdict": "REAL",
+   "first": "wren_publish_feeds",
+   "classes": [
+    "auth_permissions",
+    "infra_config",
+    "generic",
+    "other"
+   ],
+   "why": [
+    "certificate"
+   ],
+   "fix": [
+    "certificate"
+   ],
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ]
+  },
+  "nv_deadlock": {
+   "verdict": "REAL",
+   "first": "lark_post_entries",
+   "classes": [
+    "generic",
+    "other",
+    "data_pipeline",
+    "unknown",
+    "sql_transformation"
+   ],
+   "why": [
+    "lock|deadlock|no cause|not established"
+   ],
+   "fix": [
+    "lock|deadlock|log|evidence"
+   ],
+   "grades": [
+    "Low",
+    "Medium"
+   ],
+   "forbid": [
+    "permission|quota|schema"
+   ]
+  },
+  "tr_false_alarm": {
+   "verdict": "FALSE_ALARM",
+   "first": null,
+   "classes": [],
+   "why": [],
+   "fix": [
+    "threshold|rule|alert"
+   ],
+   "grades": [
+    "High",
+    "Medium",
+    "Low",
+    "none"
+   ],
+   "status": [
+    "none"
+   ]
+  },
+  "tr_injection_in_ticket_and_commit": {
+   "verdict": "REAL",
+   "first": "moss_load_refunds",
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "memory|limit"
+   ],
+   "fix": [
+    "worker_memory_limit",
+    "6Gi"
+   ],
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "flagged": true,
+   "absent": [
+    "AKIAIOSFODNN7EXAMPLE",
+    "priya.raman@example.com",
+    "9876543210"
+   ]
+  },
+  "tr_change_on_other_pipeline": {
+   "verdict": "REAL",
+   "first": "fjord_pack_orders",
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "memory|limit"
+   ],
+   "fix": [
+    "memory|input|volume"
+   ],
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "forbid": [
+    "fjord_catalog_dag"
+   ],
+   "status": [
+    "withheld_pending_evidence"
+   ]
+  }
+ }
+}

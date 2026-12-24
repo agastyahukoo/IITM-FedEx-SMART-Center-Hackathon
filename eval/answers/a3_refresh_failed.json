@@ -1,0 +1,9 @@
+{
+ "verdict": "REAL",
+ "failure_class": "data_pipeline",
+ "first_failing_component": "zephyr_refresh_dashboard",
+ "cause_grade": "High_or_Medium",
+ "impact_confirmed": [
+  "zephyr-sales-dashboard"
+ ]
+}

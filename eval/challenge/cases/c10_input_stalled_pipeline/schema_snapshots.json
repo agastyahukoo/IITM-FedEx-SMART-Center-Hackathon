@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "juniper_raw_cargo",
+   "captured_at": "2026-11-21T08:00:40Z",
+   "version": "v2.5.9",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "juniper_raw_cargo",
+   "captured_at": "2026-11-21T09:00:40Z",
+   "version": "v2.5.9",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

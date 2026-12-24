@@ -1,0 +1,3 @@
+source,target
+tag-collector,web.sessions
+web.sessions,traffic_dashboard

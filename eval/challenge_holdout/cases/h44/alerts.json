@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-2f664eee",
+   "fired_at": "2026-11-08T08:01:00Z",
+   "rule": "api_error_rate",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "svc-granite-payout",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "svc-granite-payout error rate above 20%"
+  }
+ ]
+}

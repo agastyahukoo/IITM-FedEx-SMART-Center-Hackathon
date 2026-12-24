@@ -1,0 +1,14 @@
+{
+ "event": {
+  "event_type": "incident.triggered",
+  "occurred_at": "2026-12-18T01:22:00Z",
+  "data": {
+   "id": "Q1ZX",
+   "title": "[prod] job merge_fares failed",
+   "urgency": "high",
+   "service": {
+    "summary": "merge_fares"
+   }
+  }
+ }
+}

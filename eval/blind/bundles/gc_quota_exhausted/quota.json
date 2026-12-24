@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "bigquery-load-api",
+   "metric": "table_load_jobs_per_day",
+   "limit": 1500,
+   "usage": 1500,
+   "sampled_at": "2026-12-08T06:09:00Z"
+  }
+ ]
+}

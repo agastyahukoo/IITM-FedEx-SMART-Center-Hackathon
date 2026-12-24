@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 9915,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0039,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10053,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0017,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0032,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10147,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-06T06:29:00Z",
+   "batch": "2026-12-06T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 10098,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0026,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10018,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0016,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0015,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10035,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0013,
+   "sampled_at": "2026-12-06T07:29:00Z",
+   "batch": "2026-12-06T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 10030,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0024,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10027,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0019,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 9977,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.001,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10190,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0026,
+   "sampled_at": "2026-12-06T08:29:00Z",
+   "batch": "2026-12-06T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.001,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 9945,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10001,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0029,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10150,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0032,
+   "sampled_at": "2026-12-06T09:29:00Z",
+   "batch": "2026-12-06T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 9973,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0015,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 9962,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0028,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10009,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0035,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10153,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0017,
+   "sampled_at": "2026-12-06T10:29:00Z",
+   "batch": "2026-12-06T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 10030,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0024,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.002,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0039,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10045,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0024,
+   "sampled_at": "2026-12-06T11:29:00Z",
+   "batch": "2026-12-06T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0016,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10067,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10028,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0028,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10047,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0013,
+   "sampled_at": "2026-12-06T12:29:00Z",
+   "batch": "2026-12-06T12:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 9918,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0014,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10115,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0038,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10178,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0026,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10111,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0019,
+   "sampled_at": "2026-12-06T13:29:00Z",
+   "batch": "2026-12-06T13:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 9963,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0027,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 10140,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0033,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10021,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0015,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10162,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0035,
+   "sampled_at": "2026-12-06T14:29:00Z",
+   "batch": "2026-12-06T14:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "row_count",
+   "value": 10056,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.41,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "row_count",
+   "value": 9935,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.41,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "row_count",
+   "value": 10015,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.41,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "row_count",
+   "value": 10029,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  },
+  {
+   "asset": "halcyon_core_voyage",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.41,
+   "sampled_at": "2026-12-06T15:29:00Z",
+   "batch": "2026-12-06T15:00:00Z"
+  }
+ ]
+}

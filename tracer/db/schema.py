@@ -1,0 +1,441 @@
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Column,
+    DateTime,
+    Float,
+    ForeignKeyConstraint,
+    Identity,
+    Index,
+    Integer,
+    MetaData,
+    String,
+    Table,
+    Text,
+    UniqueConstraint,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
+from sqlalchemy.schema import Computed
+
+metadata = MetaData()
+TS = DateTime(timezone=True)
+
+incidents = Table(
+    "incidents",
+    metadata,
+    Column("incident_id", String, primary_key=True),
+    Column("environment", String, nullable=False),
+    Column("project_scope", String, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Column("status", String, nullable=False, server_default="queued"),
+    Column("current_revision", Integer),
+    Column("summary", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("schema_version", String, nullable=False, server_default="1.0"),
+)
+
+signals = Table(
+    "signals",
+    metadata,
+    Column("signal_id", String, primary_key=True),
+    Column("source", String, nullable=False),
+    Column("source_event_id", String, nullable=False),
+    Column("environment", String, nullable=False),
+    Column("project_scope", String, nullable=False),
+    Column("fired_at", TS, nullable=False),
+    Column("rule", String, nullable=False),
+    Column("threshold", String),
+    Column("reporting_interval", String),
+    Column("resource_ref", JSONB, nullable=False),
+    Column("payload_sanitised", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    UniqueConstraint("environment", "project_scope", "source_event_id", name="signals_source_event_uq"),
+)
+
+incident_signals = Table(
+    "incident_signals",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("signal_id", String, nullable=False),
+    Column("grouping_reason", String, nullable=False),
+    Column("evidence_ids", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"]),
+    ForeignKeyConstraint(["signal_id"], ["signals.signal_id"]),
+    UniqueConstraint("incident_id", "signal_id"),
+)
+
+runs = Table(
+    "runs",
+    metadata,
+    Column("run_id", String, primary_key=True),
+    Column("incident_id", String, nullable=False),
+    Column("parent_run_id", String),
+    Column("follow_up_question", Text),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Column("accepted_at", TS),
+    Column("data_cutoff", TS, nullable=False),
+    Column("deadline", TS),
+    Column("wall_clock_s", Integer),
+    Column("stage", String),
+    Column("status", String, nullable=False, server_default="queued"),
+    Column("budget_state", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("lease_token", String),
+    Column("lease_expires_at", TS),
+    Column("next_seq", Integer, nullable=False, server_default="1"),
+    Column("last_complete_stage", String),
+    Column("state", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("scope", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("model_profile_id", String),
+    ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"]),
+    Index("runs_status_created", "status", "created_at"),
+)
+
+run_scopes = Table(
+    "run_scopes",
+    metadata,
+    Column("run_id", String, primary_key=True),
+    Column("scope", JSONB, nullable=False),
+    ForeignKeyConstraint(["run_id"], ["runs.run_id"]),
+)
+
+run_events = Table(
+    "run_events",
+    metadata,
+    Column("run_id", String, primary_key=True),
+    Column("seq", Integer, primary_key=True),
+    Column("ts", TS, nullable=False),
+    Column("stage", String, nullable=False),
+    Column("type", String, nullable=False),
+    Column("payload", JSONB, nullable=False),
+    ForeignKeyConstraint(["run_id"], ["runs.run_id"]),
+)
+
+resource_handles = Table(
+    "resource_handles",
+    metadata,
+    Column("handle", String, primary_key=True),
+    Column("incident_id", String, nullable=False),
+    Column("resource_type", String, nullable=False),
+    Column("display_name", String, nullable=False),
+    Column("native_identity", JSONB, nullable=False),
+    Column("identity_key", String, nullable=False),
+    Column("snapshot", String),
+    Column("discovered_in", String),
+    ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"]),
+    UniqueConstraint("incident_id", "handle"),
+    UniqueConstraint("incident_id", "identity_key"),
+)
+
+evidence = Table(
+    "evidence",
+    metadata,
+    Column("evidence_no", BigInteger, Identity(), nullable=False, unique=True),
+    Column("incident_id", String, nullable=False),
+    Column("evidence_id", String, nullable=False),
+    Column("run_id", String),
+    Column("capability", String, nullable=False),
+    Column("source_type", String, nullable=False),
+    Column("locator", JSONB, nullable=False),
+    Column("locator_key", String, nullable=False),
+    Column("origin_key", String, nullable=False),
+    Column("origin_group", String),
+    Column("resource_handle", String),
+    Column("event_time", TS),
+    Column("observation_time", TS),
+    Column("retrieval_time", TS, nullable=False),
+    Column("original_offset", String),
+    Column("clock_uncertainty_ms", Integer),
+    Column("revision", String),
+    Column("units", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("values", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("excerpt", Text),
+    Column("excerpt_omitted_reason", String),
+    Column("sha256", String, nullable=False),
+    Column("redactions", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    Column("flags", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    Column("retrieved_by_attempt", String),
+    UniqueConstraint("incident_id", "evidence_id", name="evidence_case_uq"),
+    UniqueConstraint("incident_id", "locator_key", "sha256", name="evidence_locator_uq"),
+    ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"]),
+    Index("evidence_origin", "origin_key"),
+    Index("evidence_resource", "incident_id", "resource_handle"),
+    Index("evidence_run", "run_id"),
+    Index("evidence_event_time", "incident_id", "event_time"),
+)
+
+
+evidence_reads = Table(
+    "evidence_reads",
+    metadata,
+    Column("run_id", String, primary_key=True),
+    Column("evidence_id", String, primary_key=True),
+    Column("incident_id", String, nullable=False),
+    Column("attempt_id", String),
+    Column("resource_handle", String),
+    Column("retrieval_time", TS, nullable=False),
+    ForeignKeyConstraint(["incident_id", "evidence_id"], ["evidence.incident_id", "evidence.evidence_id"]),
+    Index("evidence_reads_record", "incident_id", "evidence_id"),
+)
+
+attempts = Table(
+    "attempts",
+    metadata,
+    Column("attempt_id", String, primary_key=True),
+    Column("run_id", String, nullable=False),
+    Column("incident_id", String, nullable=False),
+    Column("capability", String, nullable=False),
+    Column("resource_handle", String),
+    Column("outcome", String, nullable=False),
+    Column("physical", Integer, nullable=False, server_default="1"),
+    Column("cache_hit", Boolean, nullable=False, server_default=text("false")),
+    Column("duration_ms", Integer, nullable=False, server_default="0"),
+    Column("bytes", Integer, nullable=False, server_default="0"),
+    Column("denial_reason", String),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Index("attempts_run", "run_id"),
+)
+
+derivations = Table(
+    "derivations",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("derivation_id", String, nullable=False),
+    Column("run_id", String, nullable=False),
+    Column("kind", String, nullable=False),
+    Column("inputs", JSONB, nullable=False),
+    Column("method", String, nullable=False),
+    Column("parameters", JSONB, nullable=False),
+    Column("result", JSONB, nullable=False),
+    UniqueConstraint("incident_id", "run_id", "derivation_id", name="derivations_run_uq"),
+)
+
+assets = Table(
+    "assets",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("handle", String, nullable=False),
+    Column("asset_type", String, nullable=False),
+    Column("criticality", String, nullable=False, server_default="unknown"),
+    Column("owner", String),
+    Column("policy_ref", String),
+    UniqueConstraint("incident_id", "handle"),
+)
+
+edges = Table(
+    "edges",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("incident_id", String, nullable=False),
+    Column("from_handle", String, nullable=False),
+    Column("to_handle", String, nullable=False),
+    Column("kind", String, nullable=False, server_default="data"),
+    Column("evidence_ids", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    Column("valid_from", TS),
+    Column("valid_to", TS),
+    Column("verification", String, nullable=False),
+    Column("scoped_run", String),
+    UniqueConstraint("incident_id", "from_handle", "to_handle", "kind"),
+    Index("edges_from", "incident_id", "from_handle"),
+    Index("edges_to", "incident_id", "to_handle"),
+)
+
+hypotheses = Table(
+    "hypotheses",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("run_id", String, nullable=False),
+    Column("hypothesis_id", String, nullable=False),
+    Column("status", String, nullable=False),
+    Column("data", JSONB, nullable=False),
+    UniqueConstraint("incident_id", "run_id", "hypothesis_id"),
+)
+
+claims = Table(
+    "claims",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("run_id", String, nullable=False),
+    Column("claim_id", String, nullable=False),
+    Column("status", String, nullable=False),
+    Column("data", JSONB, nullable=False),
+    UniqueConstraint("incident_id", "run_id", "claim_id"),
+    UniqueConstraint("incident_id", "claim_id", name="claims_case_uq"),
+)
+
+claim_evidence = Table(
+    "claim_evidence",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("claim_id", String, nullable=False),
+    Column("evidence_id", String, nullable=False),
+    Column("role", String, nullable=False),
+    ForeignKeyConstraint(["incident_id", "claim_id"], ["claims.incident_id", "claims.claim_id"]),
+    ForeignKeyConstraint(["incident_id", "evidence_id"], ["evidence.incident_id", "evidence.evidence_id"]),
+    UniqueConstraint("incident_id", "claim_id", "evidence_id", "role"),
+)
+
+packages = Table(
+    "packages",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("revision", Integer, nullable=False),
+    Column("run_id", String, nullable=False),
+    Column("fingerprint", String, nullable=False),
+    Column("content", JSONB, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    UniqueConstraint("incident_id", "revision"),
+)
+
+review_events = Table(
+    "review_events",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("incident_id", String, nullable=False),
+    Column("revision", Integer, nullable=False),
+    Column("fingerprint", String, nullable=False),
+    Column("decision", String, nullable=False),
+    Column("reviewer_id", String, nullable=False),
+    Column("reason", Text),
+    Column("question", Text),
+    Column("idempotency_key", String, nullable=False, unique=True),
+    Column("follow_up_run_id", String),
+    Column("terminal", Boolean, nullable=False, server_default=text("true")),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Index("review_one_terminal", "incident_id", "revision", unique=True, postgresql_where=text("terminal")),
+)
+
+usage = Table(
+    "usage",
+    metadata,
+    Column("run_id", String, primary_key=True),
+    Column("data", JSONB, nullable=False),
+)
+
+past_incidents = Table(
+    "past_incidents",
+    metadata,
+    Column("incident_id", String, primary_key=True),
+    Column("closed_at", TS, nullable=False),
+    Column("summary", JSONB, nullable=False),
+    Column("body", Text, nullable=False),
+    Column("tsv", TSVECTOR, Computed("to_tsvector('english', body)", persisted=True)),
+    Index("past_incidents_tsv", "tsv", postgresql_using="gin"),
+)
+
+bundles = Table(
+    "bundles",
+    metadata,
+    Column("bundle_handle", String, primary_key=True),
+    Column("path", String, nullable=False),
+    Column("label", String, nullable=False),
+    Column("meta", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("registered_at", TS, nullable=False, server_default=text("now()")),
+)
+
+aliases = Table(
+    "aliases",
+    metadata,
+    Column("incident_id", String, nullable=False),
+    Column("kind", String, nullable=False),
+    Column("value_hash", String, nullable=False),
+    Column("n", Integer, nullable=False),
+    UniqueConstraint("incident_id", "kind", "value_hash"),
+)
+
+reviewers = Table(
+    "reviewers",
+    metadata,
+    Column("reviewer_id", String, primary_key=True),
+    Column("username", String, nullable=False, unique=True),
+    Column("password_hash", String, nullable=False),
+    Column("role", String, nullable=False, server_default="reviewer"),
+)
+
+sessions = Table(
+    "sessions",
+    metadata,
+    Column("token_hash", String, primary_key=True),
+    Column("reviewer_id", String, nullable=False),
+    Column("csrf_secret", String, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Column("expires_at", TS, nullable=False),
+    Column("last_seen_at", TS, nullable=False, server_default=text("now()")),
+    Column("default_password", Boolean, nullable=False, server_default=text("false")),
+    ForeignKeyConstraint(["reviewer_id"], ["reviewers.reviewer_id"]),
+)
+
+model_verifications = Table(
+    "model_verifications",
+    metadata,
+    Column("verification_id", String, primary_key=True),
+    Column("model_name", String, nullable=False),
+    Column("digest", String, nullable=False),
+    Column("passed", Boolean, nullable=False),
+    Column("checks", JSONB, nullable=False),
+    Column("tokens_per_second", Float),
+    Column("ollama_version", String),
+    Column("created_by", String, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Index("model_verifications_lookup", "model_name", "digest", "created_at"),
+)
+
+model_profiles = Table(
+    "model_profiles",
+    metadata,
+    Column("profile_id", String, primary_key=True),
+    Column("model_name", String, nullable=False),
+    Column("digest", String, nullable=False),
+    Column("ollama_version", String),
+    Column("verification_id", String, nullable=False),
+    Column("family", String),
+    Column("licence", String),
+    Column("tokens_per_second", Float),
+    Column("verified_at", TS, nullable=False),
+    Column("created_by", String, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    ForeignKeyConstraint(["verification_id"], ["model_verifications.verification_id"]),
+)
+
+active_model = Table(
+    "active_model",
+    metadata,
+    Column("singleton", Boolean, primary_key=True, server_default=text("true")),
+    Column("profile_id", String, nullable=False),
+    Column("updated_at", TS, nullable=False, server_default=text("now()")),
+    CheckConstraint("singleton"),
+    ForeignKeyConstraint(["profile_id"], ["model_profiles.profile_id"]),
+)
+
+setup_state = Table(
+    "setup_state",
+    metadata,
+    Column("key", String, primary_key=True),
+    Column("value", JSONB, nullable=False),
+    Column("updated_at", TS, nullable=False, server_default=text("now()")),
+)
+
+live_projects = Table(
+    "live_projects",
+    metadata,
+    Column("project", String, primary_key=True),
+    Column("records_end", TS),
+    Column("checked_at", TS),
+    Column("note", Text),
+)
+
+findings = Table(
+    "findings",
+    metadata,
+    Column("finding_id", BigInteger, Identity(), primary_key=True),
+    Column("project", String, nullable=False),
+    Column("key", String, nullable=False),
+    Column("group_id", String, nullable=False),
+    Column("environment", String, nullable=False, server_default="unknown"),
+    Column("alert", JSONB, nullable=False),
+    Column("status", String, nullable=False),
+    Column("incident_id", String),
+    Column("found_at", TS, nullable=False, server_default=text("now()")),
+    Column("resolved_at", TS),
+    CheckConstraint("status in ('new', 'related', 'joined', 'raised')", name="findings_status"),
+)
+Index("findings_open", findings.c.project, findings.c.resolved_at)

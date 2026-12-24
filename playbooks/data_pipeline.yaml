@@ -1,0 +1,89 @@
+id: data_pipeline
+version: "1.2"
+name: Data pipeline
+description: Planned tasks, start times, retries, dependencies and completion are compared with the last healthy run. Tests whether a required upstream partition never arrived, or whether every task succeeded but publication did not, following the first broken dependency.
+failure_class: data_pipeline
+applies_to:
+  resource_types: [task, pipeline, dashboard, extract]
+routing: [failed_task, alert_freshness, late_partition, downstream_task_failed, stalled_run]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Planned tasks, start times, retries and completion of the affected batch against the last healthy batch.
+mechanisms:
+  - id: upstream_input_never_completed
+    description: A required upstream partition never arrived or arrived incomplete, so the dependent task could not run on a full input.
+    expected_observations: [input_missing_or_incomplete, task_failed_for_batch]
+    contradicting_observations: [input_complete]
+    confirming_checks:
+      - {capability: data.profile.get, role: input_table}
+    disconfirming_checks:
+      - {capability: data.profile.get, role: input_table}
+  - id: downstream_step_failed_after_upstream_success
+    description: Every upstream task succeeded, and the request with which the last step delivers the result to its consumer got no reply.
+    expected_observations: [delivery_unanswered_error, failure_after_successful_upstream, task_failed_for_batch]
+    contradicting_observations: [publish_skipped_by_upstream_failure]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+    disconfirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: expected_input_never_arrived
+    description: The run expected for the batch never started because its input batch was never delivered.
+    expected_observations: [input_batch_absent, expected_run_absent]
+    contradicting_observations: [input_complete]
+    confirming_checks:
+      - {capability: data.profile.get, role: input_table}
+      - {capability: runs.list, role: failing_pipeline}
+    disconfirming_checks:
+      - {capability: data.profile.get, role: input_table}
+  - id: scheduled_run_stopped_by_change
+    description: A recorded change paused, disabled or moved the job, so the run that was due did not start.
+    expected_observations: [expected_run_absent, run_stopped_by_change]
+    contradicting_observations: [input_batch_absent]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+      - {capability: deploy.get, role: failing_pipeline}
+    disconfirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: scheduled_run_never_started
+    description: The run that was due did not start, and nothing that was read says why.
+    expected_observations: [expected_run_absent]
+    contradicting_observations: [input_batch_absent]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: upstream_rescheduled_past_consumer
+    description: An upstream task was moved to a later time, so the consumer ran before its input was ready.
+    expected_observations: [upstream_finished_after_start, upstream_schedule_changed, task_failed_for_batch]
+    corroborating_observations: [missing_object_error]
+    contradicting_observations: [publish_skipped_by_upstream_failure]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+      - {capability: deploy.get, role: producer}
+    disconfirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: input_not_ready_when_run_started
+    description: The consumer started before its upstream task had finished the batch.
+    expected_observations: [upstream_finished_after_start, task_failed_for_batch]
+    corroborating_observations: [missing_object_error]
+    contradicting_observations: [publish_skipped_by_upstream_failure]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+    disconfirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: conflicting_concurrent_work
+    description: The task lost a lock or serialisation conflict with other work on the same data.
+    expected_observations: [lock_conflict_error]
+    contradicting_observations: []
+  - id: referenced_object_absent
+    description: The task needed a table, file or object that did not exist when it ran.
+    expected_observations: [missing_object_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+redirects:
+  - {when: schema_field_removed, to: schema_contract, note: the input contract changed}
+allowed_capabilities: [deploy.get, runs.list, runs.get, data.profile.get, lineage.list, metrics.query, policy.get]
+fallback_checks:
+  - {capability: runs.list, role: failing_component}
+proposal:
+  allowed_response_types: [config_change, wait_and_recheck, escalation, collect_evidence]
+  required_fields: [scope, owner]
+  safety_conditions: [check_partial_output_before_replay, check_duplicate_writes_before_replay]

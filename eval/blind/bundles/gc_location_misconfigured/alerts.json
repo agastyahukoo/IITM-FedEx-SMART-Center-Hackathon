@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-jade_ledger_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "jade_copy_ledger",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "jade_copy_ledger failed for the 06:00 UTC batch"
+  }
+ ]
+}

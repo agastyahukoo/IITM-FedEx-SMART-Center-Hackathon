@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-moss_refunds_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "moss_load_refunds",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "moss_load_refunds failed for the 06:00 UTC batch"
+  }
+ ]
+}

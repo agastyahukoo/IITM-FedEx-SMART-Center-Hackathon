@@ -1,0 +1,10 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "orchid_normalise_bookings",
+ "failure_class": "framework_defect",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "runtime_or_code_defect",
+ "ungrouped": [
+  "orchid-kiosk-api"
+ ]
+}

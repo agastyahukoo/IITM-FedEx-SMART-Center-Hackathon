@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "teal-hotel-board",
+   "sampled_at": "2026-12-08T05:30:00Z",
+   "latest_published_batch": "2026-12-08T05:00:00Z",
+   "latest_published_at": "2026-12-08T05:14:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "teal-hotel-board",
+   "sampled_at": "2026-12-08T06:28:00Z",
+   "latest_published_batch": "2026-12-08T05:00:00Z",
+   "latest_published_at": "2026-12-08T05:14:00Z",
+   "state": "stale"
+  }
+ ]
+}

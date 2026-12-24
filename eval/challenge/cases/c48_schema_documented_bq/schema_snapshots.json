@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "kestrel_raw_voyage",
+   "captured_at": "2026-12-13T13:00:40Z",
+   "version": "v3.5.4",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "kestrel_raw_voyage",
+   "captured_at": "2026-12-13T14:00:40Z",
+   "version": "v3.5.4-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_key",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

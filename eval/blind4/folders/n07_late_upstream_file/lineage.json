@@ -1,0 +1,22 @@
+{
+ "nodes": [
+  "wait_store_file",
+  "build_daily_sales",
+  "gold.daily_sales",
+  "sales_dashboard"
+ ],
+ "edges": [
+  {
+   "source": "wait_store_file",
+   "target": "build_daily_sales"
+  },
+  {
+   "source": "build_daily_sales",
+   "target": "gold.daily_sales"
+  },
+  {
+   "source": "gold.daily_sales",
+   "target": "sales_dashboard"
+  }
+ ]
+}

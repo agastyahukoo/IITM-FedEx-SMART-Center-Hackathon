@@ -1,0 +1,5 @@
+table_name,column_name,data_type,snapshot_time
+core.accounts,account_id,INT64,2026-12-14T04:50:00Z
+core.accounts,segment,STRING,2026-12-14T04:50:00Z
+core.accounts,account_id,STRING,2026-12-15T04:50:00Z
+core.accounts,segment,STRING,2026-12-15T04:50:00Z

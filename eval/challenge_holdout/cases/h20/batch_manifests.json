@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-222200",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-22T22:00:00Z",
+   "sealed_at": "2026-12-22T22:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12222200"
+  },
+  {
+   "manifest_id": "mf-222300",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-22T23:00:00Z",
+   "sealed_at": "2026-12-22T23:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12222300"
+  },
+  {
+   "manifest_id": "mf-230000",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T00:00:00Z",
+   "sealed_at": "2026-12-23T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230000"
+  },
+  {
+   "manifest_id": "mf-230100",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T01:00:00Z",
+   "sealed_at": "2026-12-23T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230100"
+  },
+  {
+   "manifest_id": "mf-230200",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T02:00:00Z",
+   "sealed_at": "2026-12-23T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230200"
+  },
+  {
+   "manifest_id": "mf-230300",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T03:00:00Z",
+   "sealed_at": "2026-12-23T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230300"
+  },
+  {
+   "manifest_id": "mf-230400",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T04:00:00Z",
+   "sealed_at": "2026-12-23T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230400"
+  },
+  {
+   "manifest_id": "mf-230500",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T05:00:00Z",
+   "sealed_at": "2026-12-23T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230500"
+  },
+  {
+   "manifest_id": "mf-230600",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T06:00:00Z",
+   "sealed_at": "2026-12-23T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230600"
+  },
+  {
+   "manifest_id": "mf-230700",
+   "asset": "src_drift_fleet",
+   "batch": "2026-12-23T07:00:00Z",
+   "sealed_at": "2026-12-23T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 5,
+   "count_check": "failed",
+   "producer_revision": "drift-38",
+   "run_id": "sch-12230700"
+  }
+ ]
+}

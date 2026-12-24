@@ -1,0 +1,15 @@
+[
+ {
+  "name": "merge_fares",
+  "startedAt": "2026-12-17T01:10:00Z",
+  "finishedAt": "2026-12-17T01:19:00Z",
+  "conclusion": "success"
+ },
+ {
+  "name": "merge_fares",
+  "startedAt": "2026-12-18T01:10:00Z",
+  "finishedAt": "2026-12-18T01:20:00Z",
+  "conclusion": "failure",
+  "log_excerpt": "Query column 3 (fare_amount) has type STRING which cannot be inserted into column fare_amount, which has type NUMERIC at [7:1]"
+ }
+]

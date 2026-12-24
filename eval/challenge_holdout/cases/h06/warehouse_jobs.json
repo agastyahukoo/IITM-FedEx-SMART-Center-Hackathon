@@ -1,0 +1,102 @@
+{
+ "jobs": [
+  {
+   "job_id": "job66-241300-1",
+   "task": "build_ember_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-12-24T13:02:10Z",
+   "ended_at": "2026-12-24T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_rebate_1.sql",
+    "revision": "e513547"
+   },
+   "referenced_tables": [
+    "src_ember_rebate"
+   ]
+  },
+  {
+   "job_id": "job66-241300-2",
+   "task": "build_ember_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-12-24T13:08:10Z",
+   "ended_at": "2026-12-24T13:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_rebate_2.sql",
+    "revision": "e513547"
+   },
+   "referenced_tables": [
+    "base_ember_rebate"
+   ]
+  },
+  {
+   "job_id": "job66-241300-3",
+   "task": "build_ember_rebate_3",
+   "state": "DONE",
+   "created_at": "2026-12-24T13:14:10Z",
+   "ended_at": "2026-12-24T13:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_rebate_3.sql",
+    "revision": "e513547"
+   },
+   "referenced_tables": [
+    "joined_ember_rebate"
+   ]
+  },
+  {
+   "job_id": "job66-241400-1",
+   "task": "build_ember_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-12-24T14:02:10Z",
+   "ended_at": "2026-12-24T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_rebate_1.sql",
+    "revision": "e513547"
+   },
+   "referenced_tables": [
+    "src_ember_rebate"
+   ]
+  },
+  {
+   "job_id": "job66-241400-2",
+   "task": "build_ember_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-12-24T14:08:10Z",
+   "ended_at": "2026-12-24T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_rebate_2.sql",
+    "revision": "e513547"
+   },
+   "referenced_tables": [
+    "base_ember_rebate"
+   ]
+  },
+  {
+   "job_id": "job66-241400-3",
+   "task": "build_ember_rebate_3",
+   "state": "FAILED",
+   "created_at": "2026-12-24T14:14:10Z",
+   "ended_at": "2026-12-24T14:17:00Z",
+   "error": {
+    "message": "ERROR:  column \"price_pence_x\" does not exist\nLINE 28: select price_pence_x from joined_ember_rebate"
+   },
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_rebate_3.sql",
+    "revision": "e513547b"
+   },
+   "referenced_tables": [
+    "joined_ember_rebate"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-48264b71",
+   "fired_at": "2026-11-24T06:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "tundra_stage_parcel",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task tundra_stage_parcel failed",
+   "origin_ref": "run:sch-11240600:tundra_stage_parcel"
+  }
+ ]
+}

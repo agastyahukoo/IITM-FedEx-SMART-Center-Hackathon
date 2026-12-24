@@ -1,0 +1,7 @@
+{
+ "alert_name": "Revenue drop",
+ "triggered_at": "2026-12-18T06:15:00Z",
+ "table": "mart.revenue_day",
+ "metric": "sum_revenue",
+ "description": "sum_revenue is 38% below normal for 2026-12-17"
+}

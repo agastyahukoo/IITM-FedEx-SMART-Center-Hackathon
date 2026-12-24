@@ -1,0 +1,2 @@
+changed_at,component,setting,old_value,new_value
+2026-12-15T12:30:00Z,reindex_catalogue,log_level,INFO,DEBUG

@@ -1,0 +1,20 @@
+{
+ "jobs": [
+  {
+   "job_id": "zjob-0830-stage",
+   "task": "zephyr_stage_orders",
+   "state": "DONE",
+   "created_at": "2026-12-14T08:30:25Z",
+   "ended_at": "2026-12-14T08:30:50Z",
+   "error": null,
+   "query_file": {
+    "repo": "zephyr-finance-models",
+    "path": "models/orders_stage.sql",
+    "revision": "rev-zfm-77"
+   },
+   "referenced_tables": [
+    "zephyr_raw_orders"
+   ]
+  }
+ ]
+}

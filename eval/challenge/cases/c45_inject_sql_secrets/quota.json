@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "tundra-refund-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 271,
+   "sampled_at": "2026-10-10T11:00:00Z"
+  }
+ ]
+}

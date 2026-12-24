@@ -1,0 +1,2 @@
+{"ts": "2026-12-14T09:56:10+01:00", "service": "quillon-sales-emitter", "batch": "09:00", "status": 503, "attempt": 1, "message": "dependency unavailable, retry later", "request_id": "rq-1"}
+{"ts": "2026-12-14T09:57:02+01:00", "service": "quillon-sales-emitter", "batch": "09:00", "status": 200, "attempt": 2, "message": "ok", "request_id": "rq-1"}

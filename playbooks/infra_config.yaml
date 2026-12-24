@@ -1,0 +1,48 @@
+id: infra_config
+version: "1.1"
+name: Infrastructure or configuration
+description: Effective values and deployment times across healthy and failing instances, resource limits and restarts are compared. Tests whether a change reached the affected workload, or whether failures began earlier.
+failure_class: infra_config
+applies_to:
+  resource_types: [task, service, pipeline]
+routing: [config_change, resource_limit, failed_task]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Effective configuration values and deployment times for the healthy and failing workload instances.
+mechanisms:
+  - id: configuration_regression
+    description: A configuration or infrastructure change reached the affected workload before the first failure.
+    expected_observations: [config_change_before_failure, task_failed_for_batch]
+    corroborating_observations: [changed_setting_governs_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+    disconfirming_checks:
+      - {capability: deploy.get, role: failing_pipeline}
+  - id: resource_limit_reached
+    description: The workload exhausted memory, disk or compute.
+    expected_observations: [resource_limit_error]
+    contradicting_observations: []
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+    disconfirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: time_limit_reached
+    description: The workload ran past the time limit set for it.
+    expected_observations: [time_limit_error]
+    contradicting_observations: [input_missing_or_incomplete, provider_incident_overlaps_failure]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: worker_stopped_before_completion
+    description: The worker running the task was stopped or lost contact before the task finished.
+    expected_observations: [worker_lost_error]
+    contradicting_observations: [resource_limit_error]
+    confirming_checks:
+      - {capability: runs.list, role: failing_component}
+redirects: []
+allowed_capabilities: [deploy.get, runs.list, metrics.query, data.profile.get, service_health.list]
+fallback_checks:
+  - {capability: deploy.get, role: failing_pipeline}
+proposal:
+  allowed_response_types: [config_change, infrastructure_correction, escalation, collect_evidence]
+  required_fields: [scope, target, validation, rollback]
+  safety_conditions: [limited_deployment_validation, state_previous_healthy_value]

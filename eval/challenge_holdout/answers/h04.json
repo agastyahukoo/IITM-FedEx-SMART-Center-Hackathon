@@ -1,0 +1,17 @@
+{
+ "case": "schema_task_dbt_nocontract",
+ "failure_class": "schema_contract",
+ "first_failing_component": "build_vireo_rebate_1",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

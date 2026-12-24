@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-96563425",
+   "fired_at": "2026-11-23T14:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "halcyon-sensor-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "halcyon-sensor-board is behind its delivery schedule"
+  }
+ ]
+}

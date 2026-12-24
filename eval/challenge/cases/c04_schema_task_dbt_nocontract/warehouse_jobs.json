@@ -1,0 +1,54 @@
+{
+ "jobs": [
+  {
+   "job_id": "job83-191300-1",
+   "task": "marlin_stage_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-19T13:02:10Z",
+   "ended_at": "2026-12-19T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_stage_invoice.sql",
+    "revision": "r386"
+   },
+   "referenced_tables": [
+    "marlin_raw_invoice"
+   ]
+  },
+  {
+   "job_id": "job83-191300-2",
+   "task": "marlin_enrich_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-19T13:08:10Z",
+   "ended_at": "2026-12-19T13:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_enrich_invoice.sql",
+    "revision": "r386"
+   },
+   "referenced_tables": [
+    "marlin_stg_invoice"
+   ]
+  },
+  {
+   "job_id": "job83-191400-1",
+   "task": "marlin_stage_invoice",
+   "state": "FAILED",
+   "created_at": "2026-12-19T14:02:10Z",
+   "ended_at": "2026-12-19T14:05:00Z",
+   "error": {
+    "message": "Database Error in model marlin_stage_invoice (models/marlin_stage_invoice.sql)\n  column \"ts_event\" does not exist\n  compiled Code at target/run/marlin_stage_invoice.sql"
+   },
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_stage_invoice.sql",
+    "revision": "r386"
+   },
+   "referenced_tables": [
+    "marlin_raw_invoice"
+   ]
+  }
+ ]
+}

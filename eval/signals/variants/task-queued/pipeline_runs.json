@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "run_id": "r-0",
+      "pipeline": "yard",
+      "task": "yard_load_manifest",
+      "batch": "2026-12-03T13:00:00Z",
+      "status": "success",
+      "attempt": 1,
+      "started_at": "2026-12-03T13:00:00Z",
+      "environment": "staging",
+      "backfill": false
+    },
+    {
+      "run_id": "r-1",
+      "pipeline": "yard",
+      "task": "yard_load_manifest",
+      "batch": "2026-12-03T14:00:00Z",
+      "status": "queued",
+      "attempt": 1,
+      "started_at": "2026-12-03T14:00:00Z",
+      "environment": "staging",
+      "backfill": false
+    }
+  ]
+}

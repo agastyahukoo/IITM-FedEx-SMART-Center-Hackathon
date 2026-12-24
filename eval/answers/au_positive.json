@@ -1,0 +1,8 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "orchid_normalise_bookings",
+ "failure_class": "auth_permissions",
+ "cause_grade": "High",
+ "supported_mechanism": "entitlement_missing_or_revoked",
+ "recommendation_status": "proposed_not_applied"
+}

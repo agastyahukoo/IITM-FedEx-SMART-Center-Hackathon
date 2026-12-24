@@ -1,0 +1,8 @@
+{
+ "incident": {
+  "incident_id": "0.nq21",
+  "policy_name": "Composer task failure",
+  "started_at": "2026-12-16T06:02:00Z",
+  "summary": "Task write_forecast in DAG demand_daily failed"
+ }
+}

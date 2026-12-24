@@ -1,0 +1,1 @@
+ALERT 2026-12-18T09:05:00Z fetch_rates failing

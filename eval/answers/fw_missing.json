@@ -1,0 +1,6 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "basalt_shape_readings",
+ "cause_grade": "Low_or_Medium",
+ "recommendation_status": "withheld_pending_evidence"
+}

@@ -1,0 +1,81 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_dune_load_sensors_0800",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  },
+  {
+   "job_id": "job_dune_load_sensors_0801",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  },
+  {
+   "job_id": "job_dune_load_sensors_0802",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  },
+  {
+   "job_id": "job_dune_load_sensors_0803",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  },
+  {
+   "job_id": "job_dune_load_sensors_0804",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  },
+  {
+   "job_id": "job_dune_load_sensors_0805",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  },
+  {
+   "job_id": "job_dune_load_sensors_0806",
+   "task": "dune_load_sensors",
+   "state": "DONE",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "dune_raw_sensors"
+   ],
+   "destination_table": "dune_sensors"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "russet_routes_dag",
+   "kind": "code",
+   "deployed_at": "2026-12-08T05:42:00Z",
+   "repo": "russet-routing",
+   "revision": "e55c0de",
+   "previous_revision": "a41f9c2",
+   "files": [
+    "russet/router.py"
+   ],
+   "summary": "rework depot fallback"
+  }
+ ]
+}

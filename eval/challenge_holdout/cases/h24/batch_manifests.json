@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-012000",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-01T20:00:00Z",
+   "sealed_at": "2026-12-01T20:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12012000"
+  },
+  {
+   "manifest_id": "mf-012100",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-01T21:00:00Z",
+   "sealed_at": "2026-12-01T21:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12012100"
+  },
+  {
+   "manifest_id": "mf-012200",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-01T22:00:00Z",
+   "sealed_at": "2026-12-01T22:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12012200"
+  },
+  {
+   "manifest_id": "mf-012300",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-01T23:00:00Z",
+   "sealed_at": "2026-12-01T23:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12012300"
+  },
+  {
+   "manifest_id": "mf-020000",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-02T00:00:00Z",
+   "sealed_at": "2026-12-02T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12020000"
+  },
+  {
+   "manifest_id": "mf-020100",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-02T01:00:00Z",
+   "sealed_at": "2026-12-02T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12020100"
+  },
+  {
+   "manifest_id": "mf-020200",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-02T02:00:00Z",
+   "sealed_at": "2026-12-02T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12020200"
+  },
+  {
+   "manifest_id": "mf-020300",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-02T03:00:00Z",
+   "sealed_at": "2026-12-02T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12020300"
+  },
+  {
+   "manifest_id": "mf-020400",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-02T04:00:00Z",
+   "sealed_at": "2026-12-02T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12020400"
+  },
+  {
+   "manifest_id": "mf-020500",
+   "asset": "src_granite_payout",
+   "batch": "2026-12-02T05:00:00Z",
+   "sealed_at": "2026-12-02T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "granite-10",
+   "run_id": "sch-12020500"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"alert_name":"Pipeline SLA breach","triggered_at":"2026-12-10T04:20:00Z","service":"orders_daily","severity":"P1","description":"orders_daily did not complete by 04:00 UTC"}

@@ -1,0 +1,94 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-ruby_raw_leads-0721",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-07T21:00:00Z",
+   "sealed_at": "2026-12-07T21:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0722",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-07T22:00:00Z",
+   "sealed_at": "2026-12-07T22:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0723",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-07T23:00:00Z",
+   "sealed_at": "2026-12-07T23:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0800",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T00:00:00Z",
+   "sealed_at": "2026-12-08T00:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0801",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T01:00:00Z",
+   "sealed_at": "2026-12-08T01:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0802",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T02:00:00Z",
+   "sealed_at": "2026-12-08T02:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0803",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T03:00:00Z",
+   "sealed_at": "2026-12-08T03:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0804",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T04:00:00Z",
+   "sealed_at": "2026-12-08T04:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0805",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T05:00:00Z",
+   "sealed_at": "2026-12-08T05:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-ruby_raw_leads-0806",
+   "asset": "ruby_raw_leads",
+   "batch": "2026-12-08T06:00:00Z",
+   "sealed_at": "2026-12-08T06:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  }
+ ]
+}

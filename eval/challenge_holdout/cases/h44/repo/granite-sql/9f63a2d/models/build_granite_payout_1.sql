@@ -1,0 +1,15 @@
+-- model build_granite_payout_1
+with source as (
+  select * from src_granite_payout
+),
+  -- step 4
+  -- step 5
+  cast(id as string) as id,
+  -- step 7
+  -- step 8
+  cast(id as string) as id,
+  -- step 10
+  site_code,
+  status,
+  updated_at
+from source where status != 'void'

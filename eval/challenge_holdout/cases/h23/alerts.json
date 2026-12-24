@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-a028dc03",
+   "fired_at": "2026-11-15T15:35:00Z",
+   "rule": "null_rate_anomaly",
+   "threshold": "null_rate outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "clean_drift_shipment",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "clean_drift_shipment: null rate of evt_time rose sharply"
+  }
+ ]
+}

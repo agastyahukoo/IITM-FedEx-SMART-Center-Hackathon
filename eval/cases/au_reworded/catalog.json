@@ -1,0 +1,53 @@
+{
+ "assets": [
+  {
+   "name": "quillon-revenue-board",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-revenue-insight",
+   "policy_id": "pol-delivery-1"
+  },
+  {
+   "name": "quillon-ledger-export",
+   "type": "extract",
+   "criticality": "critical",
+   "owner": "team-ledger-ops",
+   "policy_id": "pol-delivery-2"
+  },
+  {
+   "name": "quillon_prepare_sales",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quillon_release_sales",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "quillon_sales_intake",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "quillon-sales-emitter",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "quillon-badge-service",
+   "type": "service",
+   "criticality": "noncritical",
+   "owner": "team-people",
+   "policy_id": null
+  }
+ ]
+}

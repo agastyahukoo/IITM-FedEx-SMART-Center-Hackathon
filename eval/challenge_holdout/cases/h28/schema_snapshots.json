@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_saffron_rebate",
+   "captured_at": "2026-12-05T08:00:40Z",
+   "version": "saffron-85",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_saffron_rebate",
+   "captured_at": "2026-12-05T09:00:40Z",
+   "version": "saffron-85",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

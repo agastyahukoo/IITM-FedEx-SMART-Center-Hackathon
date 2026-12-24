@@ -1,0 +1,6 @@
+{
+ "alert": "dbt model failed",
+ "time": "2026-12-16T04:06:00Z",
+ "model": "fct_loyalty",
+ "message": "fct_loyalty failed in the nightly dbt run"
+}

@@ -1,0 +1,120 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_ivory_parse_trades_0800",
+   "task": "ivory_parse_trades",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_ivory_parse_trades_0801",
+   "task": "ivory_parse_trades",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_ivory_parse_trades_0802",
+   "task": "ivory_parse_trades",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_ivory_parse_trades_0803",
+   "task": "ivory_parse_trades",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_ivory_parse_trades_0804",
+   "task": "ivory_parse_trades",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_ivory_parse_trades_0805",
+   "task": "ivory_parse_trades",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_ivory_parse_trades_0806",
+   "task": "ivory_parse_trades",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "ivory_raw_trades"
+   ],
+   "destination_table": "ivory_trades",
+   "error": {
+    "message": "Could not parse '31/12/2026' as DATE with format '%Y-%m-%d'; error in column settles_on at [3:3]",
+    "line": 3
+   },
+   "query_file": {
+    "repo": "ivory-sql",
+    "path": "parse/trades.sql",
+    "revision": "a41f9c2"
+   }
+  }
+ ]
+}

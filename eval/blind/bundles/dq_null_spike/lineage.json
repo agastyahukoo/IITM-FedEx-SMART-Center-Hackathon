@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "ruby-landing-pages",
+   "to": "ruby_raw_leads",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "ruby_raw_leads",
+   "to": "ruby_clean_leads",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "ruby_clean_leads",
+   "to": "ruby_leads",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "ruby_leads",
+   "to": "ruby-funnel-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

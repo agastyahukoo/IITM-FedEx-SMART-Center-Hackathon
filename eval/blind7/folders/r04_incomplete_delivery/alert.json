@@ -1,0 +1,6 @@
+{
+ "alert_name": "Task failed: build_claims",
+ "triggered_at": "2026-12-18T03:12:00Z",
+ "task_id": "build_claims",
+ "dag_id": "nightly"
+}

@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-1aac83f5",
+   "fired_at": "2026-10-12T10:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_drift_claimline_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_drift_claimline_1 failed",
+   "origin_ref": "run:sch-10121000:build_drift_claimline_1"
+  }
+ ]
+}

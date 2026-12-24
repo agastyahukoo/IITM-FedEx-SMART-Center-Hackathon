@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_ember_payout",
+   "captured_at": "2026-11-18T06:00:40Z",
+   "version": "ember-69",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "evt_time",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_ember_payout",
+   "captured_at": "2026-11-18T07:00:40Z",
+   "version": "ember-69-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "event_time_utc",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_pelican_fleet",
+   "captured_at": "2026-11-26T12:00:40Z",
+   "version": "pelican-29",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_pelican_fleet",
+   "captured_at": "2026-11-26T13:00:40Z",
+   "version": "pelican-29",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

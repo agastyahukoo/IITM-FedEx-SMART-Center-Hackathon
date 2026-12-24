@@ -1,0 +1,23 @@
+{
+ "accept_component": [
+  "quarry_raw_parcel",
+  "quarry_stg_parcel"
+ ],
+ "case": "dupjoin_rowcount_spike",
+ "failure_class": "sql_transformation",
+ "first_failing_component": "quarry_stage_parcel",
+ "grade": [
+  "High",
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "duplicate_join_keys",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "row_count",
+ "truth_known": true,
+ "verdict": "REAL"
+}

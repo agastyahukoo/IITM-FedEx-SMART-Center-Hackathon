@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-db1d771b",
+   "fired_at": "2026-11-14T09:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_cobalt_rebate_2",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_cobalt_rebate_2 failed",
+   "origin_ref": "run:sch-11140900:build_cobalt_rebate_2"
+  }
+ ]
+}

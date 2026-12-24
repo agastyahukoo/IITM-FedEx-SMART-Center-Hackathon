@@ -1,0 +1,4 @@
+{"ts": "2026-12-14T09:56:10+01:00", "service": "zephyr-orders-producer", "batch": "09:00", "status": 429, "attempt": 1, "message": "throttled by upstream quota gate", "request_id": "rq-0"}
+{"ts": "2026-12-14T09:57:30+01:00", "service": "zephyr-orders-producer", "batch": "09:00", "status": 503, "attempt": 2, "message": "dependency unavailable, retry later", "request_id": "rq-1"}
+{"ts": "2026-12-14T09:58:12+01:00", "service": "zephyr-orders-producer", "batch": "09:00", "status": 429, "attempt": 3, "message": "throttled by upstream quota gate", "request_id": "rq-2"}
+{"ts": "2026-12-14T09:59:03+01:00", "service": "zephyr-orders-producer", "batch": "09:00", "status": 503, "attempt": 4, "message": "dependency unavailable, retry later", "request_id": "rq-3"}

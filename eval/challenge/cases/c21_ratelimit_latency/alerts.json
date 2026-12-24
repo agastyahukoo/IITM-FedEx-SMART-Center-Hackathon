@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-4e0e6f25",
+   "fired_at": "2026-11-13T06:01:00Z",
+   "rule": "api_latency",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "osprey-ledger-feed",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "osprey-ledger-feed p95 latency above 10 s"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3568",
+   "target": "svc-cobalt-freight",
+   "kind": "producer",
+   "revision": "cobalt-29",
+   "deployed_at": "2026-12-02T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7410",
+   "target": "cobalt-freight-flow",
+   "kind": "reader",
+   "repo": "cobalt-sql",
+   "revision": "97ddb88",
+   "deployed_at": "2026-12-03T14:00:00Z",
+   "files": [
+    "models/build_cobalt_freight_1.sql",
+    "models/build_cobalt_freight_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

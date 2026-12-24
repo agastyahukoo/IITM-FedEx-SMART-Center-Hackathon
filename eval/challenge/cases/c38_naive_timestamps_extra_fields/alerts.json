@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-46ede890",
+   "fired_at": "2026-10-08T07:40:00",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "juniper-parcel-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "juniper-parcel-board is behind its delivery schedule"
+  }
+ ]
+}

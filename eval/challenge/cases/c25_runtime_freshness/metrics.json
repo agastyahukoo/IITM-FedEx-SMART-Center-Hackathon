@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9916,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0024,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 9929,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10166,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0026,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9936,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10063,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0021,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10038,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0033,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9950,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0028,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10077,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0039,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10062,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0019,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9964,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0015,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10056,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0033,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10176,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0036,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9959,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.003,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0027,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10047,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0011,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 10099,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0017,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10119,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0032,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10127,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0013,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9974,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0019,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 9973,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0033,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10105,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0023,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 9930,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0019,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 9946,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0015,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10004,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0027,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 10058,
+   "sampled_at": "2026-12-22T12:29:00Z",
+   "batch": "2026-12-22T12:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0036,
+   "sampled_at": "2026-12-22T12:29:00Z",
+   "batch": "2026-12-22T12:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10154,
+   "sampled_at": "2026-12-22T12:29:00Z",
+   "batch": "2026-12-22T12:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0017,
+   "sampled_at": "2026-12-22T12:29:00Z",
+   "batch": "2026-12-22T12:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10174,
+   "sampled_at": "2026-12-22T12:29:00Z",
+   "batch": "2026-12-22T12:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0035,
+   "sampled_at": "2026-12-22T12:29:00Z",
+   "batch": "2026-12-22T12:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "row_count",
+   "value": 10054,
+   "sampled_at": "2026-12-22T13:29:00Z",
+   "batch": "2026-12-22T13:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.001,
+   "sampled_at": "2026-12-22T13:29:00Z",
+   "batch": "2026-12-22T13:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "row_count",
+   "value": 10121,
+   "sampled_at": "2026-12-22T13:29:00Z",
+   "batch": "2026-12-22T13:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0036,
+   "sampled_at": "2026-12-22T13:29:00Z",
+   "batch": "2026-12-22T13:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "row_count",
+   "value": 10100,
+   "sampled_at": "2026-12-22T13:29:00Z",
+   "batch": "2026-12-22T13:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_invoice",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0023,
+   "sampled_at": "2026-12-22T13:29:00Z",
+   "batch": "2026-12-22T13:00:00Z"
+  }
+ ]
+}

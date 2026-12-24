@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2494",
+   "target": "halcyon-sensor-feed",
+   "kind": "producer",
+   "revision": "v6.0.0",
+   "deployed_at": "2026-11-20T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8252",
+   "target": "halcyon_sensor_dag",
+   "kind": "reader",
+   "repo": "halcyon-transforms",
+   "revision": "r794",
+   "deployed_at": "2026-11-21T14:00:00Z",
+   "files": [
+    "models/halcyon_stage_sensor.sql",
+    "models/halcyon_enrich_sensor.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-22091",
+   "deployed_at": "2026-11-23T13:51:00Z",
+   "target": "halcyon-sensor-feed",
+   "kind": "producer",
+   "revision": "v6.0.0-next",
+   "summary": "emit weight_grams instead of weight_g"
+  }
+ ]
+}

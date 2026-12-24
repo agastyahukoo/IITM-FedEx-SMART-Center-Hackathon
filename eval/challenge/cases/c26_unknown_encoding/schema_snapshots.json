@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "juniper_raw_tariff",
+   "captured_at": "2026-11-06T09:00:40Z",
+   "version": "v2.3.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "juniper_raw_tariff",
+   "captured_at": "2026-11-06T10:00:40Z",
+   "version": "v2.3.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "hx-368",
+   "service": "svc-larch-depot",
+   "region": "eu",
+   "started_at": "2026-10-05T08:54:00Z",
+   "ended_at": null,
+   "summary": "elevated error rates in eu"
+  }
+ ]
+}

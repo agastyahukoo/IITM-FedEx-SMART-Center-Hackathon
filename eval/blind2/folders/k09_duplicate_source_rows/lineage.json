@@ -1,0 +1,10 @@
+[
+ {
+  "from": "stg.customers",
+  "to": "merge_customers"
+ },
+ {
+  "from": "crm-sync",
+  "to": "stg.customers"
+ }
+]

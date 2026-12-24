@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-1001",
+   "source_event_id": "evt-a3_refresh_failed-1",
+   "fired_at": "2026-12-14T09:30:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": "data age above 45 minutes",
+   "reporting_interval": "PT30M",
+   "resource": {
+    "name": "zephyr-sales-dashboard",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "zephyr-sales-dashboard has not refreshed since the 08:30 batch"
+  }
+ ]
+}

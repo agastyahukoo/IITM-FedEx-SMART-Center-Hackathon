@@ -1,0 +1,16 @@
+{
+  "runs": [
+    {
+      "run_id": "run-10-1",
+      "pipeline": "dock",
+      "task": "shipping-reconcile",
+      "batch": "2026-11-26T10:00:00Z",
+      "status": "success",
+      "attempt": 1,
+      "started_at": "2026-11-26T10:01:00Z",
+      "environment": "production",
+      "backfill": false,
+      "ended_at": "2026-11-26T10:01:45Z"
+    }
+  ]
+}

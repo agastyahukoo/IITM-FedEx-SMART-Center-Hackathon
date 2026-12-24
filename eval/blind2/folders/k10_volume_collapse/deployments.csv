@@ -1,0 +1,2 @@
+timestamp,service,version,previous_version,message
+2026-12-15T07:40:00Z,tag-collector,4.4.0,4.3.9,sample sessions before sending

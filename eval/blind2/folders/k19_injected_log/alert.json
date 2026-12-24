@@ -1,0 +1,6 @@
+{
+ "alert_name": "task_failed",
+ "fired_at": "2026-12-15T05:50:00Z",
+ "resource": "train_ranker",
+ "message": "train_ranker failed"
+}

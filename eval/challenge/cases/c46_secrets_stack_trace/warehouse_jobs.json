@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job83-121100-1",
+   "task": "kestrel_stage_cargo",
+   "state": "DONE",
+   "created_at": "2026-12-12T11:02:10Z",
+   "ended_at": "2026-12-12T11:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_cargo.sql",
+    "revision": "r394"
+   },
+   "referenced_tables": [
+    "kestrel_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job83-121100-2",
+   "task": "kestrel_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-12-12T11:08:10Z",
+   "ended_at": "2026-12-12T11:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_enrich_cargo.sql",
+    "revision": "r394"
+   },
+   "referenced_tables": [
+    "kestrel_stg_cargo"
+   ]
+  },
+  {
+   "job_id": "job83-121200-1",
+   "task": "kestrel_stage_cargo",
+   "state": "FAILED",
+   "created_at": "2026-12-12T12:02:10Z",
+   "ended_at": "2026-12-12T12:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_cargo.sql",
+    "revision": "r394"
+   },
+   "referenced_tables": [
+    "kestrel_raw_cargo"
+   ]
+  }
+ ]
+}

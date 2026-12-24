@@ -1,0 +1,203 @@
+name: tracer
+
+x-app: &app
+  build: .
+  image: tracer-app:local
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: migrator
+      POSTGRES_PASSWORD: ${PASSWORD_MIGRATOR:-migrator}
+      POSTGRES_DB: tracer
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U migrator -d tracer"]
+      interval: 3s
+      retries: 20
+    networks: [db_migrate, db_gateway, db_worker, db_api, db_models]
+
+  migrate:
+    build: .
+    image: tracer-app:local
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      TRACER_DB__MIGRATOR_URL: postgresql+psycopg://migrator:${PASSWORD_MIGRATOR:-migrator}@postgres/tracer
+      TRACER_PASSWORD_APP_API: ${PASSWORD_APP_API:-app_api}
+      TRACER_PASSWORD_APP_WORKER: ${PASSWORD_APP_WORKER:-app_worker}
+      TRACER_PASSWORD_APP_GATEWAY: ${PASSWORD_APP_GATEWAY:-app_gateway}
+      TRACER_PASSWORD_APP_MODELS: ${PASSWORD_APP_MODELS:-app_models}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [db_migrate]
+
+  gateway:
+    <<: *app
+    command: ["tracer-gateway"]
+    environment:
+      TRACER_DB__GATEWAY_URL: postgresql+psycopg://app_gateway:${PASSWORD_APP_GATEWAY:-app_gateway}@postgres/tracer
+      TRACER_GATEWAY_TOKEN: ${GATEWAY_TOKEN:-dev-gateway-token}
+      TRACER_BUNDLES__ROOT: /bundles
+      TRACER_LIVE__ROOT: /sources
+      TRACER_LIVE__SNAPSHOTS: /snapshots
+      TRACER_MONITOR__INTERVAL_S: ${MONITOR_INTERVAL_S:-0}
+      TRACER_GATEWAY__LISTEN: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz')"]
+      interval: 5s
+      retries: 30
+    volumes:
+      - ${BUNDLES_DIR:-./eval/cases}:/bundles:ro
+      - ${IMPORTS_DIR:-./runs/imports}:/imports:ro
+      - ${SOURCES_DIR:-./runs/sources}:/sources:ro
+      - snapshots:/snapshots
+    networks: [db_gateway, internal]
+
+  worker:
+    <<: *app
+    command: ["tracer-worker"]
+    environment:
+      TRACER_DB__WORKER_URL: postgresql+psycopg://app_worker:${PASSWORD_APP_WORKER:-app_worker}@postgres/tracer
+      TRACER_GATEWAY_TOKEN: ${GATEWAY_TOKEN:-dev-gateway-token}
+      TRACER_GATEWAY__URL: http://gateway:8081
+      TRACER_MODEL__URL: http://ollama:11434
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+      TRACER_MODEL__DIGEST: ${MODEL_DIGEST:-}
+      TRACER_EVAL_LOCK: ${EVAL_LOCK:-true}
+      TRACER_MODEL__ENABLED: ${MODEL_ENABLED:-true}
+      TRACER_MILESTONE: ${TRACER_MILESTONE:-2}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      gateway:
+        condition: service_healthy
+    networks: [db_worker, internal, model]
+
+  api:
+    <<: *app
+    command: ["tracer-api"]
+    environment:
+      TRACER_DB__API_URL: postgresql+psycopg://app_api:${PASSWORD_APP_API:-app_api}@postgres/tracer
+      TRACER_SESSION_SECRET: ${SESSION_SECRET:-dev-session-secret}
+      TRACER_WEBHOOK_SECRET: ${WEBHOOK_SECRET:-dev-webhook-secret}
+      TRACER_DEMO_REVIEWER: ${DEMO_REVIEWER:-reviewer:change-me-now}
+      TRACER_ADMIN: ${ADMIN_ACCOUNT:-admin:change-me-now}
+      TRACER_AUTH__LISTEN: 0.0.0.0
+      TRACER_AUTH__BIND: ${BIND:-127.0.0.1}
+      TRACER_AUTH__DEMO_MODE: ${DEMO_MODE:-false}
+      TRACER_AUTH__IDLE_MINUTES: ${IDLE_MINUTES:-30}
+      TRACER_INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+      TRACER_MANAGER__URL: http://models:8090
+      TRACER_MODEL__ENABLED: ${MODEL_ENABLED:-true}
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+      TRACER_MODEL__DIGEST: ${MODEL_DIGEST:-}
+      TRACER_EVAL_LOCK: ${EVAL_LOCK:-true}
+      TRACER_OFFLINE: ${OFFLINE:-false}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/healthz')"]
+      interval: 5s
+      retries: 30
+    ports:
+      - "${BIND:-127.0.0.1}:8080:8080"
+    networks: [db_api, edge, control]
+
+  models:
+    <<: *app
+    command: ["tracer-models"]
+    environment:
+      TRACER_DB__MODELS_URL: postgresql+psycopg://app_models:${PASSWORD_APP_MODELS:-app_models}@postgres/tracer
+      TRACER_INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+      TRACER_MANAGER__OLLAMA_URL: http://ollama:11434
+      TRACER_MANAGER__LISTEN: 0.0.0.0
+      TRACER_MANAGER__MODEL_DIR: /ollama-volume
+      TRACER_MANAGER__SEARCH_PROXY: http://proxy:8888
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+      TRACER_MODEL__DIGEST: ${MODEL_DIGEST:-}
+      TRACER_EVAL_LOCK: ${EVAL_LOCK:-true}
+      TRACER_OFFLINE: ${OFFLINE:-false}
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: utility
+    volumes:
+      - ollama:/ollama-volume:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [utility]
+    networks: [db_models, control, modelctl, fetch]
+
+  proxy:
+    build: docker/proxy
+    image: tracer-proxy:local
+    restart: unless-stopped
+    networks: [fetch, egress]
+
+  ollama:
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+    restart: unless-stopped
+    environment:
+      HTTPS_PROXY: http://proxy:8888
+      HTTP_PROXY: http://proxy:8888
+      NO_PROXY: localhost,127.0.0.1,ollama
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks: [model, modelctl, fetch]
+
+  model-prep:
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+    profiles: [setup]
+    entrypoint: ["/bin/bash", "/prepare.sh"]
+    environment:
+      MODEL_NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+    volumes:
+      - ollama:/root/.ollama
+      - ./docker/ollama/prepare.sh:/prepare.sh:ro
+      - .:/work
+    networks: [egress]
+
+volumes:
+  pgdata:
+  ollama:
+  snapshots:
+
+networks:
+  db_migrate:
+    internal: true
+  db_gateway:
+    internal: true
+  db_worker:
+    internal: true
+  db_api:
+    internal: true
+  db_models:
+    internal: true
+  internal:
+    internal: true
+  model:
+    internal: true
+  modelctl:
+    internal: true
+  control:
+    internal: true
+  fetch:
+    internal: true
+  edge:
+  egress:

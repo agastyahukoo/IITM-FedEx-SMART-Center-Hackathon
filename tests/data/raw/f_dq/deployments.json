@@ -1,0 +1,9 @@
+[
+ {
+  "service": "crm_export_api",
+  "version": "3.8.0",
+  "previous_version": "3.7.2",
+  "deployed_at": "2026-12-11T06:30:00Z",
+  "notes": "make email optional in export"
+ }
+]

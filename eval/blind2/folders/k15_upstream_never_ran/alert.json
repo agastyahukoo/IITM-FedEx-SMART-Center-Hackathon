@@ -1,0 +1,6 @@
+{
+ "alert_name": "task_failed",
+ "fired_at": "2026-12-15T07:40:00Z",
+ "resource": "build_exposure",
+ "message": "build_exposure failed"
+}

@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-190800",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T08:00:00Z",
+   "sealed_at": "2026-12-19T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12190800"
+  },
+  {
+   "manifest_id": "mf-190900",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T09:00:00Z",
+   "sealed_at": "2026-12-19T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12190900"
+  },
+  {
+   "manifest_id": "mf-191000",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T10:00:00Z",
+   "sealed_at": "2026-12-19T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191000"
+  },
+  {
+   "manifest_id": "mf-191100",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T11:00:00Z",
+   "sealed_at": "2026-12-19T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191100"
+  },
+  {
+   "manifest_id": "mf-191200",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T12:00:00Z",
+   "sealed_at": "2026-12-19T12:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191200"
+  },
+  {
+   "manifest_id": "mf-191300",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T13:00:00Z",
+   "sealed_at": "2026-12-19T13:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191300"
+  },
+  {
+   "manifest_id": "mf-191400",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T14:00:00Z",
+   "sealed_at": "2026-12-19T14:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191400"
+  },
+  {
+   "manifest_id": "mf-191500",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T15:00:00Z",
+   "sealed_at": "2026-12-19T15:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191500"
+  },
+  {
+   "manifest_id": "mf-191600",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T16:00:00Z",
+   "sealed_at": "2026-12-19T16:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11",
+   "run_id": "sch-12191600"
+  },
+  {
+   "manifest_id": "mf-191700",
+   "asset": "src_ember_shipment",
+   "batch": "2026-12-19T17:00:00Z",
+   "sealed_at": "2026-12-19T17:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-11-next",
+   "run_id": "sch-12191700"
+  }
+ ]
+}

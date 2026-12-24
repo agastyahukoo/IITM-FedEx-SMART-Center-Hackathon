@@ -1,0 +1,2 @@
+2026-12-18T00:20:03Z INFO connecting to policies-db.corp:5432 as svc_extract
+2026-12-18T00:20:04Z ERROR psycopg2.OperationalError: FATAL: password authentication failed for user "svc_extract"

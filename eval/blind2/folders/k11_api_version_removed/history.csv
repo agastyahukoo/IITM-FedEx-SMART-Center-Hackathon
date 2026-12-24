@@ -1,0 +1,3 @@
+job,status,started_at,ended_at,error
+fetch_shipments,success,2026-12-15T11:00:00Z,2026-12-15T11:02:00Z,
+fetch_shipments,failed,2026-12-15T12:00:00Z,2026-12-15T12:01:00Z,"HTTPError: 410 Client Error: Gone for url: https://api.carrier.example/v1/shipments (v1 was retired on 2026-12-15, use v2)"

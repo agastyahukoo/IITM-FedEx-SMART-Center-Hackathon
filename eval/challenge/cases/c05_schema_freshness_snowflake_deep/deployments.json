@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1873",
+   "target": "marlin-cargo-feed",
+   "kind": "producer",
+   "revision": "v4.4.2",
+   "deployed_at": "2026-11-18T08:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7858",
+   "target": "marlin_cargo_dag",
+   "kind": "reader",
+   "repo": "marlin-transforms",
+   "revision": "r900",
+   "deployed_at": "2026-11-19T08:00:00Z",
+   "files": [
+    "models/marlin_stage_cargo.sql",
+    "models/marlin_enrich_cargo.sql",
+    "models/marlin_conform_cargo.sql",
+    "models/marlin_publish_cargo.sql",
+    "models/marlin_rollup_cargo.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-57315",
+   "deployed_at": "2026-11-21T07:51:00Z",
+   "target": "marlin-cargo-feed",
+   "kind": "producer",
+   "revision": "v4.4.2-next",
+   "summary": "emit customer_key instead of cust_id"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "quarry_raw_sensor",
+   "captured_at": "2026-11-25T04:00:40Z",
+   "version": "v4.3.4",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "ts_event",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "quarry_raw_sensor",
+   "captured_at": "2026-11-25T05:00:40Z",
+   "version": "v4.3.4-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "event_ts",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

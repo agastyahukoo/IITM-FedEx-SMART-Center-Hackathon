@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_pelican_meter",
+   "captured_at": "2026-12-19T07:00:40-08:00",
+   "version": "pelican-19",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_pelican_meter",
+   "captured_at": "2026-12-19T08:00:40-08:00",
+   "version": "pelican-19",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10081,
+   "sampled_at": "2026-11-05T07:29:00Z",
+   "batch": "2026-11-05T07:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0029,
+   "sampled_at": "2026-11-05T07:29:00Z",
+   "batch": "2026-11-05T07:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-11-05T07:29:00Z",
+   "batch": "2026-11-05T07:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-11-05T07:29:00Z",
+   "batch": "2026-11-05T07:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10173,
+   "sampled_at": "2026-11-05T07:29:00Z",
+   "batch": "2026-11-05T07:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.003,
+   "sampled_at": "2026-11-05T07:29:00Z",
+   "batch": "2026-11-05T07:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 9937,
+   "sampled_at": "2026-11-05T08:29:00Z",
+   "batch": "2026-11-05T08:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-11-05T08:29:00Z",
+   "batch": "2026-11-05T08:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10147,
+   "sampled_at": "2026-11-05T08:29:00Z",
+   "batch": "2026-11-05T08:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.003,
+   "sampled_at": "2026-11-05T08:29:00Z",
+   "batch": "2026-11-05T08:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 9968,
+   "sampled_at": "2026-11-05T08:29:00Z",
+   "batch": "2026-11-05T08:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0033,
+   "sampled_at": "2026-11-05T08:29:00Z",
+   "batch": "2026-11-05T08:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10060,
+   "sampled_at": "2026-11-05T09:29:00Z",
+   "batch": "2026-11-05T09:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0027,
+   "sampled_at": "2026-11-05T09:29:00Z",
+   "batch": "2026-11-05T09:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10112,
+   "sampled_at": "2026-11-05T09:29:00Z",
+   "batch": "2026-11-05T09:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0031,
+   "sampled_at": "2026-11-05T09:29:00Z",
+   "batch": "2026-11-05T09:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10053,
+   "sampled_at": "2026-11-05T09:29:00Z",
+   "batch": "2026-11-05T09:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0012,
+   "sampled_at": "2026-11-05T09:29:00Z",
+   "batch": "2026-11-05T09:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 9973,
+   "sampled_at": "2026-11-05T10:29:00Z",
+   "batch": "2026-11-05T10:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-11-05T10:29:00Z",
+   "batch": "2026-11-05T10:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10059,
+   "sampled_at": "2026-11-05T10:29:00Z",
+   "batch": "2026-11-05T10:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-11-05T10:29:00Z",
+   "batch": "2026-11-05T10:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-11-05T10:29:00Z",
+   "batch": "2026-11-05T10:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0015,
+   "sampled_at": "2026-11-05T10:29:00Z",
+   "batch": "2026-11-05T10:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10097,
+   "sampled_at": "2026-11-05T11:29:00Z",
+   "batch": "2026-11-05T11:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-11-05T11:29:00Z",
+   "batch": "2026-11-05T11:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10004,
+   "sampled_at": "2026-11-05T11:29:00Z",
+   "batch": "2026-11-05T11:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0028,
+   "sampled_at": "2026-11-05T11:29:00Z",
+   "batch": "2026-11-05T11:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10054,
+   "sampled_at": "2026-11-05T11:29:00Z",
+   "batch": "2026-11-05T11:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0017,
+   "sampled_at": "2026-11-05T11:29:00Z",
+   "batch": "2026-11-05T11:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10023,
+   "sampled_at": "2026-11-05T12:29:00Z",
+   "batch": "2026-11-05T12:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0017,
+   "sampled_at": "2026-11-05T12:29:00Z",
+   "batch": "2026-11-05T12:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10071,
+   "sampled_at": "2026-11-05T12:29:00Z",
+   "batch": "2026-11-05T12:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0012,
+   "sampled_at": "2026-11-05T12:29:00Z",
+   "batch": "2026-11-05T12:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10033,
+   "sampled_at": "2026-11-05T12:29:00Z",
+   "batch": "2026-11-05T12:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-11-05T12:29:00Z",
+   "batch": "2026-11-05T12:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10095,
+   "sampled_at": "2026-11-05T13:29:00Z",
+   "batch": "2026-11-05T13:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-11-05T13:29:00Z",
+   "batch": "2026-11-05T13:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 10141,
+   "sampled_at": "2026-11-05T13:29:00Z",
+   "batch": "2026-11-05T13:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-11-05T13:29:00Z",
+   "batch": "2026-11-05T13:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10153,
+   "sampled_at": "2026-11-05T13:29:00Z",
+   "batch": "2026-11-05T13:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.001,
+   "sampled_at": "2026-11-05T13:29:00Z",
+   "batch": "2026-11-05T13:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10041,
+   "sampled_at": "2026-11-05T14:29:00Z",
+   "batch": "2026-11-05T14:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0036,
+   "sampled_at": "2026-11-05T14:29:00Z",
+   "batch": "2026-11-05T14:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 9921,
+   "sampled_at": "2026-11-05T14:29:00Z",
+   "batch": "2026-11-05T14:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-11-05T14:29:00Z",
+   "batch": "2026-11-05T14:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10111,
+   "sampled_at": "2026-11-05T14:29:00Z",
+   "batch": "2026-11-05T14:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0023,
+   "sampled_at": "2026-11-05T14:29:00Z",
+   "batch": "2026-11-05T14:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 9949,
+   "sampled_at": "2026-11-05T15:29:00Z",
+   "batch": "2026-11-05T15:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0039,
+   "sampled_at": "2026-11-05T15:29:00Z",
+   "batch": "2026-11-05T15:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 9920,
+   "sampled_at": "2026-11-05T15:29:00Z",
+   "batch": "2026-11-05T15:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0025,
+   "sampled_at": "2026-11-05T15:29:00Z",
+   "batch": "2026-11-05T15:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 10093,
+   "sampled_at": "2026-11-05T15:29:00Z",
+   "batch": "2026-11-05T15:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-11-05T15:29:00Z",
+   "batch": "2026-11-05T15:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "row_count",
+   "value": 10111,
+   "sampled_at": "2026-11-05T16:29:00Z",
+   "batch": "2026-11-05T16:00:00Z"
+  },
+  {
+   "asset": "src_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-11-05T16:29:00Z",
+   "batch": "2026-11-05T16:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "row_count",
+   "value": 9958,
+   "sampled_at": "2026-11-05T16:29:00Z",
+   "batch": "2026-11-05T16:00:00Z"
+  },
+  {
+   "asset": "base_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0039,
+   "sampled_at": "2026-11-05T16:29:00Z",
+   "batch": "2026-11-05T16:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "row_count",
+   "value": 9955,
+   "sampled_at": "2026-11-05T16:29:00Z",
+   "batch": "2026-11-05T16:00:00Z"
+  },
+  {
+   "asset": "joined_larch_payout",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-11-05T16:29:00Z",
+   "batch": "2026-11-05T16:00:00Z"
+  }
+ ]
+}

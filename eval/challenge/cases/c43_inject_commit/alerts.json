@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-6ef04bda",
+   "fired_at": "2026-11-21T13:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "marlin-refund-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "marlin-refund-board is behind its delivery schedule"
+  }
+ ]
+}

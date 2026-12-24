@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 10031,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0021,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10012,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0013,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10084,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0021,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10071,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.003,
+   "sampled_at": "2026-10-19T05:29:00Z",
+   "batch": "2026-10-19T05:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 10106,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0033,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10043,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0035,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10144,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0032,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10032,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0025,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 9900,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0036,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10084,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0019,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.003,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10014,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.003,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 9911,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0017,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10144,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0031,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 9957,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0014,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10190,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0012,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 9899,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 9917,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0031,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 9974,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.002,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10160,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0026,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 10012,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0037,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10038,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0039,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10122,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0025,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10036,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0026,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 10038,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0013,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10020,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.004,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10151,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.001,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10090,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0039,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 9935,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 9938,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0014,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10137,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0036,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10169,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0016,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0036,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 10000,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0016,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10140,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0031,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10129,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0015,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "row_count",
+   "value": 10055,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "src_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0024,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "row_count",
+   "value": 9938,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "base_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0014,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "row_count",
+   "value": 10097,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0023,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "row_count",
+   "value": 10055,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "clean_vireo_depot",
+   "metric": "null_rate",
+   "column": "qty",
+   "value": 0.0028,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-18T11:13:00Z", "service": "order-events-publisher", "level": "ERROR", "status": 503, "message": "503 UNAVAILABLE from pubsub.googleapis.com: The service was unable to fulfill your request"}
+{"timestamp": "2026-12-18T11:14:00Z", "service": "order-events-publisher", "level": "ERROR", "status": 503, "message": "503 UNAVAILABLE from pubsub.googleapis.com: The service was unable to fulfill your request"}
+{"timestamp": "2026-12-18T11:15:00Z", "service": "order-events-publisher", "level": "ERROR", "status": 503, "message": "503 UNAVAILABLE from pubsub.googleapis.com: The service was unable to fulfill your request"}
+{"timestamp": "2026-12-18T11:16:00Z", "service": "order-events-publisher", "level": "ERROR", "status": 503, "message": "503 UNAVAILABLE from pubsub.googleapis.com: The service was unable to fulfill your request"}
+{"timestamp": "2026-12-18T11:17:00Z", "service": "order-events-publisher", "level": "ERROR", "status": 503, "message": "503 UNAVAILABLE from pubsub.googleapis.com: The service was unable to fulfill your request"}
+{"timestamp": "2026-12-18T11:18:00Z", "service": "order-events-publisher", "level": "ERROR", "status": 503, "message": "503 UNAVAILABLE from pubsub.googleapis.com: The service was unable to fulfill your request"}

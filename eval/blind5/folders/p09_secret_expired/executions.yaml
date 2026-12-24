@@ -1,0 +1,10 @@
+executions:
+  - job: sync_hr
+    status: SUCCEEDED
+    started_at: 2026-12-17T06:30:00Z
+    ended_at: 2026-12-17T06:32:00Z
+  - job: sync_hr
+    status: FAILED
+    started_at: 2026-12-18T06:30:00Z
+    ended_at: 2026-12-18T06:30:08Z
+    error: "401 Unauthorized: access token expired at 2026-12-18T00:00:00Z (token=sk_live_9aZ4kQ7RtY2)"

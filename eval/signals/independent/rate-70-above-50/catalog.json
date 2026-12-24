@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "name": "parcel-lookup",
+      "type": "service",
+      "criticality": "high",
+      "owner": "ops"
+    }
+  ]
+}

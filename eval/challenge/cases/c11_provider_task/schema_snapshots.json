@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "marlin_raw_voyage",
+   "captured_at": "2026-11-09T04:00:40Z",
+   "version": "v6.3.9",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "marlin_raw_voyage",
+   "captured_at": "2026-11-09T05:00:40Z",
+   "version": "v6.3.9",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "dag_id": "finance_close",
+  "task_id": "pull_bank_file",
+  "run_id": "scheduled__2026-12-16",
+  "start_date": "2026-12-17T05:00:00Z",
+  "end_date": "2026-12-17T05:10:00Z",
+  "state": "success"
+ },
+ {
+  "dag_id": "finance_close",
+  "task_id": "close_books",
+  "run_id": "scheduled__2026-12-16",
+  "start_date": "2026-12-17T05:11:00Z",
+  "end_date": "2026-12-17T05:40:00Z",
+  "state": "success"
+ },
+ {
+  "dag_id": "finance_close",
+  "task_id": "pull_bank_file",
+  "run_id": "scheduled__2026-12-17",
+  "start_date": "2026-12-18T05:00:00Z",
+  "end_date": "2026-12-18T06:30:00Z",
+  "state": "failed"
+ },
+ {
+  "dag_id": "finance_close",
+  "task_id": "close_books",
+  "run_id": "scheduled__2026-12-17",
+  "start_date": null,
+  "end_date": null,
+  "state": "upstream_failed"
+ }
+]

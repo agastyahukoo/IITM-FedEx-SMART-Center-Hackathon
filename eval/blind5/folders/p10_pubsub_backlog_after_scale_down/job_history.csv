@@ -1,0 +1,3 @@
+job;state;start;end;message
+drain_events;SUCCESS;2026-12-17 11:00:00;2026-12-17 11:09:00;
+drain_events;FAILED;2026-12-18 11:00:00;2026-12-18 11:20:00;Deadline exceeded: job ran longer than its timeout of 1200 seconds, 18233 messages left

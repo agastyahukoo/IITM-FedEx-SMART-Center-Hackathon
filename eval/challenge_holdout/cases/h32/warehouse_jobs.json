@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job75-030400-1",
+   "task": "build_saffron_meter_1",
+   "state": "DONE",
+   "created_at": "2026-10-03T04:02:10Z",
+   "ended_at": "2026-10-03T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_meter_1.sql",
+    "revision": "82b5843"
+   },
+   "referenced_tables": [
+    "src_saffron_meter"
+   ]
+  },
+  {
+   "job_id": "job75-030400-2",
+   "task": "build_saffron_meter_2",
+   "state": "DONE",
+   "created_at": "2026-10-03T04:08:10Z",
+   "ended_at": "2026-10-03T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_meter_2.sql",
+    "revision": "82b5843"
+   },
+   "referenced_tables": [
+    "base_saffron_meter"
+   ]
+  },
+  {
+   "job_id": "job75-030500-1",
+   "task": "build_saffron_meter_1",
+   "state": "DONE",
+   "created_at": "2026-10-03T05:02:10Z",
+   "ended_at": "2026-10-03T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_meter_1.sql",
+    "revision": "82b5843"
+   },
+   "referenced_tables": [
+    "src_saffron_meter"
+   ]
+  },
+  {
+   "job_id": "job75-030500-2",
+   "task": "build_saffron_meter_2",
+   "state": "DONE",
+   "created_at": "2026-10-03T05:08:10Z",
+   "ended_at": "2026-10-03T05:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "saffron-sql",
+    "path": "models/build_saffron_meter_2.sql",
+    "revision": "82b5843"
+   },
+   "referenced_tables": [
+    "base_saffron_meter"
+   ]
+  }
+ ]
+}

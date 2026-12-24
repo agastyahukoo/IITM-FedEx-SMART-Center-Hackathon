@@ -1,0 +1,15 @@
+Name:         render-tiles-28913-x7k
+Namespace:    maps
+Start Time:   Fri, 18 Dec 2026 03:00:04 +0000
+Labels:       job-name=render-tiles
+Status:       Failed
+Containers:
+  main:
+    Image:          registry.example/tiles:4.1
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Fri, 18 Dec 2026 03:00:06 +0000
+      Finished:     Fri, 18 Dec 2026 03:11:52 +0000
+    Limits:
+      memory:  1Gi

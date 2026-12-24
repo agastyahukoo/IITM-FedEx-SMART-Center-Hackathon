@@ -1,0 +1,18 @@
+.page{max-width:68rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;display:grid;gap:1.1rem}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.page h1{margin:0;font-size:1.7rem;letter-spacing:-.02em}
+.lead{margin:.25rem 0 0;color:var(--ink-muted)}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem;overflow-x:auto}
+.tab{all:unset;cursor:pointer;padding:.7rem 1rem;font-weight:600;color:var(--ink-muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[data-state="active"]{color:var(--blue-600);border-bottom-color:var(--blue-600)}
+.tab:focus-visible{box-shadow:var(--focus)}
+.content{outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem}
+.summary{margin:0 0 1rem;color:var(--ink-muted);font-size:.93rem}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem;padding:2.5rem 1rem;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-lg);color:var(--ink-muted)}
+.empty svg{color:var(--blue-500)}
+.empty h3{margin:.3rem 0 0;color:var(--ink)}
+.empty p{margin:0 0 .6rem;max-width:26rem}
+.skeleton{height:12rem;border-radius:var(--radius-lg);background:linear-gradient(90deg,#eef1f5 25%,#f7f9fb 50%,#eef1f5 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}

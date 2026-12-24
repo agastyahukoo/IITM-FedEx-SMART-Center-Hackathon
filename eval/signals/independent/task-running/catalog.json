@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "name": "shipping-reconcile",
+      "type": "task",
+      "criticality": "high",
+      "owner": "ops"
+    }
+  ]
+}

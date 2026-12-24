@@ -1,0 +1,4 @@
+task,run_date,attempt,status,start,end,error
+pull_rates,2026-12-15,1,success,2026-12-15T03:00:00Z,2026-12-15T03:01:00Z,
+pull_rates,2026-12-16,1,failed,2026-12-16T03:00:00Z,2026-12-16T03:01:00Z,HTTP 502 Bad Gateway from rates.partner.example
+pull_rates,2026-12-16,2,success,2026-12-16T03:06:00Z,2026-12-16T03:07:00Z,

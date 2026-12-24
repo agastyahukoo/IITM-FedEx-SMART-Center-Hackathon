@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-10-15T03:29:00Z",
+   "batch": "2026-10-15T03:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-10-15T03:29:00Z",
+   "batch": "2026-10-15T03:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 10090,
+   "sampled_at": "2026-10-15T03:29:00Z",
+   "batch": "2026-10-15T03:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0038,
+   "sampled_at": "2026-10-15T03:29:00Z",
+   "batch": "2026-10-15T03:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 9980,
+   "sampled_at": "2026-10-15T03:29:00Z",
+   "batch": "2026-10-15T03:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0028,
+   "sampled_at": "2026-10-15T03:29:00Z",
+   "batch": "2026-10-15T03:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 10084,
+   "sampled_at": "2026-10-15T04:29:00Z",
+   "batch": "2026-10-15T04:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0015,
+   "sampled_at": "2026-10-15T04:29:00Z",
+   "batch": "2026-10-15T04:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 10042,
+   "sampled_at": "2026-10-15T04:29:00Z",
+   "batch": "2026-10-15T04:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-10-15T04:29:00Z",
+   "batch": "2026-10-15T04:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10179,
+   "sampled_at": "2026-10-15T04:29:00Z",
+   "batch": "2026-10-15T04:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-10-15T04:29:00Z",
+   "batch": "2026-10-15T04:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 10011,
+   "sampled_at": "2026-10-15T05:29:00Z",
+   "batch": "2026-10-15T05:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0039,
+   "sampled_at": "2026-10-15T05:29:00Z",
+   "batch": "2026-10-15T05:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 9940,
+   "sampled_at": "2026-10-15T05:29:00Z",
+   "batch": "2026-10-15T05:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0023,
+   "sampled_at": "2026-10-15T05:29:00Z",
+   "batch": "2026-10-15T05:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10127,
+   "sampled_at": "2026-10-15T05:29:00Z",
+   "batch": "2026-10-15T05:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.003,
+   "sampled_at": "2026-10-15T05:29:00Z",
+   "batch": "2026-10-15T05:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 9936,
+   "sampled_at": "2026-10-15T06:29:00Z",
+   "batch": "2026-10-15T06:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0023,
+   "sampled_at": "2026-10-15T06:29:00Z",
+   "batch": "2026-10-15T06:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 10058,
+   "sampled_at": "2026-10-15T06:29:00Z",
+   "batch": "2026-10-15T06:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0033,
+   "sampled_at": "2026-10-15T06:29:00Z",
+   "batch": "2026-10-15T06:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10046,
+   "sampled_at": "2026-10-15T06:29:00Z",
+   "batch": "2026-10-15T06:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0024,
+   "sampled_at": "2026-10-15T06:29:00Z",
+   "batch": "2026-10-15T06:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 9894,
+   "sampled_at": "2026-10-15T07:29:00Z",
+   "batch": "2026-10-15T07:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0017,
+   "sampled_at": "2026-10-15T07:29:00Z",
+   "batch": "2026-10-15T07:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 10117,
+   "sampled_at": "2026-10-15T07:29:00Z",
+   "batch": "2026-10-15T07:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-10-15T07:29:00Z",
+   "batch": "2026-10-15T07:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10153,
+   "sampled_at": "2026-10-15T07:29:00Z",
+   "batch": "2026-10-15T07:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0025,
+   "sampled_at": "2026-10-15T07:29:00Z",
+   "batch": "2026-10-15T07:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0022,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 10147,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10083,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0015,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 10068,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0017,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 10095,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.001,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0015,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 10091,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0017,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0031,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10039,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0033,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 10038,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0016,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 9967,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 9968,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "osprey_raw_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0028,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "row_count",
+   "value": 30168,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "osprey_stg_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0034,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "row_count",
+   "value": 10035,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "osprey_int_ledger",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0021,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  }
+ ]
+}

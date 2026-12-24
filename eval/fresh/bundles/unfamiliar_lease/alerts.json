@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "fa-1",
+   "source_event_id": "evt-fresh-unfamiliar_lease",
+   "fired_at": "2026-11-03T14:09:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "ferro_shape_calls",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "ferro_shape_calls failed for the 14:00 batch"
+  }
+ ]
+}

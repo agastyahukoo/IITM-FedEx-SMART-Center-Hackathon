@@ -1,0 +1,13 @@
+[
+ {
+  "id": "PR-88",
+  "service": "scores",
+  "merged_at": "2026-12-14T17:00:00Z",
+  "commit": "9cc88dd",
+  "previous_commit": "0aa11bb",
+  "title": "move publish helpers",
+  "files": [
+   "common/publish.py"
+  ]
+ }
+]

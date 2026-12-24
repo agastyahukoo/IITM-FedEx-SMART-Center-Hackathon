@@ -1,0 +1,95 @@
+{
+ "edges": [
+  {
+   "from": "svc-drift-claimline",
+   "to": "src_drift_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "src_drift_claimline",
+   "to": "build_drift_claimline_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "build_drift_claimline_1",
+   "to": "base_drift_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "base_drift_claimline",
+   "to": "build_drift_claimline_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "build_drift_claimline_2",
+   "to": "joined_drift_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "joined_drift_claimline",
+   "to": "build_drift_claimline_3",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "build_drift_claimline_3",
+   "to": "clean_drift_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "clean_drift_claimline",
+   "to": "build_drift_claimline_4",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "build_drift_claimline_4",
+   "to": "final_drift_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "final_drift_claimline",
+   "to": "build_drift_claimline_5",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "build_drift_claimline_5",
+   "to": "summary_drift_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "summary_drift_claimline",
+   "to": "drift_claimline_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  },
+  {
+   "from": "summary_drift_claimline",
+   "to": "drift_claimline_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-20T00:00:00Z"
+  }
+ ]
+}

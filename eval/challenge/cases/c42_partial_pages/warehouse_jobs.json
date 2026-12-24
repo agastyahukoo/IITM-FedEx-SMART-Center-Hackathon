@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job79-180400-1",
+   "task": "marlin_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-10-18T04:02:10Z",
+   "ended_at": "2026-10-18T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_stage_voyage.sql",
+    "revision": "r580"
+   },
+   "referenced_tables": [
+    "marlin_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job79-180400-2",
+   "task": "marlin_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-10-18T04:08:10Z",
+   "ended_at": "2026-10-18T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_enrich_voyage.sql",
+    "revision": "r580"
+   },
+   "referenced_tables": [
+    "marlin_stg_voyage"
+   ]
+  },
+  {
+   "job_id": "job79-180500-1",
+   "task": "marlin_stage_voyage",
+   "state": "FAILED",
+   "created_at": "2026-10-18T05:02:10Z",
+   "ended_at": "2026-10-18T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_stage_voyage.sql",
+    "revision": "r580"
+   },
+   "referenced_tables": [
+    "marlin_raw_voyage"
+   ]
+  }
+ ]
+}

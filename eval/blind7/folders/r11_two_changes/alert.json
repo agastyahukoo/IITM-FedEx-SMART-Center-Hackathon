@@ -1,0 +1,5 @@
+{
+ "alert_name": "Job failed",
+ "triggered_at": "2026-12-18T13:05:00Z",
+ "job": "score_churn"
+}

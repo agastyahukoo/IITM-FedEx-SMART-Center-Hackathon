@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job66-060900-1",
+   "task": "juniper_stage_tariff",
+   "state": "DONE",
+   "created_at": "2026-11-06T09:02:10Z",
+   "ended_at": "2026-11-06T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_stage_tariff.sql",
+    "revision": "r429"
+   },
+   "referenced_tables": [
+    "juniper_raw_tariff"
+   ]
+  },
+  {
+   "job_id": "job66-060900-2",
+   "task": "juniper_enrich_tariff",
+   "state": "DONE",
+   "created_at": "2026-11-06T09:08:10Z",
+   "ended_at": "2026-11-06T09:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_enrich_tariff.sql",
+    "revision": "r429"
+   },
+   "referenced_tables": [
+    "juniper_stg_tariff"
+   ]
+  },
+  {
+   "job_id": "job66-061000-1",
+   "task": "juniper_stage_tariff",
+   "state": "FAILED",
+   "created_at": "2026-11-06T10:02:10Z",
+   "ended_at": "2026-11-06T10:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_stage_tariff.sql",
+    "revision": "r429"
+   },
+   "referenced_tables": [
+    "juniper_raw_tariff"
+   ]
+  }
+ ]
+}

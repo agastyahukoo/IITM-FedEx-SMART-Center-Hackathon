@@ -1,0 +1,165 @@
+{
+ "independent": {
+  "task-ok": {
+   "verdict": [
+    "FALSE_ALARM"
+   ]
+  },
+  "task-failed": {
+   "verdict": [
+    "REAL"
+   ]
+  },
+  "task-retry": {
+   "verdict": [
+    "RECOVERED"
+   ]
+  },
+  "task-missing": {
+   "verdict": [
+    "INCONCLUSIVE"
+   ]
+  },
+  "task-older-failure": {
+   "verdict": [
+    "FALSE_ALARM",
+    "INCONCLUSIVE"
+   ]
+  },
+  "task-running": {
+   "verdict": [
+    "INCONCLUSIVE"
+   ]
+  },
+  "api-ok": {
+   "verdict": [
+    "FALSE_ALARM"
+   ]
+  },
+  "api-down": {
+   "verdict": [
+    "REAL"
+   ]
+  },
+  "api-denied": {
+   "verdict": [
+    "REAL"
+   ],
+   "access_denied": 5
+  },
+  "api-storage": {
+   "verdict": [
+    "REAL"
+   ]
+  },
+  "api-after-alert": {
+   "verdict": [
+    "FALSE_ALARM"
+   ]
+  },
+  "api-single-success": {
+   "verdict": [
+    "REAL",
+    "INCONCLUSIVE"
+   ]
+  },
+  "latency-fast": {
+   "verdict": [
+    "FALSE_ALARM"
+   ],
+   "metric": "latency",
+   "threshold": 10000
+  },
+  "latency-slow": {
+   "verdict": [
+    "REAL"
+   ],
+   "metric": "latency",
+   "threshold": 10000
+  },
+  "rate-30-below-50": {
+   "verdict": [
+    "FALSE_ALARM"
+   ],
+   "metric": "error_share",
+   "threshold": 0.5
+  },
+  "rate-70-above-50": {
+   "verdict": [
+    "REAL"
+   ],
+   "metric": "error_share",
+   "threshold": 0.5
+  }
+ },
+ "variants": {
+  "p99-structured-breach": {
+   "verdict": [
+    "REAL"
+   ],
+   "metric": "latency",
+   "threshold": 800
+  },
+  "p50-structured-healthy": {
+   "verdict": [
+    "FALSE_ALARM"
+   ],
+   "metric": "latency",
+   "threshold": 800
+  },
+  "5xx-only-client-errors": {
+   "verdict": [
+    "FALSE_ALARM"
+   ],
+   "metric": "error_share",
+   "threshold": 0.1
+  },
+  "codes-503-504": {
+   "verdict": [
+    "REAL"
+   ],
+   "metric": "error_share",
+   "threshold": 0.25
+  },
+  "failures-before-window": {
+   "verdict": [
+    "FALSE_ALARM"
+   ]
+  },
+  "sustained-recovery": {
+   "verdict": [
+    "RECOVERED"
+   ]
+  },
+  "unreadable-measure": {
+   "verdict": [
+    "INCONCLUSIVE"
+   ]
+  },
+  "task-queued": {
+   "verdict": [
+    "INCONCLUSIVE"
+   ]
+  },
+  "task-retry-in-flight": {
+   "verdict": [
+    "REAL"
+   ]
+  },
+  "task-batch-field": {
+   "verdict": [
+    "REAL"
+   ]
+  },
+  "task-no-batch-named": {
+   "verdict": [
+    "INCONCLUSIVE"
+   ]
+  },
+  "task-unknown-status": {
+   "verdict": [
+    "INCONCLUSIVE"
+   ]
+  }
+ }
+}

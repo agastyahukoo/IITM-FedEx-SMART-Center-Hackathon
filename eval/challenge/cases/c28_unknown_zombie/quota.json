@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "quarry-voyage-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 393,
+   "sampled_at": "2026-12-23T17:00:00Z"
+  }
+ ]
+}

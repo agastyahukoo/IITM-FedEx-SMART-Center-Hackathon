@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-527f7c5a",
+   "fired_at": "2026-12-05T09:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_saffron_rebate_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_saffron_rebate_1 failed",
+   "origin_ref": "run:sch-12050900:build_saffron_rebate_1"
+  }
+ ]
+}

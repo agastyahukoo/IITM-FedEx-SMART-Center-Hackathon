@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-cobalt-rebate",
+   "to": "src_cobalt_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  },
+  {
+   "from": "src_cobalt_rebate",
+   "to": "build_cobalt_rebate_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  },
+  {
+   "from": "build_cobalt_rebate_1",
+   "to": "base_cobalt_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  },
+  {
+   "from": "base_cobalt_rebate",
+   "to": "build_cobalt_rebate_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  },
+  {
+   "from": "build_cobalt_rebate_2",
+   "to": "joined_cobalt_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  },
+  {
+   "from": "joined_cobalt_rebate",
+   "to": "cobalt_rebate_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  },
+  {
+   "from": "joined_cobalt_rebate",
+   "to": "cobalt_rebate_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-02T01:00:00Z"
+  }
+ ]
+}

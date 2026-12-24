@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_umber_settle_wallets_0800",
+   "task": "umber_settle_wallets",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "umber_raw_wallets"
+   ],
+   "destination_table": "umber_wallets"
+  },
+  {
+   "job_id": "job_umber_settle_wallets_0801",
+   "task": "umber_settle_wallets",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "umber_raw_wallets"
+   ],
+   "destination_table": "umber_wallets"
+  },
+  {
+   "job_id": "job_umber_settle_wallets_0802",
+   "task": "umber_settle_wallets",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "umber_raw_wallets"
+   ],
+   "destination_table": "umber_wallets"
+  },
+  {
+   "job_id": "job_umber_settle_wallets_0803",
+   "task": "umber_settle_wallets",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "umber_raw_wallets"
+   ],
+   "destination_table": "umber_wallets"
+  },
+  {
+   "job_id": "job_umber_settle_wallets_0804",
+   "task": "umber_settle_wallets",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "umber_raw_wallets"
+   ],
+   "destination_table": "umber_wallets"
+  },
+  {
+   "job_id": "job_umber_settle_wallets_0805",
+   "task": "umber_settle_wallets",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "umber_raw_wallets"
+   ],
+   "destination_table": "umber_wallets"
+  }
+ ]
+}

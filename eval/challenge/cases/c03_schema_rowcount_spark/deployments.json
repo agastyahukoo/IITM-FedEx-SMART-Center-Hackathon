@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2687",
+   "target": "sorrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v3.4.0",
+   "deployed_at": "2026-10-15T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7421",
+   "target": "sorrel_voyage_dag",
+   "kind": "reader",
+   "repo": "sorrel-transforms",
+   "revision": "r846",
+   "deployed_at": "2026-10-16T14:00:00Z",
+   "files": [
+    "models/sorrel_stage_voyage.sql",
+    "models/sorrel_enrich_voyage.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-92426",
+   "deployed_at": "2026-10-18T13:51:00Z",
+   "target": "sorrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v3.4.0-next",
+   "summary": "emit weight_grams instead of weight_g"
+  }
+ ]
+}

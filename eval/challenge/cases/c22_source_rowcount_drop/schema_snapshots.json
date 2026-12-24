@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "kestrel_raw_invoice",
+   "captured_at": "2026-12-19T04:00:40Z",
+   "version": "v2.9.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "kestrel_raw_invoice",
+   "captured_at": "2026-12-19T05:00:40Z",
+   "version": "v2.9.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

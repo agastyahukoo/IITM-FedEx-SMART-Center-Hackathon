@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-ac587b2e",
+   "fired_at": "2026-10-19T15:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_granite_meter_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_granite_meter_1 failed",
+   "origin_ref": "run:sch-10191500:build_granite_meter_1"
+  }
+ ]
+}

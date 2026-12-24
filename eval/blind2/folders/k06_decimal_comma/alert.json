@@ -1,0 +1,6 @@
+{
+ "rule": "task_failed",
+ "raised_at": "2026-12-15T06:20:00Z",
+ "task": "parse_tariffs",
+ "message": "parse_tariffs failed"
+}

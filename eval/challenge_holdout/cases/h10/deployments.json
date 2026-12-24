@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4095",
+   "target": "svc-larch-payout",
+   "kind": "producer",
+   "revision": "larch-62",
+   "deployed_at": "2026-12-02T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8709",
+   "target": "larch-payout-flow",
+   "kind": "reader",
+   "repo": "larch-sql",
+   "revision": "17642c5",
+   "deployed_at": "2026-12-03T10:00:00Z",
+   "files": [
+    "models/build_larch_payout_1.sql",
+    "models/build_larch_payout_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

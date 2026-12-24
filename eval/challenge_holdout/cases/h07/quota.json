@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-granite-meter",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 480,
+   "sampled_at": "2026-10-19T15:00:00Z"
+  }
+ ]
+}

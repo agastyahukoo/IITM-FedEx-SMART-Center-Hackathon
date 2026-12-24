@@ -1,0 +1,6 @@
+{
+ "rule": "task_failed",
+ "fired_at": "2026-12-15T02:30:00Z",
+ "resource": "merge_customers",
+ "message": "merge_customers failed"
+}

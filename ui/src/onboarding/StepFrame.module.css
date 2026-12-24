@@ -1,0 +1,8 @@
+.frame{display:flex;flex-direction:column;gap:1.4rem;animation:enter .35s var(--ease)}
+.head h1{margin:0;font-size:1.75rem;letter-spacing:-.025em;outline:none}
+.head p{margin:.4rem 0 0;color:var(--ink-muted);font-size:1.02rem;line-height:1.5}
+.body{display:grid;gap:1rem}
+.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:1rem;border-top:1px solid var(--line-soft)}
+.right{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;justify-content:flex-end}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head h1:focus-visible{box-shadow:none}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "tundra_raw_parcel",
+   "captured_at": "2026-11-24T05:00:40Z",
+   "version": "v3.9.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "tundra_raw_parcel",
+   "captured_at": "2026-11-24T06:00:40Z",
+   "version": "v3.9.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

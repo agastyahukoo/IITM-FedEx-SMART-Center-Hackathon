@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "osprey-cargo-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-11-22T17:00:00Z",
+   "last_run_status": "stale",
+   "last_run_at": "2026-11-22T15:30:00Z"
+  },
+  {
+   "asset": "osprey-cargo-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-11-22T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-11-21T23:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "case": "unknown_zombie",
+ "failure_class": "infra_config",
+ "first_failing_component": "quarry_stage_voyage",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "worker_lost",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

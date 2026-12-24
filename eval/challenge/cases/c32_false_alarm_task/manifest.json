@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-56874194",
+ "environment": "production",
+ "project": "quarry-prod",
+ "data_cutoff": "2026-12-10T15:45:00Z",
+ "primary_alert": "al-001"
+}

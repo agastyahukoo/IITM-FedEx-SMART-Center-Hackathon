@@ -1,0 +1,7 @@
+{
+ "alert_name": "Row count doubled",
+ "triggered_at": "2026-12-18T05:00:00Z",
+ "table": "dw.payments",
+ "metric": "row_count",
+ "description": "dw.payments has twice the usual number of rows for 2026-12-17"
+}

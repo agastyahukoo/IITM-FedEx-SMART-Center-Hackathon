@@ -1,0 +1,14 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "coral_reco_dag",
+   "kind": "config",
+   "deployed_at": "2026-12-08T05:34:00Z",
+   "setting": "task_timeout_seconds",
+   "previous_value": "3600",
+   "new_value": "600",
+   "summary": "fail fast"
+  }
+ ]
+}

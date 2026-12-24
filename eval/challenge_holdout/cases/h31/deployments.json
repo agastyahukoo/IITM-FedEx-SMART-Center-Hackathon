@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1951",
+   "target": "svc-larch-fleet",
+   "kind": "producer",
+   "revision": "larch-89",
+   "deployed_at": "2026-12-21T11:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9830",
+   "target": "larch-fleet-flow",
+   "kind": "reader",
+   "repo": "larch-sql",
+   "revision": "dad155e",
+   "deployed_at": "2026-12-22T11:00:00Z",
+   "files": [
+    "models/build_larch_fleet_1.sql",
+    "models/build_larch_fleet_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

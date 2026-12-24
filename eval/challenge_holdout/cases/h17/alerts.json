@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-a3c2786b",
+   "fired_at": "2026-11-05T16:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_larch_payout_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_larch_payout_1 failed",
+   "origin_ref": "run:sch-11051600:build_larch_payout_1"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-granite-meter",
+   "to": "src_granite_meter",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  },
+  {
+   "from": "src_granite_meter",
+   "to": "build_granite_meter_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  },
+  {
+   "from": "build_granite_meter_1",
+   "to": "base_granite_meter",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  },
+  {
+   "from": "base_granite_meter",
+   "to": "build_granite_meter_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  },
+  {
+   "from": "build_granite_meter_2",
+   "to": "joined_granite_meter",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  },
+  {
+   "from": "joined_granite_meter",
+   "to": "granite_meter_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  },
+  {
+   "from": "joined_granite_meter",
+   "to": "granite_meter_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-09T23:00:00Z"
+  }
+ ]
+}

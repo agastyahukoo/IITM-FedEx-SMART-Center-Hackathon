@@ -1,0 +1,7 @@
+{
+ "monitor": "null share",
+ "table": "crm.leads",
+ "column": "country",
+ "time": "2026-12-16T08:00:00Z",
+ "message": "null share of country in crm.leads is 0.61, limit 0.05"
+}

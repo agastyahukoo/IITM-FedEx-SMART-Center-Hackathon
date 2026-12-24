@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job38-191600-1",
+   "task": "build_ember_shipment_1",
+   "state": "DONE",
+   "created_at": "2026-12-19T16:02:10Z",
+   "ended_at": "2026-12-19T16:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_shipment_1.sql",
+    "revision": "ec00c69"
+   },
+   "referenced_tables": [
+    "src_ember_shipment"
+   ]
+  },
+  {
+   "job_id": "job38-191600-2",
+   "task": "build_ember_shipment_2",
+   "state": "DONE",
+   "created_at": "2026-12-19T16:08:10Z",
+   "ended_at": "2026-12-19T16:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_shipment_2.sql",
+    "revision": "ec00c69"
+   },
+   "referenced_tables": [
+    "base_ember_shipment"
+   ]
+  },
+  {
+   "job_id": "job38-191700-1",
+   "task": "build_ember_shipment_1",
+   "state": "FAILED",
+   "created_at": "2026-12-19T17:02:10Z",
+   "ended_at": "2026-12-19T17:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "ember-sql",
+    "path": "models/build_ember_shipment_1.sql",
+    "revision": "ec00c69"
+   },
+   "referenced_tables": [
+    "src_ember_shipment"
+   ]
+  }
+ ]
+}

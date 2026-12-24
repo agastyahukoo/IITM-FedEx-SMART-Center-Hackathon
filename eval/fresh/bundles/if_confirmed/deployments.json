@@ -1,0 +1,16 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "fd-60",
+   "target": "ferro_calls_flow",
+   "kind": "config",
+   "revision": "cfg-51",
+   "previous_revision": "cfg-50",
+   "deployed_at": "2026-11-03T13:30:00Z",
+   "setting": "shape_worker_memory",
+   "previous_value": "4Gi",
+   "new_value": "1Gi",
+   "summary": "right-size shape workers"
+  }
+ ]
+}

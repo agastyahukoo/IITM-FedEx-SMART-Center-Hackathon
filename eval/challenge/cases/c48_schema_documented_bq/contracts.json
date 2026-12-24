@@ -1,0 +1,35 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-433",
+   "asset": "kestrel_raw_voyage",
+   "version": "1.0",
+   "effective": "2026-12-04T14:00:00Z",
+   "fields": [
+    {
+     "name": "cust_id",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false
+    }
+   ],
+   "migration_note": ""
+  },
+  {
+   "contract_id": "ct-642",
+   "asset": "kestrel_raw_voyage",
+   "version": "2.0",
+   "effective": "2026-12-13T13:51:00Z",
+   "fields": [
+    {
+     "name": "customer_key",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "cust_id"
+    }
+   ],
+   "migration_note": "cust_id was renamed to customer_key. Same unit, same scale and null policy."
+  }
+ ]
+}

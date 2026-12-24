@@ -1,0 +1,6 @@
+{
+ "alert": "job failed",
+ "time": "2026-12-17T12:06:00Z",
+ "job": "mint_reports",
+ "message": "mint_reports failed"
+}

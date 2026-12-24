@@ -1,0 +1,6 @@
+- changed_at: 2026-12-17T11:20:00Z
+  target: export_tariffs
+  setting: export_bucket_location
+  previous_value: EU
+  new_value: US
+  change_id: INF-77

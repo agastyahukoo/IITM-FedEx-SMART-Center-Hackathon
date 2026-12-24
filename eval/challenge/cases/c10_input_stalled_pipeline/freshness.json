@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "juniper-cargo-board",
+   "sampled_at": "2026-11-21T08:40:00Z",
+   "latest_published_batch": "2026-11-21T08:00:00Z",
+   "latest_published_at": "2026-11-21T08:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

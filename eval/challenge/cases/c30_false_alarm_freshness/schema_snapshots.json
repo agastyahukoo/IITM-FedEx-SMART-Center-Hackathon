@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "osprey_raw_tariff",
+   "captured_at": "2026-12-06T14:00:40Z",
+   "version": "v6.4.8",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "osprey_raw_tariff",
+   "captured_at": "2026-12-06T15:00:40Z",
+   "version": "v6.4.8",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

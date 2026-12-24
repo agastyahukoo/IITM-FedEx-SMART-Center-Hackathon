@@ -1,0 +1,9 @@
+{
+  "single_rtx": "NVIDIA GeForce RTX 4070 Laptop GPU, 8188, 7021\n",
+  "two_gpus": "NVIDIA RTX A4000, 16376, 15200\nNVIDIA GeForce GTX 1660 SUPER, 6144, 5510\n",
+  "name_with_comma": "NVIDIA Tesla T4, Rev 2, 15360, 14900\n",
+  "not_supported": "NVIDIA GeForce MX150, [N/A], [N/A]\n",
+  "no_devices": "No devices were found\n",
+  "driver_failed": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.\n",
+  "empty": ""
+}

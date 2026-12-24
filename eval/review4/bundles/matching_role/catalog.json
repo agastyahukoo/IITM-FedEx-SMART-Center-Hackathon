@@ -1,0 +1,7 @@
+{
+ "assets": [
+  {"name": "load_invoices", "type": "task", "criticality": "high", "owner": "team-billing"},
+  {"name": "raw_invoices", "type": "table", "criticality": "medium", "owner": "team-billing"},
+  {"name": "invoices", "type": "table", "criticality": "high", "owner": "team-billing"}
+ ]
+}

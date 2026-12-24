@@ -1,0 +1,46 @@
+{
+ "edges": [
+  {
+   "from": "zephyr-orders-producer",
+   "to": "zephyr_raw_orders",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:00:00Z"
+  },
+  {
+   "from": "zephyr_raw_orders",
+   "to": "zephyr_stage_orders",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "zephyr_stage_orders",
+   "to": "zephyr_publish_orders",
+   "kind": "control",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "zephyr_publish_orders",
+   "to": "zephyr_refresh_dashboard",
+   "kind": "control",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "zephyr_refresh_dashboard",
+   "to": "zephyr-sales-dashboard",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:41:00Z"
+  },
+  {
+   "from": "zephyr_publish_orders",
+   "to": "zephyr-finance-extract",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:41:00Z"
+  }
+ ]
+}

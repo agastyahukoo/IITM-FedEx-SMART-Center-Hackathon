@@ -1,0 +1,7 @@
+{
+ "alert_name": "Dataflow job failed",
+ "severity": "high",
+ "triggered_at": "2026-12-17T02:16:00Z",
+ "pipeline_name": "clickstream_enrich",
+ "description": "clickstream_enrich failed for the 02:00 run"
+}

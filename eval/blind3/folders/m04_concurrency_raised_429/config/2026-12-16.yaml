@@ -1,0 +1,3 @@
+job: sync_contacts
+max_parallel_requests: 40
+page_size: 200

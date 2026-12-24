@@ -1,0 +1,20 @@
+{
+ "accept_component": [
+  "svc-drift-shipment"
+ ],
+ "case": "source_nullrate_downstream",
+ "failure_class": "data_quality",
+ "first_failing_component": "src_drift_shipment",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "abnormal_source_data",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "null_rate",
+ "truth_known": true,
+ "verdict": "REAL"
+}

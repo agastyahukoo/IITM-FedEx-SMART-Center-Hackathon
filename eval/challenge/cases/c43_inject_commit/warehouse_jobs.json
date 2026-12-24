@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job68-211200-1",
+   "task": "marlin_stage_refund",
+   "state": "DONE",
+   "created_at": "2026-11-21T12:02:10Z",
+   "ended_at": "2026-11-21T12:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_stage_refund.sql",
+    "revision": "r581"
+   },
+   "referenced_tables": [
+    "marlin_raw_refund"
+   ]
+  },
+  {
+   "job_id": "job68-211200-2",
+   "task": "marlin_enrich_refund",
+   "state": "DONE",
+   "created_at": "2026-11-21T12:08:10Z",
+   "ended_at": "2026-11-21T12:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_enrich_refund.sql",
+    "revision": "r581"
+   },
+   "referenced_tables": [
+    "marlin_stg_refund"
+   ]
+  },
+  {
+   "job_id": "job68-211300-1",
+   "task": "marlin_stage_refund",
+   "state": "FAILED",
+   "created_at": "2026-11-21T13:02:10Z",
+   "ended_at": "2026-11-21T13:05:00Z",
+   "error": {
+    "message": "Unrecognized name: weight_g at [21:11]",
+    "reason": "invalidQuery",
+    "line": 21,
+    "column": 11,
+    "field": "weight_g"
+   },
+   "query_file": {
+    "repo": "marlin-transforms",
+    "path": "models/marlin_stage_refund.sql",
+    "revision": "r581"
+   },
+   "referenced_tables": [
+    "marlin_raw_refund"
+   ]
+  }
+ ]
+}

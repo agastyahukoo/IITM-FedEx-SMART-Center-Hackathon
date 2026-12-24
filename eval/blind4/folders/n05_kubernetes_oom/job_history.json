@@ -1,0 +1,16 @@
+[
+ {
+  "job_name": "vectorize_docs",
+  "phase": "Succeeded",
+  "startTime": "2026-12-16T10:00:00Z",
+  "completionTime": "2026-12-16T10:31:00Z"
+ },
+ {
+  "job_name": "vectorize_docs",
+  "phase": "Failed",
+  "startTime": "2026-12-17T10:00:00Z",
+  "completionTime": "2026-12-17T10:25:00Z",
+  "terminationMessage": "OOMKilled: container exceeded its memory limit of 4Gi",
+  "exitCode": 137
+ }
+]

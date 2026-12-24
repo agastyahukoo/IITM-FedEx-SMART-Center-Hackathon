@@ -1,0 +1,67 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-plum_fx_raw-0800",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T00:00:00Z",
+   "sealed_at": "2026-12-08T00:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-plum_fx_raw-0801",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T01:00:00Z",
+   "sealed_at": "2026-12-08T01:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-plum_fx_raw-0802",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T02:00:00Z",
+   "sealed_at": "2026-12-08T02:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-plum_fx_raw-0803",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T03:00:00Z",
+   "sealed_at": "2026-12-08T03:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-plum_fx_raw-0804",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T04:00:00Z",
+   "sealed_at": "2026-12-08T04:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-plum_fx_raw-0805",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T05:00:00Z",
+   "sealed_at": "2026-12-08T05:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-plum_fx_raw-0806",
+   "asset": "plum_fx_raw",
+   "batch": "2026-12-08T06:00:00Z",
+   "sealed_at": "2026-12-08T06:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 0,
+   "count_check": "failed"
+  }
+ ]
+}

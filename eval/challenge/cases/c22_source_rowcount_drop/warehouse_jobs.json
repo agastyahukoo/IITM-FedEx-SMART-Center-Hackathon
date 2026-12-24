@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job40-190400-1",
+   "task": "kestrel_stage_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-19T04:02:10Z",
+   "ended_at": "2026-12-19T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_invoice.sql",
+    "revision": "r222"
+   },
+   "referenced_tables": [
+    "kestrel_raw_invoice"
+   ]
+  },
+  {
+   "job_id": "job40-190400-2",
+   "task": "kestrel_enrich_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-19T04:08:10Z",
+   "ended_at": "2026-12-19T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_enrich_invoice.sql",
+    "revision": "r222"
+   },
+   "referenced_tables": [
+    "kestrel_stg_invoice"
+   ]
+  },
+  {
+   "job_id": "job40-190500-1",
+   "task": "kestrel_stage_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-19T05:02:10Z",
+   "ended_at": "2026-12-19T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_stage_invoice.sql",
+    "revision": "r222"
+   },
+   "referenced_tables": [
+    "kestrel_raw_invoice"
+   ]
+  },
+  {
+   "job_id": "job40-190500-2",
+   "task": "kestrel_enrich_invoice",
+   "state": "DONE",
+   "created_at": "2026-12-19T05:08:10Z",
+   "ended_at": "2026-12-19T05:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "kestrel-transforms",
+    "path": "models/kestrel_enrich_invoice.sql",
+    "revision": "r222"
+   },
+   "referenced_tables": [
+    "kestrel_stg_invoice"
+   ]
+  }
+ ]
+}

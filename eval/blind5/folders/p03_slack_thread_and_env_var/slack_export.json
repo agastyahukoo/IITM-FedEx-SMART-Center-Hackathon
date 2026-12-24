@@ -1,0 +1,12 @@
+[
+ {
+  "ts": "1797661800.000100",
+  "user": "U01",
+  "text": "publish_feed is red since this morning"
+ },
+ {
+  "ts": "1797662100.000200",
+  "user": "U02",
+  "text": "seeing 'dial tcp: lookup cache-new.int: no such host' in the logs"
+ }
+]

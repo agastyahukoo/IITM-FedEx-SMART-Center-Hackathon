@@ -1,0 +1,67 @@
+{
+ "edges": [
+  {
+   "from": "svc-ember-rebate",
+   "to": "src_ember_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "src_ember_rebate",
+   "to": "build_ember_rebate_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "build_ember_rebate_1",
+   "to": "base_ember_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "base_ember_rebate",
+   "to": "build_ember_rebate_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "build_ember_rebate_2",
+   "to": "joined_ember_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "joined_ember_rebate",
+   "to": "build_ember_rebate_3",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "build_ember_rebate_3",
+   "to": "clean_ember_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "clean_ember_rebate",
+   "to": "ember_rebate_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  },
+  {
+   "from": "clean_ember_rebate",
+   "to": "ember_rebate_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-24T08:00:00Z"
+  }
+ ]
+}

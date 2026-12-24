@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-c999c68f",
+   "fired_at": "2026-12-19T05:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "kestrel_raw_invoice",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "kestrel_raw_invoice: row count dropped sharply"
+  }
+ ]
+}

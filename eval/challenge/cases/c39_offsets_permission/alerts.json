@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-b9c72a20",
+   "fired_at": "2026-10-13T14:10:00+05:30",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "kestrel-voyage-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "kestrel-voyage-board is behind its delivery schedule"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1666",
+   "target": "halcyon-cargo-feed",
+   "kind": "producer",
+   "revision": "v2.9.4",
+   "deployed_at": "2026-10-03T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9199",
+   "target": "halcyon_cargo_dag",
+   "kind": "reader",
+   "repo": "halcyon-transforms",
+   "revision": "r918",
+   "deployed_at": "2026-10-04T05:00:00Z",
+   "files": [
+    "models/halcyon_stage_cargo.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-30414",
+   "deployed_at": "2026-10-06T04:51:00Z",
+   "target": "halcyon-cargo-feed",
+   "kind": "producer",
+   "revision": "v2.9.4-next",
+   "summary": "emit weight_grams instead of weight_g"
+  }
+ ]
+}

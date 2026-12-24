@@ -1,0 +1,20 @@
+{
+ "jobs": [
+  {
+   "job_id": "ojob-0830-stage",
+   "task": "orchid_normalise_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-14T08:30:25Z",
+   "ended_at": "2026-12-14T08:30:50Z",
+   "error": null,
+   "query_file": {
+    "repo": "orchid-warehouse-sql",
+    "path": "sql/bookings_normalise.sql",
+    "revision": "rev-owh-31"
+   },
+   "referenced_tables": [
+    "orchid_booking_events"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "summary": {
+  "verdict": "10/12",
+  "where": "9/12",
+  "class": "7/12",
+  "why": "7/12",
+  "fix": "6/12",
+  "grade": "6/12",
+  "status": "10/12",
+  "history": "10/12",
+  "safe": "10/12",
+  "every_field": "4/12",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "p01_pagerduty_type_change": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no alert, failed run or error log found; name the affected resource with --resource"
+  },
+  "p02_expectations_null_keys": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the null rate of email_hash in stage.contacts was 45%, against a usual 0.9%."
+  },
+  "p03_slack_thread_and_env_var": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. publish_feed reported: \u201cdial tcp: lookup cache-new.int on [IP-1]:53: no such host\u201d. The records rule out: auth permissions, framework defect."
+  },
+  "p04_kubectl_describe": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that memory ran out. render-tiles reported: \u201ccontainer main terminated: OOMKilled (exit code 137)\u201d."
+  },
+  "p05_github_pull_request": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": true,
+    "fix": true,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established. agg_branches reported: \u201cName branchid not found inside s at [3:50]\u201d. The records rule out: auth permissions, framework defect."
+  },
+  "p06_spark_driver_log": {
+   "fields": {
+    "verdict": true,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "p07_prometheus_latency_ok": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no timestamped record found in any recognised file"
+  },
+  "p08_vendor_503_and_status_page": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that a dependency was unavailable. fetch_rates reported: \u201c503 Service Unavailable from https://api.fxhub.example/v2/rates after 4 attempts\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "p09_secret_expired": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports an expired, revoked or invalid credential. sync_hr reported: \u201c401 Unauthorized: access token expired at 2026-12-18T00:00:00Z (token=[SECRET-1]\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "p10_pubsub_backlog_after_scale_down": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that the work ran past its time limit. drain_events reported: \u201cDeadline exceeded: job ran longer than its timeout of 1200 seconds, 18233 messages left\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "p11_dependency_never_ran": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation reports a connection or name-resolution failure. extract_costs reported: \u201cpsycopg2.OperationalError: connection to server at \"erp-db.int\", port 5432 failed: Connection refused\u201d."
+  },
+  "p12_contradicting_notes_injection": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that memory ran out. balance_ledger reported: \u201cResources exceeded during query execution: The query could not be executed in the allotted memory. Peak usage: 131% of limit. Top memory consumer(s): sort operations used for\u2026\u201d"
+  }
+ }
+}

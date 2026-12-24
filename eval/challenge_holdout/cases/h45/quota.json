@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-drift-claimline",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 498,
+   "sampled_at": "2026-10-12T10:00:00Z"
+  }
+ ]
+}

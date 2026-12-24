@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-cobalt-claimline",
+   "to": "src_cobalt_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  },
+  {
+   "from": "src_cobalt_claimline",
+   "to": "build_cobalt_claimline_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  },
+  {
+   "from": "build_cobalt_claimline_1",
+   "to": "base_cobalt_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  },
+  {
+   "from": "base_cobalt_claimline",
+   "to": "build_cobalt_claimline_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  },
+  {
+   "from": "build_cobalt_claimline_2",
+   "to": "joined_cobalt_claimline",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  },
+  {
+   "from": "joined_cobalt_claimline",
+   "to": "cobalt_claimline_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  },
+  {
+   "from": "joined_cobalt_claimline",
+   "to": "cobalt_claimline_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-05T13:30:00+05:30"
+  }
+ ]
+}

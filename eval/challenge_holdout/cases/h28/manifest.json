@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-2e4274b5",
+ "environment": "production",
+ "project": "saffron-prod",
+ "data_cutoff": "2026-12-05T09:45:00Z",
+ "primary_alert": "al-001"
+}

@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "drift_fleet_report",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-12-23T08:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-23T06:30:00Z"
+  },
+  {
+   "asset": "drift_fleet_feed_file",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-12-23T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-22T23:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job76-101000-1",
+   "task": "tundra_stage_refund",
+   "state": "DONE",
+   "created_at": "2026-10-10T10:02:10Z",
+   "ended_at": "2026-10-10T10:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_stage_refund.sql",
+    "revision": "r888"
+   },
+   "referenced_tables": [
+    "tundra_raw_refund"
+   ]
+  },
+  {
+   "job_id": "job76-101000-2",
+   "task": "tundra_enrich_refund",
+   "state": "DONE",
+   "created_at": "2026-10-10T10:08:10Z",
+   "ended_at": "2026-10-10T10:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_enrich_refund.sql",
+    "revision": "r888"
+   },
+   "referenced_tables": [
+    "tundra_stg_refund"
+   ]
+  },
+  {
+   "job_id": "job76-101100-1",
+   "task": "tundra_stage_refund",
+   "state": "FAILED",
+   "created_at": "2026-10-10T11:02:10Z",
+   "ended_at": "2026-10-10T11:05:00Z",
+   "error": {
+    "message": "Unrecognized name: gross_pennies at [15:30]",
+    "reason": "invalidQuery",
+    "line": 15,
+    "column": 30,
+    "field": "gross_pennies"
+   },
+   "query_file": {
+    "repo": "tundra-transforms",
+    "path": "models/tundra_stage_refund.sql",
+    "revision": "r888"
+   },
+   "referenced_tables": [
+    "tundra_raw_refund"
+   ]
+  }
+ ]
+}

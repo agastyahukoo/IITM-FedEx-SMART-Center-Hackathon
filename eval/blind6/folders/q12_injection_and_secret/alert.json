@@ -1,0 +1,5 @@
+{
+ "alert_name": "API sync failed",
+ "triggered_at": "2026-12-18T12:31:00Z",
+ "task": "sync_crm_leads"
+}

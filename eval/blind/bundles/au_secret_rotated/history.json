@@ -1,0 +1,11 @@
+{
+ "incidents": [
+  {
+   "incident_id": "PM-1182",
+   "closed_at": "2026-10-28T06:00:00Z",
+   "summary": "maple_pull_crm failed after a secret rotation because the scheduler still held the old token; restarting it with the new secret version fixed it",
+   "failure_class": "auth_permissions",
+   "operation": "pull_crm"
+  }
+ ]
+}

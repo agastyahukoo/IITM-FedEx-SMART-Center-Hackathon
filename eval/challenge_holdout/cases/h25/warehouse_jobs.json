@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job95-171500-1",
+   "task": "build_pelican_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-11-17T15:02:10Z",
+   "ended_at": "2026-11-17T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "pelican-sql",
+    "path": "models/build_pelican_rebate_1.sql",
+    "revision": "0b6a594"
+   },
+   "referenced_tables": [
+    "src_pelican_rebate"
+   ]
+  },
+  {
+   "job_id": "job95-171500-2",
+   "task": "build_pelican_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-11-17T15:08:10Z",
+   "ended_at": "2026-11-17T15:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "pelican-sql",
+    "path": "models/build_pelican_rebate_2.sql",
+    "revision": "0b6a594"
+   },
+   "referenced_tables": [
+    "base_pelican_rebate"
+   ]
+  },
+  {
+   "job_id": "job95-171600-1",
+   "task": "build_pelican_rebate_1",
+   "state": "FAILED",
+   "created_at": "2026-11-17T16:02:10Z",
+   "ended_at": "2026-11-17T16:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "pelican-sql",
+    "path": "models/build_pelican_rebate_1.sql",
+    "revision": "0b6a594"
+   },
+   "referenced_tables": [
+    "src_pelican_rebate"
+   ]
+  }
+ ]
+}

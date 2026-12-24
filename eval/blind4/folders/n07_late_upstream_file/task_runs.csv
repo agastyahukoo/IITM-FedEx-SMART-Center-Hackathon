@@ -1,0 +1,5 @@
+pipeline,task,state,started_at,finished_at,message
+sales,wait_store_file,success,2026-12-16T05:30:00Z,2026-12-16T05:42:00Z,
+sales,build_daily_sales,success,2026-12-16T06:30:00Z,2026-12-16T06:40:00Z,
+sales,wait_store_file,failed,2026-12-17T05:30:00Z,2026-12-17T07:15:00Z,"FileSensor timed out: gs://store-drop/2026-12-17/sales.csv not found"
+sales,build_daily_sales,upstream_failed,2026-12-17T07:15:00Z,2026-12-17T07:15:00Z,

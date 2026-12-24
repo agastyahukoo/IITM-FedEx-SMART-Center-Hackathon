@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job58-181300-1",
+   "task": "sorrel_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-10-18T13:02:10Z",
+   "ended_at": "2026-10-18T13:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_voyage.sql",
+    "revision": "r846"
+   },
+   "referenced_tables": [
+    "sorrel_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job58-181300-2",
+   "task": "sorrel_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-10-18T13:08:10Z",
+   "ended_at": "2026-10-18T13:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_voyage.sql",
+    "revision": "r846"
+   },
+   "referenced_tables": [
+    "sorrel_stg_voyage"
+   ]
+  },
+  {
+   "job_id": "job58-181400-1",
+   "task": "sorrel_stage_voyage",
+   "state": "FAILED",
+   "created_at": "2026-10-18T14:02:10Z",
+   "ended_at": "2026-10-18T14:05:00Z",
+   "error": {
+    "message": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column or function parameter with name `weight_g` cannot be resolved. SQLSTATE: 42703; line 10 pos 12",
+    "reason": "invalidQuery",
+    "line": 10,
+    "column": 12,
+    "field": "weight_g"
+   },
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_voyage.sql",
+    "revision": "r846"
+   },
+   "referenced_tables": [
+    "sorrel_raw_voyage"
+   ]
+  }
+ ]
+}

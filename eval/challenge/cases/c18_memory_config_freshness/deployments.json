@@ -1,0 +1,38 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3612",
+   "target": "tundra-refund-feed",
+   "kind": "producer",
+   "revision": "v6.6.5",
+   "deployed_at": "2026-11-22T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6126",
+   "target": "tundra_refund_dag",
+   "kind": "reader",
+   "repo": "tundra-transforms",
+   "revision": "r916",
+   "deployed_at": "2026-11-23T10:00:00Z",
+   "files": [
+    "models/tundra_stage_refund.sql",
+    "models/tundra_enrich_refund.sql",
+    "models/tundra_conform_refund.sql",
+    "models/tundra_publish_refund.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-97212",
+   "deployed_at": "2026-11-25T09:35:00Z",
+   "target": "tundra_refund_dag",
+   "kind": "config",
+   "revision": "cfg-92",
+   "summary": "right-size workers",
+   "setting": "worker_memory",
+   "previous_value": "8Gi",
+   "new_value": "2Gi"
+  }
+ ]
+}

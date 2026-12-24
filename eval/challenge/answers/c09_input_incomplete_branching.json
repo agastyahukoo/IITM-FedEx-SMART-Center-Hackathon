@@ -1,0 +1,18 @@
+{
+ "case": "input_incomplete_branching",
+ "failure_class": "data_pipeline",
+ "first_failing_component": "osprey_stage_cargo",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "input_incomplete",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "verdict": "REAL"
+}

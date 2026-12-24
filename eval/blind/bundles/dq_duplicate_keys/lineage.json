@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "slate-device-hub",
+   "to": "slate_raw_devices",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "slate_raw_devices",
+   "to": "slate_merge_devices",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "slate_merge_devices",
+   "to": "slate_devices",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "slate_devices",
+   "to": "slate-iot-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

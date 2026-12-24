@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 9961,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0031,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0011,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10015,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0024,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10150,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0038,
+   "sampled_at": "2026-12-24T05:29:00Z",
+   "batch": "2026-12-24T05:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 9948,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0021,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 9993,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0027,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 9995,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0024,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10201,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0035,
+   "sampled_at": "2026-12-24T06:29:00Z",
+   "batch": "2026-12-24T06:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 10056,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0026,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10014,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0023,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10080,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0024,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10082,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0013,
+   "sampled_at": "2026-12-24T07:29:00Z",
+   "batch": "2026-12-24T07:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0014,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10045,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0032,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10046,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0014,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10006,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0023,
+   "sampled_at": "2026-12-24T08:29:00Z",
+   "batch": "2026-12-24T08:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 9937,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0035,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10040,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0029,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10120,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0038,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10061,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0032,
+   "sampled_at": "2026-12-24T09:29:00Z",
+   "batch": "2026-12-24T09:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 9882,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0024,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10128,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.002,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 9971,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0037,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10005,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0018,
+   "sampled_at": "2026-12-24T10:29:00Z",
+   "batch": "2026-12-24T10:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 10008,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0011,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10085,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0014,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10169,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0036,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 9999,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0035,
+   "sampled_at": "2026-12-24T11:29:00Z",
+   "batch": "2026-12-24T11:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 9999,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.002,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 9985,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.002,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10044,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0011,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10164,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0027,
+   "sampled_at": "2026-12-24T12:29:00Z",
+   "batch": "2026-12-24T12:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 9944,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0019,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0034,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10150,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0035,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10195,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0029,
+   "sampled_at": "2026-12-24T13:29:00Z",
+   "batch": "2026-12-24T13:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "row_count",
+   "value": 10034,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "src_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0018,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "row_count",
+   "value": 9917,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "base_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0026,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "row_count",
+   "value": 10021,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "joined_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0037,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "row_count",
+   "value": 10198,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  },
+  {
+   "asset": "clean_ember_rebate",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0018,
+   "sampled_at": "2026-12-24T14:29:00Z",
+   "batch": "2026-12-24T14:00:00Z"
+  }
+ ]
+}

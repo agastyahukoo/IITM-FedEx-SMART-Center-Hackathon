@@ -1,0 +1,53 @@
+{
+ "assets": [
+  {
+   "name": "zephyr-sales-dashboard",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-sales-analytics",
+   "policy_id": "pol-delivery-1"
+  },
+  {
+   "name": "zephyr-finance-extract",
+   "type": "extract",
+   "criticality": "critical",
+   "owner": "team-finance-data",
+   "policy_id": "pol-delivery-2"
+  },
+  {
+   "name": "zephyr_stage_orders",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "zephyr_publish_orders",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "zephyr_raw_orders",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "zephyr-orders-producer",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "zephyr_refresh_dashboard",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-sales-analytics",
+   "policy_id": null
+  }
+ ]
+}

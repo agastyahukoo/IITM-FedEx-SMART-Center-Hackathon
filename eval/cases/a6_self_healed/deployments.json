@@ -1,0 +1,32 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4380",
+   "target": "zephyr-orders-producer",
+   "kind": "producer",
+   "revision": "v2.13.2",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-4411",
+   "target": "zephyr-orders-producer",
+   "kind": "producer",
+   "revision": "v2.14.0",
+   "deployed_at": "2026-12-14T08:56:00Z",
+   "summary": "emit net_amount_minor in order events"
+  },
+  {
+   "deploy_id": "dep-1190",
+   "target": "zephyr_orders_pipeline",
+   "kind": "reader",
+   "repo": "zephyr-finance-models",
+   "revision": "rev-zfm-77",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "files": [
+    "models/orders_stage.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

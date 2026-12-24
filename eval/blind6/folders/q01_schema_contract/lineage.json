@@ -1,0 +1,23 @@
+{
+ "nodes": [
+  {
+   "id": "landing.stock"
+  },
+  {
+   "id": "stage_stock"
+  },
+  {
+   "id": "ops.stock"
+  }
+ ],
+ "edges": [
+  [
+   "landing.stock",
+   "stage_stock"
+  ],
+  [
+   "stage_stock",
+   "ops.stock"
+  ]
+ ]
+}

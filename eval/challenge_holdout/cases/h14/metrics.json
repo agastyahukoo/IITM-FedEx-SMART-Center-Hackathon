@@ -1,0 +1,304 @@
+{
+ "samples": [
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 9930,
+   "sampled_at": "2026-10-18T04:29:00Z",
+   "batch": "2026-10-18T04:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0038,
+   "sampled_at": "2026-10-18T04:29:00Z",
+   "batch": "2026-10-18T04:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 9953,
+   "sampled_at": "2026-10-18T04:29:00Z",
+   "batch": "2026-10-18T04:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0015,
+   "sampled_at": "2026-10-18T04:29:00Z",
+   "batch": "2026-10-18T04:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 10077,
+   "sampled_at": "2026-10-18T05:29:00Z",
+   "batch": "2026-10-18T05:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0024,
+   "sampled_at": "2026-10-18T05:29:00Z",
+   "batch": "2026-10-18T05:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-10-18T05:29:00Z",
+   "batch": "2026-10-18T05:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.003,
+   "sampled_at": "2026-10-18T05:29:00Z",
+   "batch": "2026-10-18T05:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 10063,
+   "sampled_at": "2026-10-18T06:29:00Z",
+   "batch": "2026-10-18T06:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0032,
+   "sampled_at": "2026-10-18T06:29:00Z",
+   "batch": "2026-10-18T06:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 10118,
+   "sampled_at": "2026-10-18T06:29:00Z",
+   "batch": "2026-10-18T06:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0012,
+   "sampled_at": "2026-10-18T06:29:00Z",
+   "batch": "2026-10-18T06:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 9949,
+   "sampled_at": "2026-10-18T07:29:00Z",
+   "batch": "2026-10-18T07:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0029,
+   "sampled_at": "2026-10-18T07:29:00Z",
+   "batch": "2026-10-18T07:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 9972,
+   "sampled_at": "2026-10-18T07:29:00Z",
+   "batch": "2026-10-18T07:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0026,
+   "sampled_at": "2026-10-18T07:29:00Z",
+   "batch": "2026-10-18T07:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 9973,
+   "sampled_at": "2026-10-18T08:29:00Z",
+   "batch": "2026-10-18T08:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0033,
+   "sampled_at": "2026-10-18T08:29:00Z",
+   "batch": "2026-10-18T08:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 10125,
+   "sampled_at": "2026-10-18T08:29:00Z",
+   "batch": "2026-10-18T08:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.002,
+   "sampled_at": "2026-10-18T08:29:00Z",
+   "batch": "2026-10-18T08:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 10105,
+   "sampled_at": "2026-10-18T09:29:00Z",
+   "batch": "2026-10-18T09:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0039,
+   "sampled_at": "2026-10-18T09:29:00Z",
+   "batch": "2026-10-18T09:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 9976,
+   "sampled_at": "2026-10-18T09:29:00Z",
+   "batch": "2026-10-18T09:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0019,
+   "sampled_at": "2026-10-18T09:29:00Z",
+   "batch": "2026-10-18T09:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 9964,
+   "sampled_at": "2026-10-18T10:29:00Z",
+   "batch": "2026-10-18T10:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0015,
+   "sampled_at": "2026-10-18T10:29:00Z",
+   "batch": "2026-10-18T10:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 10071,
+   "sampled_at": "2026-10-18T10:29:00Z",
+   "batch": "2026-10-18T10:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.003,
+   "sampled_at": "2026-10-18T10:29:00Z",
+   "batch": "2026-10-18T10:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 9904,
+   "sampled_at": "2026-10-18T11:29:00Z",
+   "batch": "2026-10-18T11:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0012,
+   "sampled_at": "2026-10-18T11:29:00Z",
+   "batch": "2026-10-18T11:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 9923,
+   "sampled_at": "2026-10-18T11:29:00Z",
+   "batch": "2026-10-18T11:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0039,
+   "sampled_at": "2026-10-18T11:29:00Z",
+   "batch": "2026-10-18T11:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 10115,
+   "sampled_at": "2026-10-18T12:29:00Z",
+   "batch": "2026-10-18T12:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0017,
+   "sampled_at": "2026-10-18T12:29:00Z",
+   "batch": "2026-10-18T12:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 10137,
+   "sampled_at": "2026-10-18T12:29:00Z",
+   "batch": "2026-10-18T12:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0016,
+   "sampled_at": "2026-10-18T12:29:00Z",
+   "batch": "2026-10-18T12:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "row_count",
+   "value": 10101,
+   "sampled_at": "2026-10-18T13:29:00Z",
+   "batch": "2026-10-18T13:00:00Z"
+  },
+  {
+   "asset": "src_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0023,
+   "sampled_at": "2026-10-18T13:29:00Z",
+   "batch": "2026-10-18T13:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "row_count",
+   "value": 9920,
+   "sampled_at": "2026-10-18T13:29:00Z",
+   "batch": "2026-10-18T13:00:00Z"
+  },
+  {
+   "asset": "base_vireo_freight",
+   "metric": "null_rate",
+   "column": "price_pence",
+   "value": 0.0028,
+   "sampled_at": "2026-10-18T13:29:00Z",
+   "batch": "2026-10-18T13:00:00Z"
+  }
+ ]
+}

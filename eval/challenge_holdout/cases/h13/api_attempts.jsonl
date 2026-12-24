@@ -1,0 +1,3 @@
+{"ts": "2026-10-03T05:57:00Z", "service": "svc-vireo-depot", "batch": "06:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 139}
+{"ts": "2026-10-03T05:57:07Z", "service": "svc-vireo-depot", "batch": "06:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 150}
+{"ts": "2026-10-03T05:57:14Z", "service": "svc-vireo-depot", "batch": "06:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 137}

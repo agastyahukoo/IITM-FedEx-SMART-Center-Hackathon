@@ -1,0 +1,13 @@
+{
+ "policies": [
+  {
+   "policy_id": "sla-1",
+   "asset": "amber-risk-board",
+   "kind": "delivery",
+   "cadence_minutes": 60,
+   "grace_minutes": 20,
+   "timezone": "UTC",
+   "anchor": "00:00"
+  }
+ ]
+}

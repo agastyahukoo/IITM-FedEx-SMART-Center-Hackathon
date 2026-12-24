@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2779",
+   "target": "kestrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v3.5.4",
+   "deployed_at": "2026-12-10T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7412",
+   "target": "kestrel_voyage_dag",
+   "kind": "reader",
+   "repo": "kestrel-transforms",
+   "revision": "r125",
+   "deployed_at": "2026-12-11T14:00:00Z",
+   "files": [
+    "models/kestrel_stage_voyage.sql",
+    "models/kestrel_enrich_voyage.sql",
+    "models/kestrel_conform_voyage.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-31117",
+   "deployed_at": "2026-12-13T13:51:00Z",
+   "target": "kestrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v3.5.4-next",
+   "summary": "emit customer_key instead of cust_id"
+  }
+ ]
+}

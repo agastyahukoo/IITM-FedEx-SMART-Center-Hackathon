@@ -1,0 +1,17 @@
+commit 77ab10c2d9
+Author: dev <dev@acme.example>
+Date:   Thu Dec 17 15:02:11 2026 +0000
+
+    Compute margin without SAFE_DIVIDE
+
+diff --git a/models/rpt_store_margin.sql b/models/rpt_store_margin.sql
+index 1a2b3c4..5d6e7f8 100644
+--- a/models/rpt_store_margin.sql
++++ b/models/rpt_store_margin.sql
+@@ -1,6 +1,6 @@
+ SELECT
+   store,
+   day,
+-  SAFE_DIVIDE(revenue - cost, revenue) AS margin
++  (revenue - cost) / revenue AS margin
+ FROM mart.store_day

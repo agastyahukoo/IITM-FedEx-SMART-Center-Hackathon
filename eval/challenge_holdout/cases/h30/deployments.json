@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4437",
+   "target": "svc-vireo-payout",
+   "kind": "producer",
+   "revision": "vireo-27",
+   "deployed_at": "2026-10-13T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5627",
+   "target": "vireo-payout-flow",
+   "kind": "reader",
+   "repo": "vireo-sql",
+   "revision": "41ba099",
+   "deployed_at": "2026-10-14T10:00:00Z",
+   "files": [
+    "models/build_vireo_payout_1.sql",
+    "models/build_vireo_payout_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_vireo_depot",
+   "captured_at": "2026-10-03T05:00:40Z",
+   "version": "vireo-45",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "evt_time",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_vireo_depot",
+   "captured_at": "2026-10-03T06:00:40Z",
+   "version": "vireo-45",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "evt_time",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

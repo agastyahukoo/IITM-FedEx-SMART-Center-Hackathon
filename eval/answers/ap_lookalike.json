@@ -1,0 +1,6 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "quillon_prepare_sales",
+ "cause_grade": "Low",
+ "recommendation_status": "withheld_pending_evidence"
+}

@@ -1,0 +1,3 @@
+{"ts": "2026-10-22T07:57:00", "service": "svc-cobalt-fleet", "batch": "08:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 141}
+{"ts": "2026-10-22T07:57:07", "service": "svc-cobalt-fleet", "batch": "08:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 92}
+{"ts": "2026-10-22T07:57:14", "service": "svc-cobalt-fleet", "batch": "08:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 92}

@@ -1,0 +1,7 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "orchid_normalise_bookings",
+ "cause_grade": "Low",
+ "recommendation_status": "withheld_pending_evidence",
+ "no_known_mechanism": true
+}

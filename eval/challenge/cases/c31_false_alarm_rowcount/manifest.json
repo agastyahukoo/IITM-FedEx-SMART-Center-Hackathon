@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-a0e6af86",
+ "environment": "production",
+ "project": "sorrel-prod",
+ "data_cutoff": "2026-11-21T05:45:00Z",
+ "primary_alert": "al-001"
+}

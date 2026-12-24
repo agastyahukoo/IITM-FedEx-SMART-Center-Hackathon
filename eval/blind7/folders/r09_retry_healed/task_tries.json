@@ -1,0 +1,21 @@
+[
+ {
+  "dag_id": "nightly",
+  "task_id": "sync_ledger",
+  "logical_date": "2026-12-17",
+  "try_number": 1,
+  "start_date": "2026-12-18T07:00:00Z",
+  "end_date": "2026-12-18T07:05:00Z",
+  "state": "failed",
+  "error": "requests.exceptions.ReadTimeout: read timed out"
+ },
+ {
+  "dag_id": "nightly",
+  "task_id": "sync_ledger",
+  "logical_date": "2026-12-17",
+  "try_number": 2,
+  "start_date": "2026-12-18T07:10:00Z",
+  "end_date": "2026-12-18T07:14:00Z",
+  "state": "success"
+ }
+]

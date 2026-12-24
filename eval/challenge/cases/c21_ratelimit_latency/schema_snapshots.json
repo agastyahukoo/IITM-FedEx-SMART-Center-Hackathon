@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "osprey_raw_ledger",
+   "captured_at": "2026-11-13T05:00:40Z",
+   "version": "v2.7.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "osprey_raw_ledger",
+   "captured_at": "2026-11-13T06:00:40Z",
+   "version": "v2.7.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

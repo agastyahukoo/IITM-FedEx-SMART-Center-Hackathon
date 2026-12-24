@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3094",
+   "target": "svc-vireo-depot",
+   "kind": "producer",
+   "revision": "vireo-48",
+   "deployed_at": "2026-10-16T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9748",
+   "target": "vireo-depot-flow",
+   "kind": "reader",
+   "repo": "vireo-sql",
+   "revision": "a5c78f3",
+   "deployed_at": "2026-10-17T14:00:00Z",
+   "files": [
+    "models/build_vireo_depot_1.sql",
+    "models/build_vireo_depot_2.sql",
+    "models/build_vireo_depot_3.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-37808",
+   "deployed_at": "2026-10-19T13:51:00Z",
+   "target": "svc-vireo-depot",
+   "kind": "producer",
+   "revision": "vireo-48-next",
+   "summary": "emit quantity_units instead of qty"
+  }
+ ]
+}

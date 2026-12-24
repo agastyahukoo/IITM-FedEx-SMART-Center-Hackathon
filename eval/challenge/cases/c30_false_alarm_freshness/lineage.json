@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "osprey-tariff-feed",
+   "to": "osprey_raw_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "from": "osprey_raw_tariff",
+   "to": "osprey_stage_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "from": "osprey_stage_tariff",
+   "to": "osprey_stg_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "from": "osprey_stg_tariff",
+   "to": "osprey_enrich_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "from": "osprey_enrich_tariff",
+   "to": "osprey_int_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "from": "osprey_int_tariff",
+   "to": "osprey-tariff-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "from": "osprey_int_tariff",
+   "to": "osprey-tariff-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-06T09:00:00Z"
+  }
+ ]
+}

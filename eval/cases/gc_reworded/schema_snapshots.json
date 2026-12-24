@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "basalt_sensor_feed",
+   "captured_at": "2026-12-14T08:30:10Z",
+   "version": "v12.0.3",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "temp_mc",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "basalt_sensor_feed",
+   "captured_at": "2026-12-14T09:00:10Z",
+   "version": "v12.0.3",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "temp_mc",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "kestrel-sensor-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 295,
+   "sampled_at": "2026-11-16T15:00:00Z"
+  }
+ ]
+}

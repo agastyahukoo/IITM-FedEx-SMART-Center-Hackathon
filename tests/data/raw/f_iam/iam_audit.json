@@ -1,0 +1,12 @@
+{
+ "audit_events": [
+  {
+   "timestamp": "2026-12-11T05:20:00Z",
+   "principal": "ledger-sa@fin.iam.gserviceaccount.com",
+   "role": "roles/bigquery.dataEditor",
+   "action": "removed",
+   "resource": "ledger.entries",
+   "actor": "terraform"
+  }
+ ]
+}

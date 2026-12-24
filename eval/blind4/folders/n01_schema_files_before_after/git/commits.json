@@ -1,0 +1,11 @@
+[
+ {
+  "commit_id": "41c9e02",
+  "repository": "web-tracker",
+  "committed_at": "2026-12-16T15:30:00Z",
+  "message": "rename visitor_ref to visitor_id in the click event",
+  "files_changed": [
+   "schemas/click_event.json"
+  ]
+ }
+]

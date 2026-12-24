@@ -1,0 +1,89 @@
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.json_schema import SkipJsonSchema
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ProposedCheck(Strict):
+    capability: str
+    resource: str
+
+
+class PlannedHypothesis(Strict):
+    mechanism_id: str | None = None
+    description: str
+    failure_class: str
+    component: str | None = None
+    expected_observations: list[str] = Field(default_factory=list)
+    contradicting_observations: list[str] = Field(default_factory=list)
+    check: ProposedCheck
+
+
+class PlannerOutput(Strict):
+    check_order: list[str] = Field(default_factory=list, max_length=8)
+    hypotheses: list[PlannedHypothesis] = Field(default_factory=list, max_length=2)
+
+
+class ModelClaim(Strict):
+    subject: str | None = None
+    relation: str
+    object: str
+    kind: Literal["observed", "inferred", "computed"]
+    supporting_ids: list[str] = Field(default_factory=list)
+    conflicting_ids: list[str] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+    quoted: list[str] = Field(default_factory=list)
+
+
+class DiagnosticianOutput(Strict):
+    claims: list[ModelClaim] = Field(default_factory=list, max_length=6)
+    open_questions: list[str] = Field(default_factory=list, max_length=3)
+    proposed_grade: Literal["High", "Medium", "Low"]
+    doubt: str | None = Field(default=None, max_length=240)
+    doubt_evidence_ids: list[str] = Field(default_factory=list, max_length=4)
+
+
+class NarrativeSentence(Strict):
+    """The model is asked for claims in an order. A text of its own is optional, not asked for, and checked."""
+
+    cites: list[str] = Field(
+        default_factory=list,
+        max_length=8,
+        json_schema_extra={"items": {"type": "string", "pattern": "^C[0-9]+$"}, "minItems": 1},
+    )
+    text: SkipJsonSchema[str] = Field(default="", max_length=400)
+    quotes: SkipJsonSchema[list[str]] = Field(default_factory=list, max_length=4)
+
+
+class NarratorOutput(Strict):
+    sentences: list[NarrativeSentence] = Field(min_length=1, max_length=8)
+
+
+class AdviserOutput(Strict):
+    response_type: Literal[
+        "code_change",
+        "config_change",
+        "permission_review",
+        "infrastructure_correction",
+        "data_reconciliation",
+        "wait_and_recheck",
+        "escalation",
+        "collect_evidence",
+        "monitor_review",
+    ]
+    scope: str
+    target: str
+    description: str
+    before_after: str | None = None
+    risks: list[str] = Field(default_factory=list, max_length=6)
+    validation: list[str] = Field(default_factory=list, max_length=8)
+    rollback: str
+    assumptions: list[str] = Field(default_factory=list, max_length=6)
+    prerequisites: list[str] = Field(default_factory=list, max_length=6)
+    owner: str | None = None
+    evidence_ids: list[str] = Field(default_factory=list)
+    proposed_grade: Literal["High", "Medium", "Low"]

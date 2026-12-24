@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-ae39c0c0",
+ "environment": "production",
+ "project": "drift-prod",
+ "data_cutoff": "2026-10-15T17:45:00Z",
+ "primary_alert": "al-001"
+}

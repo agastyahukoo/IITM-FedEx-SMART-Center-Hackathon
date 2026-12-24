@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_cobalt_meter",
+   "captured_at": "2026-12-19T14:00:40Z",
+   "version": "cobalt-62",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_cobalt_meter",
+   "captured_at": "2026-12-19T15:00:40Z",
+   "version": "cobalt-62-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_ref",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

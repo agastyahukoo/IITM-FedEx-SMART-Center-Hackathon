@@ -1,0 +1,74 @@
+{
+ "edges": [
+  {
+   "from": "svc-pelican-fleet",
+   "to": "src_pelican_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "src_pelican_fleet",
+   "to": "build_pelican_fleet_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "build_pelican_fleet_1",
+   "to": "base_pelican_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "base_pelican_fleet",
+   "to": "build_pelican_fleet_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "build_pelican_fleet_2",
+   "to": "joined_pelican_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "joined_pelican_fleet",
+   "to": "build_pelican_fleet_3",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "build_pelican_fleet_3",
+   "to": "clean_pelican_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "clean_pelican_fleet",
+   "to": "pelican_fleet_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "clean_pelican_fleet",
+   "to": "pelican_fleet_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  },
+  {
+   "from": "pelican_ref_fleet",
+   "to": "build_pelican_fleet_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-26T07:00:00Z"
+  }
+ ]
+}

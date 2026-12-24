@@ -1,0 +1,34 @@
+{
+ "snapshots": [
+  {
+   "table": "cedar_raw_usage",
+   "captured_at": "2026-12-08T05:05:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "meter_id",
+     "type": "STRING"
+    },
+    {
+     "name": "kwh",
+     "type": "FLOAT64"
+    }
+   ]
+  },
+  {
+   "table": "cedar_raw_usage",
+   "captured_at": "2026-12-08T05:40:00Z",
+   "version": "7",
+   "columns": [
+    {
+     "name": "meter_id",
+     "type": "STRING"
+    },
+    {
+     "name": "kwh",
+     "type": "FLOAT64"
+    }
+   ]
+  }
+ ]
+}

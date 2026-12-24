@@ -1,0 +1,9 @@
+[
+ {
+  "service": "parcel-events-consumer",
+  "version": "v4.2.0",
+  "previous_version": "v4.1.9",
+  "released_at": "2026-12-18T14:55:00Z",
+  "description": "Convert weights to kilograms in the handler"
+ }
+]

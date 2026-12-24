@@ -1,0 +1,2 @@
+{"job": "join_accounts", "status": "success", "started_at": "2026-12-14T05:00:00Z", "ended_at": "2026-12-14T05:06:00Z", "revision": "b71"}
+{"job": "join_accounts", "status": "failed", "started_at": "2026-12-15T05:00:00Z", "ended_at": "2026-12-15T05:01:00Z", "revision": "b71", "error": "No matching signature for operator = for argument types: STRING, INT64 at [4:28] near account_id"}

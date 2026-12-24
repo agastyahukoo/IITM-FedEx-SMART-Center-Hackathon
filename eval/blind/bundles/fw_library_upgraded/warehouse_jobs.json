@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_olive_build_features_0800",
+   "task": "olive_build_features",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "olive_events"
+   ],
+   "destination_table": "olive_features"
+  },
+  {
+   "job_id": "job_olive_build_features_0801",
+   "task": "olive_build_features",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "olive_events"
+   ],
+   "destination_table": "olive_features"
+  },
+  {
+   "job_id": "job_olive_build_features_0802",
+   "task": "olive_build_features",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "olive_events"
+   ],
+   "destination_table": "olive_features"
+  },
+  {
+   "job_id": "job_olive_build_features_0803",
+   "task": "olive_build_features",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "olive_events"
+   ],
+   "destination_table": "olive_features"
+  },
+  {
+   "job_id": "job_olive_build_features_0804",
+   "task": "olive_build_features",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "olive_events"
+   ],
+   "destination_table": "olive_features"
+  },
+  {
+   "job_id": "job_olive_build_features_0805",
+   "task": "olive_build_features",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "olive_events"
+   ],
+   "destination_table": "olive_features"
+  }
+ ]
+}

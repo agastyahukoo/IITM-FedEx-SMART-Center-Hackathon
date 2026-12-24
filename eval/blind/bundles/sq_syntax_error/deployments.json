@@ -1,0 +1,17 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "cedar_usage_dag",
+   "kind": "commit",
+   "deployed_at": "2026-12-08T05:15:00Z",
+   "repo": "cedar-sql",
+   "revision": "d3adb1e",
+   "previous_revision": "a41f9c2",
+   "files": [
+    "rollups/usage.sql"
+   ],
+   "summary": "drop negative readings"
+  }
+ ]
+}

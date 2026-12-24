@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3021",
+   "target": "svc-ember-shipment",
+   "kind": "producer",
+   "revision": "ember-11",
+   "deployed_at": "2026-11-09T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8000",
+   "target": "ember-shipment-flow",
+   "kind": "reader",
+   "repo": "ember-sql",
+   "revision": "a780779",
+   "deployed_at": "2026-11-10T15:00:00Z",
+   "files": [
+    "models/build_ember_shipment_1.sql",
+    "models/build_ember_shipment_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

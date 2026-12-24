@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4053",
+   "target": "juniper-voyage-feed",
+   "kind": "producer",
+   "revision": "v2.8.1",
+   "deployed_at": "2026-10-31T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9333",
+   "target": "juniper_voyage_dag",
+   "kind": "reader",
+   "repo": "juniper-transforms",
+   "revision": "r711",
+   "deployed_at": "2026-11-01T05:00:00Z",
+   "files": [
+    "models/juniper_stage_voyage.sql",
+    "models/juniper_enrich_voyage.sql",
+    "models/juniper_conform_voyage.sql",
+    "models/juniper_publish_voyage.sql",
+    "models/juniper_rollup_voyage.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-78202",
+   "deployed_at": "2026-11-03T04:51:00Z",
+   "target": "juniper-voyage-feed",
+   "kind": "producer",
+   "revision": "v2.8.1-next",
+   "summary": "emit weight_grams instead of weight_g"
+  }
+ ]
+}

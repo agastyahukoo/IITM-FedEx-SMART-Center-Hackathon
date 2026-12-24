@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-a840758c",
+   "fired_at": "2026-11-21T09:50:00Z",
+   "rule": "pipeline_stalled",
+   "threshold": "expected run absent past cadence and grace",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "juniper_cargo_dag",
+    "type": "pipeline"
+   },
+   "environment": "production",
+   "message": "no run of juniper_cargo_dag has started for the latest batch"
+  }
+ ]
+}

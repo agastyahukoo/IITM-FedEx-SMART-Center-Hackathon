@@ -1,0 +1,13 @@
+commit c07de11aa0b1c2d3e4f5061728394a5b6c7d8e9f
+Date:   Thu Dec 10 17:00:00 2026 +0000
+
+    read city from nested address
+
+M	code/enrich.py
+
+commit 91ab3c4aa0b1c2d3e4f5061728394a5b6c7d8e9f
+Date:   Tue Dec 1 10:00:00 2026 +0000
+
+    initial
+
+A	code/enrich.py

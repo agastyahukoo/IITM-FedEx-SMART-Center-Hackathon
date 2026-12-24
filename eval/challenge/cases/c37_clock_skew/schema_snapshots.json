@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "sorrel_raw_voyage",
+   "captured_at": "2026-11-14T11:00:40Z",
+   "version": "v4.2.0",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "sorrel_raw_voyage",
+   "captured_at": "2026-11-14T12:00:40Z",
+   "version": "v4.2.0-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_key",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

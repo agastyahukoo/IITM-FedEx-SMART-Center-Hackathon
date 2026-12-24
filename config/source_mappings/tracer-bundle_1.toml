@@ -1,0 +1,281 @@
+schema = "tracer-bundle/1"
+
+[shapes]
+time = ["fired_at", "start", "end", "sampled_at", "started_at", "ended_at", "batch", "sealed_at", "created_at", "captured_at", "deployed_at", "effective", "observed_at", "ts", "last_run_at", "next_due", "closed_at", "latest_published_at", "latest_published_batch", "logical_date"]
+number = ["cadence_minutes", "grace_minutes", "value", "attempt", "partitions_expected", "partitions_arrived", "duplicate_keys", "latency_ms", "percentile", "usage", "limit", "record_revision"]
+text = ["alert_id", "source_event_id", "rule", "severity", "environment", "message", "policy_id", "asset", "timezone", "anchor", "name", "type", "criticality", "owner", "metric", "column", "run_id", "pipeline", "task", "region", "code_revision", "identity", "service_account", "manifest_id", "producer_revision", "job_id", "state", "destination_table", "table", "deploy_id", "target", "kind", "repo", "revision", "previous_revision", "setting", "permission", "change", "summary", "contract_id", "migration_note", "from", "to", "service", "request_id", "operation", "event_id", "incident_id", "failure_class", "schedule", "last_run_status", "warehouse_job_id", "partition_type", "time_basis", "origin_ref", "record_id", "supersedes", "trace_id", "retry_of"]
+list = ["columns", "referenced_tables", "files", "upstream_failed", "fields"]
+object = ["query_file", "code_file"]
+flag = ["backfill", "verified", "authoritative"]
+setting = ["previous_value", "new_value"]
+
+[[sources]]
+name = "alerts"
+free = ["batch"]
+file = "alerts.json"
+records = "alerts"
+source_type = "alert"
+capabilities = ["alert.get"]
+match = []
+event_time = "fired_at"
+origin_key = "alert:{alert_id}"
+origin_key_field = "origin_ref"
+allow = ["alert_id", "source_event_id", "fired_at", "rule", "severity", "threshold", "reporting_interval", "resource", "environment", "message", "origin_ref", "metric", "comparator", "percentile", "status_class", "window", "batch", "partition", "logical_date", "unit", "column"]
+text_fields = ["message"]
+discover = [{ name = "resource.name", type = "resource.type" }]
+
+[[sources]]
+name = "policies"
+need = { asset = "", policy_id = "asset", cadence_minutes = "" }
+file = "policy.json"
+records = "policies"
+source_type = "delivery_policy"
+capabilities = ["policy.get"]
+match = ["asset"]
+origin_key = "policy:{policy_id}"
+allow = ["policy_id", "asset", "kind", "cadence_minutes", "grace_minutes", "timezone", "anchor", "business_rule"]
+units = { cadence_minutes = "minutes", grace_minutes = "minutes" }
+
+[[sources]]
+name = "maintenance"
+need = { asset = "", start = "", end = "" }
+file = "policy.json"
+records = "maintenance"
+source_type = "maintenance_window"
+capabilities = ["policy.get"]
+match = ["asset"]
+event_time = "start"
+origin_key = "maintenance:{asset}:{start}"
+allow = ["asset", "start", "end"]
+
+[[sources]]
+name = "catalog"
+need = { name = "" }
+file = "catalog.json"
+records = "assets"
+source_type = "asset_catalog"
+capabilities = ["asset.get"]
+match = ["name"]
+origin_key = "asset:{name}"
+allow = ["name", "type", "criticality", "owner", "policy_id"]
+
+[[sources]]
+name = "catalog_scope"
+need = { name = "" }
+file = "catalog.json"
+records = "assets"
+source_type = "asset_catalog"
+capabilities = ["asset.list"]
+match = []
+origin_key = "asset:{name}"
+allow = ["name", "type", "criticality", "owner", "policy_id"]
+discover = [{ name = "name", type = "@catalog" }]
+
+[[sources]]
+name = "freshness"
+need = { asset = "", latest_published_batch = "" }
+file = "freshness.json"
+records = "samples"
+source_type = "freshness_sample"
+capabilities = ["metrics.query"]
+match = ["asset"]
+event_time = "sampled_at"
+origin_key = "freshness:{asset}:{sampled_at}"
+allow = ["asset", "sampled_at", "latest_published_batch", "latest_published_at", "state"]
+
+[[sources]]
+name = "metrics"
+free = ["revision"]
+need = { asset = "", metric = "", value = "" }
+file = "metrics.json"
+records = "samples"
+source_type = "metric_sample"
+capabilities = ["metrics.query"]
+match = ["asset"]
+event_time = "sampled_at"
+origin_key = "metric:{asset}:{metric}:{sampled_at}"
+allow = ["asset", "metric", "column", "value", "sampled_at", "batch", "unit", "partition", "revision", "status", "sample_id", "supersedes", "authoritative", "source"]
+
+[[sources]]
+name = "pipeline_runs"
+need = { task = "pipeline", pipeline = "task", batch = "started_at" }
+file = "pipeline_runs.json"
+records = "runs"
+source_type = "task_run"
+capabilities = ["runs.list", "runs.get"]
+match = ["task", "pipeline"]
+event_time = "started_at"
+observed_time = "ended_at"
+revision = "code_revision"
+origin_key = "run:{run_id}:{task}"
+allow = ["run_id", "pipeline", "batch", "task", "status", "attempt", "started_at", "ended_at", "warehouse_job_id", "upstream_failed", "environment", "region", "partition_type", "backfill", "code_revision", "code_file", "error", "identity", "service_account", "record_id", "record_revision", "supersedes", "authoritative"]
+text_fields = ["error"]
+discover = [
+  { name_template = "{code_file.repo}:{code_file.path}", type = "repo_file", identity = { repo = "code_file.repo", path = "code_file.path" } },
+  { name = "pipeline", type = "pipeline" },
+  { name = "task", type = "task" },
+  { name = "warehouse_job_id", type = "warehouse_job" },
+  { name = "upstream_failed", type = "task" },
+]
+
+[[sources]]
+name = "batch_manifests"
+need = { asset = "", batch = "sealed_at" }
+file = "batch_manifests.json"
+records = "manifests"
+source_type = "batch_manifest"
+capabilities = ["data.profile.get"]
+match = ["asset"]
+event_time = "sealed_at"
+revision = "producer_revision"
+origin_key = "manifest:{manifest_id}"
+allow = ["manifest_id", "asset", "batch", "sealed_at", "partitions_expected", "partitions_arrived", "count_check", "producer_revision", "run_id", "duplicate_keys", "record_id", "supersedes", "record_revision", "authoritative"]
+
+[[sources]]
+name = "warehouse_jobs"
+need = { job_id = "" }
+file = "warehouse_jobs.json"
+records = "jobs"
+source_type = "warehouse_job"
+capabilities = ["warehouse.job.get"]
+match = ["job_id"]
+event_time = "created_at"
+observed_time = "ended_at"
+origin_key = "job:{job_id}"
+allow = ["job_id", "task", "state", "created_at", "ended_at", "error", "query_file", "referenced_tables", "destination_table", "identity", "service_account"]
+text_fields = ["error.message"]
+discover = [
+  { name_template = "{query_file.repo}:{query_file.path}", type = "repo_file", identity = { repo = "query_file.repo", path = "query_file.path" } },
+  { name = "referenced_tables", type = "table" },
+  { name = "destination_table", type = "table" },
+]
+
+[[sources]]
+name = "schema_snapshots"
+need = { table = "", captured_at = "", columns = "" }
+file = "schema_snapshots.json"
+records = "snapshots"
+source_type = "schema_snapshot"
+capabilities = ["warehouse.schema.get"]
+in_force = "table"
+match = ["table"]
+event_time = "captured_at"
+revision = "version"
+origin_key = "schema:{table}:{captured_at}"
+allow = ["table", "captured_at", "version", "columns"]
+
+[[sources]]
+name = "deployments"
+need = { target = "=a component the record does not name" }
+file = "deployments.json"
+records = "deployments"
+source_type = "deployment_event"
+capabilities = ["deploy.get"]
+match = ["target"]
+whole_platform = true
+event_time = "deployed_at"
+revision = "revision"
+origin_key = "deploy:{deploy_id}"
+allow = ["deploy_id", "target", "environment", "kind", "repo", "revision", "previous_revision", "deployed_at", "files", "summary", "setting", "previous_value", "new_value", "identity", "permission", "resource", "scope", "change", "time_basis"]
+text_fields = ["summary"]
+discover = [
+  { name = "target", type = "@workload" },
+  { name_template = "{repo}:{item}", each = "files", type = "repo_file", identity = { repo = "repo", path = "item" } },
+]
+
+[[sources]]
+name = "contracts"
+need = { asset = "", effective = "" }
+file = "contracts.json"
+records = "contracts"
+source_type = "data_contract"
+capabilities = ["contract.get"]
+match = ["asset"]
+in_force = "asset"
+event_time = "effective"
+revision = "version"
+origin_key = "contract:{contract_id}"
+allow = ["contract_id", "asset", "version", "effective", "fields", "migration_note"]
+text_fields = ["migration_note"]
+
+[[sources]]
+name = "lineage"
+need = { from = "", to = "" }
+file = "lineage.json"
+records = "edges"
+source_type = "lineage_edge"
+capabilities = ["lineage.list"]
+match = ["from", "to"]
+event_time = "observed_at"
+origin_key = "lineage:{from}:{to}"
+allow = ["from", "to", "kind", "verified", "observed_at"]
+discover = [{ name = "from", type = "@catalog" }, { name = "to", type = "@catalog" }]
+
+[[sources]]
+name = "consumers"
+need = { asset = "" }
+file = "consumers.json"
+records = "consumers"
+source_type = "consumer_schedule"
+capabilities = ["lineage.list"]
+match = ["asset"]
+origin_key = "consumer:{asset}"
+allow = ["asset", "type", "schedule", "next_due", "last_run_status", "last_run_at"]
+
+[[sources]]
+name = "api_attempts"
+file = "api_attempts.jsonl"
+format = "jsonl"
+source_type = "service_log"
+capabilities = ["logs.query"]
+match = ["service"]
+event_time = "ts"
+origin_key = "log:{service}:{request_id}:{attempt}"
+free = ["batch"]
+allow = ["ts", "service", "batch", "status", "severity", "attempt", "message", "request_id", "trace_id", "retry_of", "latency_ms"]
+text_fields = ["message"]
+collapse = { message = "message", keys = ["service", "status", "severity"], split = "batch", split_limit = 12, track = ["attempt"], sample = ["batch", "attempt", "request_id", "trace_id", "retry_of", "latency_ms"] }
+
+[[sources]]
+name = "service_health"
+file = "service_health.json"
+records = "events"
+source_type = "provider_incident"
+capabilities = ["service_health.list"]
+match = ["service"]
+whole_platform = true
+event_time = "started_at"
+origin_key = "health:{event_id}"
+allow = ["event_id", "service", "region", "started_at", "ended_at", "summary"]
+text_fields = ["summary"]
+
+[[sources]]
+name = "quota"
+need = { service = "", limit = "", usage = "", metric = "=usage" }
+file = "quota.json"
+records = "quotas"
+source_type = "quota_usage"
+capabilities = ["quota.get"]
+match = ["service"]
+whole_platform = true
+event_time = "sampled_at"
+origin_key = "quota:{service}:{metric}:{sampled_at}"
+allow = ["service", "metric", "limit", "usage", "sampled_at"]
+
+[[sources]]
+name = "history"
+file = "history.json"
+records = "incidents"
+source_type = "past_incident"
+capabilities = ["incidents.search"]
+match = []
+event_time = "closed_at"
+origin_key = "history:{incident_id}"
+allow = ["incident_id", "closed_at", "summary", "failure_class", "operation"]
+text_fields = ["summary"]
+
+[repo]
+capabilities = ["repo.file_at_revision"]
+source_type = "repo_file"
+root = "repo"
+max_lines = 400

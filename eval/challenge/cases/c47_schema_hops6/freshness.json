@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "juniper-voyage-board",
+   "sampled_at": "2026-11-03T05:10:00Z",
+   "latest_published_batch": "2026-11-03T04:30:00Z",
+   "latest_published_at": "2026-11-03T05:00:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "juniper-voyage-board",
+   "sampled_at": "2026-11-03T05:40:00Z",
+   "latest_published_batch": "2026-11-03T04:30:00Z",
+   "latest_published_at": "2026-11-03T05:00:00Z",
+   "state": "stale"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "sorrel-invoice-feed",
+   "to": "sorrel_raw_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  },
+  {
+   "from": "sorrel_raw_invoice",
+   "to": "sorrel_stage_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  },
+  {
+   "from": "sorrel_stage_invoice",
+   "to": "sorrel_stg_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  },
+  {
+   "from": "sorrel_stg_invoice",
+   "to": "sorrel_enrich_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  },
+  {
+   "from": "sorrel_enrich_invoice",
+   "to": "sorrel_int_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  },
+  {
+   "from": "sorrel_int_invoice",
+   "to": "sorrel-invoice-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  },
+  {
+   "from": "sorrel_int_invoice",
+   "to": "sorrel-invoice-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T07:00:00Z"
+  }
+ ]
+}

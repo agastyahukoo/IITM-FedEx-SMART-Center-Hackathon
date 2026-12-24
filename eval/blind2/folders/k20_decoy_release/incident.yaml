@@ -1,0 +1,5 @@
+incident:
+  affected_job: export_invoices
+  incident_id: INC-77
+  reported_at: '2026-12-15T16:12:00Z'
+  title: export_invoices failed

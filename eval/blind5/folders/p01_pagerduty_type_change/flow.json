@@ -1,0 +1,12 @@
+{
+ "dependencies": [
+  {
+   "from": "raw.fares",
+   "to": "merge_fares"
+  },
+  {
+   "from": "merge_fares",
+   "to": "dw.fares"
+  }
+ ]
+}

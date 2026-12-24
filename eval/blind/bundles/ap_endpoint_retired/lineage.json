@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "plum-fx-api",
+   "to": "plum_fx_raw",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "plum_fx_raw",
+   "to": "plum_pull_fx",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "plum_pull_fx",
+   "to": "plum_fx_rates",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "plum_fx_rates",
+   "to": "plum-treasury-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

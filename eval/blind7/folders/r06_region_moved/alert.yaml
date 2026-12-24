@@ -1,0 +1,4 @@
+alert: Export task failed
+at: 2026-12-18T04:45:00Z
+task: export_tariffs
+severity: high

@@ -1,0 +1,7 @@
+^registry\.ollama\.ai$
+^ollama\.com$
+^dd20bb891979d25aebc8bec07b2b3bbc\.r2\.cloudflarestorage\.com$
+^huggingface\.co$
+^([a-z0-9-]+\.)*hf\.co$
+^cdn-lfs[a-z0-9-]*\.huggingface\.co$
+^cas-bridge\.xethub\.hf\.co$

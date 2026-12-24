@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1473",
+   "target": "sorrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v4.2.0",
+   "deployed_at": "2026-11-11T12:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9000",
+   "target": "sorrel_voyage_dag",
+   "kind": "reader",
+   "repo": "sorrel-transforms",
+   "revision": "r832",
+   "deployed_at": "2026-11-12T12:00:00Z",
+   "files": [
+    "models/sorrel_stage_voyage.sql",
+    "models/sorrel_enrich_voyage.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-17316",
+   "deployed_at": "2026-11-14T12:05:00Z",
+   "target": "sorrel-voyage-feed",
+   "kind": "producer",
+   "revision": "v4.2.0-next",
+   "summary": "emit customer_key instead of cust_id"
+  }
+ ]
+}

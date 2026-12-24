@@ -1,0 +1,67 @@
+{
+ "edges": [
+  {
+   "from": "sorrel-tariff-feed",
+   "to": "sorrel_raw_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_raw_tariff",
+   "to": "sorrel_stage_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_stage_tariff",
+   "to": "sorrel_stg_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_stg_tariff",
+   "to": "sorrel_enrich_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_enrich_tariff",
+   "to": "sorrel_int_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_int_tariff",
+   "to": "sorrel_conform_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_conform_tariff",
+   "to": "sorrel_core_tariff",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_core_tariff",
+   "to": "sorrel-tariff-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  },
+  {
+   "from": "sorrel_core_tariff",
+   "to": "sorrel-tariff-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-13T00:00:00Z"
+  }
+ ]
+}

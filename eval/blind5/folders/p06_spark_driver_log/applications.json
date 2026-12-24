@@ -1,0 +1,16 @@
+{
+ "applications": [
+  {
+   "app": "sessionize_web",
+   "finalStatus": "SUCCEEDED",
+   "startedTime": 1797472800000,
+   "finishedTime": 1797474600000
+  },
+  {
+   "app": "sessionize_web",
+   "finalStatus": "FAILED",
+   "startedTime": 1797559200000,
+   "finishedTime": 1797561110000
+  }
+ ]
+}

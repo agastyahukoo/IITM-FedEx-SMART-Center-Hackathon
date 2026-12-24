@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "cedar-meter-hub",
+   "to": "cedar_raw_usage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "cedar_raw_usage",
+   "to": "cedar_rollup_usage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "cedar_rollup_usage",
+   "to": "cedar_usage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "cedar_usage",
+   "to": "cedar-grid-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

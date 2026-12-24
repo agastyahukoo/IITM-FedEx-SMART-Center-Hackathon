@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-7169790f",
+   "fired_at": "2026-12-23T05:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "larch_shipment_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "larch_shipment_report is behind its delivery schedule"
+  }
+ ]
+}

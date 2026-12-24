@@ -1,0 +1,17 @@
+{
+ "case": "naive_timestamps_extra_fields",
+ "failure_class": "schema_contract",
+ "first_failing_component": "build_cobalt_fleet_1",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "verdict": "REAL"
+}

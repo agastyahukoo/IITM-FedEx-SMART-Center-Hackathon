@@ -1,0 +1,26 @@
+{
+ "accept_class": [
+  "infra_config",
+  "data_pipeline"
+ ],
+ "accept_mechanism": [
+  "config_regression",
+  "none"
+ ],
+ "case": "healed_retry",
+ "failure_class": "auth_permissions",
+ "first_failing_component": "build_cobalt_freight_1",
+ "grade": [
+  "Medium",
+  "Low",
+  "Low"
+ ],
+ "mechanism": "network_path_broken",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "verdict": "RECOVERED"
+}

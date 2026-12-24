@@ -1,0 +1,6 @@
+{
+ "alert_name": "task_failed",
+ "fired_at": "2026-12-15T01:05:00Z",
+ "task": "publish_scores",
+ "message": "publish_scores failed"
+}

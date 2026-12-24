@@ -1,0 +1,11 @@
+{
+ "events": [
+  {
+   "event_id": "ST-551",
+   "service": "cloud-storage",
+   "location": "europe-west1",
+   "begin": "2026-12-15T08:44:00Z",
+   "description": "Elevated 5xx errors for Cloud Storage in europe-west1"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "monitor": "table freshness",
+ "table": "rpt.margins",
+ "triggered_at": "2026-12-18T08:00:00Z",
+ "message": "rpt.margins is stale: last loaded 2026-12-17T06:20:00Z"
+}

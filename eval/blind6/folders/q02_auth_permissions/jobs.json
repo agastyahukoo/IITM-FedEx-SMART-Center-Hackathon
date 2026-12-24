@@ -1,0 +1,14 @@
+[
+ {
+  "job_name": "refunds_stream_loader",
+  "state": "JOB_STATE_DONE",
+  "start_time": "2026-12-17T06:19:30Z",
+  "end_time": "2026-12-17T06:31:00Z"
+ },
+ {
+  "job_name": "refunds_stream_loader",
+  "state": "JOB_STATE_FAILED",
+  "start_time": "2026-12-18T06:19:30Z",
+  "end_time": "2026-12-18T06:20:05Z"
+ }
+]

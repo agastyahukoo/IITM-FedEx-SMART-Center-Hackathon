@@ -1,0 +1,39 @@
+{
+ "edges": [
+  {
+   "from": "orchid-booking-gateway",
+   "to": "orchid_booking_events",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:00:00Z"
+  },
+  {
+   "from": "orchid_booking_events",
+   "to": "orchid_normalise_bookings",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "orchid_normalise_bookings",
+   "to": "orchid_release_bookings",
+   "kind": "control",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "orchid_release_bookings",
+   "to": "orchid-demand-view",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:41:00Z"
+  },
+  {
+   "from": "orchid_release_bookings",
+   "to": "orchid-billing-feed",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:41:00Z"
+  }
+ ]
+}

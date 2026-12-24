@@ -1,0 +1,75 @@
+mode = "bundle"
+
+[bundles]
+root = "/bundles"
+imports = "/imports"
+rescan_s = 10
+mappings_dir = "config/source_mappings"
+
+[model]
+profile = "qwen3-8b"
+name = "qwen3:8b-q4_K_M"
+url = "http://ollama:11434"
+seed = 42
+temperature = 0.2
+num_ctx = 8192
+thinking = false
+
+[budget]
+wall_clock_s = 900
+reserve_s = 90
+source_attempts = 48
+in_flight = 4
+request_timeout_s = 10
+model_calls = 6
+input_tokens = 24000
+output_tokens = 4000
+returns = 2
+
+[traversal]
+max_hops = 6
+max_nodes = 80
+
+[anomaly]
+history = 14
+min_points = 7
+z_threshold = 3.5
+least_share = 0.05
+
+[anomaly.materiality]
+default = 1.0
+row_count = 10.0
+null_rate = 0.02
+
+[observe]
+error_rate = 0.2
+quota_ratio = 0.9
+stall_grace_min = 30
+window_min = 180
+recovery_successes = 3
+
+[grouping.propagation_delay_min]
+default = 30
+data = 30
+control = 15
+deployment = 60
+
+[history]
+max_candidates = 3
+
+[patch]
+max_changed_lines = 10
+max_files = 2
+
+[webhook]
+max_body_bytes = 262144
+tolerance_s = 300
+
+[gateway]
+url = "http://gateway:8081"
+startup_wait_s = 120
+max_lookback_h = 168
+history_lookback_h = 17520
+baseline_lookback_h = 1080
+max_record_bytes = 65536
+limit_cap = 50

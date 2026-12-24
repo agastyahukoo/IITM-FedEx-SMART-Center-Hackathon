@@ -1,0 +1,15 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "d-1",
+   "target": "billing",
+   "kind": "identity",
+   "deployed_at": "2026-12-18T05:40:00Z",
+   "identity": "billing-loader",
+   "permission": "roles/bigquery.dataViewer",
+   "resource": "other-project:billing.raw_invoices",
+   "change": "removed",
+   "summary": "service account role cleanup"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "ap_reworded",
+ "environment": "production",
+ "project": "zephyr-prod",
+ "data_cutoff": "2026-12-14T09:35:00Z",
+ "primary_alert": "al-1001"
+}

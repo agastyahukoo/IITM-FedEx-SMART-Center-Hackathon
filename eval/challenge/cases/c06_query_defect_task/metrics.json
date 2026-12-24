@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9954,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0021,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 9969,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0016,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10057,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0027,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10165,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0038,
+   "sampled_at": "2026-12-12T21:29:00Z",
+   "batch": "2026-12-12T21:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 10117,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0024,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10104,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.002,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10126,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0028,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10041,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0011,
+   "sampled_at": "2026-12-12T22:29:00Z",
+   "batch": "2026-12-12T22:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 10018,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.003,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10103,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0036,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 9987,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0012,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10004,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-12-12T23:29:00Z",
+   "batch": "2026-12-12T23:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9960,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.002,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10098,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0019,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10053,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0013,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10136,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.002,
+   "sampled_at": "2026-12-13T00:29:00Z",
+   "batch": "2026-12-13T00:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9965,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10058,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0039,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10115,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0016,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10047,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-12-13T01:29:00Z",
+   "batch": "2026-12-13T01:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9984,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0024,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 9943,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0011,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 9985,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10230,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0027,
+   "sampled_at": "2026-12-13T02:29:00Z",
+   "batch": "2026-12-13T02:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9997,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0028,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10064,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0021,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10191,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0018,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10111,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0032,
+   "sampled_at": "2026-12-13T03:29:00Z",
+   "batch": "2026-12-13T03:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9967,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.002,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 9942,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10166,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0014,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10157,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0038,
+   "sampled_at": "2026-12-13T04:29:00Z",
+   "batch": "2026-12-13T04:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 9903,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0033,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10122,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0026,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 9987,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0037,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10111,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0035,
+   "sampled_at": "2026-12-13T05:29:00Z",
+   "batch": "2026-12-13T05:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "row_count",
+   "value": 10084,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_raw_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.003,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "row_count",
+   "value": 10013,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_stg_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0023,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "row_count",
+   "value": 10075,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_int_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.003,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "row_count",
+   "value": 10166,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  },
+  {
+   "asset": "sorrel_core_tariff",
+   "metric": "null_rate",
+   "column": "cust_id",
+   "value": 0.0019,
+   "sampled_at": "2026-12-13T06:29:00Z",
+   "batch": "2026-12-13T06:00:00Z"
+  }
+ ]
+}

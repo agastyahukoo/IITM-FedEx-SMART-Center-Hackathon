@@ -1,0 +1,4 @@
+.tile{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:28%;line-height:1}
+.tile svg{display:block}
+.dark{background:#1c1c1c;color:var(--ink);border:1px solid var(--line)}
+.light{background:#ffffff;color:#111111;border:1px solid #d9d9d9}

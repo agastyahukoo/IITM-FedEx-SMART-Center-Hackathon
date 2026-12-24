@@ -1,0 +1,14 @@
+commit 7f3e1aa
+Author: Lena Brandt <lena.brandt@example.com>
+Date:   Wed Dec 16 14:10:00 2026 +0000
+
+    simplify win rate
+
+diff --git a/scoring/features.py b/scoring/features.py
+index 11aa22b..33cc44d 100644
+--- a/scoring/features.py
++++ b/scoring/features.py
+@@ -1,2 +1,2 @@
+ def rate(won, total):
+-    return won / total if total else 0.0
++    return won / total

@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "name": "berth-quote-api",
+      "type": "service",
+      "criticality": "medium",
+      "owner": "yard"
+    }
+  ]
+}

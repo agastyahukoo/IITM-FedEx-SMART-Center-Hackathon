@@ -1,0 +1,8 @@
+{
+  "schema": "tracer-bundle/1",
+  "scenario_id": "failures-before-window",
+  "environment": "staging",
+  "project": "quay",
+  "primary_alert": "sig-1",
+  "data_cutoff": "2026-12-03T14:42:00Z"
+}

@@ -1,0 +1,18 @@
+{
+ "number": 418,
+ "title": "Use inner join for branches",
+ "merged_at": "2026-12-17T15:20:00Z",
+ "merge_commit_sha": "e41f09a",
+ "base": {
+  "repo": {
+   "full_name": "acme/warehouse"
+  }
+ },
+ "files": [
+  {
+   "filename": "sql/agg_branches.sql",
+   "status": "modified",
+   "patch": "@@ -1,4 +1,4 @@\n select b.branch_id, sum(s.amount) as amount\n from ops.sales s\n-left join ops.branches b on b.branch_id = s.branch_id\n+left join ops.branches b on b.branch_id = s.branchid\n group by 1"
+  }
+ ]
+}

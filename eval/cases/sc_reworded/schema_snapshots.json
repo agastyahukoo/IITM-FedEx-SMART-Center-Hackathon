@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "quillon_sales_intake",
+   "captured_at": "2026-12-14T08:30:10Z",
+   "version": "v7.1.4",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "amt_cents",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "quillon_sales_intake",
+   "captured_at": "2026-12-14T09:00:10Z",
+   "version": "v7.2.0",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "amt_minor_units",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

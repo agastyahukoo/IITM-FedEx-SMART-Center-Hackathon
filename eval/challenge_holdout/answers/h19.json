@@ -1,0 +1,22 @@
+{
+ "accept_mechanism": [
+  "resource_exhausted",
+  "config_regression"
+ ],
+ "case": "memory_growth_task",
+ "failure_class": "infra_config",
+ "first_failing_component": "build_cobalt_rebate_2",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "resource_exhausted",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

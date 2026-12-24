@@ -1,0 +1,6 @@
+{
+ "title": "Ingestion failure",
+ "timestamp": "2026-12-17T06:04:00Z",
+ "service": "pull_tickets",
+ "details": "pull_tickets returned a non-zero status"
+}

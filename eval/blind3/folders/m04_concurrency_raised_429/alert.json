@@ -1,0 +1,6 @@
+{
+ "name": "sync_contacts failing",
+ "created": "2026-12-16T09:21:00Z",
+ "job": "sync_contacts",
+ "description": "sync_contacts failed: 429 Too Many Requests"
+}

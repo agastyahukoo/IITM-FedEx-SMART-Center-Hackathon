@@ -1,0 +1,4 @@
+task_name,status,started_at,finished_at,region,error
+ingest_scans,success,2026-12-15T07:00:00Z,2026-12-15T07:06:00Z,europe-west1,
+ingest_scans,success,2026-12-15T08:00:00Z,2026-12-15T08:06:00Z,europe-west1,
+ingest_scans,failed,2026-12-15T09:00:00Z,2026-12-15T09:10:00Z,europe-west1,google.api_core.exceptions.ServiceUnavailable: 503 GET https://storage.googleapis.com/scan-drop: Backend Error

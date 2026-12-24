@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10020,
+   "sampled_at": "2026-12-05T05:29:00Z",
+   "batch": "2026-12-05T05:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.001,
+   "sampled_at": "2026-12-05T05:29:00Z",
+   "batch": "2026-12-05T05:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 9923,
+   "sampled_at": "2026-12-05T05:29:00Z",
+   "batch": "2026-12-05T05:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-12-05T05:29:00Z",
+   "batch": "2026-12-05T05:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10188,
+   "sampled_at": "2026-12-05T05:29:00Z",
+   "batch": "2026-12-05T05:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.004,
+   "sampled_at": "2026-12-05T05:29:00Z",
+   "batch": "2026-12-05T05:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10029,
+   "sampled_at": "2026-12-05T06:29:00Z",
+   "batch": "2026-12-05T06:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0018,
+   "sampled_at": "2026-12-05T06:29:00Z",
+   "batch": "2026-12-05T06:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 9997,
+   "sampled_at": "2026-12-05T06:29:00Z",
+   "batch": "2026-12-05T06:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-12-05T06:29:00Z",
+   "batch": "2026-12-05T06:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10088,
+   "sampled_at": "2026-12-05T06:29:00Z",
+   "batch": "2026-12-05T06:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0013,
+   "sampled_at": "2026-12-05T06:29:00Z",
+   "batch": "2026-12-05T06:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-12-05T07:29:00Z",
+   "batch": "2026-12-05T07:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-12-05T07:29:00Z",
+   "batch": "2026-12-05T07:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 10157,
+   "sampled_at": "2026-12-05T07:29:00Z",
+   "batch": "2026-12-05T07:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-12-05T07:29:00Z",
+   "batch": "2026-12-05T07:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10018,
+   "sampled_at": "2026-12-05T07:29:00Z",
+   "batch": "2026-12-05T07:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-12-05T07:29:00Z",
+   "batch": "2026-12-05T07:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-12-05T08:29:00Z",
+   "batch": "2026-12-05T08:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0014,
+   "sampled_at": "2026-12-05T08:29:00Z",
+   "batch": "2026-12-05T08:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 10035,
+   "sampled_at": "2026-12-05T08:29:00Z",
+   "batch": "2026-12-05T08:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0021,
+   "sampled_at": "2026-12-05T08:29:00Z",
+   "batch": "2026-12-05T08:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10017,
+   "sampled_at": "2026-12-05T08:29:00Z",
+   "batch": "2026-12-05T08:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0024,
+   "sampled_at": "2026-12-05T08:29:00Z",
+   "batch": "2026-12-05T08:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10043,
+   "sampled_at": "2026-12-05T09:29:00Z",
+   "batch": "2026-12-05T09:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0017,
+   "sampled_at": "2026-12-05T09:29:00Z",
+   "batch": "2026-12-05T09:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 9923,
+   "sampled_at": "2026-12-05T09:29:00Z",
+   "batch": "2026-12-05T09:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-12-05T09:29:00Z",
+   "batch": "2026-12-05T09:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10009,
+   "sampled_at": "2026-12-05T09:29:00Z",
+   "batch": "2026-12-05T09:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0016,
+   "sampled_at": "2026-12-05T09:29:00Z",
+   "batch": "2026-12-05T09:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-12-05T10:29:00Z",
+   "batch": "2026-12-05T10:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.002,
+   "sampled_at": "2026-12-05T10:29:00Z",
+   "batch": "2026-12-05T10:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 9986,
+   "sampled_at": "2026-12-05T10:29:00Z",
+   "batch": "2026-12-05T10:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-12-05T10:29:00Z",
+   "batch": "2026-12-05T10:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10009,
+   "sampled_at": "2026-12-05T10:29:00Z",
+   "batch": "2026-12-05T10:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0037,
+   "sampled_at": "2026-12-05T10:29:00Z",
+   "batch": "2026-12-05T10:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 9985,
+   "sampled_at": "2026-12-05T11:29:00Z",
+   "batch": "2026-12-05T11:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-12-05T11:29:00Z",
+   "batch": "2026-12-05T11:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 10095,
+   "sampled_at": "2026-12-05T11:29:00Z",
+   "batch": "2026-12-05T11:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0028,
+   "sampled_at": "2026-12-05T11:29:00Z",
+   "batch": "2026-12-05T11:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10141,
+   "sampled_at": "2026-12-05T11:29:00Z",
+   "batch": "2026-12-05T11:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0018,
+   "sampled_at": "2026-12-05T11:29:00Z",
+   "batch": "2026-12-05T11:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 9896,
+   "sampled_at": "2026-12-05T12:29:00Z",
+   "batch": "2026-12-05T12:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0035,
+   "sampled_at": "2026-12-05T12:29:00Z",
+   "batch": "2026-12-05T12:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 10001,
+   "sampled_at": "2026-12-05T12:29:00Z",
+   "batch": "2026-12-05T12:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-12-05T12:29:00Z",
+   "batch": "2026-12-05T12:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10100,
+   "sampled_at": "2026-12-05T12:29:00Z",
+   "batch": "2026-12-05T12:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-12-05T12:29:00Z",
+   "batch": "2026-12-05T12:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 10059,
+   "sampled_at": "2026-12-05T13:29:00Z",
+   "batch": "2026-12-05T13:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0021,
+   "sampled_at": "2026-12-05T13:29:00Z",
+   "batch": "2026-12-05T13:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 10002,
+   "sampled_at": "2026-12-05T13:29:00Z",
+   "batch": "2026-12-05T13:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0016,
+   "sampled_at": "2026-12-05T13:29:00Z",
+   "batch": "2026-12-05T13:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10077,
+   "sampled_at": "2026-12-05T13:29:00Z",
+   "batch": "2026-12-05T13:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0022,
+   "sampled_at": "2026-12-05T13:29:00Z",
+   "batch": "2026-12-05T13:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "row_count",
+   "value": 9970,
+   "sampled_at": "2026-12-05T14:29:00Z",
+   "batch": "2026-12-05T14:00:00Z"
+  },
+  {
+   "asset": "src_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0026,
+   "sampled_at": "2026-12-05T14:29:00Z",
+   "batch": "2026-12-05T14:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "row_count",
+   "value": 10033,
+   "sampled_at": "2026-12-05T14:29:00Z",
+   "batch": "2026-12-05T14:00:00Z"
+  },
+  {
+   "asset": "base_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0014,
+   "sampled_at": "2026-12-05T14:29:00Z",
+   "batch": "2026-12-05T14:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "row_count",
+   "value": 10179,
+   "sampled_at": "2026-12-05T14:29:00Z",
+   "batch": "2026-12-05T14:00:00Z"
+  },
+  {
+   "asset": "joined_cobalt_freight",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0032,
+   "sampled_at": "2026-12-05T14:29:00Z",
+   "batch": "2026-12-05T14:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "time": "2026-12-17T14:12:00Z",
+  "actor": "platform-admin@acme.example",
+  "action": "REMOVE",
+  "role": "roles/bigquery.dataEditor",
+  "member": "serviceAccount:sa-refunds@acme.iam.gserviceaccount.com",
+  "resource": "pay"
+ }
+]

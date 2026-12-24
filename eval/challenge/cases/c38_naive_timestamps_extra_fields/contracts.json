@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-580",
+   "asset": "juniper_raw_parcel",
+   "version": "2.0",
+   "effective": "2026-10-08T06:51:00",
+   "fields": [
+    {
+     "name": "customer_key",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "cust_id"
+    }
+   ],
+   "migration_note": "cust_id was renamed to customer_key. Same unit, same scale and null policy."
+  }
+ ]
+}

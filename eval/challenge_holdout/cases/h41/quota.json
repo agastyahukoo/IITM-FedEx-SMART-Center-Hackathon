@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-ember-shipment",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 206,
+   "sampled_at": "2026-12-19T17:00:00Z"
+  }
+ ]
+}

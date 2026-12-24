@@ -1,0 +1,67 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-cedar_raw_usage-0800",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T00:00:00Z",
+   "sealed_at": "2026-12-08T00:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-cedar_raw_usage-0801",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T01:00:00Z",
+   "sealed_at": "2026-12-08T01:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-cedar_raw_usage-0802",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T02:00:00Z",
+   "sealed_at": "2026-12-08T02:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-cedar_raw_usage-0803",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T03:00:00Z",
+   "sealed_at": "2026-12-08T03:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-cedar_raw_usage-0804",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T04:00:00Z",
+   "sealed_at": "2026-12-08T04:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-cedar_raw_usage-0805",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T05:00:00Z",
+   "sealed_at": "2026-12-08T05:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-cedar_raw_usage-0806",
+   "asset": "cedar_raw_usage",
+   "batch": "2026-12-08T06:00:00Z",
+   "sealed_at": "2026-12-08T06:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  }
+ ]
+}

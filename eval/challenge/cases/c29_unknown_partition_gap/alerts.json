@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-3e499dcc",
+   "fired_at": "2026-11-16T15:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "kestrel-sensor-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "kestrel-sensor-board is behind its delivery schedule"
+  }
+ ]
+}

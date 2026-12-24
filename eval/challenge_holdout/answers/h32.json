@@ -1,0 +1,18 @@
+{
+ "case": "false_alarm_task",
+ "failure_class": null,
+ "first_failing_component": null,
+ "grade": [
+  "Low",
+  "Medium",
+  "High"
+ ],
+ "mechanism": "none",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "FALSE_ALARM"
+}

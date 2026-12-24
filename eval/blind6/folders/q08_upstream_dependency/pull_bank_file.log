@@ -1,0 +1,2 @@
+2026-12-18T05:00:02Z INFO waiting for gs://bank-drop/2026-12-17/statement.csv
+2026-12-18T06:30:00Z ERROR FileNotFoundError: gs://bank-drop/2026-12-17/statement.csv not found after 90 minutes

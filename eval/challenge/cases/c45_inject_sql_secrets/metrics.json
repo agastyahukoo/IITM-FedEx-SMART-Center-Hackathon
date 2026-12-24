@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9890,
+   "sampled_at": "2026-10-10T02:29:00Z",
+   "batch": "2026-10-10T02:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0027,
+   "sampled_at": "2026-10-10T02:29:00Z",
+   "batch": "2026-10-10T02:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10063,
+   "sampled_at": "2026-10-10T02:29:00Z",
+   "batch": "2026-10-10T02:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0027,
+   "sampled_at": "2026-10-10T02:29:00Z",
+   "batch": "2026-10-10T02:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10156,
+   "sampled_at": "2026-10-10T02:29:00Z",
+   "batch": "2026-10-10T02:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0013,
+   "sampled_at": "2026-10-10T02:29:00Z",
+   "batch": "2026-10-10T02:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9916,
+   "sampled_at": "2026-10-10T03:29:00Z",
+   "batch": "2026-10-10T03:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.001,
+   "sampled_at": "2026-10-10T03:29:00Z",
+   "batch": "2026-10-10T03:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10031,
+   "sampled_at": "2026-10-10T03:29:00Z",
+   "batch": "2026-10-10T03:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0032,
+   "sampled_at": "2026-10-10T03:29:00Z",
+   "batch": "2026-10-10T03:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10169,
+   "sampled_at": "2026-10-10T03:29:00Z",
+   "batch": "2026-10-10T03:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0017,
+   "sampled_at": "2026-10-10T03:29:00Z",
+   "batch": "2026-10-10T03:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9905,
+   "sampled_at": "2026-10-10T04:29:00Z",
+   "batch": "2026-10-10T04:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0032,
+   "sampled_at": "2026-10-10T04:29:00Z",
+   "batch": "2026-10-10T04:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10019,
+   "sampled_at": "2026-10-10T04:29:00Z",
+   "batch": "2026-10-10T04:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0016,
+   "sampled_at": "2026-10-10T04:29:00Z",
+   "batch": "2026-10-10T04:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10124,
+   "sampled_at": "2026-10-10T04:29:00Z",
+   "batch": "2026-10-10T04:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.001,
+   "sampled_at": "2026-10-10T04:29:00Z",
+   "batch": "2026-10-10T04:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 10048,
+   "sampled_at": "2026-10-10T05:29:00Z",
+   "batch": "2026-10-10T05:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0036,
+   "sampled_at": "2026-10-10T05:29:00Z",
+   "batch": "2026-10-10T05:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10057,
+   "sampled_at": "2026-10-10T05:29:00Z",
+   "batch": "2026-10-10T05:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.003,
+   "sampled_at": "2026-10-10T05:29:00Z",
+   "batch": "2026-10-10T05:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10192,
+   "sampled_at": "2026-10-10T05:29:00Z",
+   "batch": "2026-10-10T05:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0021,
+   "sampled_at": "2026-10-10T05:29:00Z",
+   "batch": "2026-10-10T05:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9889,
+   "sampled_at": "2026-10-10T06:29:00Z",
+   "batch": "2026-10-10T06:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.002,
+   "sampled_at": "2026-10-10T06:29:00Z",
+   "batch": "2026-10-10T06:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-10-10T06:29:00Z",
+   "batch": "2026-10-10T06:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.001,
+   "sampled_at": "2026-10-10T06:29:00Z",
+   "batch": "2026-10-10T06:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10044,
+   "sampled_at": "2026-10-10T06:29:00Z",
+   "batch": "2026-10-10T06:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0038,
+   "sampled_at": "2026-10-10T06:29:00Z",
+   "batch": "2026-10-10T06:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9982,
+   "sampled_at": "2026-10-10T07:29:00Z",
+   "batch": "2026-10-10T07:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0034,
+   "sampled_at": "2026-10-10T07:29:00Z",
+   "batch": "2026-10-10T07:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10106,
+   "sampled_at": "2026-10-10T07:29:00Z",
+   "batch": "2026-10-10T07:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0015,
+   "sampled_at": "2026-10-10T07:29:00Z",
+   "batch": "2026-10-10T07:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 9958,
+   "sampled_at": "2026-10-10T07:29:00Z",
+   "batch": "2026-10-10T07:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0031,
+   "sampled_at": "2026-10-10T07:29:00Z",
+   "batch": "2026-10-10T07:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9909,
+   "sampled_at": "2026-10-10T08:29:00Z",
+   "batch": "2026-10-10T08:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0033,
+   "sampled_at": "2026-10-10T08:29:00Z",
+   "batch": "2026-10-10T08:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10131,
+   "sampled_at": "2026-10-10T08:29:00Z",
+   "batch": "2026-10-10T08:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0024,
+   "sampled_at": "2026-10-10T08:29:00Z",
+   "batch": "2026-10-10T08:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10153,
+   "sampled_at": "2026-10-10T08:29:00Z",
+   "batch": "2026-10-10T08:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0034,
+   "sampled_at": "2026-10-10T08:29:00Z",
+   "batch": "2026-10-10T08:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 10044,
+   "sampled_at": "2026-10-10T09:29:00Z",
+   "batch": "2026-10-10T09:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0037,
+   "sampled_at": "2026-10-10T09:29:00Z",
+   "batch": "2026-10-10T09:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 10097,
+   "sampled_at": "2026-10-10T09:29:00Z",
+   "batch": "2026-10-10T09:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0023,
+   "sampled_at": "2026-10-10T09:29:00Z",
+   "batch": "2026-10-10T09:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10010,
+   "sampled_at": "2026-10-10T09:29:00Z",
+   "batch": "2026-10-10T09:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0025,
+   "sampled_at": "2026-10-10T09:29:00Z",
+   "batch": "2026-10-10T09:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 9923,
+   "sampled_at": "2026-10-10T10:29:00Z",
+   "batch": "2026-10-10T10:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0018,
+   "sampled_at": "2026-10-10T10:29:00Z",
+   "batch": "2026-10-10T10:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 9993,
+   "sampled_at": "2026-10-10T10:29:00Z",
+   "batch": "2026-10-10T10:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0036,
+   "sampled_at": "2026-10-10T10:29:00Z",
+   "batch": "2026-10-10T10:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10049,
+   "sampled_at": "2026-10-10T10:29:00Z",
+   "batch": "2026-10-10T10:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0037,
+   "sampled_at": "2026-10-10T10:29:00Z",
+   "batch": "2026-10-10T10:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "row_count",
+   "value": 10012,
+   "sampled_at": "2026-10-10T11:29:00Z",
+   "batch": "2026-10-10T11:00:00Z"
+  },
+  {
+   "asset": "tundra_raw_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0033,
+   "sampled_at": "2026-10-10T11:29:00Z",
+   "batch": "2026-10-10T11:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-10-10T11:29:00Z",
+   "batch": "2026-10-10T11:00:00Z"
+  },
+  {
+   "asset": "tundra_stg_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0019,
+   "sampled_at": "2026-10-10T11:29:00Z",
+   "batch": "2026-10-10T11:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "row_count",
+   "value": 10123,
+   "sampled_at": "2026-10-10T11:29:00Z",
+   "batch": "2026-10-10T11:00:00Z"
+  },
+  {
+   "asset": "tundra_int_refund",
+   "metric": "null_rate",
+   "column": "gross_pennies",
+   "value": 0.0024,
+   "sampled_at": "2026-10-10T11:29:00Z",
+   "batch": "2026-10-10T11:00:00Z"
+  }
+ ]
+}

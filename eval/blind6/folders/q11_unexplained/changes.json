@@ -1,0 +1,9 @@
+[
+ {
+  "timestamp": "2026-12-17T09:00:00Z",
+  "component": "warehouse-dashboard",
+  "parameter": "theme",
+  "old_value": "light",
+  "new_value": "dark"
+ }
+]

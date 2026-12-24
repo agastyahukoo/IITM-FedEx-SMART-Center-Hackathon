@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-930",
+   "asset": "src_saffron_fleet",
+   "version": "2.0",
+   "effective": "2026-12-07T09:51:00Z",
+   "fields": [
+    {
+     "name": "site_ref",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "site_code"
+    }
+   ],
+   "migration_note": "site_code was renamed to site_ref. Same unit, same scale and null policy."
+  }
+ ]
+}

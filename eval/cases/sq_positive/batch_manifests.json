@@ -1,0 +1,27 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-0830",
+   "asset": "basalt_sensor_feed",
+   "batch": "2026-12-14T08:30:00Z",
+   "sealed_at": "2026-12-14T08:31:00Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v12.0.3",
+   "run_id": "sched-0830"
+  },
+  {
+   "manifest_id": "mf-0900",
+   "asset": "basalt_sensor_feed",
+   "batch": "2026-12-14T09:00:00Z",
+   "sealed_at": "2026-12-14T09:01:00Z",
+   "partitions_expected": 12,
+   "partitions_arrived": 12,
+   "count_check": "passed",
+   "producer_revision": "v12.1.0",
+   "run_id": "sched-0900",
+   "duplicate_keys": 480
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4014",
+   "target": "quarry-ledger-feed",
+   "kind": "producer",
+   "revision": "v4.5.7",
+   "deployed_at": "2026-12-07T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5893",
+   "target": "quarry_ledger_dag",
+   "kind": "reader",
+   "repo": "quarry-transforms",
+   "revision": "r546",
+   "deployed_at": "2026-12-08T15:00:00Z",
+   "files": [
+    "models/quarry_stage_ledger.sql",
+    "models/quarry_enrich_ledger.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

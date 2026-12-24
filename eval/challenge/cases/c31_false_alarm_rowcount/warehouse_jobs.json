@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job11-210400-1",
+   "task": "sorrel_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-11-21T04:02:10Z",
+   "ended_at": "2026-11-21T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_voyage.sql",
+    "revision": "r478"
+   },
+   "referenced_tables": [
+    "sorrel_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job11-210400-2",
+   "task": "sorrel_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-11-21T04:08:10Z",
+   "ended_at": "2026-11-21T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_voyage.sql",
+    "revision": "r478"
+   },
+   "referenced_tables": [
+    "sorrel_stg_voyage"
+   ]
+  },
+  {
+   "job_id": "job11-210500-1",
+   "task": "sorrel_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-11-21T05:02:10Z",
+   "ended_at": "2026-11-21T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_voyage.sql",
+    "revision": "r478"
+   },
+   "referenced_tables": [
+    "sorrel_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job11-210500-2",
+   "task": "sorrel_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-11-21T05:08:10Z",
+   "ended_at": "2026-11-21T05:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_voyage.sql",
+    "revision": "r478"
+   },
+   "referenced_tables": [
+    "sorrel_stg_voyage"
+   ]
+  }
+ ]
+}

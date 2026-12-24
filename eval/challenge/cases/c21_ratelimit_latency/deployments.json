@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3955",
+   "target": "osprey-ledger-feed",
+   "kind": "producer",
+   "revision": "v2.7.5",
+   "deployed_at": "2026-11-10T06:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5977",
+   "target": "osprey_ledger_dag",
+   "kind": "reader",
+   "repo": "osprey-transforms",
+   "revision": "r592",
+   "deployed_at": "2026-11-11T06:00:00Z",
+   "files": [
+    "models/osprey_stage_ledger.sql",
+    "models/osprey_enrich_ledger.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

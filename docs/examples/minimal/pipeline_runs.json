@@ -1,0 +1,6 @@
+{
+ "runs": [
+  {"run_id": "r-0500", "pipeline": "billing", "batch": "2026-12-18T05:00:00Z", "task": "load_invoices", "status": "success", "attempt": 1, "started_at": "2026-12-18T05:00:10Z", "ended_at": "2026-12-18T05:02:00Z", "warehouse_job_id": "job-0500", "environment": "production", "backfill": false},
+  {"run_id": "r-0600", "pipeline": "billing", "batch": "2026-12-18T06:00:00Z", "task": "load_invoices", "status": "failed", "attempt": 1, "started_at": "2026-12-18T06:00:10Z", "ended_at": "2026-12-18T06:01:30Z", "warehouse_job_id": "job-0600", "environment": "production", "backfill": false, "error": "Access Denied: Table example-project:billing.raw_invoices: User does not have permission bigquery.tables.getData"}
+ ]
+}

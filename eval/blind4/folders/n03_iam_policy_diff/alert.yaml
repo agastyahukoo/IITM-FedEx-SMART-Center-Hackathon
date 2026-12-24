@@ -1,0 +1,4 @@
+alert: scheduled query failed
+raised_at: 2026-12-17T05:05:00Z
+resource: rollup_claims
+summary: rollup_claims failed with an access error

@@ -1,0 +1,11 @@
+table_name,date,duplicate_keys,row_count
+stg.customers,2026-12-06T01:50:00Z,0,8006
+stg.customers,2026-12-07T01:50:00Z,0,8007
+stg.customers,2026-12-08T01:50:00Z,0,8008
+stg.customers,2026-12-09T01:50:00Z,0,8009
+stg.customers,2026-12-10T01:50:00Z,0,8010
+stg.customers,2026-12-11T01:50:00Z,0,8011
+stg.customers,2026-12-12T01:50:00Z,0,8012
+stg.customers,2026-12-13T01:50:00Z,0,8013
+stg.customers,2026-12-14T01:50:00Z,0,8014
+stg.customers,2026-12-15T01:50:00Z,412,8427

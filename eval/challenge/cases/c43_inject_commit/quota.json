@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "marlin-refund-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 380,
+   "sampled_at": "2026-11-21T13:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "samples": [
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10120,
+   "batch": "2026-12-07T23:00:00Z",
+   "sampled_at": "2026-12-07T23:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10080,
+   "batch": "2026-12-08T00:00:00Z",
+   "sampled_at": "2026-12-08T00:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10210,
+   "batch": "2026-12-08T01:00:00Z",
+   "sampled_at": "2026-12-08T01:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10150,
+   "batch": "2026-12-08T02:00:00Z",
+   "sampled_at": "2026-12-08T02:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10090,
+   "batch": "2026-12-08T03:00:00Z",
+   "sampled_at": "2026-12-08T03:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10170,
+   "batch": "2026-12-08T04:00:00Z",
+   "sampled_at": "2026-12-08T04:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10130,
+   "batch": "2026-12-08T05:00:00Z",
+   "sampled_at": "2026-12-08T05:13:00Z"
+  },
+  {
+   "asset": "basil_raw_visits",
+   "metric": "row_count",
+   "value": 10110,
+   "batch": "2026-12-08T06:00:00Z",
+   "sampled_at": "2026-12-08T06:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10120,
+   "batch": "2026-12-07T23:00:00Z",
+   "sampled_at": "2026-12-07T23:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10080,
+   "batch": "2026-12-08T00:00:00Z",
+   "sampled_at": "2026-12-08T00:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10210,
+   "batch": "2026-12-08T01:00:00Z",
+   "sampled_at": "2026-12-08T01:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10150,
+   "batch": "2026-12-08T02:00:00Z",
+   "sampled_at": "2026-12-08T02:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10090,
+   "batch": "2026-12-08T03:00:00Z",
+   "sampled_at": "2026-12-08T03:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10170,
+   "batch": "2026-12-08T04:00:00Z",
+   "sampled_at": "2026-12-08T04:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 10130,
+   "batch": "2026-12-08T05:00:00Z",
+   "sampled_at": "2026-12-08T05:13:00Z"
+  },
+  {
+   "asset": "basil_visits",
+   "metric": "row_count",
+   "value": 40520,
+   "batch": "2026-12-08T06:00:00Z",
+   "sampled_at": "2026-12-08T06:13:00Z"
+  }
+ ]
+}

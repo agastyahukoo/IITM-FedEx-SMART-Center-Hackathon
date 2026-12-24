@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_granite_payout",
+   "captured_at": "2026-11-08T07:00:40Z",
+   "version": "granite-76",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_granite_payout",
+   "captured_at": "2026-11-08T08:00:40Z",
+   "version": "granite-76",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

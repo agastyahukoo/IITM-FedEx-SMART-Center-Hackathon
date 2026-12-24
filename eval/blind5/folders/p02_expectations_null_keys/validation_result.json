@@ -1,0 +1,29 @@
+{
+ "success": false,
+ "meta": {
+  "run_id": {
+   "run_name": "nightly",
+   "run_time": "2026-12-18T05:10:00Z"
+  },
+  "batch_kwargs": {
+   "table": "stage.contacts"
+  }
+ },
+ "results": [
+  {
+   "success": false,
+   "expectation_config": {
+    "expectation_type": "expect_column_values_to_not_be_null",
+    "kwargs": {
+     "column": "email_hash",
+     "mostly": 0.98
+    }
+   },
+   "result": {
+    "element_count": 20411,
+    "unexpected_count": 9180,
+    "unexpected_percent": 44.98
+   }
+  }
+ ]
+}

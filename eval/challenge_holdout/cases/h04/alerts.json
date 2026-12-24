@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-188bf0cc",
+   "fired_at": "2026-12-17T05:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_vireo_rebate_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_vireo_rebate_1 failed",
+   "origin_ref": "run:sch-12170500:build_vireo_rebate_1"
+  }
+ ]
+}

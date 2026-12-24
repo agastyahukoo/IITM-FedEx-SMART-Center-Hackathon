@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 302" role="img" aria-label="A reviewer uses the API and UI. The API queues work in PostgreSQL. The worker asks the gateway, the only reader of the evidence snapshots, and a local model in Ollama. Only a proxy reaches the internet, and only the model registry.">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#555"/></marker></defs>
+<style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#121212}.h{font-weight:700;font-size:15px}.s{fill:#4b4b4b;font-size:12px}.d{font-size:12px}.b{fill:#f3f3f1;stroke:#cfcfca}.l{stroke:#555;stroke-width:1.6;fill:none}</style>
+<rect width="960" height="302" fill="#fff"/>
+<rect class="b" x="200" y="10" width="130" height="56" rx="8"/><text class="h" x="216" y="34">Models</text><text class="s" x="216" y="53">install and check</text>
+<rect class="b" x="390" y="10" width="200" height="56" rx="8"/><text class="h" x="406" y="34">Ollama</text><text class="s" x="406" y="53">local model, no tools</text>
+<rect class="b" x="650" y="10" width="130" height="56" rx="8"/><text class="h" x="666" y="34">Proxy</text><text class="s" x="666" y="53">model registry only</text>
+<rect class="b" x="10" y="112" width="130" height="90" rx="8"/><text class="h" x="26" y="140">Reviewer</text><text class="s" x="26" y="162">approve, reject,</text><text class="s" x="26" y="179">ask for more</text>
+<rect class="b" x="200" y="112" width="130" height="90" rx="8"/><text class="h" x="216" y="140">API and UI</text><text class="s" x="216" y="162">signed alerts,</text><text class="s" x="216" y="179">packages, reviews</text>
+<rect class="b" x="390" y="112" width="200" height="90" rx="8"/><text class="h" x="406" y="140">Worker</text><text class="s" x="406" y="162">observe, investigate, diagnose,</text><text class="s" x="406" y="179">recommend, prepare</text>
+<rect fill="#f2a93b" x="650" y="112" width="130" height="90" rx="8"/><text class="h" x="666" y="140">Gateway</text><text class="d" x="666" y="162">the only reader,</text><text class="d" x="666" y="179">no write calls</text>
+<rect class="b" x="840" y="112" width="112" height="90" rx="8"/><text class="h" x="856" y="140">Evidence</text><text class="s" x="856" y="162">read-only</text><text class="s" x="856" y="179">snapshot files</text>
+<rect class="b" x="200" y="248" width="580" height="44" rx="8"/><text class="h" x="216" y="275">PostgreSQL</text><text class="s" x="312" y="275">queue, evidence, packages, reviews, trace; one restricted role for each service</text>
+<path class="l" d="M140 157H196" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="l" d="M590 157H646" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="l" d="M840 157H784" marker-end="url(#a)"/>
+<path class="l" d="M265 202V244" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="l" d="M490 202V244" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="l" d="M715 202V244" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="l" d="M490 112V70" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="l" d="M265 112V70" marker-end="url(#a)"/>
+<path class="l" d="M330 38H386" marker-end="url(#a)"/>
+<path class="l" d="M590 38H646" marker-end="url(#a)"/>
+<path class="l" d="M780 38H836" marker-end="url(#a)"/>
+<text class="s" x="844" y="42">internet</text>
+</svg>

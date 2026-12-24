@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "juniper-parcel-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-10-08T08:00:00",
+   "last_run_status": "stale",
+   "last_run_at": "2026-10-08T06:30:00"
+  },
+  {
+   "asset": "juniper-parcel-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-10-08T23:00:00",
+   "last_run_status": "success",
+   "last_run_at": "2026-10-07T23:00:00"
+  }
+ ]
+}

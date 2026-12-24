@@ -1,0 +1,3 @@
+source,target
+landing.payments,load_payments
+load_payments,dw.payments

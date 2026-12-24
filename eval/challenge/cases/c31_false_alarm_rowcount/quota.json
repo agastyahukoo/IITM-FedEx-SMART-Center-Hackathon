@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "sorrel-voyage-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 410,
+   "sampled_at": "2026-11-21T05:00:00Z"
+  }
+ ]
+}

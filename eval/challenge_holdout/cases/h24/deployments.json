@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1739",
+   "target": "svc-granite-payout",
+   "kind": "producer",
+   "revision": "granite-10",
+   "deployed_at": "2026-11-29T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5952",
+   "target": "granite-payout-flow",
+   "kind": "reader",
+   "repo": "granite-sql",
+   "revision": "4e999de",
+   "deployed_at": "2026-11-30T05:00:00Z",
+   "files": [
+    "models/build_granite_payout_1.sql",
+    "models/build_granite_payout_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-93151",
+   "deployed_at": "2026-12-02T04:30:00Z",
+   "target": "granite-payout-flow",
+   "kind": "dependency",
+   "revision": "framelib 3.1.0",
+   "previous_revision": "framelib 3.0.4",
+   "summary": "dependency upgrade"
+  }
+ ]
+}

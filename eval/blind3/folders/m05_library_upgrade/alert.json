@@ -1,0 +1,6 @@
+{
+ "alert": "job failed",
+ "at": "2026-12-16T07:03:00Z",
+ "job": "blend_signals",
+ "text": "blend_signals exited with an exception"
+}

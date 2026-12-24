@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "bigquery-load-api",
+   "to": "indigo_raw_clicks",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "indigo_raw_clicks",
+   "to": "indigo_load_clicks",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "indigo_load_clicks",
+   "to": "indigo_clicks",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "indigo_clicks",
+   "to": "indigo-campaign-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

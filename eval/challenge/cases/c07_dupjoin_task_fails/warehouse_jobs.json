@@ -1,0 +1,57 @@
+{
+ "jobs": [
+  {
+   "job_id": "job69-160700-1",
+   "task": "sorrel_stage_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-16T07:02:10Z",
+   "ended_at": "2026-11-16T07:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_cargo.sql",
+    "revision": "r140"
+   },
+   "referenced_tables": [
+    "sorrel_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job69-160700-2",
+   "task": "sorrel_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-16T07:08:10Z",
+   "ended_at": "2026-11-16T07:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_cargo.sql",
+    "revision": "r140"
+   },
+   "referenced_tables": [
+    "sorrel_stg_cargo"
+   ]
+  },
+  {
+   "job_id": "job69-160800-1",
+   "task": "sorrel_stage_cargo",
+   "state": "FAILED",
+   "created_at": "2026-11-16T08:02:10Z",
+   "ended_at": "2026-11-16T08:05:00Z",
+   "error": {
+    "message": "Failure in test unique_sorrel_stage_cargo_id (models/schema.yml)\n  Got 512 results, configured to fail if != 0",
+    "reason": "resourcesExceeded",
+    "line": 32,
+    "column": 25
+   },
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_cargo.sql",
+    "revision": "r140"
+   },
+   "referenced_tables": [
+    "sorrel_raw_cargo"
+   ]
+  }
+ ]
+}

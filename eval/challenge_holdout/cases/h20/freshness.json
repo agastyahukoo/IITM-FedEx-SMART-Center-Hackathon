@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "drift_fleet_report",
+   "sampled_at": "2026-12-23T06:40:00Z",
+   "latest_published_batch": "2026-12-23T06:00:00Z",
+   "latest_published_at": "2026-12-23T06:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

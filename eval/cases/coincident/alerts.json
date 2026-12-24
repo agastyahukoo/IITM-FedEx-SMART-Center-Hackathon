@@ -1,0 +1,47 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-1001",
+   "source_event_id": "evt-coincident-1",
+   "fired_at": "2026-12-14T09:30:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": "data age above 45 minutes",
+   "reporting_interval": "PT30M",
+   "resource": {
+    "name": "zephyr-sales-dashboard",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "zephyr-sales-dashboard has not refreshed since the 08:30 batch"
+  },
+  {
+   "alert_id": "al-1002",
+   "source_event_id": "evt-coincident-2",
+   "fired_at": "2026-12-14T09:03:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT1M",
+   "resource": {
+    "name": "zephyr_stage_orders",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task zephyr_stage_orders failed for batch 09:00",
+   "origin_ref": "run:sched-0900:zephyr_stage_orders"
+  },
+  {
+   "alert_id": "al-1003",
+   "source_event_id": "evt-coincident-3",
+   "fired_at": "2026-12-14T09:20:00Z",
+   "rule": "latency_high",
+   "threshold": "p95 above 2s",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "zephyr-hr-portal",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "zephyr-hr-portal p95 latency elevated"
+  }
+ ]
+}

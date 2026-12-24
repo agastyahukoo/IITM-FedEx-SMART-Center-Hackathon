@@ -1,0 +1,7 @@
+changes:
+  - id: CHG-88
+    component: orders-api
+    changed_at: 2026-12-10T01:30:00Z
+    version: "4.2.0"
+    previous_version: "4.1.7"
+    description: rename customer_ref to customer_reference

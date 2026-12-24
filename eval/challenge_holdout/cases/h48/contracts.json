@@ -1,0 +1,35 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-384",
+   "asset": "src_vireo_depot",
+   "version": "1.0",
+   "effective": "2026-10-10T14:00:00Z",
+   "fields": [
+    {
+     "name": "qty",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false
+    }
+   ],
+   "migration_note": ""
+  },
+  {
+   "contract_id": "ct-791",
+   "asset": "src_vireo_depot",
+   "version": "2.0",
+   "effective": "2026-10-19T13:51:00Z",
+   "fields": [
+    {
+     "name": "quantity_units",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "qty"
+    }
+   ],
+   "migration_note": "qty was renamed to quantity_units. Same unit, same scale and null policy."
+  }
+ ]
+}

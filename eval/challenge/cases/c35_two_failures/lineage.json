@@ -1,0 +1,88 @@
+{
+ "edges": [
+  {
+   "from": "juniper-refund-feed",
+   "to": "juniper_raw_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "juniper_raw_refund",
+   "to": "juniper_stage_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "juniper_stage_refund",
+   "to": "juniper_stg_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "juniper_stg_refund",
+   "to": "juniper_enrich_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "juniper_enrich_refund",
+   "to": "juniper_int_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "juniper_int_refund",
+   "to": "juniper-refund-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "juniper_int_refund",
+   "to": "juniper-refund-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "quarry-parcel-feed",
+   "to": "quarry_raw_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "quarry_raw_parcel",
+   "to": "quarry_stage_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "quarry_stage_parcel",
+   "to": "quarry_stg_parcel",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "quarry_stg_parcel",
+   "to": "quarry-parcel-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  },
+  {
+   "from": "quarry_stg_parcel",
+   "to": "quarry-parcel-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-17T11:00:00Z"
+  }
+ ]
+}

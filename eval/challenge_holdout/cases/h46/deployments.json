@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2151",
+   "target": "svc-vireo-claimline",
+   "kind": "producer",
+   "revision": "vireo-17",
+   "deployed_at": "2026-12-07T12:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7961",
+   "target": "vireo-claimline-flow",
+   "kind": "reader",
+   "repo": "vireo-sql",
+   "revision": "501123f",
+   "deployed_at": "2026-12-08T12:00:00Z",
+   "files": [
+    "models/build_vireo_claimline_1.sql",
+    "models/build_vireo_claimline_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-46737",
+   "deployed_at": "2026-12-10T11:30:00Z",
+   "target": "vireo-claimline-flow",
+   "kind": "dependency",
+   "revision": "framelib 3.1.0",
+   "previous_revision": "framelib 3.0.4",
+   "summary": "dependency upgrade"
+  }
+ ]
+}

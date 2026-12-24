@@ -1,0 +1,21 @@
+{
+ "accept_component": [
+  "osprey-ledger-feed"
+ ],
+ "case": "ratelimit_api_errors",
+ "failure_class": "api_dependency",
+ "first_failing_component": "osprey_stage_ledger",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "dependency_unavailable",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "api_errors",
+ "truth_known": true,
+ "verdict": "REAL"
+}

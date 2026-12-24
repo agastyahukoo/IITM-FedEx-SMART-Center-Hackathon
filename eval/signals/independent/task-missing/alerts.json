@@ -1,0 +1,17 @@
+{
+  "alerts": [
+    {
+      "alert_id": "incident-1",
+      "source_event_id": "obs-task-missing",
+      "rule": "task_failed",
+      "fired_at": "2026-11-26T10:10:00Z",
+      "resource": {
+        "type": "task",
+        "name": "shipping-reconcile"
+      },
+      "environment": "production",
+      "message": "The 10:00 UTC batch of shipping-reconcile failed",
+      "reporting_interval": "PT10M"
+    }
+  ]
+}

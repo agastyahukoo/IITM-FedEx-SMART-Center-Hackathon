@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job21-210800-1",
+   "task": "juniper_stage_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-21T08:02:10Z",
+   "ended_at": "2026-11-21T08:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_stage_cargo.sql",
+    "revision": "r231"
+   },
+   "referenced_tables": [
+    "juniper_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job21-210800-2",
+   "task": "juniper_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-21T08:08:10Z",
+   "ended_at": "2026-11-21T08:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_enrich_cargo.sql",
+    "revision": "r231"
+   },
+   "referenced_tables": [
+    "juniper_stg_cargo"
+   ]
+  },
+  {
+   "job_id": "job21-210900-1",
+   "task": "juniper_stage_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-21T09:02:10Z",
+   "ended_at": "2026-11-21T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_stage_cargo.sql",
+    "revision": "r231"
+   },
+   "referenced_tables": [
+    "juniper_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job21-210900-2",
+   "task": "juniper_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-21T09:08:10Z",
+   "ended_at": "2026-11-21T09:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "juniper-transforms",
+    "path": "models/juniper_enrich_cargo.sql",
+    "revision": "r231"
+   },
+   "referenced_tables": [
+    "juniper_stg_cargo"
+   ]
+  }
+ ]
+}

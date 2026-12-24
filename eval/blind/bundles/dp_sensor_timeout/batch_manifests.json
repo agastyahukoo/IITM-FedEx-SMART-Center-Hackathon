@@ -1,0 +1,67 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-metro_raw_ridership-0800",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T00:00:00Z",
+   "sealed_at": "2026-12-08T00:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-metro_raw_ridership-0801",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T01:00:00Z",
+   "sealed_at": "2026-12-08T01:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-metro_raw_ridership-0802",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T02:00:00Z",
+   "sealed_at": "2026-12-08T02:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-metro_raw_ridership-0803",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T03:00:00Z",
+   "sealed_at": "2026-12-08T03:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-metro_raw_ridership-0804",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T04:00:00Z",
+   "sealed_at": "2026-12-08T04:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-metro_raw_ridership-0805",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T05:00:00Z",
+   "sealed_at": "2026-12-08T05:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-metro_raw_ridership-0806",
+   "asset": "metro_raw_ridership",
+   "batch": "2026-12-08T06:00:00Z",
+   "sealed_at": "2026-12-08T06:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 9,
+   "count_check": "failed"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "when": "2026-12-16T12:44:00Z",
+  "job": "build_ad_spend",
+  "setting": "paused",
+  "before": "false",
+  "after": "true",
+  "who": "ops"
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-b8ba0502",
+   "fired_at": "2026-10-12T15:12:00Z",
+   "rule": "load_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "base_granite_fleet",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "load into base_granite_fleet failed"
+  }
+ ]
+}

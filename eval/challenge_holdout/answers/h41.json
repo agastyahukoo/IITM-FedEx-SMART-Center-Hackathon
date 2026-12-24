@@ -1,0 +1,24 @@
+{
+ "accept_class": [
+  "sql_transformation"
+ ],
+ "accept_mechanism": [
+  "none"
+ ],
+ "case": "missing_files",
+ "failure_class": "schema_contract",
+ "first_failing_component": "build_ember_shipment_1",
+ "grade": [
+  "Medium",
+  "Low",
+  "Low"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

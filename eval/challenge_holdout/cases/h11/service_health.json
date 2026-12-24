@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "hx-427",
+   "service": "svc-cobalt-shipment",
+   "region": "eu",
+   "started_at": "2026-12-16T11:54:00Z",
+   "ended_at": null,
+   "summary": "elevated error rates in eu"
+  }
+ ]
+}

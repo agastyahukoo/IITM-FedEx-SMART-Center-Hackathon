@@ -1,0 +1,21 @@
+{
+ "accept_component": [
+  "juniper_stage_cargo",
+  "juniper-cargo-feed"
+ ],
+ "case": "input_stalled_pipeline",
+ "failure_class": "data_pipeline",
+ "first_failing_component": "juniper_raw_cargo",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "input_incomplete",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "stalled",
+ "truth_known": true,
+ "verdict": "REAL"
+}

@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-8d65dde9",
+   "fired_at": "2026-12-16T12:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "drift_meter_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "drift_meter_report is behind its delivery schedule"
+  }
+ ]
+}

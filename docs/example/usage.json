@@ -1,0 +1,47 @@
+{
+ "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+ "denials": 0,
+ "repairs": 0,
+ "retries": 0,
+ "elapsed_s": 1.3,
+ "resources": {
+  "worker_cpu_seconds": 1.17,
+  "worker_peak_memory_mb": 861
+ },
+ "cache_hits": 5,
+ "model_name": "disabled",
+ "model_calls": 0,
+ "input_tokens": 0,
+ "model_digest": "none",
+ "model_time_s": 0.0,
+ "source_calls": {
+  "alert.get": 1,
+  "asset.get": 2,
+  "quota.get": 1,
+  "runs.list": 2,
+  "deploy.get": 2,
+  "logs.query": 3,
+  "policy.get": 1,
+  "contract.get": 1,
+  "lineage.list": 6,
+  "metrics.query": 1,
+  "data.profile.get": 1,
+  "incidents.search": 1,
+  "warehouse.job.get": 1,
+  "service_health.list": 1,
+  "warehouse.schema.get": 1,
+  "repo.file_at_revision": 2
+ },
+ "token_counts": "none",
+ "cost_statement": "local compute only; no external service",
+ "ollama_version": null,
+ "generated_tokens": 0,
+ "hardware_profile": {
+  "gpu": "none seen by the worker",
+  "cpus": 4,
+  "memory_mb": 16087
+ },
+ "external_services": [],
+ "model_calls_failed": 0,
+ "model_calls_completed": 0
+}

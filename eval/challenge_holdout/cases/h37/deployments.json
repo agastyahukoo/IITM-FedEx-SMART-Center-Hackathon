@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2193",
+   "target": "svc-ember-payout",
+   "kind": "producer",
+   "revision": "ember-69",
+   "deployed_at": "2026-11-15T07:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5679",
+   "target": "ember-payout-flow",
+   "kind": "reader",
+   "repo": "ember-sql",
+   "revision": "5daa5b9",
+   "deployed_at": "2026-11-16T07:00:00Z",
+   "files": [
+    "models/build_ember_payout_1.sql",
+    "models/build_ember_payout_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-30710",
+   "deployed_at": "2026-11-18T07:05:00Z",
+   "target": "svc-ember-payout",
+   "kind": "producer",
+   "revision": "ember-69-next",
+   "summary": "emit event_time_utc instead of evt_time"
+  }
+ ]
+}

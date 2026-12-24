@@ -1,0 +1,26 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4694",
+   "target": "halcyon-voyage-feed",
+   "kind": "producer",
+   "revision": "v2.3.4",
+   "deployed_at": "2026-12-03T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7594",
+   "target": "halcyon_voyage_dag",
+   "kind": "reader",
+   "repo": "halcyon-transforms",
+   "revision": "r258",
+   "deployed_at": "2026-12-04T15:00:00Z",
+   "files": [
+    "models/halcyon_stage_voyage.sql",
+    "models/halcyon_enrich_voyage.sql",
+    "models/halcyon_conform_voyage.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

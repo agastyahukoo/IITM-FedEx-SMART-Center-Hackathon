@@ -1,0 +1,49 @@
+id: data_quality
+version: "1.1"
+name: Data quality or source conditions
+description: Partition coverage, nulls, totals, uniqueness and distribution are compared at the source and after each transform. Tests whether the source profile is already abnormal or whether abnormal counts first appear after a join.
+failure_class: data_quality
+applies_to:
+  resource_types: [table, task]
+routing: [data_anomaly, duplicate_keys, late_partition, value_error]
+minimum_observations: []
+first_comparison: Partition coverage, null rates, totals and uniqueness at the source and after each transform against recent healthy batches.
+mechanisms:
+  - id: batch_loaded_more_than_once
+    description: The same batch was loaded by more than one successful run, so its rows are repeated.
+    expected_observations: [batch_written_more_than_once, source_profile_anomaly]
+    contradicting_observations: [output_anomaly_with_normal_input]
+    confirming_checks:
+      - {capability: runs.list, role: producer}
+    disconfirming_checks:
+      - {capability: runs.list, role: producer}
+  - id: abnormal_source_data
+    description: The source profile departs materially from recent healthy batches before any transformation.
+    expected_observations: [source_profile_anomaly]
+    contradicting_observations: [output_anomaly_with_normal_input]
+    confirming_checks:
+      - {capability: data.profile.get, role: input_table}
+    disconfirming_checks:
+      - {capability: data.profile.get, role: input_table}
+  - id: source_value_format_changed
+    description: The source started to send values in a format the unchanged reader does not accept.
+    expected_observations: [value_rejected_error, producer_change_before_failure, reader_unchanged_between_runs]
+    contradicting_observations: [schema_field_type_changed]
+    confirming_checks:
+      - {capability: deploy.get, role: producer}
+  - id: source_value_rejected
+    description: The input holds a value that does not have the expected format.
+    expected_observations: [value_rejected_error]
+    contradicting_observations: [schema_field_type_changed]
+  - id: required_value_missing
+    description: The input holds a null in a field that must have a value, while its declared schema did not change.
+    expected_observations: [null_violation_error]
+    contradicting_observations: [schema_field_became_optional]
+redirects: []
+allowed_capabilities: [data.profile.get, lineage.list, runs.list, deploy.get, warehouse.schema.get]
+fallback_checks:
+  - {capability: data.profile.get, role: input_table}
+proposal:
+  allowed_response_types: [data_reconciliation, escalation, collect_evidence]
+  required_fields: [scope, owner, validation]
+  safety_conditions: [isolate_affected_batch, specify_acceptance_checks]

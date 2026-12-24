@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "marlin_raw_cargo",
+   "captured_at": "2026-11-21T07:00:40Z",
+   "version": "v4.4.2",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "marlin_raw_cargo",
+   "captured_at": "2026-11-21T08:00:40Z",
+   "version": "v4.4.2-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_key",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-dune_sensors_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "row_count_low",
+   "resource": {
+    "name": "dune_sensors",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "dune_sensors row count below 4000",
+   "metric": "row_count",
+   "comparator": "below",
+   "threshold": 4000
+  }
+ ]
+}

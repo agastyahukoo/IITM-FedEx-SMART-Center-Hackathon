@@ -1,0 +1,7 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "zephyr_stage_orders",
+ "failure_class": "api_dependency",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "provider_incident"
+}

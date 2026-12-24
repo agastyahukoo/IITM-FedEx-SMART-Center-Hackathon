@@ -1,0 +1,56 @@
+name: tracer-verify
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+    labels:
+      tracer.verify: "1"
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_NO_CLOUD: "1"
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      NO_PROXY: localhost,127.0.0.1
+    volumes:
+      - models:/root/.ollama
+    networks: [verify]
+
+  verifier:
+    build:
+      context: .
+      network: host
+      dockerfile: docker/verifier/Dockerfile
+      args:
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        HTTP_PROXY: ${HTTP_PROXY:-}
+    image: tracer-verifier:${TRACER_VERIFY_IMAGE_TAG:-local}
+    labels:
+      tracer.verify: "1"
+    environment:
+      TRACER_VERIFY_RUN_ID: ${TRACER_VERIFY_RUN_ID:-local}
+      TRACER_VERIFY_REPEATS: ${TRACER_VERIFY_REPEATS:-3}
+      TRACER_VERIFY_OFFLINE: ${TRACER_VERIFY_OFFLINE:-0}
+      TRACER_VERIFY_SKIP: ${TRACER_VERIFY_SKIP:-}
+      TRACER_VERIFY_ACCELERATOR: ${TRACER_VERIFY_ACCELERATOR:-cpu}
+      TRACER_VERIFY_LAUNCHER: ${TRACER_VERIFY_LAUNCHER:-unknown}
+      TRACER_VERIFY_DOCKER: ${TRACER_VERIFY_DOCKER:-unknown}
+      TRACER_VERIFY_COMPOSE: ${TRACER_VERIFY_COMPOSE:-unknown}
+      TRACER_MODEL__URL: http://ollama:11434
+      HOST_UID: ${HOST_UID:-}
+      HOST_GID: ${HOST_GID:-}
+    volumes:
+      - ${TRACER_VERIFY_RESULTS:-./Tracer-results}:/results
+    depends_on:
+      ollama:
+        condition: service_started
+    networks: [verify]
+
+volumes:
+  models:
+    name: tracer-verify-models
+    external: true
+
+networks:
+  verify:
+    labels:
+      tracer.verify: "1"

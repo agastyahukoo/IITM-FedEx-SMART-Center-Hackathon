@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "sq_alternative",
+ "environment": "production",
+ "project": "ferro-port",
+ "data_cutoff": "2026-11-03T14:40:00Z",
+ "primary_alert": "fa-1"
+}

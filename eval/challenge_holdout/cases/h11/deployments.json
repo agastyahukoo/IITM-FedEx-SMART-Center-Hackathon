@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3767",
+   "target": "svc-cobalt-shipment",
+   "kind": "producer",
+   "revision": "cobalt-47",
+   "deployed_at": "2026-12-13T12:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9837",
+   "target": "cobalt-shipment-flow",
+   "kind": "reader",
+   "repo": "cobalt-sql",
+   "revision": "2333e45",
+   "deployed_at": "2026-12-14T12:00:00Z",
+   "files": [
+    "models/build_cobalt_shipment_1.sql",
+    "models/build_cobalt_shipment_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

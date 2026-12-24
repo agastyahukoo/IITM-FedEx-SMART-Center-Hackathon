@@ -1,0 +1,14 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "fjord_catalog_dag",
+   "kind": "config",
+   "deployed_at": "2026-12-08T05:20:00Z",
+   "setting": "worker_memory_limit",
+   "previous_value": "4Gi",
+   "new_value": "2Gi",
+   "summary": "right-size catalog sync"
+  }
+ ]
+}

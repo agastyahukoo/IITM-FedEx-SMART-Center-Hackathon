@@ -1,0 +1,22 @@
+alert:
+  fired_at: '2026-12-15T15:06:00Z'
+  message: geocode_stores failed
+  resource: geocode_stores
+  rule: task_failed
+quotas:
+- limit: 40000
+  metric: requests_per_day
+  sampled_at: '2026-12-15T14:58:00Z'
+  service: maps-geocoding
+  usage: 40000
+runs:
+- ended_at: '2026-12-15T14:04:00Z'
+  started_at: '2026-12-15T14:00:00Z'
+  status: success
+  task: geocode_stores
+- ended_at: '2026-12-15T15:01:00Z'
+  error: '403 quotaExceeded: Daily limit exceeded for maps-geocoding requests per
+    day'
+  started_at: '2026-12-15T15:00:00Z'
+  status: failed
+  task: geocode_stores

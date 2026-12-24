@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "wren-feed-gateway",
+   "to": "wren_items",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "wren_items",
+   "to": "wren_publish_feeds",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "wren_publish_feeds",
+   "to": "wren_feeds",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "wren_feeds",
+   "to": "wren-store-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

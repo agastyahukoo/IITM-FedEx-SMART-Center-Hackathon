@@ -1,0 +1,6 @@
+{
+ "edges": [
+  {"from": "raw_invoices", "to": "load_invoices", "kind": "data", "verified": true, "observed_at": "2026-12-18T05:00:00Z"},
+  {"from": "load_invoices", "to": "invoices", "kind": "data", "verified": true, "observed_at": "2026-12-18T05:00:00Z"}
+ ]
+}

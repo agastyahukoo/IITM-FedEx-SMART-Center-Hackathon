@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-8de68602",
+ "environment": "production",
+ "project": "marlin-prod",
+ "data_cutoff": "2026-11-14T13:45:00Z",
+ "primary_alert": "al-001"
+}

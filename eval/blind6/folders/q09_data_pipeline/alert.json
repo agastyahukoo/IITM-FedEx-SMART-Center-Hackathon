@@ -1,0 +1,7 @@
+{
+ "alert_name": "Freshness breach",
+ "triggered_at": "2026-12-18T08:00:00Z",
+ "table": "mart.ad_spend",
+ "last_updated": "2026-12-16T03:20:00Z",
+ "max_age_hours": 26
+}

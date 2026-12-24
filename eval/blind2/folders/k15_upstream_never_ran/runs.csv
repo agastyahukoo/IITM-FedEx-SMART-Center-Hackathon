@@ -1,0 +1,5 @@
+task,status,started_at,ended_at,error
+land_positions,success,2026-12-14T06:00:00Z,2026-12-14T06:10:00Z,
+build_exposure,success,2026-12-14T07:00:00Z,2026-12-14T07:10:00Z,
+land_positions,failed,2026-12-15T06:00:00Z,2026-12-15T06:20:00Z,FileNotFoundError: gs://positions-drop/2026-12-15/_SUCCESS not found
+build_exposure,failed,2026-12-15T07:00:00Z,2026-12-15T07:30:00Z,input raw.positions has no partition for 2026-12-15

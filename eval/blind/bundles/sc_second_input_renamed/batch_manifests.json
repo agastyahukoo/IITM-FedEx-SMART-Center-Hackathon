@@ -1,0 +1,130 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-quartz_raw_claims-0800",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T00:00:00Z",
+   "sealed_at": "2026-12-08T00:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_claims-0801",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T01:00:00Z",
+   "sealed_at": "2026-12-08T01:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_claims-0802",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T02:00:00Z",
+   "sealed_at": "2026-12-08T02:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_claims-0803",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T03:00:00Z",
+   "sealed_at": "2026-12-08T03:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_claims-0804",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T04:00:00Z",
+   "sealed_at": "2026-12-08T04:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_claims-0805",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T05:00:00Z",
+   "sealed_at": "2026-12-08T05:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_claims-0806",
+   "asset": "quartz_raw_claims",
+   "batch": "2026-12-08T06:00:00Z",
+   "sealed_at": "2026-12-08T06:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0800",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T00:00:00Z",
+   "sealed_at": "2026-12-08T00:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0801",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T01:00:00Z",
+   "sealed_at": "2026-12-08T01:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0802",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T02:00:00Z",
+   "sealed_at": "2026-12-08T02:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0803",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T03:00:00Z",
+   "sealed_at": "2026-12-08T03:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0804",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T04:00:00Z",
+   "sealed_at": "2026-12-08T04:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0805",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T05:00:00Z",
+   "sealed_at": "2026-12-08T05:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  },
+  {
+   "manifest_id": "mf-quartz_raw_policies-0806",
+   "asset": "quartz_raw_policies",
+   "batch": "2026-12-08T06:00:00Z",
+   "sealed_at": "2026-12-08T06:05:00Z",
+   "partitions_expected": 24,
+   "partitions_arrived": 24,
+   "count_check": "passed"
+  }
+ ]
+}

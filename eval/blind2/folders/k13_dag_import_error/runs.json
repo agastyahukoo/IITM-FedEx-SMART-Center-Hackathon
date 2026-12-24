@@ -1,0 +1,21 @@
+{
+ "runs": [
+  {
+   "pipeline": "scores",
+   "task": "publish_scores",
+   "status": "success",
+   "started_at": "2026-12-14T01:00:00Z",
+   "ended_at": "2026-12-14T01:02:00Z",
+   "commit": "0aa11bb"
+  },
+  {
+   "pipeline": "scores",
+   "task": "publish_scores",
+   "status": "failed",
+   "started_at": "2026-12-15T01:00:00Z",
+   "ended_at": "2026-12-15T01:00:30Z",
+   "commit": "9cc88dd",
+   "error": "Traceback (most recent call last):\n  File \"/opt/dags/publish_scores.py\", line 3, in <module>\n    from common.publish import push_table\nImportError: cannot import name 'push_table' from 'common.publish'"
+  }
+ ]
+}

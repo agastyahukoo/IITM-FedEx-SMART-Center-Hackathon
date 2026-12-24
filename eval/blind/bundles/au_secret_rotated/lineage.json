@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "maple-crm-api",
+   "to": "maple_crm_contacts",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "maple_crm_contacts",
+   "to": "maple_pull_crm",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "maple_pull_crm",
+   "to": "maple_contacts",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "maple_contacts",
+   "to": "maple-sales-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

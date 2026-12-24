@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-172200",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-17T22:00:00Z",
+   "sealed_at": "2026-11-17T22:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11172200"
+  },
+  {
+   "manifest_id": "mf-172300",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-17T23:00:00Z",
+   "sealed_at": "2026-11-17T23:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11172300"
+  },
+  {
+   "manifest_id": "mf-180000",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T00:00:00Z",
+   "sealed_at": "2026-11-18T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180000"
+  },
+  {
+   "manifest_id": "mf-180100",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T01:00:00Z",
+   "sealed_at": "2026-11-18T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180100"
+  },
+  {
+   "manifest_id": "mf-180200",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T02:00:00Z",
+   "sealed_at": "2026-11-18T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180200"
+  },
+  {
+   "manifest_id": "mf-180300",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T03:00:00Z",
+   "sealed_at": "2026-11-18T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180300"
+  },
+  {
+   "manifest_id": "mf-180400",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T04:00:00Z",
+   "sealed_at": "2026-11-18T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180400"
+  },
+  {
+   "manifest_id": "mf-180500",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T05:00:00Z",
+   "sealed_at": "2026-11-18T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180500"
+  },
+  {
+   "manifest_id": "mf-180600",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T06:00:00Z",
+   "sealed_at": "2026-11-18T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69",
+   "run_id": "sch-11180600"
+  },
+  {
+   "manifest_id": "mf-180700",
+   "asset": "src_ember_payout",
+   "batch": "2026-11-18T07:00:00Z",
+   "sealed_at": "2026-11-18T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "ember-69-next",
+   "run_id": "sch-11180700"
+  }
+ ]
+}

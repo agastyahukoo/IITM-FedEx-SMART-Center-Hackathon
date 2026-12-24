@@ -1,0 +1,10 @@
+{"ts": "2026-12-03T14:22:00Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q0", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:03Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q1", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:06Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q2", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:09Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q3", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:12Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q4", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:15Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q5", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:18Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q6", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:21Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q7", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:24Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q8", "attempt": 1, "severity": "INFO", "message": "ok"}
+{"ts": "2026-12-03T14:22:27Z", "service": "berth-quote-api", "status": 200, "latency_ms": 50, "request_id": "q9", "attempt": 1, "severity": "INFO", "message": "ok"}

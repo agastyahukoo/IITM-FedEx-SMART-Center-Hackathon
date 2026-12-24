@@ -1,0 +1,4 @@
+upstream,downstream
+supplier_portal,raw.tariffs
+raw.tariffs,parse_tariffs
+parse_tariffs,tariff_report

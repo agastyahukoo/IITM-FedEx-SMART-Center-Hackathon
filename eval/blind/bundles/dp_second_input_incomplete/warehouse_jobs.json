@@ -1,0 +1,76 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_lumen_build_invoices_0800",
+   "task": "lumen_build_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "lumen_accounts_raw",
+    "lumen_payments_raw"
+   ],
+   "destination_table": "lumen_invoices"
+  },
+  {
+   "job_id": "job_lumen_build_invoices_0801",
+   "task": "lumen_build_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "lumen_accounts_raw",
+    "lumen_payments_raw"
+   ],
+   "destination_table": "lumen_invoices"
+  },
+  {
+   "job_id": "job_lumen_build_invoices_0802",
+   "task": "lumen_build_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "lumen_accounts_raw",
+    "lumen_payments_raw"
+   ],
+   "destination_table": "lumen_invoices"
+  },
+  {
+   "job_id": "job_lumen_build_invoices_0803",
+   "task": "lumen_build_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "lumen_accounts_raw",
+    "lumen_payments_raw"
+   ],
+   "destination_table": "lumen_invoices"
+  },
+  {
+   "job_id": "job_lumen_build_invoices_0804",
+   "task": "lumen_build_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "lumen_accounts_raw",
+    "lumen_payments_raw"
+   ],
+   "destination_table": "lumen_invoices"
+  },
+  {
+   "job_id": "job_lumen_build_invoices_0805",
+   "task": "lumen_build_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "lumen_accounts_raw",
+    "lumen_payments_raw"
+   ],
+   "destination_table": "lumen_invoices"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "alert_name": "task_failed",
+ "fired_at": "2026-12-15T04:44:00Z",
+ "resource": "sort_events",
+ "message": "sort_events failed"
+}

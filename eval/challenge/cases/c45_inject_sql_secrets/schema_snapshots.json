@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "tundra_raw_refund",
+   "captured_at": "2026-10-10T10:00:40Z",
+   "version": "v2.9.5",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "tundra_raw_refund",
+   "captured_at": "2026-10-10T11:00:40Z",
+   "version": "v2.9.5-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_minor",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

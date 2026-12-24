@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "amber-origination",
+   "to": "amber_raw_loans",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "amber_raw_loans",
+   "to": "amber_score_loans",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "amber_score_loans",
+   "to": "amber_scores",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "amber_scores",
+   "to": "amber-risk-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

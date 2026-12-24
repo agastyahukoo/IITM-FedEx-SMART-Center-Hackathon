@@ -1,0 +1,20 @@
+{
+ "jobs": [
+  {
+   "job_id": "qjob-0830-stage",
+   "task": "quillon_prepare_sales",
+   "state": "DONE",
+   "created_at": "2026-12-14T08:30:25Z",
+   "ended_at": "2026-12-14T08:30:50Z",
+   "error": null,
+   "query_file": {
+    "repo": "quillon-ledger-code",
+    "path": "transforms/sales_prepare.sql",
+    "revision": "rev-qlc-19"
+   },
+   "referenced_tables": [
+    "quillon_sales_intake"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-lark_entries_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "lark_post_entries",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "lark_post_entries failed for the 06:00 UTC batch"
+  }
+ ]
+}

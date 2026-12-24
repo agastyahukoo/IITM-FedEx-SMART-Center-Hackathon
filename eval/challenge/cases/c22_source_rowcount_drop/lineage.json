@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "kestrel-invoice-feed",
+   "to": "kestrel_raw_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  },
+  {
+   "from": "kestrel_raw_invoice",
+   "to": "kestrel_stage_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  },
+  {
+   "from": "kestrel_stage_invoice",
+   "to": "kestrel_stg_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  },
+  {
+   "from": "kestrel_stg_invoice",
+   "to": "kestrel_enrich_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  },
+  {
+   "from": "kestrel_enrich_invoice",
+   "to": "kestrel_int_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  },
+  {
+   "from": "kestrel_int_invoice",
+   "to": "kestrel-invoice-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  },
+  {
+   "from": "kestrel_int_invoice",
+   "to": "kestrel-invoice-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-18T23:00:00Z"
+  }
+ ]
+}

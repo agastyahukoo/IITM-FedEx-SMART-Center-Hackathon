@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job42-140800-1",
+   "task": "build_cobalt_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-11-14T08:02:10Z",
+   "ended_at": "2026-11-14T08:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_1.sql",
+    "revision": "d3aeda7"
+   },
+   "referenced_tables": [
+    "src_cobalt_rebate"
+   ]
+  },
+  {
+   "job_id": "job42-140800-2",
+   "task": "build_cobalt_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-11-14T08:08:10Z",
+   "ended_at": "2026-11-14T08:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_2.sql",
+    "revision": "d3aeda7"
+   },
+   "referenced_tables": [
+    "base_cobalt_rebate"
+   ]
+  },
+  {
+   "job_id": "job42-140900-1",
+   "task": "build_cobalt_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-11-14T09:02:10Z",
+   "ended_at": "2026-11-14T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_1.sql",
+    "revision": "d3aeda7"
+   },
+   "referenced_tables": [
+    "src_cobalt_rebate"
+   ]
+  },
+  {
+   "job_id": "job42-140900-2",
+   "task": "build_cobalt_rebate_2",
+   "state": "FAILED",
+   "created_at": "2026-11-14T09:08:10Z",
+   "ended_at": "2026-11-14T09:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_2.sql",
+    "revision": "d3aeda7"
+   },
+   "referenced_tables": [
+    "base_cobalt_rebate"
+   ]
+  }
+ ]
+}

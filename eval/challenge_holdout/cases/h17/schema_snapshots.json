@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_larch_payout",
+   "captured_at": "2026-11-05T15:00:40Z",
+   "version": "larch-53",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "evt_time",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_larch_payout",
+   "captured_at": "2026-11-05T16:00:40Z",
+   "version": "larch-53",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "evt_time",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

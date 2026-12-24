@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "halcyon-sensor-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 280,
+   "sampled_at": "2026-11-23T14:00:00Z"
+  }
+ ]
+}

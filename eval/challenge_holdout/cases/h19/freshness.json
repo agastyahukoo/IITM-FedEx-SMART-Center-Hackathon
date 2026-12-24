@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "cobalt_rebate_report",
+   "sampled_at": "2026-11-14T08:40:00Z",
+   "latest_published_batch": "2026-11-14T08:00:00Z",
+   "latest_published_at": "2026-11-14T08:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

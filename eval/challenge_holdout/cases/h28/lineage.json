@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-saffron-rebate",
+   "to": "src_saffron_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+   "from": "src_saffron_rebate",
+   "to": "build_saffron_rebate_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+   "from": "build_saffron_rebate_1",
+   "to": "base_saffron_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+   "from": "base_saffron_rebate",
+   "to": "build_saffron_rebate_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+   "from": "build_saffron_rebate_2",
+   "to": "joined_saffron_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+   "from": "joined_saffron_rebate",
+   "to": "saffron_rebate_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+   "from": "joined_saffron_rebate",
+   "to": "saffron_rebate_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-05T03:00:00Z"
+  }
+ ]
+}

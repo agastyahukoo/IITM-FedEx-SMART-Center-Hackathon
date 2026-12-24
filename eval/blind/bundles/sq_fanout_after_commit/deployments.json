@@ -1,0 +1,17 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "basil_visits_dag",
+   "kind": "code",
+   "deployed_at": "2026-12-08T05:25:00Z",
+   "repo": "basil-sql",
+   "revision": "c90d114",
+   "previous_revision": "a41f9c2",
+   "files": [
+    "enrich/visits.sql"
+   ],
+   "summary": "join insurer lookup on insurer name"
+  }
+ ]
+}

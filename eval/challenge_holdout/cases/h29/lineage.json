@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-pelican-rebate",
+   "to": "src_pelican_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  },
+  {
+   "from": "src_pelican_rebate",
+   "to": "build_pelican_rebate_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  },
+  {
+   "from": "build_pelican_rebate_1",
+   "to": "base_pelican_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  },
+  {
+   "from": "base_pelican_rebate",
+   "to": "build_pelican_rebate_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  },
+  {
+   "from": "build_pelican_rebate_2",
+   "to": "joined_pelican_rebate",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  },
+  {
+   "from": "joined_pelican_rebate",
+   "to": "pelican_rebate_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  },
+  {
+   "from": "joined_pelican_rebate",
+   "to": "pelican_rebate_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-08T02:00:00Z"
+  }
+ ]
+}

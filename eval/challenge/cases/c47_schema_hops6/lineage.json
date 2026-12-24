@@ -1,0 +1,95 @@
+{
+ "edges": [
+  {
+   "from": "juniper-voyage-feed",
+   "to": "juniper_raw_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_raw_voyage",
+   "to": "juniper_stage_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_stage_voyage",
+   "to": "juniper_stg_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_stg_voyage",
+   "to": "juniper_enrich_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_enrich_voyage",
+   "to": "juniper_int_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_int_voyage",
+   "to": "juniper_conform_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_conform_voyage",
+   "to": "juniper_core_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_core_voyage",
+   "to": "juniper_publish_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_publish_voyage",
+   "to": "juniper_mart_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_mart_voyage",
+   "to": "juniper_rollup_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_rollup_voyage",
+   "to": "juniper_agg_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_agg_voyage",
+   "to": "juniper-voyage-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  },
+  {
+   "from": "juniper_agg_voyage",
+   "to": "juniper-voyage-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-02T23:00:00Z"
+  }
+ ]
+}

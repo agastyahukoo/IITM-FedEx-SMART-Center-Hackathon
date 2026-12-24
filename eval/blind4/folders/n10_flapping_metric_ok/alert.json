@@ -1,0 +1,7 @@
+{
+ "check": "null rate",
+ "table": "crm.accounts",
+ "column": "vat_id",
+ "time": "2026-12-17T07:00:00Z",
+ "message": "null_rate of vat_id in crm.accounts is 0.021"
+}

@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_orca_merge_positions_0800",
+   "task": "orca_merge_positions",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "orca_raw_positions"
+   ],
+   "destination_table": "orca_positions"
+  },
+  {
+   "job_id": "job_orca_merge_positions_0801",
+   "task": "orca_merge_positions",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "orca_raw_positions"
+   ],
+   "destination_table": "orca_positions"
+  },
+  {
+   "job_id": "job_orca_merge_positions_0802",
+   "task": "orca_merge_positions",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "orca_raw_positions"
+   ],
+   "destination_table": "orca_positions"
+  },
+  {
+   "job_id": "job_orca_merge_positions_0803",
+   "task": "orca_merge_positions",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "orca_raw_positions"
+   ],
+   "destination_table": "orca_positions"
+  },
+  {
+   "job_id": "job_orca_merge_positions_0804",
+   "task": "orca_merge_positions",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "orca_raw_positions"
+   ],
+   "destination_table": "orca_positions"
+  },
+  {
+   "job_id": "job_orca_merge_positions_0805",
+   "task": "orca_merge_positions",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "orca_raw_positions"
+   ],
+   "destination_table": "orca_positions"
+  }
+ ]
+}

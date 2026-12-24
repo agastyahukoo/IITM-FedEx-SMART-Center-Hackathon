@@ -1,0 +1,193 @@
+[[models]]
+id = "qwen3-4b"
+name = "qwen3:4b-q4_K_M"
+display = "Qwen3 4B"
+family = "Qwen"
+vendor = "Alibaba Cloud"
+parameters_b = 4.0
+quantisation = "Q4_K_M"
+size_gb = 2.6
+context_length = 40960
+licence = "Apache-2.0"
+licence_url = "https://www.apache.org/licenses/LICENSE-2.0"
+quality = 6
+kv_kib_per_token = 144
+min_memory_gb = 4
+recommended_memory_gb = 6
+structured_output = "supported"
+notes = "Tracer's declared contingency profile. Fast, and enough for the structured reasoning Tracer asks for."
+
+[[models]]
+id = "qwen3-8b"
+name = "qwen3:8b-q4_K_M"
+display = "Qwen3 8B"
+family = "Qwen"
+vendor = "Alibaba Cloud"
+parameters_b = 8.2
+quantisation = "Q4_K_M"
+size_gb = 5.2
+context_length = 40960
+licence = "Apache-2.0"
+licence_url = "https://www.apache.org/licenses/LICENSE-2.0"
+quality = 7
+kv_kib_per_token = 144
+min_memory_gb = 7
+recommended_memory_gb = 10
+structured_output = "supported"
+notes = "Tracer's reference model. Evaluation results are recorded against it."
+
+[[models]]
+id = "qwen3-14b"
+name = "qwen3:14b-q4_K_M"
+display = "Qwen3 14B"
+family = "Qwen"
+vendor = "Alibaba Cloud"
+parameters_b = 14.8
+quantisation = "Q4_K_M"
+size_gb = 9.3
+context_length = 40960
+licence = "Apache-2.0"
+licence_url = "https://www.apache.org/licenses/LICENSE-2.0"
+quality = 9
+kv_kib_per_token = 160
+min_memory_gb = 12
+recommended_memory_gb = 16
+structured_output = "supported"
+notes = "The strongest reasoning in the list. Needs a recent GPU with plenty of memory."
+
+[[models]]
+id = "llama31-8b"
+name = "llama3.1:8b-instruct-q4_K_M"
+display = "Llama 3.1 8B"
+family = "Llama"
+vendor = "Meta"
+parameters_b = 8.0
+quantisation = "Q4_K_M"
+size_gb = 4.9
+context_length = 131072
+licence = "Llama 3.1 Community License"
+licence_url = "https://www.llama.com/llama3_1/license/"
+quality = 6
+kv_kib_per_token = 128
+min_memory_gb = 7
+recommended_memory_gb = 10
+structured_output = "supported"
+notes = "A well-known general model. Its licence has conditions for very large services."
+
+[[models]]
+id = "gemma3-4b"
+name = "gemma3:4b-it-q4_K_M"
+display = "Gemma 3 4B"
+family = "Gemma"
+vendor = "Google"
+parameters_b = 4.3
+quantisation = "Q4_K_M"
+size_gb = 3.4
+context_length = 131072
+licence = "Gemma Terms of Use"
+licence_url = "https://ai.google.dev/gemma/terms"
+quality = 5
+kv_kib_per_token = 140
+min_memory_gb = 5
+recommended_memory_gb = 7
+structured_output = "supported"
+notes = "Small and quick. Its terms of use restrict some uses."
+
+[[models]]
+id = "gemma3-12b"
+name = "gemma3:12b-it-q4_K_M"
+display = "Gemma 3 12B"
+family = "Gemma"
+vendor = "Google"
+parameters_b = 12.2
+quantisation = "Q4_K_M"
+size_gb = 8.2
+context_length = 131072
+licence = "Gemma Terms of Use"
+licence_url = "https://ai.google.dev/gemma/terms"
+quality = 8
+kv_kib_per_token = 384
+min_memory_gb = 11
+recommended_memory_gb = 14
+structured_output = "supported"
+notes = "A strong mid-size model with a large context cache."
+
+[[models]]
+id = "phi4-mini"
+name = "phi4-mini:3.8b-q4_K_M"
+display = "Phi-4 mini"
+family = "Phi"
+vendor = "Microsoft"
+parameters_b = 3.8
+quantisation = "Q4_K_M"
+size_gb = 2.5
+context_length = 131072
+licence = "MIT"
+licence_url = "https://opensource.org/license/mit"
+quality = 5
+kv_kib_per_token = 128
+min_memory_gb = 4
+recommended_memory_gb = 6
+structured_output = "supported"
+notes = "The smallest option. Suitable for machines without a GPU."
+
+[[models]]
+id = "mistral-nemo-12b"
+name = "mistral-nemo:12b-instruct-2407-q4_K_M"
+display = "Mistral Nemo 12B"
+family = "Mistral"
+vendor = "Mistral AI"
+parameters_b = 12.2
+quantisation = "Q4_K_M"
+size_gb = 7.5
+context_length = 131072
+licence = "Apache-2.0"
+licence_url = "https://www.apache.org/licenses/LICENSE-2.0"
+quality = 7
+kv_kib_per_token = 160
+min_memory_gb = 10
+recommended_memory_gb = 13
+structured_output = "supported"
+notes = "A capable mid-size model under a permissive licence."
+
+[[models]]
+id = "deepseek-r1-8b"
+name = "deepseek-r1:8b-0528-qwen3-q4_K_M"
+display = "DeepSeek-R1 8B"
+family = "DeepSeek"
+vendor = "DeepSeek"
+parameters_b = 8.2
+quantisation = "Q4_K_M"
+size_gb = 5.2
+context_length = 131072
+licence = "MIT"
+licence_url = "https://opensource.org/license/mit"
+quality = 7
+kv_kib_per_token = 144
+min_memory_gb = 7
+recommended_memory_gb = 10
+structured_output = "partial"
+reasoning = true
+eval_suitable = false
+notes = "A reasoning model distilled onto Qwen3 8B. Not used for evaluation until its JSON output with thinking off has been checked."
+
+[[models]]
+id = "deepseek-r1-1.5b"
+name = "deepseek-r1:1.5b-qwen-distill-q4_K_M"
+display = "DeepSeek-R1 1.5B"
+family = "DeepSeek"
+vendor = "DeepSeek"
+parameters_b = 1.8
+quantisation = "Q4_K_M"
+size_gb = 1.1
+context_length = 131072
+licence = "MIT"
+licence_url = "https://opensource.org/license/mit"
+quality = 3
+kv_kib_per_token = 28
+min_memory_gb = 2
+recommended_memory_gb = 4
+structured_output = "partial"
+reasoning = true
+eval_suitable = false
+notes = "The smallest reasoning model in the list. Useful for trying the setup on a laptop; too small for reliable investigations."

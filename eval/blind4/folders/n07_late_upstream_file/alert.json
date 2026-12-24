@@ -1,0 +1,6 @@
+{
+ "alert_type": "freshness",
+ "asset": "gold.daily_sales",
+ "detected_at": "2026-12-17T07:30:00Z",
+ "message": "gold.daily_sales has not been updated since 2026-12-16T06:40:00Z, expected by 07:00"
+}

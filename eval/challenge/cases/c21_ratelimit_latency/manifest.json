@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-39b588f8",
+ "environment": "production",
+ "project": "osprey-prod",
+ "data_cutoff": "2026-11-13T06:45:00Z",
+ "primary_alert": "al-001"
+}

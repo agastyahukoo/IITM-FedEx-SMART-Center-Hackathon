@@ -1,0 +1,128 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_quartz_join_claims_0800",
+   "task": "quartz_join_claims",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_quartz_join_claims_0801",
+   "task": "quartz_join_claims",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_quartz_join_claims_0802",
+   "task": "quartz_join_claims",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_quartz_join_claims_0803",
+   "task": "quartz_join_claims",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_quartz_join_claims_0804",
+   "task": "quartz_join_claims",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_quartz_join_claims_0805",
+   "task": "quartz_join_claims",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_quartz_join_claims_0806",
+   "task": "quartz_join_claims",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "quartz_raw_claims",
+    "quartz_raw_policies"
+   ],
+   "destination_table": "quartz_claims",
+   "error": {
+    "message": "Unrecognized name: policy_no at [5:30]",
+    "line": 5,
+    "field": "policy_no"
+   },
+   "query_file": {
+    "repo": "quartz-sql",
+    "path": "marts/join_claims.sql",
+    "revision": "a41f9c2"
+   }
+  }
+ ]
+}

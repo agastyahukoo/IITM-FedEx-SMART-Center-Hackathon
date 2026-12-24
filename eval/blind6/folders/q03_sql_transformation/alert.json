@@ -1,0 +1,6 @@
+{
+ "alert_name": "dbt model failed",
+ "triggered_at": "2026-12-18T03:12:00Z",
+ "model": "rpt_store_margin",
+ "error": "Division by zero: (revenue - cost) / revenue at [4:9]"
+}

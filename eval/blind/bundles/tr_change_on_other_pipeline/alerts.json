@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-fjord_pack_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "fjord_pack_orders",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "fjord_pack_orders failed for the 06:00 UTC batch"
+  }
+ ]
+}

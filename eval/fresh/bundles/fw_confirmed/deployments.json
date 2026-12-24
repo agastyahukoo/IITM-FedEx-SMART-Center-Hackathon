@@ -1,0 +1,13 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "fd-70",
+   "target": "ferro_calls_flow",
+   "kind": "runtime",
+   "revision": "jdk-21.0.1",
+   "previous_revision": "jdk-17.0.9",
+   "deployed_at": "2026-11-03T13:25:00Z",
+   "summary": "move shape workers to JDK 21"
+  }
+ ]
+}

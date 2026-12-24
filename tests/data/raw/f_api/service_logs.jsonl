@@ -1,0 +1,6 @@
+{"time": "2026-12-11T03:00:00Z", "level": "INFO", "logger": "fx_rates_fetch", "msg": "starting fetch with 8 workers", "status_code": 200}
+{"time": "2026-12-11T03:01:00Z", "level": "ERROR", "logger": "fx_rates_fetch", "msg": "HTTP 429 Too Many Requests from api.fxprovider.example: rate limit 100/min exceeded", "status_code": 429}
+{"time": "2026-12-11T03:02:00Z", "level": "ERROR", "logger": "fx_rates_fetch", "msg": "HTTP 429 Too Many Requests from api.fxprovider.example: rate limit 100/min exceeded", "status_code": 429}
+{"time": "2026-12-11T03:03:00Z", "level": "ERROR", "logger": "fx_rates_fetch", "msg": "HTTP 429 Too Many Requests from api.fxprovider.example: rate limit 100/min exceeded", "status_code": 429}
+{"time": "2026-12-11T03:04:00Z", "level": "ERROR", "logger": "fx_rates_fetch", "msg": "HTTP 429 Too Many Requests from api.fxprovider.example: rate limit 100/min exceeded", "status_code": 429}
+{"time": "2026-12-11T03:05:00Z", "level": "ERROR", "logger": "fx_rates_fetch", "msg": "HTTP 429 Too Many Requests from api.fxprovider.example: rate limit 100/min exceeded", "status_code": 429}

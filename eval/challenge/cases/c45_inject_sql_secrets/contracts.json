@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-723",
+   "asset": "tundra_raw_refund",
+   "version": "2.0",
+   "effective": "2026-10-10T10:51:00Z",
+   "fields": [
+    {
+     "name": "gross_minor",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "gross_pennies"
+    }
+   ],
+   "migration_note": "gross_pennies was renamed to gross_minor. Same unit, same scale and null policy."
+  }
+ ]
+}

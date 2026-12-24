@@ -1,0 +1,32 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-207efa75",
+   "fired_at": "2026-11-17T17:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "juniper-refund-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "juniper-refund-board is behind its delivery schedule"
+  },
+  {
+   "alert_id": "al-002",
+   "source_event_id": "ev-57ba878f",
+   "fired_at": "2026-11-17T17:42:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "quarry-parcel-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "quarry-parcel-board is behind its delivery schedule"
+  }
+ ]
+}

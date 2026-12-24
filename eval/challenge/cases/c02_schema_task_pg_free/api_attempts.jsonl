@@ -1,0 +1,3 @@
+{"ts": "2026-11-14T15:57:00Z", "service": "kestrel-ledger-feed", "batch": "16:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 94}
+{"ts": "2026-11-14T15:57:07Z", "service": "kestrel-ledger-feed", "batch": "16:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 95}
+{"ts": "2026-11-14T15:57:14Z", "service": "kestrel-ledger-feed", "batch": "16:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 86}

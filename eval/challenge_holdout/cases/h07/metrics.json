@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 9984,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0035,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10010,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0015,
+   "sampled_at": "2026-10-19T06:29:00Z",
+   "batch": "2026-10-19T06:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 10114,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0039,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10023,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 9956,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-10-19T07:29:00Z",
+   "batch": "2026-10-19T07:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 10088,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0025,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10001,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10126,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0023,
+   "sampled_at": "2026-10-19T08:29:00Z",
+   "batch": "2026-10-19T08:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 9998,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.004,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10121,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10093,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0035,
+   "sampled_at": "2026-10-19T09:29:00Z",
+   "batch": "2026-10-19T09:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 9891,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0017,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 9942,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0033,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10182,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-10-19T10:29:00Z",
+   "batch": "2026-10-19T10:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10063,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0024,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10036,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-10-19T11:29:00Z",
+   "batch": "2026-10-19T11:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 9899,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 9935,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10164,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0033,
+   "sampled_at": "2026-10-19T12:29:00Z",
+   "batch": "2026-10-19T12:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 10016,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.001,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10062,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10172,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.001,
+   "sampled_at": "2026-10-19T13:29:00Z",
+   "batch": "2026-10-19T13:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 10001,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0031,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 10047,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0022,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10046,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-10-19T14:29:00Z",
+   "batch": "2026-10-19T14:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "row_count",
+   "value": 9995,
+   "sampled_at": "2026-10-19T15:29:00Z",
+   "batch": "2026-10-19T15:00:00Z"
+  },
+  {
+   "asset": "src_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-10-19T15:29:00Z",
+   "batch": "2026-10-19T15:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "row_count",
+   "value": 9965,
+   "sampled_at": "2026-10-19T15:29:00Z",
+   "batch": "2026-10-19T15:00:00Z"
+  },
+  {
+   "asset": "base_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-10-19T15:29:00Z",
+   "batch": "2026-10-19T15:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "row_count",
+   "value": 10126,
+   "sampled_at": "2026-10-19T15:29:00Z",
+   "batch": "2026-10-19T15:00:00Z"
+  },
+  {
+   "asset": "joined_granite_meter",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0022,
+   "sampled_at": "2026-10-19T15:29:00Z",
+   "batch": "2026-10-19T15:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "jobs": [
+  {
+   "job_id": "job77-191400-1",
+   "task": "build_granite_meter_1",
+   "state": "DONE",
+   "created_at": "2026-10-19T14:02:10Z",
+   "ended_at": "2026-10-19T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_meter_1.sql",
+    "revision": "3da7d9e"
+   },
+   "referenced_tables": [
+    "src_granite_meter"
+   ]
+  },
+  {
+   "job_id": "job77-191400-2",
+   "task": "build_granite_meter_2",
+   "state": "DONE",
+   "created_at": "2026-10-19T14:08:10Z",
+   "ended_at": "2026-10-19T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_meter_2.sql",
+    "revision": "3da7d9e"
+   },
+   "referenced_tables": [
+    "base_granite_meter"
+   ]
+  },
+  {
+   "job_id": "job77-191500-1",
+   "task": "build_granite_meter_1",
+   "state": "FAILED",
+   "created_at": "2026-10-19T15:02:10Z",
+   "ended_at": "2026-10-19T15:05:00Z",
+   "error": {
+    "message": "Failure in test unique_build_granite_meter_1_id (models/schema.yml)\n  Got 512 results, configured to fail if != 0",
+    "reason": "resourcesExceeded",
+    "line": 21,
+    "column": 11
+   },
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_meter_1.sql",
+    "revision": "3da7d9e"
+   },
+   "referenced_tables": [
+    "src_granite_meter"
+   ]
+  }
+ ]
+}

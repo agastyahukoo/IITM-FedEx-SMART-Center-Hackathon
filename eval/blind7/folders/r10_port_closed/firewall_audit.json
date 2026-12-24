@@ -1,0 +1,10 @@
+[
+ {
+  "time": "2026-12-18T09:41:00Z",
+  "resource": "vpc-data/allow-egress-db",
+  "field": "allowed_ports",
+  "old": "3306,5432",
+  "new": "5432",
+  "actor": "netops"
+ }
+]

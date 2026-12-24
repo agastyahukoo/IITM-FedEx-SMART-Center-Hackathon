@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job50-230600-1",
+   "task": "build_drift_fleet_1",
+   "state": "DONE",
+   "created_at": "2026-12-23T06:02:10Z",
+   "ended_at": "2026-12-23T06:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_fleet_1.sql",
+    "revision": "a04558c"
+   },
+   "referenced_tables": [
+    "src_drift_fleet"
+   ]
+  },
+  {
+   "job_id": "job50-230600-2",
+   "task": "build_drift_fleet_2",
+   "state": "DONE",
+   "created_at": "2026-12-23T06:08:10Z",
+   "ended_at": "2026-12-23T06:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_fleet_2.sql",
+    "revision": "a04558c"
+   },
+   "referenced_tables": [
+    "base_drift_fleet"
+   ]
+  },
+  {
+   "job_id": "job50-230700-1",
+   "task": "build_drift_fleet_1",
+   "state": "FAILED",
+   "created_at": "2026-12-23T07:02:10Z",
+   "ended_at": "2026-12-23T07:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_fleet_1.sql",
+    "revision": "a04558c"
+   },
+   "referenced_tables": [
+    "src_drift_fleet"
+   ]
+  }
+ ]
+}

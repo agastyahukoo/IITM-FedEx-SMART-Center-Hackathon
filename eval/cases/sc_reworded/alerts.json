@@ -1,0 +1,47 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-1001",
+   "source_event_id": "evt-sc_reworded-1",
+   "fired_at": "2026-12-14T09:30:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": "data age above 45 minutes",
+   "reporting_interval": "PT30M",
+   "resource": {
+    "name": "quillon-revenue-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "quillon-revenue-board has not refreshed since the 08:30 batch"
+  },
+  {
+   "alert_id": "al-1002",
+   "source_event_id": "evt-sc_reworded-2",
+   "fired_at": "2026-12-14T09:03:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT1M",
+   "resource": {
+    "name": "quillon_prepare_sales",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task quillon_prepare_sales failed for batch 09:00",
+   "origin_ref": "run:sched-0900:quillon_prepare_sales"
+  },
+  {
+   "alert_id": "al-1003",
+   "source_event_id": "evt-sc_reworded-3",
+   "fired_at": "2026-12-14T09:20:00Z",
+   "rule": "latency_high",
+   "threshold": "p95 above 2s",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "quillon-badge-service",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "quillon-badge-service p95 latency elevated"
+  }
+ ]
+}

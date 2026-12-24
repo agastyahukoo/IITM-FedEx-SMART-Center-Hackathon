@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "osprey-invoice-feed",
+   "to": "osprey_raw_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "from": "osprey_raw_invoice",
+   "to": "osprey_stage_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "from": "osprey_stage_invoice",
+   "to": "osprey_stg_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "from": "osprey_stg_invoice",
+   "to": "osprey_enrich_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "from": "osprey_enrich_invoice",
+   "to": "osprey_int_invoice",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "from": "osprey_int_invoice",
+   "to": "osprey-invoice-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  },
+  {
+   "from": "osprey_int_invoice",
+   "to": "osprey-invoice-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-23T10:00:00Z"
+  }
+ ]
+}

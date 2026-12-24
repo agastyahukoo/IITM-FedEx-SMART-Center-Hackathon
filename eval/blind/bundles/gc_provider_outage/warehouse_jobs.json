@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_saffron_stream_orders_0800",
+   "task": "saffron_stream_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "saffron_raw_orders"
+   ],
+   "destination_table": "saffron_orders"
+  },
+  {
+   "job_id": "job_saffron_stream_orders_0801",
+   "task": "saffron_stream_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "saffron_raw_orders"
+   ],
+   "destination_table": "saffron_orders"
+  },
+  {
+   "job_id": "job_saffron_stream_orders_0802",
+   "task": "saffron_stream_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "saffron_raw_orders"
+   ],
+   "destination_table": "saffron_orders"
+  },
+  {
+   "job_id": "job_saffron_stream_orders_0803",
+   "task": "saffron_stream_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "saffron_raw_orders"
+   ],
+   "destination_table": "saffron_orders"
+  },
+  {
+   "job_id": "job_saffron_stream_orders_0804",
+   "task": "saffron_stream_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "saffron_raw_orders"
+   ],
+   "destination_table": "saffron_orders"
+  },
+  {
+   "job_id": "job_saffron_stream_orders_0805",
+   "task": "saffron_stream_orders",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "saffron_raw_orders"
+   ],
+   "destination_table": "saffron_orders"
+  }
+ ]
+}

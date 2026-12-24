@@ -1,0 +1,24 @@
+{
+ "incidents": [
+  {
+   "id": "BQ-7781",
+   "service": "BigQuery",
+   "begin": "2026-12-16T10:52:00Z",
+   "end": null,
+   "regions": [
+    "europe-west4"
+   ],
+   "description": "Elevated errors for load and query jobs"
+  },
+  {
+   "id": "PS-1190",
+   "service": "Pub/Sub",
+   "begin": "2026-12-16T10:00:00Z",
+   "end": "2026-12-16T10:20:00Z",
+   "regions": [
+    "us-east1"
+   ],
+   "description": "Delayed deliveries"
+  }
+ ]
+}

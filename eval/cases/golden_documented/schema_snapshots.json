@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "zephyr_raw_orders",
+   "captured_at": "2026-12-14T08:30:10Z",
+   "version": "v2.13.2",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "net_cents",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "zephyr_raw_orders",
+   "captured_at": "2026-12-14T09:00:10Z",
+   "version": "v2.14.0",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "STRING"
+    },
+    {
+     "name": "customer_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "net_amount_minor",
+     "type": "INT64"
+    },
+    {
+     "name": "currency",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

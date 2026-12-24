@@ -1,0 +1,16 @@
+services:
+  ollama:
+    deploy: !reset null
+  models:
+    deploy: !reset null
+    environment:
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:4b-q4_K_M}
+  worker:
+    environment:
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:4b-q4_K_M}
+  api:
+    environment:
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:4b-q4_K_M}
+  model-prep:
+    environment:
+      MODEL_NAME: ${MODEL_NAME:-qwen3:4b-q4_K_M}

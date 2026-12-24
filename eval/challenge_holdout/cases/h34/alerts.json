@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-bfb40b4a",
+   "fired_at": "2026-10-15T16:59:30Z",
+   "rule": "api_error_rate",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "svc-drift-fleet",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "svc-drift-fleet error rate above 20%"
+  }
+ ]
+}

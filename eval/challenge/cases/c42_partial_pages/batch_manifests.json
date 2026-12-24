@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-172000",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-17T20:00:00Z",
+   "sealed_at": "2026-10-17T20:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10172000"
+  },
+  {
+   "manifest_id": "mf-172100",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-17T21:00:00Z",
+   "sealed_at": "2026-10-17T21:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10172100"
+  },
+  {
+   "manifest_id": "mf-172200",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-17T22:00:00Z",
+   "sealed_at": "2026-10-17T22:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10172200"
+  },
+  {
+   "manifest_id": "mf-172300",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-17T23:00:00Z",
+   "sealed_at": "2026-10-17T23:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10172300"
+  },
+  {
+   "manifest_id": "mf-180000",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-18T00:00:00Z",
+   "sealed_at": "2026-10-18T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10180000"
+  },
+  {
+   "manifest_id": "mf-180100",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-18T01:00:00Z",
+   "sealed_at": "2026-10-18T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10180100"
+  },
+  {
+   "manifest_id": "mf-180200",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-18T02:00:00Z",
+   "sealed_at": "2026-10-18T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10180200"
+  },
+  {
+   "manifest_id": "mf-180300",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-18T03:00:00Z",
+   "sealed_at": "2026-10-18T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10180300"
+  },
+  {
+   "manifest_id": "mf-180400",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-18T04:00:00Z",
+   "sealed_at": "2026-10-18T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10180400"
+  },
+  {
+   "manifest_id": "mf-180500",
+   "asset": "marlin_raw_voyage",
+   "batch": "2026-10-18T05:00:00Z",
+   "sealed_at": "2026-10-18T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 5,
+   "count_check": "failed",
+   "producer_revision": "v4.6.5",
+   "run_id": "sch-10180500"
+  }
+ ]
+}

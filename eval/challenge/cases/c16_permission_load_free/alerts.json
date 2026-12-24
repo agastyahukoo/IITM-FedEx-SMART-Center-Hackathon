@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-a340fe27",
+   "fired_at": "2026-12-22T11:12:00Z",
+   "rule": "load_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "halcyon_stg_sensor",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "load into halcyon_stg_sensor failed"
+  }
+ ]
+}

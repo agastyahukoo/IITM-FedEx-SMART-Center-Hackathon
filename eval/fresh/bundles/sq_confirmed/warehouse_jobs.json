@@ -1,0 +1,175 @@
+{
+ "jobs": [
+  {
+   "job_id": "fjob-0900-load",
+   "task": "ferro_load_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T09:01:12Z",
+   "ended_at": "2026-11-03T09:01:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_raw_calls"
+   ]
+  },
+  {
+   "job_id": "fjob-0900-shape",
+   "task": "ferro_shape_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T09:06:12Z",
+   "ended_at": "2026-11-03T09:06:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_calls",
+    "ferro_ref_berths"
+   ],
+   "query_file": {
+    "repo": "ferro-sql",
+    "path": "sql/shape_calls.sql",
+    "revision": "rev-fs-12"
+   }
+  },
+  {
+   "job_id": "fjob-1000-load",
+   "task": "ferro_load_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T10:01:12Z",
+   "ended_at": "2026-11-03T10:01:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_raw_calls"
+   ]
+  },
+  {
+   "job_id": "fjob-1000-shape",
+   "task": "ferro_shape_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T10:06:12Z",
+   "ended_at": "2026-11-03T10:06:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_calls",
+    "ferro_ref_berths"
+   ],
+   "query_file": {
+    "repo": "ferro-sql",
+    "path": "sql/shape_calls.sql",
+    "revision": "rev-fs-12"
+   }
+  },
+  {
+   "job_id": "fjob-1100-load",
+   "task": "ferro_load_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T11:01:12Z",
+   "ended_at": "2026-11-03T11:01:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_raw_calls"
+   ]
+  },
+  {
+   "job_id": "fjob-1100-shape",
+   "task": "ferro_shape_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T11:06:12Z",
+   "ended_at": "2026-11-03T11:06:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_calls",
+    "ferro_ref_berths"
+   ],
+   "query_file": {
+    "repo": "ferro-sql",
+    "path": "sql/shape_calls.sql",
+    "revision": "rev-fs-12"
+   }
+  },
+  {
+   "job_id": "fjob-1200-load",
+   "task": "ferro_load_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T12:01:12Z",
+   "ended_at": "2026-11-03T12:01:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_raw_calls"
+   ]
+  },
+  {
+   "job_id": "fjob-1200-shape",
+   "task": "ferro_shape_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T12:06:12Z",
+   "ended_at": "2026-11-03T12:06:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_calls",
+    "ferro_ref_berths"
+   ],
+   "query_file": {
+    "repo": "ferro-sql",
+    "path": "sql/shape_calls.sql",
+    "revision": "rev-fs-12"
+   }
+  },
+  {
+   "job_id": "fjob-1300-load",
+   "task": "ferro_load_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T13:01:12Z",
+   "ended_at": "2026-11-03T13:01:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_raw_calls"
+   ]
+  },
+  {
+   "job_id": "fjob-1300-shape",
+   "task": "ferro_shape_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T13:06:12Z",
+   "ended_at": "2026-11-03T13:06:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_calls",
+    "ferro_ref_berths"
+   ],
+   "query_file": {
+    "repo": "ferro-sql",
+    "path": "sql/shape_calls.sql",
+    "revision": "rev-fs-12"
+   }
+  },
+  {
+   "job_id": "fjob-1400-load",
+   "task": "ferro_load_calls",
+   "state": "DONE",
+   "created_at": "2026-11-03T14:01:12Z",
+   "ended_at": "2026-11-03T14:01:48Z",
+   "error": null,
+   "referenced_tables": [
+    "ferro_raw_calls"
+   ]
+  },
+  {
+   "job_id": "fjob-1400-shape",
+   "task": "ferro_shape_calls",
+   "state": "FAILED",
+   "created_at": "2026-11-03T14:06:12Z",
+   "ended_at": "2026-11-03T14:06:48Z",
+   "error": {
+    "reason": "invalidQuery",
+    "message": "UPDATE/MERGE must match at most one source row for each target row"
+   },
+   "referenced_tables": [
+    "ferro_calls",
+    "ferro_ref_berths"
+   ],
+   "query_file": {
+    "repo": "ferro-sql",
+    "path": "sql/shape_calls.sql",
+    "revision": "rev-fs-12"
+   }
+  }
+ ]
+}

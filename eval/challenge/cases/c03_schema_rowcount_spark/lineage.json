@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "sorrel-voyage-feed",
+   "to": "sorrel_raw_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  },
+  {
+   "from": "sorrel_raw_voyage",
+   "to": "sorrel_stage_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  },
+  {
+   "from": "sorrel_stage_voyage",
+   "to": "sorrel_stg_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  },
+  {
+   "from": "sorrel_stg_voyage",
+   "to": "sorrel_enrich_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  },
+  {
+   "from": "sorrel_enrich_voyage",
+   "to": "sorrel_int_voyage",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  },
+  {
+   "from": "sorrel_int_voyage",
+   "to": "sorrel-voyage-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  },
+  {
+   "from": "sorrel_int_voyage",
+   "to": "sorrel-voyage-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-18T08:00:00Z"
+  }
+ ]
+}

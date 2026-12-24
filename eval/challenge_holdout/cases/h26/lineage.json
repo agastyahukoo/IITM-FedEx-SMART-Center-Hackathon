@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-larch-meter",
+   "to": "src_larch_meter",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  },
+  {
+   "from": "src_larch_meter",
+   "to": "build_larch_meter_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  },
+  {
+   "from": "build_larch_meter_1",
+   "to": "base_larch_meter",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  },
+  {
+   "from": "base_larch_meter",
+   "to": "build_larch_meter_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  },
+  {
+   "from": "build_larch_meter_2",
+   "to": "joined_larch_meter",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  },
+  {
+   "from": "joined_larch_meter",
+   "to": "larch_meter_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  },
+  {
+   "from": "joined_larch_meter",
+   "to": "larch_meter_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-22T23:00:00Z"
+  }
+ ]
+}

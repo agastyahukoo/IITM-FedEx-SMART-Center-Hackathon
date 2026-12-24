@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "marlin-parcel-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-10-07T00:00:00-08:00",
+   "last_run_status": "success",
+   "last_run_at": "2026-10-06T22:30:00-08:00"
+  },
+  {
+   "asset": "marlin-parcel-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-10-07T15:00:00-08:00",
+   "last_run_status": "success",
+   "last_run_at": "2026-10-06T15:00:00-08:00"
+  }
+ ]
+}

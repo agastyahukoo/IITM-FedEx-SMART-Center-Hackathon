@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1842",
+   "target": "osprey-invoice-feed",
+   "kind": "producer",
+   "revision": "v4.4.0",
+   "deployed_at": "2026-11-20T16:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9424",
+   "target": "osprey_invoice_dag",
+   "kind": "reader",
+   "repo": "osprey-transforms",
+   "revision": "r107",
+   "deployed_at": "2026-11-21T16:00:00Z",
+   "files": [
+    "models/osprey_stage_invoice.sql",
+    "models/osprey_enrich_invoice.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

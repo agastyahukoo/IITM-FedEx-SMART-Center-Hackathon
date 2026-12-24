@@ -1,0 +1,39 @@
+{
+ "edges": [
+  {
+   "from": "quillon_release_sales",
+   "to": "quillon-ledger-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:41:00Z"
+  },
+  {
+   "from": "quillon_release_sales",
+   "to": "quillon-revenue-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:41:00Z"
+  },
+  {
+   "from": "quillon_prepare_sales",
+   "to": "quillon_release_sales",
+   "kind": "control",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "quillon_sales_intake",
+   "to": "quillon_prepare_sales",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:31:00Z"
+  },
+  {
+   "from": "quillon-sales-emitter",
+   "to": "quillon_sales_intake",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-14T08:00:00Z"
+  }
+ ]
+}

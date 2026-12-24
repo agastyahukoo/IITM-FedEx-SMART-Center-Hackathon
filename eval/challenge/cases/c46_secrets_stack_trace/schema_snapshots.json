@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "kestrel_raw_cargo",
+   "captured_at": "2026-12-12T11:00:40Z",
+   "version": "v2.7.9",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "ts_event",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "kestrel_raw_cargo",
+   "captured_at": "2026-12-12T12:00:40Z",
+   "version": "v2.7.9",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "ts_event",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

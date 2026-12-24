@@ -1,0 +1,14 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "maple_crm_dag",
+   "kind": "config",
+   "deployed_at": "2026-12-08T04:25:00Z",
+   "setting": "crm_api_secret_version",
+   "previous_value": "4",
+   "new_value": "5",
+   "summary": "scheduled secret rotation"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-ruby_leads_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "null_rate_anomaly",
+   "resource": {
+    "name": "ruby_leads",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "null rate of email in ruby_leads is unusually high",
+   "metric": "null_rate",
+   "column": "email"
+  }
+ ]
+}

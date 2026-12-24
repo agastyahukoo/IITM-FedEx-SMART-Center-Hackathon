@@ -1,0 +1,36 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4380",
+   "target": "basalt-sensor-hub",
+   "kind": "producer",
+   "revision": "v12.0.3",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-1190",
+   "target": "basalt_readings_chain",
+   "kind": "reader",
+   "repo": "basalt-analytics-models",
+   "revision": "rev-bam-8",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "files": [
+    "models/readings_shape.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-4510",
+   "target": "basalt_readings_chain",
+   "kind": "config",
+   "revision": "cfg-13",
+   "previous_revision": "cfg-12",
+   "deployed_at": "2026-12-14T08:00:00Z",
+   "summary": "worker sizing change",
+   "setting": "worker_memory_limit",
+   "previous_value": "8Gi",
+   "new_value": "2Gi"
+  }
+ ]
+}

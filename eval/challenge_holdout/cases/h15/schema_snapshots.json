@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_vireo_freight",
+   "captured_at": "2026-10-20T11:00:40Z",
+   "version": "vireo-81",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_vireo_freight",
+   "captured_at": "2026-10-20T12:00:40Z",
+   "version": "vireo-81",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job87-020600-1",
+   "task": "build_cobalt_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-10-02T06:02:10Z",
+   "ended_at": "2026-10-02T06:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_1.sql",
+    "revision": "20babcc"
+   },
+   "referenced_tables": [
+    "src_cobalt_rebate"
+   ]
+  },
+  {
+   "job_id": "job87-020600-2",
+   "task": "build_cobalt_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-10-02T06:08:10Z",
+   "ended_at": "2026-10-02T06:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_2.sql",
+    "revision": "20babcc"
+   },
+   "referenced_tables": [
+    "base_cobalt_rebate"
+   ]
+  },
+  {
+   "job_id": "job87-020700-1",
+   "task": "build_cobalt_rebate_1",
+   "state": "FAILED",
+   "created_at": "2026-10-02T07:02:10Z",
+   "ended_at": "2026-10-02T07:05:00Z",
+   "error": {
+    "message": "SQL compilation error: error line 16 at position 14\ninvalid identifier 'SITE_CODE'",
+    "reason": "invalidQuery",
+    "line": 16,
+    "column": 14,
+    "field": "site_code"
+   },
+   "query_file": {
+    "repo": "cobalt-sql",
+    "path": "models/build_cobalt_rebate_1.sql",
+    "revision": "20babcc"
+   },
+   "referenced_tables": [
+    "src_cobalt_rebate"
+   ]
+  }
+ ]
+}

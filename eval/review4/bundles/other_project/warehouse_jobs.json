@@ -1,0 +1,29 @@
+{
+ "jobs": [
+  {
+   "job_id": "job-0500",
+   "task": "load_invoices",
+   "state": "DONE",
+   "created_at": "2026-12-18T05:00:12Z",
+   "ended_at": "2026-12-18T05:01:58Z",
+   "referenced_tables": [
+    "raw_invoices"
+   ]
+  },
+  {
+   "job_id": "job-0600",
+   "task": "load_invoices",
+   "state": "FAILED",
+   "created_at": "2026-12-18T06:00:12Z",
+   "ended_at": "2026-12-18T06:01:28Z",
+   "error": {
+    "reason": "accessDenied",
+    "message": "Access Denied: Table example-project:billing.raw_invoices: User does not have permission bigquery.tables.getData"
+   },
+   "referenced_tables": [
+    "raw_invoices"
+   ],
+   "identity": "billing-loader"
+  }
+ ]
+}

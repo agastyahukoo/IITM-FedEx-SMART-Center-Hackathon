@@ -1,0 +1,25 @@
+{
+ "samples": [
+  {
+   "asset": "zephyr-sales-dashboard",
+   "sampled_at": "2026-12-14T09:30:00Z",
+   "latest_published_batch": "2026-12-14T08:30:00Z",
+   "latest_published_at": "2026-12-14T08:41:00Z",
+   "state": "stale"
+  },
+  {
+   "asset": "zephyr-sales-dashboard",
+   "sampled_at": "2026-12-14T08:45:00Z",
+   "latest_published_batch": "2026-12-14T08:30:00Z",
+   "latest_published_at": "2026-12-14T08:41:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "zephyr-sales-dashboard",
+   "sampled_at": "2026-12-14T09:34:00Z",
+   "latest_published_batch": "2026-12-14T09:00:00Z",
+   "latest_published_at": "2026-12-14T09:33:00Z",
+   "state": "fresh"
+  }
+ ]
+}

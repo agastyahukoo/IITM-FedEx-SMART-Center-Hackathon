@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job62-231600-1",
+   "task": "quarry_stage_voyage",
+   "state": "DONE",
+   "created_at": "2026-12-23T16:02:10Z",
+   "ended_at": "2026-12-23T16:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_stage_voyage.sql",
+    "revision": "r412"
+   },
+   "referenced_tables": [
+    "quarry_raw_voyage"
+   ]
+  },
+  {
+   "job_id": "job62-231600-2",
+   "task": "quarry_enrich_voyage",
+   "state": "DONE",
+   "created_at": "2026-12-23T16:08:10Z",
+   "ended_at": "2026-12-23T16:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_enrich_voyage.sql",
+    "revision": "r412"
+   },
+   "referenced_tables": [
+    "quarry_stg_voyage"
+   ]
+  },
+  {
+   "job_id": "job62-231700-1",
+   "task": "quarry_stage_voyage",
+   "state": "FAILED",
+   "created_at": "2026-12-23T17:02:10Z",
+   "ended_at": "2026-12-23T17:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_stage_voyage.sql",
+    "revision": "r412"
+   },
+   "referenced_tables": [
+    "quarry_raw_voyage"
+   ]
+  }
+ ]
+}

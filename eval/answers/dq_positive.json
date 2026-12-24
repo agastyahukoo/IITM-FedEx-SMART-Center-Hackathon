@@ -1,0 +1,7 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "zephyr_stage_orders",
+ "failure_class": "data_quality",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "abnormal_source_data"
+}

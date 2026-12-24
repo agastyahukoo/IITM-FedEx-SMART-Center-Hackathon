@@ -1,0 +1,46 @@
+{
+ "assets": [
+  {
+   "name": "basalt-fleet-board",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-fleet-ops",
+   "policy_id": "pol-delivery-1"
+  },
+  {
+   "name": "basalt-telemetry-dump",
+   "type": "extract",
+   "criticality": "critical",
+   "owner": "team-telemetry-archive",
+   "policy_id": "pol-delivery-2"
+  },
+  {
+   "name": "basalt_shape_readings",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "basalt_push_readings",
+   "type": "task",
+   "criticality": "standard",
+   "owner": "team-data-platform",
+   "policy_id": null
+  },
+  {
+   "name": "basalt_sensor_feed",
+   "type": "table",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  },
+  {
+   "name": "basalt-sensor-hub",
+   "type": "service",
+   "criticality": "standard",
+   "owner": "team-orders",
+   "policy_id": null
+  }
+ ]
+}

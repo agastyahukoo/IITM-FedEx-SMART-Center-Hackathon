@@ -1,0 +1,22 @@
+{
+ "landing.stock": {
+  "versions": [
+   {
+    "effective_from": "2026-12-01T00:00:00Z",
+    "columns": {
+     "sku": "STRING",
+     "qty_on_hand": "INT64",
+     "site": "STRING"
+    }
+   },
+   {
+    "effective_from": "2026-12-17T16:30:00Z",
+    "columns": {
+     "sku": "STRING",
+     "qty_available": "INT64",
+     "site": "STRING"
+    }
+   }
+  ]
+ }
+}

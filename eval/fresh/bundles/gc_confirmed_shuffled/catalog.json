@@ -1,0 +1,76 @@
+{
+ "assets": [
+  {
+   "name": "ferro-dock-api",
+   "type": "service",
+   "criticality": "high",
+   "owner": "team-dock"
+  },
+  {
+   "name": "ferro_raw_calls",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "team-dock"
+  },
+  {
+   "name": "ferro_load_calls",
+   "type": "task",
+   "criticality": "high",
+   "owner": "team-port-data"
+  },
+  {
+   "name": "ferro_calls",
+   "type": "table",
+   "criticality": "high",
+   "owner": "team-port-data"
+  },
+  {
+   "name": "ferro_ref_berths",
+   "type": "table",
+   "criticality": "medium",
+   "owner": "team-port-data"
+  },
+  {
+   "name": "ferro_shape_calls",
+   "type": "task",
+   "criticality": "high",
+   "owner": "team-port-data"
+  },
+  {
+   "name": "ferro_call_mart",
+   "type": "table",
+   "criticality": "high",
+   "owner": "team-port-data"
+  },
+  {
+   "name": "ferro-call-board",
+   "type": "dashboard",
+   "criticality": "critical",
+   "owner": "team-harbour-ops"
+  },
+  {
+   "name": "ferro-call-export",
+   "type": "extract",
+   "criticality": "high",
+   "owner": "team-finance"
+  },
+  {
+   "name": "ferro_tariff_src",
+   "type": "table",
+   "criticality": "low",
+   "owner": "team-finance"
+  },
+  {
+   "name": "ferro_sync_tariffs",
+   "type": "task",
+   "criticality": "low",
+   "owner": "team-finance"
+  },
+  {
+   "name": "ferro_tariffs",
+   "type": "table",
+   "criticality": "low",
+   "owner": "team-finance"
+  }
+ ]
+}

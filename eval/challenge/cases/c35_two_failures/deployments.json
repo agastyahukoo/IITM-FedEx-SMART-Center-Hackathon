@@ -1,0 +1,65 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1862",
+   "target": "juniper-refund-feed",
+   "kind": "producer",
+   "revision": "v2.5.8",
+   "deployed_at": "2026-11-14T17:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5690",
+   "target": "juniper_refund_dag",
+   "kind": "reader",
+   "repo": "juniper-transforms",
+   "revision": "r223",
+   "deployed_at": "2026-11-15T17:00:00Z",
+   "files": [
+    "models/juniper_stage_refund.sql",
+    "models/juniper_enrich_refund.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-60285",
+   "deployed_at": "2026-11-17T16:51:00Z",
+   "target": "juniper-refund-feed",
+   "kind": "producer",
+   "revision": "v2.5.8-next",
+   "summary": "emit weight_grams instead of weight_g"
+  },
+  {
+   "deploy_id": "dep-4785",
+   "target": "quarry-parcel-feed",
+   "kind": "producer",
+   "revision": "v6.8.2",
+   "deployed_at": "2026-11-14T17:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8555",
+   "target": "quarry_parcel_dag",
+   "kind": "reader",
+   "repo": "quarry-transforms",
+   "revision": "r749",
+   "deployed_at": "2026-11-15T17:00:00Z",
+   "files": [
+    "models/quarry_stage_parcel.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-99629",
+   "deployed_at": "2026-11-17T16:48:00Z",
+   "target": "quarry_parcel_dag",
+   "kind": "identity",
+   "revision": "iam-9",
+   "summary": "tighten access",
+   "identity": "sa-etl-runner",
+   "permission": "tables.getData",
+   "resource": "quarry_raw_parcel",
+   "change": "binding_removed"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "sorrel-invoice-board",
+   "sampled_at": "2026-12-22T12:40:00Z",
+   "latest_published_batch": "2026-12-22T12:00:00Z",
+   "latest_published_at": "2026-12-22T12:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "sorrel-invoice-board",
+   "sampled_at": "2026-12-22T13:40:00Z",
+   "latest_published_batch": "2026-12-22T12:00:00Z",
+   "latest_published_at": "2026-12-22T12:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

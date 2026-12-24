@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2564",
+   "target": "juniper-cargo-feed",
+   "kind": "producer",
+   "revision": "v2.5.9",
+   "deployed_at": "2026-11-18T09:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6131",
+   "target": "juniper_cargo_dag",
+   "kind": "reader",
+   "repo": "juniper-transforms",
+   "revision": "r231",
+   "deployed_at": "2026-11-19T09:00:00Z",
+   "files": [
+    "models/juniper_stage_cargo.sql",
+    "models/juniper_enrich_cargo.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

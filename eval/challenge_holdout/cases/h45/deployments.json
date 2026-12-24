@@ -1,0 +1,44 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1591",
+   "target": "svc-drift-claimline",
+   "kind": "producer",
+   "revision": "drift-49",
+   "deployed_at": "2026-10-09T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5664",
+   "target": "drift-claimline-flow",
+   "kind": "reader",
+   "repo": "drift-sql",
+   "revision": "097571c",
+   "deployed_at": "2026-10-10T10:00:00Z",
+   "files": [
+    "models/build_drift_claimline_1.sql",
+    "models/build_drift_claimline_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-82567",
+   "deployed_at": "2026-10-12T09:51:00Z",
+   "target": "svc-drift-claimline",
+   "kind": "producer",
+   "revision": "drift-49-next",
+   "summary": "emit price_minor instead of price_pence"
+  },
+  {
+   "deploy_id": "dep-96551",
+   "deployed_at": "2026-10-11T10:00:00Z",
+   "target": "drift-claimline-flow",
+   "kind": "config",
+   "revision": "cfg-3",
+   "summary": "rotate credentials",
+   "setting": "db_password",
+   "previous_value": "hunter2-old-value",
+   "new_value": "password=Zq8vR2mXw41LpT9e"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"dependencies":[{"source":"raw.orders","target":"build_orders_daily"},{"source":"load_orders","target":"raw.orders"},{"source":"build_orders_daily","target":"orders_daily"}]}

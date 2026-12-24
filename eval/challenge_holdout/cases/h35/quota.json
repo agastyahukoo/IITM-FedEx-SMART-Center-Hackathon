@@ -1,0 +1,18 @@
+{
+ "quotas": [
+  {
+   "service": "svc-vireo-fleet",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 225,
+   "sampled_at": "2026-11-17T05:00:00Z"
+  },
+  {
+   "service": "svc-pelican-depot",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 294,
+   "sampled_at": "2026-11-17T05:00:00Z"
+  }
+ ]
+}

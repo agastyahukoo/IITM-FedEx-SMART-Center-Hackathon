@@ -1,0 +1,12 @@
+{"ts": "2026-11-13T05:54:00Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 1, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:54:30Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 2, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:55:00Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 3, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:55:30Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 4, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:56:00Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 5, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:56:30Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 6, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:57:00Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 7, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:57:30Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 8, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:58:00Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 9, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:58:30Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 10, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:59:00Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 11, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}
+{"ts": "2026-11-13T05:59:30Z", "service": "osprey-ledger-feed", "batch": "06:00", "status": 504, "attempt": 12, "message": "upstream request timed out", "request_id": "rq-77", "latency_ms": 30000}

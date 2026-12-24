@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "quarry_raw_voyage",
+   "captured_at": "2026-12-23T16:00:40Z",
+   "version": "v6.7.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "ts_event",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "quarry_raw_voyage",
+   "captured_at": "2026-12-23T17:00:40Z",
+   "version": "v6.7.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "ts_event",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

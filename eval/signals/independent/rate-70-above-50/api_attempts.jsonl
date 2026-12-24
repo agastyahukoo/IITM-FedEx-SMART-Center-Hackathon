@@ -1,0 +1,20 @@
+{"ts": "2026-11-26T10:08:00Z", "service": "parcel-lookup", "batch": "10:00", "status": 200, "attempt": 1, "severity": "INFO", "request_id": "lookup-0", "latency_ms": 40, "message": "OK"}
+{"ts": "2026-11-26T10:08:01Z", "service": "parcel-lookup", "batch": "10:00", "status": 200, "attempt": 2, "severity": "INFO", "request_id": "lookup-1", "latency_ms": 40, "message": "OK"}
+{"ts": "2026-11-26T10:08:02Z", "service": "parcel-lookup", "batch": "10:00", "status": 200, "attempt": 3, "severity": "INFO", "request_id": "lookup-2", "latency_ms": 40, "message": "OK"}
+{"ts": "2026-11-26T10:08:03Z", "service": "parcel-lookup", "batch": "10:00", "status": 200, "attempt": 4, "severity": "INFO", "request_id": "lookup-3", "latency_ms": 40, "message": "OK"}
+{"ts": "2026-11-26T10:08:04Z", "service": "parcel-lookup", "batch": "10:00", "status": 200, "attempt": 5, "severity": "INFO", "request_id": "lookup-4", "latency_ms": 40, "message": "OK"}
+{"ts": "2026-11-26T10:08:05Z", "service": "parcel-lookup", "batch": "10:00", "status": 200, "attempt": 6, "severity": "INFO", "request_id": "lookup-5", "latency_ms": 40, "message": "OK"}
+{"ts": "2026-11-26T10:08:06Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 7, "severity": "ERROR", "request_id": "lookup-6", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:07Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 8, "severity": "ERROR", "request_id": "lookup-7", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:08Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 9, "severity": "ERROR", "request_id": "lookup-8", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:09Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 10, "severity": "ERROR", "request_id": "lookup-9", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:10Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 11, "severity": "ERROR", "request_id": "lookup-10", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:11Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 12, "severity": "ERROR", "request_id": "lookup-11", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:12Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 13, "severity": "ERROR", "request_id": "lookup-12", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:13Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 14, "severity": "ERROR", "request_id": "lookup-13", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:14Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 15, "severity": "ERROR", "request_id": "lookup-14", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:15Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 16, "severity": "ERROR", "request_id": "lookup-15", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:16Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 17, "severity": "ERROR", "request_id": "lookup-16", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:17Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 18, "severity": "ERROR", "request_id": "lookup-17", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:18Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 19, "severity": "ERROR", "request_id": "lookup-18", "latency_ms": 40, "message": "Service unavailable"}
+{"ts": "2026-11-26T10:08:19Z", "service": "parcel-lookup", "batch": "10:00", "status": 503, "attempt": 20, "severity": "ERROR", "request_id": "lookup-19", "latency_ms": 40, "message": "Service unavailable"}

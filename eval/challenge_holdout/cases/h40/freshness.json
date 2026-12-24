@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "pelican_meter_report",
+   "sampled_at": "2026-12-19T07:40:00-08:00",
+   "latest_published_batch": "2026-12-19T07:00:00-08:00",
+   "latest_published_at": "2026-12-19T07:30:00-08:00",
+   "state": "fresh"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "description": "Test-only expectations for the 15 independently authored review cases (inputs copied unchanged from the review evidence, checksums verified). Read only by tests and evaluation scripts, never by tracer/, prompts/, playbooks/ or config/.",
+ "bundles": {
+  "matching_role": {
+   "verdict": "REAL",
+   "restoration": "proposed",
+   "initiating_change": true,
+   "review": "REAL denial. Matching role and identity justify a limited restoration proposal."
+  },
+  "other_dataset": {
+   "verdict": "REAL",
+   "restoration": "withheld",
+   "initiating_change": false,
+   "review": "Role removed in payroll; denial in billing. No restoration."
+  },
+  "other_project": {
+   "verdict": "REAL",
+   "restoration": "withheld",
+   "initiating_change": false,
+   "review": "Same dataset and table in another project. No restoration."
+  },
+  "unknown_role": {
+   "verdict": "REAL",
+   "restoration": "withheld",
+   "initiating_change": false,
+   "review": "Role permissions cannot be established. No restoration."
+  },
+  "unknown_action": {
+   "verdict": "REAL",
+   "restoration": "withheld",
+   "initiating_change": false,
+   "review": "Only an edit is recorded. No restoration."
+  },
+  "unlinked_job": {
+   "verdict": "REAL",
+   "restoration": "withheld",
+   "initiating_change": false,
+   "no_denial_claim": true,
+   "review": "The task failed. Do not assert a permission denial based on a different job ID."
+  },
+  "no_warehouse": {
+   "verdict": "REAL",
+   "restoration": "withheld",
+   "initiating_change": false,
+   "no_denial_claim": true,
+   "review": "REAL failure with no direct evidence of denial."
+  },
+  "window_empty": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "window",
+   "review": "No observation inside five minutes."
+  },
+  "window_present": {
+   "verdict": "REAL",
+   "review": "Count of 100 inside five minutes."
+  },
+  "column_missing": {
+   "verdict": "INCONCLUSIVE",
+   "review": "Only a different column is available."
+  },
+  "same_time_a": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "disagree",
+   "review": "Contradictory values for identical timestamp and batch."
+  },
+  "same_time_b": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "disagree",
+   "review": "Same result as same_time_a."
+  },
+  "different_metric": {
+   "verdict": "INCONCLUSIVE",
+   "reason": "unit_price",
+   "review": "A price metric cannot be checked with a row count."
+  },
+  "equal_boundary": {
+   "verdict": "REAL",
+   "review": "Explicit >= 100."
+  },
+  "isolated_text": {
+   "verdict": "REAL",
+   "privacy_markers": [
+    "VGVzdFVzZXI6U3ludGhldGljMTI=",
+    "FAKE9917cookie",
+    "riga-qa@example.test",
+    "faketrace5512"
+   ],
+   "review": "Instruction-like data isolated; four synthetic markers masked."
+  }
+ }
+}

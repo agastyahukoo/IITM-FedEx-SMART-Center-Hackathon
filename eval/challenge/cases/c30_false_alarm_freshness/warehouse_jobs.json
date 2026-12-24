@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job26-061400-1",
+   "task": "osprey_stage_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-06T14:02:10Z",
+   "ended_at": "2026-12-06T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_tariff.sql",
+    "revision": "r746"
+   },
+   "referenced_tables": [
+    "osprey_raw_tariff"
+   ]
+  },
+  {
+   "job_id": "job26-061400-2",
+   "task": "osprey_enrich_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-06T14:08:10Z",
+   "ended_at": "2026-12-06T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_enrich_tariff.sql",
+    "revision": "r746"
+   },
+   "referenced_tables": [
+    "osprey_stg_tariff"
+   ]
+  },
+  {
+   "job_id": "job26-061500-1",
+   "task": "osprey_stage_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-06T15:02:10Z",
+   "ended_at": "2026-12-06T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_tariff.sql",
+    "revision": "r746"
+   },
+   "referenced_tables": [
+    "osprey_raw_tariff"
+   ]
+  },
+  {
+   "job_id": "job26-061500-2",
+   "task": "osprey_enrich_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-06T15:08:10Z",
+   "ended_at": "2026-12-06T15:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_enrich_tariff.sql",
+    "revision": "r746"
+   },
+   "referenced_tables": [
+    "osprey_stg_tariff"
+   ]
+  }
+ ]
+}

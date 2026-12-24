@@ -1,0 +1,7 @@
+service,metric,time,value
+report-api,p95_latency_ms,2026-12-18T09:00:00Z,610
+report-api,p95_latency_ms,2026-12-18T09:15:00Z,633
+report-api,p95_latency_ms,2026-12-18T09:30:00Z,598
+report-api,p95_latency_ms,2026-12-18T09:45:00Z,641
+report-api,p95_latency_ms,2026-12-18T10:00:00Z,622
+report-api,p95_latency_ms,2026-12-18T10:10:00Z,640

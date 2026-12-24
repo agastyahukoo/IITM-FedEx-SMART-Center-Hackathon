@@ -1,0 +1,6 @@
+{
+ "alert_name": "Composer task failed",
+ "triggered_at": "2026-12-18T01:45:00Z",
+ "dag_id": "clickpath",
+ "task_id": "join_sessions"
+}

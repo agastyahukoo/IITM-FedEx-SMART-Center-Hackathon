@@ -1,0 +1,15 @@
+table,column,measured_at,null_rate
+crm.accounts,vat_id,2026-12-04T06:45:00Z,0.019
+crm.accounts,vat_id,2026-12-05T06:45:00Z,0.02
+crm.accounts,vat_id,2026-12-06T06:45:00Z,0.020999999999999998
+crm.accounts,vat_id,2026-12-07T06:45:00Z,0.022
+crm.accounts,vat_id,2026-12-08T06:45:00Z,0.019
+crm.accounts,vat_id,2026-12-09T06:45:00Z,0.02
+crm.accounts,vat_id,2026-12-10T06:45:00Z,0.020999999999999998
+crm.accounts,vat_id,2026-12-11T06:45:00Z,0.022
+crm.accounts,vat_id,2026-12-12T06:45:00Z,0.019
+crm.accounts,vat_id,2026-12-13T06:45:00Z,0.02
+crm.accounts,vat_id,2026-12-14T06:45:00Z,0.020999999999999998
+crm.accounts,vat_id,2026-12-15T06:45:00Z,0.022
+crm.accounts,vat_id,2026-12-16T06:45:00Z,0.019
+crm.accounts,vat_id,2026-12-17T06:45:00Z,0.02

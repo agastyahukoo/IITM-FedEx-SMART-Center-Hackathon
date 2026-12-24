@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job57-020400-1",
+   "task": "build_granite_payout_1",
+   "state": "DONE",
+   "created_at": "2026-12-02T04:02:10Z",
+   "ended_at": "2026-12-02T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_payout_1.sql",
+    "revision": "4e999de"
+   },
+   "referenced_tables": [
+    "src_granite_payout"
+   ]
+  },
+  {
+   "job_id": "job57-020400-2",
+   "task": "build_granite_payout_2",
+   "state": "DONE",
+   "created_at": "2026-12-02T04:08:10Z",
+   "ended_at": "2026-12-02T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_payout_2.sql",
+    "revision": "4e999de"
+   },
+   "referenced_tables": [
+    "base_granite_payout"
+   ]
+  },
+  {
+   "job_id": "job57-020500-1",
+   "task": "build_granite_payout_1",
+   "state": "FAILED",
+   "created_at": "2026-12-02T05:02:10Z",
+   "ended_at": "2026-12-02T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_payout_1.sql",
+    "revision": "4e999de"
+   },
+   "referenced_tables": [
+    "src_granite_payout"
+   ]
+  }
+ ]
+}

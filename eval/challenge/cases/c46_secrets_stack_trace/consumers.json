@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "kestrel-cargo-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-12-12T13:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-12T11:30:00Z"
+  },
+  {
+   "asset": "kestrel-cargo-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-12-12T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-11T23:00:00Z"
+  }
+ ]
+}

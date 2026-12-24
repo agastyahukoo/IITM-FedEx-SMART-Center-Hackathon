@@ -1,0 +1,3 @@
+{"ts": "2026-12-08T06:01:00Z", "service": "plum-fx-api", "batch": "2026-12-08T06:00:00Z", "status": 410, "severity": "ERROR", "attempt": 1, "message": "Gone: /v1/rates was retired on 2026-12-08, use /v2/rates", "request_id": "rq-1", "latency_ms": 180}
+{"ts": "2026-12-08T06:03:00Z", "service": "plum-fx-api", "batch": "2026-12-08T06:00:00Z", "status": 410, "severity": "ERROR", "attempt": 2, "message": "Gone: /v1/rates was retired on 2026-12-08, use /v2/rates", "request_id": "rq-2", "latency_ms": 180}
+{"ts": "2026-12-08T06:07:00Z", "service": "plum-fx-api", "batch": "2026-12-08T06:00:00Z", "status": 410, "severity": "ERROR", "attempt": 3, "message": "Gone: /v1/rates was retired on 2026-12-08, use /v2/rates", "request_id": "rq-3", "latency_ms": 180}

@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "kestrel_raw_ledger",
+   "captured_at": "2026-10-07T11:00:40Z",
+   "version": "v3.6.3",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "kestrel_raw_ledger",
+   "captured_at": "2026-10-07T12:00:40Z",
+   "version": "v3.6.3",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "cust_id",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

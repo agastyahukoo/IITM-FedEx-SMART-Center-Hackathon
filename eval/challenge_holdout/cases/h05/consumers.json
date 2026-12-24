@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "drift_claimline_report",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-10-20T07:00:00Z",
+   "last_run_status": "stale",
+   "last_run_at": "2026-10-20T05:30:00Z"
+  },
+  {
+   "asset": "drift_claimline_feed_file",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-10-20T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-10-19T23:00:00Z"
+  }
+ ]
+}

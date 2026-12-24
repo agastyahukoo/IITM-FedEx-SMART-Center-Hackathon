@@ -1,0 +1,18 @@
+{
+ "samples": [
+  {
+   "asset": "larch_payout_report",
+   "sampled_at": "2026-11-13T04:40:00Z",
+   "latest_published_batch": "2026-11-13T04:00:00Z",
+   "latest_published_at": "2026-11-13T04:30:00Z",
+   "state": "fresh"
+  },
+  {
+   "asset": "larch_payout_report",
+   "sampled_at": "2026-11-13T05:40:00Z",
+   "latest_published_batch": "2026-11-13T04:00:00Z",
+   "latest_published_at": "2026-11-13T04:30:00Z",
+   "state": "stale"
+  }
+ ]
+}

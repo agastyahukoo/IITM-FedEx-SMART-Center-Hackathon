@@ -1,0 +1,26 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "fd-13",
+   "target": "ferro_calls_flow",
+   "kind": "reader",
+   "repo": "ferro-sql",
+   "revision": "rev-fs-13",
+   "previous_revision": "rev-fs-12",
+   "deployed_at": "2026-11-03T13:45:00Z",
+   "files": [
+    "sql/shape_calls.sql"
+   ],
+   "summary": "tidy shape query"
+  },
+  {
+   "deploy_id": "fd-82",
+   "target": "ferro-dock-api",
+   "kind": "producer",
+   "revision": "v5.2.1",
+   "previous_revision": "v5.2.0",
+   "deployed_at": "2026-11-03T13:50:00Z",
+   "summary": "documentation only"
+  }
+ ]
+}

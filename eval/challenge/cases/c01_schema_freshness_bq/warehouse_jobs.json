@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "job_id": "job31-250400-1",
+   "task": "quarry_stage_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-25T04:02:10Z",
+   "ended_at": "2026-11-25T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_stage_sensor.sql",
+    "revision": "r591"
+   },
+   "referenced_tables": [
+    "quarry_raw_sensor"
+   ]
+  },
+  {
+   "job_id": "job31-250400-2",
+   "task": "quarry_enrich_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-25T04:08:10Z",
+   "ended_at": "2026-11-25T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_enrich_sensor.sql",
+    "revision": "r591"
+   },
+   "referenced_tables": [
+    "quarry_stg_sensor"
+   ]
+  },
+  {
+   "job_id": "job31-250400-3",
+   "task": "quarry_conform_sensor",
+   "state": "DONE",
+   "created_at": "2026-11-25T04:14:10Z",
+   "ended_at": "2026-11-25T04:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_conform_sensor.sql",
+    "revision": "r591"
+   },
+   "referenced_tables": [
+    "quarry_int_sensor"
+   ]
+  },
+  {
+   "job_id": "job31-250500-1",
+   "task": "quarry_stage_sensor",
+   "state": "FAILED",
+   "created_at": "2026-11-25T05:02:10Z",
+   "ended_at": "2026-11-25T05:05:00Z",
+   "error": {
+    "message": "Unrecognized name: ts_event at [24:16]",
+    "reason": "invalidQuery",
+    "line": 24,
+    "column": 16,
+    "field": "ts_event"
+   },
+   "query_file": {
+    "repo": "quarry-transforms",
+    "path": "models/quarry_stage_sensor.sql",
+    "revision": "r591"
+   },
+   "referenced_tables": [
+    "quarry_raw_sensor"
+   ]
+  }
+ ]
+}

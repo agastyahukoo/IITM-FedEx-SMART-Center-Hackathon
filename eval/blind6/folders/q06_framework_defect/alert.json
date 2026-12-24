@@ -1,0 +1,5 @@
+{
+ "alert_name": "Beam pipeline failed after start",
+ "triggered_at": "2026-12-18T09:03:00Z",
+ "pipeline": "geo_tagger"
+}

@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4224",
+   "target": "svc-saffron-rebate",
+   "kind": "producer",
+   "revision": "saffron-85",
+   "deployed_at": "2026-12-02T09:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6831",
+   "target": "saffron-rebate-flow",
+   "kind": "reader",
+   "repo": "saffron-sql",
+   "revision": "fc30859",
+   "deployed_at": "2026-12-03T09:00:00Z",
+   "files": [
+    "models/build_saffron_rebate_1.sql",
+    "models/build_saffron_rebate_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_maple_pull_crm_0800",
+   "task": "maple_pull_crm",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "maple_crm_contacts"
+   ],
+   "destination_table": "maple_contacts"
+  },
+  {
+   "job_id": "job_maple_pull_crm_0801",
+   "task": "maple_pull_crm",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "maple_crm_contacts"
+   ],
+   "destination_table": "maple_contacts"
+  },
+  {
+   "job_id": "job_maple_pull_crm_0802",
+   "task": "maple_pull_crm",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "maple_crm_contacts"
+   ],
+   "destination_table": "maple_contacts"
+  },
+  {
+   "job_id": "job_maple_pull_crm_0803",
+   "task": "maple_pull_crm",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "maple_crm_contacts"
+   ],
+   "destination_table": "maple_contacts"
+  },
+  {
+   "job_id": "job_maple_pull_crm_0804",
+   "task": "maple_pull_crm",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "maple_crm_contacts"
+   ],
+   "destination_table": "maple_contacts"
+  },
+  {
+   "job_id": "job_maple_pull_crm_0805",
+   "task": "maple_pull_crm",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "maple_crm_contacts"
+   ],
+   "destination_table": "maple_contacts"
+  }
+ ]
+}

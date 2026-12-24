@@ -1,0 +1,17 @@
+{
+ "verdict": "REAL",
+ "severity": "S2",
+ "failure_class": "schema_contract",
+ "first_failing_component": "quillon_prepare_sales",
+ "initiating_change": "v7.2.0",
+ "cause_grade": "High",
+ "rejected_rival": "late_source",
+ "impact_confirmed": [
+  "quillon-revenue-board"
+ ],
+ "impact_at_risk": [
+  "quillon-ledger-export"
+ ],
+ "recommendation_status": "withheld_pending_evidence",
+ "advice_grade": "Medium"
+}

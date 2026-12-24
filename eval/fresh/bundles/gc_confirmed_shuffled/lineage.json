@@ -1,0 +1,74 @@
+{
+ "edges": [
+  {
+   "from": "ferro_sync_tariffs",
+   "to": "ferro_tariffs",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_tariff_src",
+   "to": "ferro_sync_tariffs",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_call_mart",
+   "to": "ferro-call-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_call_mart",
+   "to": "ferro-call-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_shape_calls",
+   "to": "ferro_call_mart",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_ref_berths",
+   "to": "ferro_shape_calls",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_calls",
+   "to": "ferro_shape_calls",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_load_calls",
+   "to": "ferro_calls",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro_raw_calls",
+   "to": "ferro_load_calls",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  },
+  {
+   "from": "ferro-dock-api",
+   "to": "ferro_raw_calls",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-03T08:00:00Z"
+  }
+ ]
+}

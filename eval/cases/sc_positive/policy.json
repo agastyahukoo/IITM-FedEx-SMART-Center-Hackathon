@@ -1,0 +1,29 @@
+{
+ "policies": [
+  {
+   "policy_id": "pol-delivery-1",
+   "asset": "orchid-demand-view",
+   "kind": "delivery",
+   "cadence_minutes": 30,
+   "grace_minutes": 15,
+   "timezone": "UTC",
+   "anchor": "00:00"
+  },
+  {
+   "policy_id": "pol-delivery-2",
+   "asset": "orchid-billing-feed",
+   "kind": "delivery",
+   "cadence_minutes": 1440,
+   "grace_minutes": 0,
+   "timezone": "UTC",
+   "anchor": "10:00"
+  }
+ ],
+ "maintenance": [
+  {
+   "asset": "orchid-demand-view",
+   "start": "2026-12-14T03:00:00Z",
+   "end": "2026-12-14T03:30:00Z"
+  }
+ ]
+}

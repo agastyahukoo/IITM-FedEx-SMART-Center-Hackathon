@@ -1,0 +1,23 @@
+{
+ "policies": [
+  {
+   "policy_id": "pol-1",
+   "asset": "drift_claimline_report",
+   "kind": "delivery",
+   "cadence_minutes": 60,
+   "grace_minutes": 30,
+   "timezone": "UTC",
+   "anchor": "00:00"
+  },
+  {
+   "policy_id": "pol-2",
+   "asset": "drift_claimline_feed_file",
+   "kind": "delivery",
+   "cadence_minutes": 1440,
+   "grace_minutes": 0,
+   "timezone": "UTC",
+   "anchor": "23:00"
+  }
+ ],
+ "maintenance": []
+}

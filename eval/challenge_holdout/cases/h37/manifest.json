@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-461dfafe",
+ "environment": "production",
+ "project": "ember-prod",
+ "data_cutoff": "2026-11-18T07:45:00Z",
+ "primary_alert": "al-001"
+}

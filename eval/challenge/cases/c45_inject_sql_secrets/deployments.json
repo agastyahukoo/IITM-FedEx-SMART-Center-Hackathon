@@ -1,0 +1,44 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2413",
+   "target": "tundra-refund-feed",
+   "kind": "producer",
+   "revision": "v2.9.5",
+   "deployed_at": "2026-10-07T11:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9457",
+   "target": "tundra_refund_dag",
+   "kind": "reader",
+   "repo": "tundra-transforms",
+   "revision": "r888",
+   "deployed_at": "2026-10-08T11:00:00Z",
+   "files": [
+    "models/tundra_stage_refund.sql",
+    "models/tundra_enrich_refund.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-52498",
+   "deployed_at": "2026-10-10T10:51:00Z",
+   "target": "tundra-refund-feed",
+   "kind": "producer",
+   "revision": "v2.9.5-next",
+   "summary": "emit gross_minor instead of gross_pennies"
+  },
+  {
+   "deploy_id": "dep-30049",
+   "deployed_at": "2026-10-09T11:00:00Z",
+   "target": "tundra_refund_dag",
+   "kind": "config",
+   "revision": "cfg-3",
+   "summary": "rotate credentials",
+   "setting": "db_password",
+   "previous_value": "hunter2-old-value",
+   "new_value": "password=Zq8vR2mXw41LpT9e"
+  }
+ ]
+}

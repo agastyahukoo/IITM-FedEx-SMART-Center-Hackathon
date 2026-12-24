@@ -1,0 +1,14 @@
+table,column,profiled_at,null_fraction
+stage.contacts,email_hash,2026-12-06T05:00:00Z,0.008
+stage.contacts,email_hash,2026-12-07T05:00:00Z,0.009000000000000001
+stage.contacts,email_hash,2026-12-08T05:00:00Z,0.01
+stage.contacts,email_hash,2026-12-09T05:00:00Z,0.008
+stage.contacts,email_hash,2026-12-10T05:00:00Z,0.009000000000000001
+stage.contacts,email_hash,2026-12-11T05:00:00Z,0.01
+stage.contacts,email_hash,2026-12-12T05:00:00Z,0.008
+stage.contacts,email_hash,2026-12-13T05:00:00Z,0.009000000000000001
+stage.contacts,email_hash,2026-12-14T05:00:00Z,0.01
+stage.contacts,email_hash,2026-12-15T05:00:00Z,0.008
+stage.contacts,email_hash,2026-12-16T05:00:00Z,0.009000000000000001
+stage.contacts,email_hash,2026-12-17T05:00:00Z,0.01
+stage.contacts,email_hash,2026-12-18T05:00:00Z,0.4498

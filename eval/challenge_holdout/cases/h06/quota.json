@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-ember-rebate",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 423,
+   "sampled_at": "2026-12-24T14:00:00Z"
+  }
+ ]
+}

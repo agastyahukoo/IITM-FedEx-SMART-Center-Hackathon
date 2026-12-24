@@ -1,0 +1,5 @@
+task,batch_date,started_at,finished_at,status
+load_payments,2026-12-15,2026-12-16T04:00:00Z,2026-12-16T04:05:00Z,success
+load_payments,2026-12-16,2026-12-17T04:00:00Z,2026-12-17T04:05:00Z,success
+load_payments,2026-12-17,2026-12-18T04:00:00Z,2026-12-18T04:05:00Z,success
+load_payments,2026-12-17,2026-12-18T04:31:00Z,2026-12-18T04:36:00Z,success

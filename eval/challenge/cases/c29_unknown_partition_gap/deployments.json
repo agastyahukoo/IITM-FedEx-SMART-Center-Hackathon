@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2195",
+   "target": "kestrel-sensor-feed",
+   "kind": "producer",
+   "revision": "v4.6.5",
+   "deployed_at": "2026-11-13T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-9515",
+   "target": "kestrel_sensor_dag",
+   "kind": "reader",
+   "repo": "kestrel-transforms",
+   "revision": "r100",
+   "deployed_at": "2026-11-14T15:00:00Z",
+   "files": [
+    "models/kestrel_stage_sensor.sql",
+    "models/kestrel_enrich_sensor.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

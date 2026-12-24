@@ -1,0 +1,15 @@
+[
+ {
+  "job": "score_churn",
+  "start": "2026-12-17T13:00:00Z",
+  "end": "2026-12-17T13:12:00Z",
+  "status": "ok"
+ },
+ {
+  "job": "score_churn",
+  "start": "2026-12-18T13:00:00Z",
+  "end": "2026-12-18T13:01:00Z",
+  "status": "failed",
+  "error": "Traceback (most recent call last):\n  File \"/opt/venv/lib/python3.11/site-packages/sklearn/utils/validation.py\", line 1050, in check_array\nAttributeError: module 'numpy' has no attribute 'float'"
+ }
+]

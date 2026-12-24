@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "osprey-invoice-board",
+   "sampled_at": "2026-12-08T07:40:00Z",
+   "latest_published_batch": "2026-12-08T07:00:00Z",
+   "latest_published_at": "2026-12-08T07:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

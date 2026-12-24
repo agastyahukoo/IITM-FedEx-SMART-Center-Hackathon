@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "onyx-scanner-fleet",
+   "to": "onyx_raw_scans",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "onyx_raw_scans",
+   "to": "onyx_fetch_scans",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "onyx_fetch_scans",
+   "to": "onyx_scans",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "onyx_scans",
+   "to": "onyx-hub-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

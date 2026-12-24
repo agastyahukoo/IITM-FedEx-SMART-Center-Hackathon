@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-76e16b03",
+   "fired_at": "2026-10-06T05:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "halcyon_stage_cargo",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task halcyon_stage_cargo failed",
+   "origin_ref": "run:sch-10060500:halcyon_stage_cargo"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "samples": [
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.011,
+   "batch": "2026-12-07T22:00:00Z",
+   "sampled_at": "2026-12-07T22:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.009,
+   "batch": "2026-12-07T23:00:00Z",
+   "sampled_at": "2026-12-07T23:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.012,
+   "batch": "2026-12-08T00:00:00Z",
+   "sampled_at": "2026-12-08T00:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.01,
+   "batch": "2026-12-08T01:00:00Z",
+   "sampled_at": "2026-12-08T01:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.011,
+   "batch": "2026-12-08T02:00:00Z",
+   "sampled_at": "2026-12-08T02:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.012,
+   "batch": "2026-12-08T03:00:00Z",
+   "sampled_at": "2026-12-08T03:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.01,
+   "batch": "2026-12-08T04:00:00Z",
+   "sampled_at": "2026-12-08T04:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.011,
+   "batch": "2026-12-08T05:00:00Z",
+   "sampled_at": "2026-12-08T05:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_raw_leads",
+   "metric": "null_rate",
+   "value": 0.634,
+   "batch": "2026-12-08T06:00:00Z",
+   "sampled_at": "2026-12-08T06:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.011,
+   "batch": "2026-12-07T22:00:00Z",
+   "sampled_at": "2026-12-07T22:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.009,
+   "batch": "2026-12-07T23:00:00Z",
+   "sampled_at": "2026-12-07T23:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.012,
+   "batch": "2026-12-08T00:00:00Z",
+   "sampled_at": "2026-12-08T00:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.01,
+   "batch": "2026-12-08T01:00:00Z",
+   "sampled_at": "2026-12-08T01:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.011,
+   "batch": "2026-12-08T02:00:00Z",
+   "sampled_at": "2026-12-08T02:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.012,
+   "batch": "2026-12-08T03:00:00Z",
+   "sampled_at": "2026-12-08T03:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.01,
+   "batch": "2026-12-08T04:00:00Z",
+   "sampled_at": "2026-12-08T04:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.011,
+   "batch": "2026-12-08T05:00:00Z",
+   "sampled_at": "2026-12-08T05:13:00Z",
+   "column": "email"
+  },
+  {
+   "asset": "ruby_leads",
+   "metric": "null_rate",
+   "value": 0.634,
+   "batch": "2026-12-08T06:00:00Z",
+   "sampled_at": "2026-12-08T06:13:00Z",
+   "column": "email"
+  }
+ ]
+}

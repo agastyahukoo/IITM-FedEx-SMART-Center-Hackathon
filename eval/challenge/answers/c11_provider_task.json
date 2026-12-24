@@ -1,0 +1,19 @@
+{
+ "case": "provider_task",
+ "failure_class": "api_dependency",
+ "first_failing_component": "marlin_stage_voyage",
+ "grade": [
+  "Medium",
+  "Low",
+  "High"
+ ],
+ "mechanism": "provider_outage",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

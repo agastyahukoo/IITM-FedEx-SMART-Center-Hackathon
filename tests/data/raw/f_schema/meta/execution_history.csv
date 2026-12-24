@@ -1,0 +1,6 @@
+job_name,run_id,state,start_time,end_time,error_message
+load_orders,r-101,SUCCEEDED,2026-12-08T03:00:00Z,2026-12-08T03:09:00Z,
+load_orders,r-102,SUCCEEDED,2026-12-09T03:00:00Z,2026-12-09T03:10:00Z,
+build_orders_daily,r-102b,SUCCEEDED,2026-12-09T03:12:00Z,2026-12-09T03:20:00Z,
+load_orders,r-103,SUCCEEDED,2026-12-10T03:00:00Z,2026-12-10T03:09:00Z,
+build_orders_daily,r-103b,FAILED,2026-12-10T03:12:00Z,2026-12-10T03:13:00Z,"Unrecognized name: customer_ref at [7:3] in build_orders_daily.sql"

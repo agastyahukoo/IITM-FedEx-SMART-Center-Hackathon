@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1252",
+   "target": "osprey-tariff-feed",
+   "kind": "producer",
+   "revision": "v6.4.8",
+   "deployed_at": "2026-12-03T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6224",
+   "target": "osprey_tariff_dag",
+   "kind": "reader",
+   "repo": "osprey-transforms",
+   "revision": "r746",
+   "deployed_at": "2026-12-04T15:00:00Z",
+   "files": [
+    "models/osprey_stage_tariff.sql",
+    "models/osprey_enrich_tariff.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

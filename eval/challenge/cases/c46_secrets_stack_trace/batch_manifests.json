@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-120300",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T03:00:00Z",
+   "sealed_at": "2026-12-12T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120300"
+  },
+  {
+   "manifest_id": "mf-120400",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T04:00:00Z",
+   "sealed_at": "2026-12-12T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120400"
+  },
+  {
+   "manifest_id": "mf-120500",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T05:00:00Z",
+   "sealed_at": "2026-12-12T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120500"
+  },
+  {
+   "manifest_id": "mf-120600",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T06:00:00Z",
+   "sealed_at": "2026-12-12T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120600"
+  },
+  {
+   "manifest_id": "mf-120700",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T07:00:00Z",
+   "sealed_at": "2026-12-12T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120700"
+  },
+  {
+   "manifest_id": "mf-120800",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T08:00:00Z",
+   "sealed_at": "2026-12-12T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120800"
+  },
+  {
+   "manifest_id": "mf-120900",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T09:00:00Z",
+   "sealed_at": "2026-12-12T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12120900"
+  },
+  {
+   "manifest_id": "mf-121000",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T10:00:00Z",
+   "sealed_at": "2026-12-12T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12121000"
+  },
+  {
+   "manifest_id": "mf-121100",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T11:00:00Z",
+   "sealed_at": "2026-12-12T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12121100"
+  },
+  {
+   "manifest_id": "mf-121200",
+   "asset": "kestrel_raw_cargo",
+   "batch": "2026-12-12T12:00:00Z",
+   "sealed_at": "2026-12-12T12:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.7.9",
+   "run_id": "sch-12121200"
+  }
+ ]
+}

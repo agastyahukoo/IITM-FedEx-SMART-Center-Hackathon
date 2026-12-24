@@ -1,0 +1,241 @@
+import json
+from typing import Annotated, Any, Literal
+
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from pydantic import BaseModel, Field
+from sqlalchemy import Connection, Engine, text
+
+from tracer.api.deps import Principal, current_principal, get_engine, require_csrf
+from tracer.common.ids import new_run_id
+from tracer.exports.render import render_html, render_markdown
+from tracer.exports.trace import trace_ndjson, usage_of
+from tracer.gateway.adapters.base import RawRecord
+from tracer.gateway.sanitise.aliases import MemoryAliasStore
+from tracer.gateway.sanitise.pipeline import Sanitiser
+
+router = APIRouter()
+Engines = Annotated[Engine, Depends(get_engine)]
+Reader = Annotated[Principal, Depends(current_principal)]
+Writer = Annotated[Principal, Depends(require_csrf)]
+QUESTION_LIMIT = 500
+
+
+class ReviewIn(BaseModel):
+    fingerprint: str
+    expected_revision: int
+    idempotency_key: str = Field(min_length=8, max_length=80)
+    decision: Literal["approve", "reject", "request_more"]
+    reason: str | None = Field(default=None, max_length=2000)
+    question: str | None = Field(default=None, max_length=QUESTION_LIMIT)
+
+
+def load_package(connection: Connection, incident_id: str, revision: int) -> dict[str, Any]:
+    row = connection.execute(
+        text("select content from packages where incident_id = :i and revision = :r"),
+        {"i": incident_id, "r": revision},
+    ).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="package not found")
+    content: dict[str, Any] = row[0]
+    return content
+
+
+def review_record(connection: Connection, incident_id: str, revision: int) -> dict[str, Any]:
+    row = connection.execute(
+        text(
+            "select r.decision, r.created_at, r.reason, r.question, r.follow_up_run_id, v.username, r.fingerprint"
+            " from review_events r join reviewers v on v.reviewer_id = r.reviewer_id"
+            " where r.incident_id = :i and r.revision = :r and r.terminal"
+        ),
+        {"i": incident_id, "r": revision},
+    ).first()
+    if row is None:
+        return {"review_required": True, "decision_state": "awaiting_review"}
+    return {
+        "review_required": True,
+        "decision_state": {"approve": "approved", "reject": "rejected", "request_more": "more_requested"}[
+            row[0]
+        ],
+        "decided_at": row[1].isoformat(),
+        "reason": row[2],
+        "question": row[3],
+        "follow_up_run_id": row[4],
+        "reviewer_reference": row[5],
+        "reviewed_fingerprint": row[6],
+    }
+
+
+def package_with_review(engine: Engine, incident_id: str, revision: int) -> dict[str, Any]:
+    with engine.connect() as connection:
+        content = dict(load_package(connection, incident_id, revision))
+        content["review"] = review_record(connection, incident_id, revision)
+    return content
+
+
+@router.get("/incidents/{incident_id}/packages/{revision}")
+def get_package(incident_id: str, revision: int, engine: Engines, principal: Reader) -> JSONResponse:
+    return JSONResponse(package_with_review(engine, incident_id, revision))
+
+
+@router.get("/incidents/{incident_id}/packages/{revision}/report.html")
+def get_report(incident_id: str, revision: int, engine: Engines, principal: Reader) -> HTMLResponse:
+    return HTMLResponse(render_html(package_with_review(engine, incident_id, revision)))
+
+
+@router.get("/incidents/{incident_id}/packages/{revision}/report.md")
+def get_markdown(incident_id: str, revision: int, engine: Engines, principal: Reader) -> PlainTextResponse:
+    return PlainTextResponse(render_markdown(package_with_review(engine, incident_id, revision)))
+
+
+@router.post("/incidents/{incident_id}/packages/{revision}/review")
+def review(
+    incident_id: str, revision: int, body: ReviewIn, engine: Engines, principal: Writer
+) -> JSONResponse:
+    if principal.role != "reviewer":
+        raise HTTPException(status_code=403, detail="only reviewers may record decisions")
+    if body.decision == "reject" and not (body.reason or "").strip():
+        raise HTTPException(status_code=422, detail="a reason is required to reject")
+    if body.decision == "request_more" and not (body.question or "").strip():
+        raise HTTPException(status_code=422, detail="a question is required to request more work")
+    for field in ("reason", "question"):
+        note = getattr(body, field)
+        if note:
+            safe = Sanitiser(MemoryAliasStore()).run(
+                "review",
+                RawRecord(
+                    source_type="review",
+                    locator={},
+                    origin_key="review",
+                    fields={"text": note},
+                    allow=["text"],
+                    text_fields=["text"],
+                ),
+            )
+            if safe.flags:
+                setattr(body, field, "[Flagged review text withheld]")
+                continue
+            if safe.excerpt_omitted_reason or not safe.values.get("text"):
+                raise HTTPException(
+                    status_code=422,
+                    detail="Please rephrase the review without sensitive or instruction-like content",
+                )
+            setattr(body, field, safe.values["text"])
+    with engine.begin() as connection:
+        connection.execute(text("select pg_advisory_xact_lock(hashtext(:k))"), {"k": f"review:{incident_id}"})
+        prior = connection.execute(
+            text(
+                "select incident_id, revision, decision, follow_up_run_id from review_events where idempotency_key = :k"
+            ),
+            {"k": body.idempotency_key},
+        ).first()
+        if prior is not None:
+            if prior[0] != incident_id or prior[1] != revision or prior[2] != body.decision:
+                raise HTTPException(
+                    status_code=409, detail="idempotency key already used for a different decision"
+                )
+            return JSONResponse({"decision": prior[2], "follow_up_run_id": prior[3], "replayed": True})
+        current = connection.execute(
+            text("select current_revision from incidents where incident_id = :i"), {"i": incident_id}
+        ).scalar_one_or_none()
+        if current is None:
+            raise HTTPException(status_code=404, detail="incident not found")
+        package = load_package(connection, incident_id, revision)
+        stale = (
+            current != revision
+            or body.expected_revision != revision
+            or body.fingerprint != package["fingerprint"]
+        )
+        if stale:
+            latest = package_with_review_in(connection, incident_id, current) if current else None
+            return JSONResponse({"detail": "the package changed", "latest": latest}, status_code=409)
+        if review_record(connection, incident_id, revision)["decision_state"] != "awaiting_review":
+            raise HTTPException(status_code=409, detail="this revision already has a decision")
+        follow_up = None
+        if body.decision == "request_more":
+            follow_up = queue_follow_up(
+                connection, incident_id, package, (body.question or "").strip()[:QUESTION_LIMIT]
+            )
+        connection.execute(
+            text(
+                "insert into review_events (incident_id, revision, fingerprint, decision, reviewer_id, reason, question,"
+                " idempotency_key, follow_up_run_id, terminal) values (:i, :r, :f, :d, :u, :why, :q, :k, :run, true)"
+            ),
+            {
+                "i": incident_id,
+                "r": revision,
+                "f": body.fingerprint,
+                "d": body.decision,
+                "u": principal.reviewer_id,
+                "why": body.reason,
+                "q": body.question,
+                "k": body.idempotency_key,
+                "run": follow_up,
+            },
+        )
+        if body.decision == "approve":
+            record_past_incident(connection, incident_id, package)
+        status = {"approve": "approved", "reject": "rejected", "request_more": "investigating"}[body.decision]
+        connection.execute(
+            text("update incidents set status = :s where incident_id = :i"), {"s": status, "i": incident_id}
+        )
+    return JSONResponse({"decision": body.decision, "follow_up_run_id": follow_up, "replayed": False})
+
+
+def record_past_incident(connection: Connection, incident_id: str, package: dict[str, Any]) -> None:
+    diagnosis, observation = package["diagnosis"], package["observation"]
+    summary = {
+        "asset": observation["locations"]["alerting_asset"],
+        "component": observation["locations"]["first_failing_component"],
+        "failure_class": diagnosis["failure_class"],
+        "cause_grade": diagnosis["cause_grade"],
+        "root_cause": diagnosis["root_cause_statement"],
+    }
+    body = " ".join(str(v) for v in summary.values() if v)
+    connection.execute(
+        text(
+            "insert into past_incidents (incident_id, closed_at, summary, body)"
+            " values (:i, now(), cast(:s as jsonb), :b) on conflict (incident_id) do nothing"
+        ),
+        {"i": incident_id, "s": json.dumps(summary), "b": body},
+    )
+
+
+def package_with_review_in(connection: Connection, incident_id: str, revision: int) -> dict[str, Any]:
+    content = dict(load_package(connection, incident_id, revision))
+    content["review"] = review_record(connection, incident_id, revision)
+    return content
+
+
+def queue_follow_up(connection: Connection, incident_id: str, package: dict[str, Any], question: str) -> str:
+    parent = package["identity"]["run_id"]
+    run_id = new_run_id()
+    connection.execute(
+        text(
+            "insert into runs (run_id, incident_id, parent_run_id, follow_up_question, data_cutoff, deadline,"
+            " accepted_at, wall_clock_s, status) select cast(:n as varchar), incident_id, cast(:p as varchar), cast(:q as text), data_cutoff,"
+            " now() + make_interval(secs => coalesce(wall_clock_s, 900)), now(), coalesce(wall_clock_s, 900), 'queued'"
+            " from runs where run_id = :p"
+        ),
+        {"n": run_id, "p": parent, "q": question},
+    )
+    connection.execute(
+        text("insert into run_scopes (run_id, scope) select :n, scope from run_scopes where run_id = :p"),
+        {"n": run_id, "p": parent},
+    )
+    return run_id
+
+
+@router.get("/runs/{run_id}/trace")
+def get_trace(run_id: str, engine: Engines, principal: Reader) -> PlainTextResponse:
+    with engine.connect() as connection:
+        return PlainTextResponse(trace_ndjson(connection, run_id), media_type="application/x-ndjson")
+
+
+@router.get("/runs/{run_id}/usage")
+def get_usage(run_id: str, engine: Engines, principal: Reader) -> JSONResponse:
+    with engine.connect() as connection:
+        usage = usage_of(connection, run_id)
+    if usage is None:
+        raise HTTPException(status_code=404, detail="usage not recorded for this run")
+    return JSONResponse(usage)

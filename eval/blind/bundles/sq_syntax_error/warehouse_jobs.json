@@ -1,0 +1,120 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_cedar_rollup_usage_0800",
+   "task": "cedar_rollup_usage",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_cedar_rollup_usage_0801",
+   "task": "cedar_rollup_usage",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_cedar_rollup_usage_0802",
+   "task": "cedar_rollup_usage",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_cedar_rollup_usage_0803",
+   "task": "cedar_rollup_usage",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_cedar_rollup_usage_0804",
+   "task": "cedar_rollup_usage",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_cedar_rollup_usage_0805",
+   "task": "cedar_rollup_usage",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "a41f9c2"
+   }
+  },
+  {
+   "job_id": "job_cedar_rollup_usage_0806",
+   "task": "cedar_rollup_usage",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "cedar_raw_usage"
+   ],
+   "destination_table": "cedar_usage",
+   "error": {
+    "message": "Syntax error: Expected end of input but got keyword WHERE at [6:1]",
+    "line": 6
+   },
+   "query_file": {
+    "repo": "cedar-sql",
+    "path": "rollups/usage.sql",
+    "revision": "d3adb1e"
+   }
+  }
+ ]
+}

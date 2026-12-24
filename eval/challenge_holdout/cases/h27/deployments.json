@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2008",
+   "target": "svc-granite-payout",
+   "kind": "producer",
+   "revision": "granite-57",
+   "deployed_at": "2026-11-30T09:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8959",
+   "target": "granite-payout-flow",
+   "kind": "reader",
+   "repo": "granite-sql",
+   "revision": "b4ca4f1",
+   "deployed_at": "2026-12-01T09:00:00Z",
+   "files": [
+    "models/build_granite_payout_1.sql",
+    "models/build_granite_payout_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

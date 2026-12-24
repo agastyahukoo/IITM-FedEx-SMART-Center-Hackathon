@@ -1,0 +1,5 @@
+table_name,date,row_count
+web.sessions,2026-12-12T09:00:00Z,51200
+web.sessions,2026-12-13T09:00:00Z,50480
+web.sessions,2026-12-14T09:00:00Z,52010
+web.sessions,2026-12-15T09:00:00Z,3110

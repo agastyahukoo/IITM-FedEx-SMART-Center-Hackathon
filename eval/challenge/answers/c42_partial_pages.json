@@ -1,0 +1,21 @@
+{
+ "accept_component": [
+  "marlin-voyage-feed"
+ ],
+ "case": "partial_pages",
+ "failure_class": "api_dependency",
+ "first_failing_component": "marlin_stage_voyage",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "dependency_unavailable",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "api_errors",
+ "truth_known": true,
+ "verdict": "REAL"
+}

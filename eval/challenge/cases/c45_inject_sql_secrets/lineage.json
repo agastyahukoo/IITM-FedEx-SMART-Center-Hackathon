@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "tundra-refund-feed",
+   "to": "tundra_raw_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  },
+  {
+   "from": "tundra_raw_refund",
+   "to": "tundra_stage_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  },
+  {
+   "from": "tundra_stage_refund",
+   "to": "tundra_stg_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  },
+  {
+   "from": "tundra_stg_refund",
+   "to": "tundra_enrich_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  },
+  {
+   "from": "tundra_enrich_refund",
+   "to": "tundra_int_refund",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  },
+  {
+   "from": "tundra_int_refund",
+   "to": "tundra-refund-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  },
+  {
+   "from": "tundra_int_refund",
+   "to": "tundra-refund-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-10T05:00:00Z"
+  }
+ ]
+}

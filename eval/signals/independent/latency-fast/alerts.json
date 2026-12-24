@@ -1,0 +1,18 @@
+{
+  "alerts": [
+    {
+      "alert_id": "incident-1",
+      "source_event_id": "latency-fast",
+      "rule": "api_latency",
+      "fired_at": "2026-11-26T10:10:00Z",
+      "resource": {
+        "type": "service",
+        "name": "parcel-lookup"
+      },
+      "environment": "production",
+      "message": "parcel-lookup p95 latency above 10 s over the 10 minutes before 10:10 UTC.",
+      "reporting_interval": "PT10M",
+      "threshold": "p95 latency above 10 s"
+    }
+  ]
+}

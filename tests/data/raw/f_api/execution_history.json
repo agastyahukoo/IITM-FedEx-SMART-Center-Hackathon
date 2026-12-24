@@ -1,0 +1,17 @@
+{
+ "executions": [
+  {
+   "job": "fx_rates_fetch",
+   "status": "succeeded",
+   "started_at": "2026-12-10T03:00:00Z",
+   "finished_at": "2026-12-10T03:02:00Z"
+  },
+  {
+   "job": "fx_rates_fetch",
+   "status": "failed",
+   "started_at": "2026-12-11T03:00:00Z",
+   "finished_at": "2026-12-11T03:06:00Z",
+   "error": "requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.fxprovider.example/v2/rates"
+  }
+ ]
+}

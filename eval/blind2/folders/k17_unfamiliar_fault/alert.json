@@ -1,0 +1,6 @@
+{
+ "alert_name": "task_failed",
+ "fired_at": "2026-12-15T13:20:00Z",
+ "resource": "reindex_catalogue",
+ "message": "reindex_catalogue failed"
+}

@@ -1,0 +1,2 @@
+{"job": "sync_contacts", "status": "ok", "start": "2026-12-15T09:00:00Z", "end": "2026-12-15T09:18:00Z"}
+{"job": "sync_contacts", "status": "failed", "start": "2026-12-16T09:00:00Z", "end": "2026-12-16T09:20:00Z", "error": "HTTP 429 Too Many Requests from https://api.mailhub.example/v3/contacts: rate limit of 600 requests per minute exceeded"}

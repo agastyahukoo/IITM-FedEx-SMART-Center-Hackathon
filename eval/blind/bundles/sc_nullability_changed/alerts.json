@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-heron_students_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "heron_load_students",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "heron_load_students failed for the 06:00 UTC batch"
+  }
+ ]
+}

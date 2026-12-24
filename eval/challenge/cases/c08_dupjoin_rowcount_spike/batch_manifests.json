@@ -1,0 +1,115 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-090200",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T02:00:00Z",
+   "sealed_at": "2026-12-09T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090200"
+  },
+  {
+   "manifest_id": "mf-090300",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T03:00:00Z",
+   "sealed_at": "2026-12-09T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090300"
+  },
+  {
+   "manifest_id": "mf-090400",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T04:00:00Z",
+   "sealed_at": "2026-12-09T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090400"
+  },
+  {
+   "manifest_id": "mf-090500",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T05:00:00Z",
+   "sealed_at": "2026-12-09T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090500"
+  },
+  {
+   "manifest_id": "mf-090600",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T06:00:00Z",
+   "sealed_at": "2026-12-09T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090600"
+  },
+  {
+   "manifest_id": "mf-090700",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T07:00:00Z",
+   "sealed_at": "2026-12-09T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090700"
+  },
+  {
+   "manifest_id": "mf-090800",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T08:00:00Z",
+   "sealed_at": "2026-12-09T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090800"
+  },
+  {
+   "manifest_id": "mf-090900",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T09:00:00Z",
+   "sealed_at": "2026-12-09T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12090900"
+  },
+  {
+   "manifest_id": "mf-091000",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T10:00:00Z",
+   "sealed_at": "2026-12-09T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12091000"
+  },
+  {
+   "manifest_id": "mf-091100",
+   "asset": "quarry_raw_parcel",
+   "batch": "2026-12-09T11:00:00Z",
+   "sealed_at": "2026-12-09T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v2.6.4",
+   "run_id": "sch-12091100",
+   "duplicate_keys": 512
+  }
+ ]
+}

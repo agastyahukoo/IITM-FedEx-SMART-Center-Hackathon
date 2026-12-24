@@ -1,0 +1,46 @@
+{
+ "edges": [
+  {
+   "from": "quartz-policy-admin",
+   "to": "quartz_raw_claims",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "quartz-policy-admin",
+   "to": "quartz_raw_policies",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "quartz_raw_claims",
+   "to": "quartz_join_claims",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "quartz_raw_policies",
+   "to": "quartz_join_claims",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "quartz_join_claims",
+   "to": "quartz_claims",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "quartz_claims",
+   "to": "quartz-claims-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

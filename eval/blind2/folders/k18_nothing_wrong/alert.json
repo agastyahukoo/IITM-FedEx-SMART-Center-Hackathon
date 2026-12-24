@@ -1,0 +1,6 @@
+{
+ "alert_name": "volume anomaly",
+ "fired_at": "2026-12-15T10:00:00Z",
+ "table": "app.logins",
+ "message": "row count of app.logins may be low"
+}

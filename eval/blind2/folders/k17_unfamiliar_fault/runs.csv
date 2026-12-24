@@ -1,0 +1,3 @@
+task,status,started_at,ended_at,error
+reindex_catalogue,success,2026-12-15T12:00:00Z,2026-12-15T12:10:00Z,
+reindex_catalogue,failed,2026-12-15T13:00:00Z,2026-12-15T13:05:00Z,"fence epoch 41 superseded by epoch 42, giving up leadership"

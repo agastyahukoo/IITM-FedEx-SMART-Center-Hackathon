@@ -1,0 +1,8 @@
+[
+ {
+  "service": "crm-sync",
+  "version": "5.4.0",
+  "deployed_at": "2026-12-16T01:10:00Z",
+  "summary": "rename tier_code to loyalty_tier in raw.members"
+ }
+]

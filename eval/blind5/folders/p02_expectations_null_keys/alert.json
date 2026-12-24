@@ -1,0 +1,6 @@
+{
+ "title": "Data quality check failed",
+ "timestamp": "2026-12-18T05:12:00Z",
+ "table": "stage.contacts",
+ "description": "expect_column_values_to_not_be_null failed for email_hash"
+}

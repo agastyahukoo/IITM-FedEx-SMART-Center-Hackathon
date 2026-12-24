@@ -1,0 +1,26 @@
+[
+ {
+  "task": "append_bookings",
+  "status": "success",
+  "start": "2026-12-16T06:00:00Z",
+  "end": "2026-12-16T06:10:00Z",
+  "run_id": "sched-16",
+  "output_table": "mart.bookings"
+ },
+ {
+  "task": "append_bookings",
+  "status": "success",
+  "start": "2026-12-17T06:00:00Z",
+  "end": "2026-12-17T06:09:00Z",
+  "run_id": "sched-17",
+  "output_table": "mart.bookings"
+ },
+ {
+  "task": "append_bookings",
+  "status": "success",
+  "start": "2026-12-17T06:11:00Z",
+  "end": "2026-12-17T06:14:00Z",
+  "run_id": "manual-17",
+  "output_table": "mart.bookings"
+ }
+]

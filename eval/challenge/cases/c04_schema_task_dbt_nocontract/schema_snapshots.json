@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "marlin_raw_invoice",
+   "captured_at": "2026-12-19T13:00:40Z",
+   "version": "v6.1.4",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "ts_event",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "marlin_raw_invoice",
+   "captured_at": "2026-12-19T14:00:40Z",
+   "version": "v6.1.4-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "event_ts",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

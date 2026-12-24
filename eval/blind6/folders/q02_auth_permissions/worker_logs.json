@@ -1,0 +1,14 @@
+[
+ {
+  "timestamp": "2026-12-18T06:19:41Z",
+  "severity": "INFO",
+  "job": "refunds_stream_loader",
+  "message": "Starting worker pool"
+ },
+ {
+  "timestamp": "2026-12-18T06:20:02Z",
+  "severity": "ERROR",
+  "job": "refunds_stream_loader",
+  "message": "403 Access Denied: Table acme:pay.refunds: Permission bigquery.tables.updateData denied on table acme:pay.refunds for sa-refunds@acme.iam.gserviceaccount.com"
+ }
+]

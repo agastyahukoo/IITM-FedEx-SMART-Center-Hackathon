@@ -1,0 +1,13 @@
+[
+ {
+  "deployed_at": "2026-12-18T16:40:00Z",
+  "workload": "publish_feed",
+  "env_changes": [
+   {
+    "name": "CACHE_HOST",
+    "before": "cache.int",
+    "after": "cache-new.int"
+   }
+  ]
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2761",
+   "target": "svc-vireo-rebate",
+   "kind": "producer",
+   "revision": "vireo-76",
+   "deployed_at": "2026-12-14T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6416",
+   "target": "vireo-rebate-flow",
+   "kind": "reader",
+   "repo": "vireo-sql",
+   "revision": "c3f82b3",
+   "deployed_at": "2026-12-15T05:00:00Z",
+   "files": [
+    "models/build_vireo_rebate_1.sql",
+    "models/build_vireo_rebate_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-37552",
+   "deployed_at": "2026-12-17T04:51:00Z",
+   "target": "svc-vireo-rebate",
+   "kind": "producer",
+   "revision": "vireo-76-next",
+   "summary": "emit quantity_units instead of qty"
+  }
+ ]
+}

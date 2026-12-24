@@ -1,0 +1,20 @@
+{
+ "verdict": "REAL",
+ "severity": "S2",
+ "failure_class": "schema_contract",
+ "first_failing_component": "zephyr_stage_orders",
+ "initiating_change": "v2.14.0",
+ "cause_grade": "High",
+ "rejected_rival": "late_source",
+ "impact_confirmed": [
+  "zephyr-sales-dashboard"
+ ],
+ "impact_at_risk": [
+  "zephyr-finance-extract"
+ ],
+ "recommendation_status": "withheld_pending_evidence",
+ "advice_grade": "Medium",
+ "ungrouped": [
+  "zephyr-hr-portal"
+ ]
+}

@@ -1,0 +1,464 @@
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const GOLDEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "golden-package.json"), "utf8")) as {
+  identity: { incident_id: string };
+};
+
+const step = (seq: number, type: string, payload: Record<string, unknown>) => ({ seq, ts: `2026-12-14T09:30:0${seq}Z`, stage: "investigate", type, payload });
+const STEPS = [
+  step(1, "check_selected", { question: "What ran last?", capability: "runs.list" }),
+  step(2, "read_completed", { capability: "runs.list", parameters: { resource: "stage_orders" }, evidence_ids: ["E1", "E2"], outcome: "ok" }),
+  step(3, "suspicious_text", { evidence_ids: ["E2"], outcome: "isolated", detail: { fields: ["message"], reasons: ["addressed_to_ai"], handling: "kept as quoted evidence" } }),
+  step(4, "hypothesis_updated", { hypothesis_id: "H1", outcome: "rejected", detail: { mechanism: "late_data", reason: "the input had arrived" } }),
+];
+
+interface Options {
+  locked: boolean;
+  offline: boolean;
+  failVerification: boolean;
+  failDownload: boolean;
+  noGpu: boolean;
+  smallDisk: boolean;
+  hardwareDelayMs: number;
+  demoHint: boolean;
+  defaultAdmin: boolean;
+  installed: string[];
+  verified: string[];
+  completed: boolean;
+  active: string | null;
+}
+
+interface Entry {
+  id: string;
+  name: string;
+  display: string;
+  family: string;
+  vendor: string;
+  parameters_b: number;
+  quantisation: string;
+  size_gb: number;
+  licence: string;
+  verdict: "gpu" | "cpu" | "wont_fit";
+  quality: number;
+}
+
+const CATALOGUE: Entry[] = [
+  { id: "qwen3-8b", name: "qwen3:8b-q4_K_M", display: "Qwen3 8B", family: "Qwen", vendor: "Alibaba Cloud", parameters_b: 8.2, quantisation: "Q4_K_M", size_gb: 5.2, licence: "Apache-2.0", verdict: "gpu", quality: 8 },
+  { id: "qwen3-4b", name: "qwen3:4b-q4_K_M", display: "Qwen3 4B", family: "Qwen", vendor: "Alibaba Cloud", parameters_b: 4, quantisation: "Q4_K_M", size_gb: 2.5, licence: "Apache-2.0", verdict: "gpu", quality: 6 },
+  { id: "qwen3-14b", name: "qwen3:14b-q4_K_M", display: "Qwen3 14B", family: "Qwen", vendor: "Alibaba Cloud", parameters_b: 14.8, quantisation: "Q4_K_M", size_gb: 9.3, licence: "Apache-2.0", verdict: "cpu", quality: 9 },
+  { id: "llama31-8b", name: "llama3.1:8b-instruct-q4_K_M", display: "Llama 3.1 8B", family: "Llama", vendor: "Meta", parameters_b: 8, quantisation: "Q4_K_M", size_gb: 4.9, licence: "Llama 3.1 Community", verdict: "gpu", quality: 7 },
+  { id: "deepseek-r1-8b", name: "deepseek-r1:8b-0528-qwen3-q4_K_M", display: "DeepSeek-R1 8B", family: "DeepSeek", vendor: "DeepSeek", parameters_b: 8.2, quantisation: "Q4_K_M", size_gb: 5.2, licence: "MIT", verdict: "gpu", quality: 7 },
+  { id: "mistral-nemo-12b", name: "mistral-nemo:12b-instruct-2407-q4_K_M", display: "Mistral Nemo 12B", family: "Mistral", vendor: "Mistral AI", parameters_b: 12.2, quantisation: "Q4_K_M", size_gb: 7.5, licence: "Apache-2.0", verdict: "wont_fit", quality: 8 },
+];
+
+const ACCOUNTS = { admin: { token: "csrf-admin", role: "admin" }, rita: { token: "csrf-rita", role: "reviewer" } } as const;
+type User = keyof typeof ACCOUNTS;
+
+interface DownloadJob {
+  download_id: string;
+  name: string;
+  state: "downloading" | "complete" | "cancelled" | "failed";
+  phase: string;
+  total_bytes: number;
+  completed_bytes: number;
+  percent: number;
+  speed_bps: number;
+  eta_s: number | null;
+  error: string | null;
+}
+
+interface VerificationJob {
+  verification_id: string;
+  name: string;
+  state: "running" | "done";
+  result?: unknown;
+  readyAt: number;
+}
+
+const digestOf = (name: string): string => `sha256:${Buffer.from(name).toString("hex").padEnd(64, "0").slice(0, 64)}`;
+const MIME: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json" };
+
+export interface FakeServer {
+  server: Server;
+  reset: (options?: Partial<Options>) => void;
+  close: () => Promise<void>;
+}
+
+export function startFakeServer(port: number, distDir: string): Promise<FakeServer> {
+  let options: Options;
+  let setup: { step: number; model_name: string | null; completed: boolean };
+  let installed: Map<string, string>;
+  let active: { name: string; digest: string; tokens_per_second: number; verified_at: string } | null;
+  let downloads: DownloadJob[];
+  let verifications: Map<string, VerificationJob>;
+  let verified: Set<string>;
+  let reviewers: string[];
+  let timer: NodeJS.Timeout | undefined;
+  let failures = 0;
+  let expired = false;
+  let passwords: Record<string, string>;
+
+  const reset = (next: Partial<Options> = {}) => {
+    options = { locked: false, offline: false, failVerification: false, failDownload: false, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, installed: [], verified: [], completed: false, active: null, ...next };
+    setup = { step: 1, model_name: null, completed: options.completed };
+    installed = new Map(options.installed.map((name) => [name, digestOf(name)]));
+    active = options.active
+      ? { name: options.active, digest: digestOf(options.active), tokens_per_second: 41.7, verified_at: "2026-12-01T10:00:00Z" }
+      : null;
+    downloads = [];
+    verifications = new Map();
+    verified = new Set([...options.verified, ...(options.active ? [options.active] : [])]);
+    reviewers = [];
+    failures = 0;
+    expired = false;
+    passwords = { admin: "admin-pass", rita: "rita-pass" };
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 200);
+  };
+
+  const tick = () => {
+    for (const job of downloads) {
+      if (job.state !== "downloading") continue;
+      if (options.failDownload && downloads.indexOf(job) === 0 && job.percent >= 30) {
+        job.state = "failed";
+        job.error = "The connection to the model library was lost at 30%.";
+        continue;
+      }
+      job.completed_bytes = Math.min(job.total_bytes, job.completed_bytes + job.total_bytes * 0.1);
+      job.percent = Math.round((job.completed_bytes / job.total_bytes) * 1000) / 10;
+      job.speed_bps = 42_000_000;
+      job.eta_s = Math.round((job.total_bytes - job.completed_bytes) / job.speed_bps);
+      if (job.completed_bytes >= job.total_bytes) {
+        job.state = "complete";
+        job.eta_s = null;
+        installed.set(job.name, digestOf(job.name));
+      }
+    }
+  };
+
+  const json = (response: ServerResponse, status: number, body: unknown) => {
+    response.writeHead(status, { "content-type": "application/json" });
+    response.end(JSON.stringify(body));
+  };
+
+  const body = async (request: IncomingMessage): Promise<Record<string, unknown>> => {
+    const chunks: Buffer[] = [];
+    for await (const chunk of request) chunks.push(chunk as Buffer);
+    const text = Buffer.concat(chunks).toString();
+    return text ? (JSON.parse(text) as Record<string, unknown>) : {};
+  };
+
+  const userOf = (request: IncomingMessage): User | null => {
+    const match = /sid=(admin|rita)/.exec(request.headers.cookie ?? "");
+    return match ? (match[1] as User) : null;
+  };
+
+  const verdictOf = (entry: Entry): Entry["verdict"] => (options.noGpu && entry.verdict === "gpu" ? "cpu" : entry.verdict);
+  const diskFree = () => (options.smallDisk ? 3 : 412);
+  const catalogueJson = () => ({
+    models: CATALOGUE.map((entry) => ({
+      id: entry.id,
+      name: entry.name,
+      display: entry.display,
+      family: entry.family,
+      vendor: entry.vendor,
+      parameters_b: entry.parameters_b,
+      quantisation: entry.quantisation,
+      size_gb: entry.size_gb,
+      context_length: 40960,
+      licence: entry.licence,
+      licence_url: "https://example.org/licence",
+      quality: entry.quality,
+      structured_output: entry.family === "DeepSeek" ? "partial" : "supported",
+      reasoning: entry.family === "DeepSeek",
+      eval_suitable: entry.family !== "DeepSeek",
+      notes: "",
+      fit: {
+        verdict: verdictOf(entry),
+        estimate_gb: entry.verdict === "wont_fit" ? 24.5 : Math.round(entry.size_gb * 1.2 * 10) / 10,
+        explanation:
+          verdictOf(entry) === "gpu"
+            ? `Needs about ${(entry.size_gb * 1.2).toFixed(1)} GB; your GPU has 11.2 GB free.`
+            : verdictOf(entry) === "cpu"
+              ? `Needs about ${(entry.size_gb * 1.2).toFixed(1)} GB; it is more than the GPU has free, so it will use RAM.`
+              : `Needs about ${(entry.size_gb * 1.2).toFixed(1)} GB, more than this machine has free.`,
+        disk_ok: entry.size_gb * 1.05 <= diskFree(),
+        disk_needed_gb: entry.size_gb * 1.05,
+      },
+      installed: installed.has(entry.name),
+      active: active?.name === entry.name,
+    })),
+    recommendations: options.smallDisk
+      ? { best: "qwen3-4b", faster: null, higher_quality: null }
+      : options.noGpu
+        ? { best: "qwen3-4b", faster: null, higher_quality: "qwen3-8b" }
+        : { best: "qwen3-8b", faster: "qwen3-4b", higher_quality: "qwen3-14b" },
+  });
+
+  const installedJson = () =>
+    [...installed.entries()].map(([name, digest]) => {
+      const entry = CATALOGUE.find((item) => item.name === name);
+      return {
+        name,
+        digest,
+        size_bytes: Math.round((entry?.size_gb ?? 3) * 1e9),
+        modified_at: "2026-12-01T10:00:00Z",
+        family: entry?.family ?? null,
+        display: entry?.display ?? name,
+        licence: entry?.licence ?? null,
+        licence_url: entry ? "https://example.org/licence" : null,
+        parameter_size: entry ? `${entry.parameters_b}B` : null,
+        quantisation: entry?.quantisation ?? null,
+        catalogued: Boolean(entry),
+        verification: verified.has(name)
+          ? { verification_id: "v1", passed: true, tokens_per_second: 41.7, verified_at: "2026-12-01T10:00:00Z" }
+          : null,
+        active: active?.name === name,
+      };
+    });
+
+  const activeJson = () => ({
+    active: active && { profile_id: "mp_1", ...active, ollama_version: "0.9.6", family: "Qwen", licence: "Apache-2.0" },
+    locked: options.locked,
+  });
+
+  const hardware = () => ({
+    cpu_model: "AMD Ryzen 7 7700X",
+    cpu_cores: 16,
+    architecture: "x86_64",
+    ram_total_gb: 32,
+    ram_free_gb: 21.4,
+    disk_path: "/",
+    disk_total_gb: 930,
+    disk_free_gb: diskFree(),
+    gpu_status: options.noGpu ? "none" : "nvidia",
+    gpu_note: options.noGpu ? "No supported graphics card was found." : "",
+    gpus: options.noGpu ? [] : [{ name: "NVIDIA GeForce RTX 4070", vram_total_mb: 12288, vram_free_mb: 11468 }],
+    verdict: options.noGpu
+      ? { tier: "small", text: "Your PC can run small models on its processor." }
+      : { tier: "mid-size", text: "Your PC can run mid-size models on its GPU." },
+  });
+
+  const api = async (request: IncomingMessage, response: ServerResponse, path: string): Promise<void> => {
+    const method = request.method ?? "GET";
+    const url = new URL(request.url ?? "/", "http://fake");
+    const user = userOf(request);
+    if (path === "/setup/status") {
+      return json(response, 200, { eval_locked: options.locked, offline: options.offline, needs_setup: !options.locked && !setup.completed });
+    }
+    const sessionOf = (name: User) => {
+      const flagged = name === "admin" && options.defaultAdmin;
+      return { username: name, role: ACCOUNTS[name].role, csrf_token: ACCOUNTS[name].token, default_password: flagged, default_accounts: flagged ? ["admin"] : [], idle_minutes: 30 };
+    };
+    if (path === "/auth/login" && method === "GET") {
+      return json(response, 200, { mode: "local", demo_hint: options.demoHint ? "Demo reviewer: rita / rita-pass" : null });
+    }
+    if (path === "/auth/login" && method === "POST") {
+      if (failures >= 3) return json(response, 429, { detail: "too many failed sign-in attempts; try again later" });
+      const credentials = await body(request);
+      const name = (["admin", "rita"] as const).find((candidate) => credentials["username"] === candidate && credentials["password"] === passwords[candidate]) ?? null;
+      if (!name) {
+        failures += 1;
+        return json(response, 401, { detail: "invalid credentials" });
+      }
+      failures = 0;
+      expired = false;
+      response.setHeader("set-cookie", `sid=${name}; Path=/; HttpOnly`);
+      return json(response, 200, sessionOf(name));
+    }
+    if (!user || expired) return json(response, 401, { detail: "session expired" });
+    if (path === "/auth/me") return json(response, 200, sessionOf(user));
+    if (path === "/auth/password" && method === "POST") {
+      const next = await body(request);
+      if (next["current_password"] !== passwords[user]) return json(response, 403, { detail: "the current password is wrong" });
+      passwords[user] = String(next["new_password"]);
+      if (user === "admin") options.defaultAdmin = false;
+      return json(response, 200, sessionOf(user));
+    }
+    if (path === "/auth/logout") {
+      response.setHeader("set-cookie", "sid=; Path=/; Max-Age=0");
+      return json(response, 200, { status: "logged_out" });
+    }
+    if (path === "/models/active" && method === "GET") return json(response, 200, activeJson());
+    if (path === "/incidents") return json(response, 200, []);
+    if (path === "/bundles") return json(response, 200, []);
+    if (path === "/incidents/INC-1") {
+      return json(response, 200, { incident_id: "INC-1", environment: "demo", status: "investigating", asset: null, severity: null, signal_count: 0, first_observed: null, deadline: null, stage: null, review_status: "none", current_revision: null, latest_event_seq: 0, active_run_id: "run-1", revisions: [] });
+    }
+    if (path === "/incidents/" + GOLDEN.identity.incident_id) {
+      return json(response, 200, { incident_id: GOLDEN.identity.incident_id, environment: "production", status: "awaiting_review", asset: "zephyr-sales-dashboard", severity: "S2", signal_count: 2, first_observed: null, deadline: null, stage: null, review_status: "awaiting_review", current_revision: 1, latest_event_seq: 0, active_run_id: null, revisions: [1] });
+    }
+    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1`) return json(response, 200, GOLDEN);
+    if (path === "/projects") {
+      return json(response, 200, [{ project: "parcel-hub", monitored: true, checked_at: "2026-12-14T09:30:00Z", note: "2 abnormal signals" }]);
+    }
+    if (path === "/reports" && method === "POST") {
+      const report = await body(request);
+      return report["project"] === "parcel-hub" && String(report["text"]).length >= 8
+        ? json(response, 202, { incident_id: "INC-1" })
+        : json(response, 422, { detail: "unusable report" });
+    }
+    if (/^\/runs\/[^/]+\/events$/.test(path)) return json(response, 200, Number(url.searchParams.get("after_seq")) ? [] : STEPS);
+    if (path.startsWith("/runs/")) return json(response, 200, []);
+    if (ACCOUNTS[user].role !== "admin") return json(response, 403, { detail: "administrator role required" });
+    if (method !== "GET") {
+      if (request.headers["x-csrf-token"] !== ACCOUNTS[user].token) return json(response, 403, { detail: "csrf token missing or wrong" });
+      if (options.locked) return json(response, 423, { detail: "locked for evaluation" });
+    }
+    if (path === "/bundles/golden/runs") return json(response, 202, { incident_id: "INC-1" });
+    if (path === "/setup/state" && method === "GET") return json(response, 200, setup);
+    if (path === "/setup/state" && method === "PUT") {
+      const next = await body(request);
+      setup = { ...setup, step: Number(next["step"]), model_name: (next["model_name"] as string | null) ?? null };
+      return json(response, 200, setup);
+    }
+    if (path === "/setup/reviewer") {
+      const next = await body(request);
+      const username = String(next["username"]);
+      if (reviewers.includes(username)) return json(response, 409, { detail: "that username is taken" });
+      reviewers.push(username);
+      return json(response, 201, { username, role: "reviewer" });
+    }
+    if (path === "/setup/complete") {
+      if (!active) return json(response, 409, { detail: "choose and verify a model first" });
+      setup = { ...setup, completed: true };
+      return json(response, 200, setup);
+    }
+    if (path === "/models/status") return json(response, 200, { locked: options.locked, offline: options.offline, ollama_reachable: true, ollama_version: "0.9.6" });
+    if (path === "/models/hardware") {
+      if (options.hardwareDelayMs) await new Promise((done) => setTimeout(done, options.hardwareDelayMs));
+      return json(response, 200, hardware());
+    }
+    if (path === "/models/catalogue") return json(response, 200, catalogueJson());
+    if (path === "/models/installed" && method === "GET") return json(response, 200, installedJson());
+    if (path === "/models/installed" && method === "DELETE") {
+      const name = url.searchParams.get("name") ?? "";
+      if (active?.name === name) return json(response, 409, { detail: "the active model cannot be deleted" });
+      installed.delete(name);
+      return json(response, 200, { deleted: name });
+    }
+    if (path === "/models/downloads" && method === "GET") return json(response, 200, downloads);
+    if (path === "/models/downloads" && method === "POST") {
+      if (options.offline) return json(response, 409, { detail: "downloads are disabled because the system is offline" });
+      const next = await body(request);
+      const name = String(next["name"]);
+      const entry = CATALOGUE.find((item) => item.name === name);
+      const total = Math.round((entry?.size_gb ?? 3) * 1e9);
+      const job: DownloadJob = { download_id: `dl${String(downloads.length + 1).padStart(10, "0")}ab`, name, state: "downloading", phase: "Downloading", total_bytes: total, completed_bytes: 0, percent: 0, speed_bps: 0, eta_s: null, error: null };
+      downloads.push(job);
+      return json(response, 200, job);
+    }
+    const cancel = /^\/models\/downloads\/([a-z0-9]+)\/cancel$/.exec(path);
+    if (cancel) {
+      const job = downloads.find((item) => item.download_id === cancel[1]);
+      if (!job) return json(response, 404, { detail: "unknown download" });
+      job.state = "cancelled";
+      return json(response, 200, job);
+    }
+    const events = /^\/models\/downloads\/([a-z0-9]+)\/events$/.exec(path);
+    if (events) {
+      const job = downloads.find((item) => item.download_id === events[1]);
+      if (!job) return json(response, 404, { detail: "unknown download" });
+      response.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });
+      const send = () => {
+        response.write(`data: ${JSON.stringify(job)}\n\n`);
+        if (job.state !== "downloading") {
+          clearInterval(pump);
+          response.end();
+        }
+      };
+      const pump = setInterval(send, 250);
+      request.on("close", () => clearInterval(pump));
+      send();
+      return;
+    }
+    if (path === "/models/verifications" && method === "POST") {
+      const next = await body(request);
+      const name = String(next["name"]);
+      const job: VerificationJob = { verification_id: `ver${verifications.size + 1}`, name, state: "running", readyAt: Date.now() + 1200 };
+      verifications.set(job.verification_id, job);
+      return json(response, 200, { verification_id: job.verification_id, name, state: "running" });
+    }
+    const check = /^\/models\/verifications\/([a-z0-9]+)$/.exec(path);
+    if (check) {
+      const job = verifications.get(check[1] ?? "");
+      if (!job) return json(response, 404, { detail: "unknown verification" });
+      if (Date.now() < job.readyAt) return json(response, 200, { verification_id: job.verification_id, name: job.name, state: "running" });
+      const passed = !options.failVerification;
+      if (passed) verified.add(job.name);
+      const checks = passed
+        ? [
+            { check_id: "responds", label: "Responds to a prompt", passed: true, detail: "It answered." },
+            { check_id: "structured", label: "Returns valid structured output", passed: true, detail: "The answer matched Tracer's schema." },
+            { check_id: "digest", label: "Exact version is recorded", passed: true, detail: `Digest ${digestOf(job.name).slice(0, 19)}.` },
+          ]
+        : [
+            { check_id: "responds", label: "Responds to a prompt", passed: true, detail: "It answered." },
+            { check_id: "structured", label: "Returns valid structured output", passed: false, detail: "The answer did not match the schema: 3 problem(s)." },
+          ];
+      return json(response, 200, { verification_id: job.verification_id, name: job.name, state: "done", result: { name: job.name, digest: digestOf(job.name), ollama_version: "0.9.6", passed, tokens_per_second: passed ? 41.7 : null, checks } });
+    }
+    if (path === "/models/active" && method === "POST") {
+      const next = await body(request);
+      const name = String(next["name"]);
+      if (!installed.has(name)) return json(response, 404, { detail: "the model is not installed" });
+      if (!verified.has(name)) return json(response, 409, { detail: "the model must pass verification before it can be activated" });
+      active = { name, digest: digestOf(name), tokens_per_second: 41.7, verified_at: new Date().toISOString() };
+      return json(response, 200, { active: activeJson().active });
+    }
+    if (path === "/models/browse") {
+      if (options.offline) return json(response, 409, { detail: "browsing is disabled because the system is offline" });
+      return json(response, 200, { items: [{ source: "ollama", name: "phi4", title: "phi4", size_gb: null, verified: false }], verified: false });
+    }
+    return json(response, 404, { detail: "unknown route" });
+  };
+
+  const serve = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
+    const url = new URL(request.url ?? "/", "http://fake");
+    if (url.pathname === "/__reset" && request.method === "POST") {
+      reset((await body(request)) as Partial<Options>);
+      return json(response, 200, { ok: true });
+    }
+    if (url.pathname === "/__expire" && request.method === "POST") {
+      expired = true;
+      return json(response, 200, { ok: true });
+    }
+    if (url.pathname === "/__state") return json(response, 200, { installed: [...installed.keys()], active: active?.name ?? null, setup, reviewers });
+    if (url.pathname.startsWith("/api/v1/")) return api(request, response, url.pathname.slice("/api/v1".length));
+    const file = normalize(join(distDir, url.pathname === "/" ? "index.html" : url.pathname));
+    if (!file.startsWith(distDir)) return json(response, 403, { detail: "forbidden" });
+    try {
+      const content = await readFile(file);
+      response.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
+      response.end(content);
+    } catch {
+      response.writeHead(200, { "content-type": "text/html" });
+      response.end(await readFile(join(distDir, "index.html")));
+    }
+  };
+
+  reset();
+  const server = createServer((request, response) => {
+    serve(request, response).catch(() => {
+      if (!response.headersSent) json(response, 500, { detail: "fake server error" });
+    });
+  });
+  return new Promise((resolve) => {
+    server.listen(port, "127.0.0.1", () =>
+      resolve({
+        server,
+        reset,
+        close: () =>
+          new Promise<void>((done) => {
+            if (timer) clearInterval(timer);
+            server.closeAllConnections();
+            server.close(() => done());
+          }),
+      }),
+    );
+  });
+}

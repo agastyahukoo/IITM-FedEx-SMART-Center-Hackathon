@@ -1,0 +1,3 @@
+source,target
+accounts-service,core.accounts
+core.accounts,join_accounts

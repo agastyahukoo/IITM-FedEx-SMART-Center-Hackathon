@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-orders-214",
+   "asset": "quillon_sales_intake",
+   "version": "2.14",
+   "effective": "2026-12-14T08:56:00Z",
+   "fields": [
+    {
+     "name": "amt_minor_units",
+     "type": "integer",
+     "unit": "USD cents",
+     "nullable": false,
+     "replaces": "amt_cents"
+    }
+   ],
+   "migration_note": "amt_cents was renamed to amt_minor_units. Same unit (USD cents), same scale and null policy. The old name is no longer emitted."
+  }
+ ]
+}

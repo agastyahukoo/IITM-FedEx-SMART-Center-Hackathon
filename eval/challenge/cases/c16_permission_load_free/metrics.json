@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10100,
+   "sampled_at": "2026-12-22T02:29:00Z",
+   "batch": "2026-12-22T02:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T02:29:00Z",
+   "batch": "2026-12-22T02:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 9943,
+   "sampled_at": "2026-12-22T02:29:00Z",
+   "batch": "2026-12-22T02:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0033,
+   "sampled_at": "2026-12-22T02:29:00Z",
+   "batch": "2026-12-22T02:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10181,
+   "sampled_at": "2026-12-22T02:29:00Z",
+   "batch": "2026-12-22T02:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0011,
+   "sampled_at": "2026-12-22T02:29:00Z",
+   "batch": "2026-12-22T02:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10006,
+   "sampled_at": "2026-12-22T03:29:00Z",
+   "batch": "2026-12-22T03:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T03:29:00Z",
+   "batch": "2026-12-22T03:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 10117,
+   "sampled_at": "2026-12-22T03:29:00Z",
+   "batch": "2026-12-22T03:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T03:29:00Z",
+   "batch": "2026-12-22T03:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10129,
+   "sampled_at": "2026-12-22T03:29:00Z",
+   "batch": "2026-12-22T03:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0029,
+   "sampled_at": "2026-12-22T03:29:00Z",
+   "batch": "2026-12-22T03:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 9900,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0032,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 10077,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10157,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0021,
+   "sampled_at": "2026-12-22T04:29:00Z",
+   "batch": "2026-12-22T04:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10060,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0022,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 9981,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0011,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10163,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0038,
+   "sampled_at": "2026-12-22T05:29:00Z",
+   "batch": "2026-12-22T05:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10099,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0018,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 10096,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0017,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10036,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0033,
+   "sampled_at": "2026-12-22T06:29:00Z",
+   "batch": "2026-12-22T06:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 9886,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0015,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 10129,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10135,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0017,
+   "sampled_at": "2026-12-22T07:29:00Z",
+   "batch": "2026-12-22T07:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10065,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0036,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 10075,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0021,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10010,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0034,
+   "sampled_at": "2026-12-22T08:29:00Z",
+   "batch": "2026-12-22T08:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10106,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0014,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 9950,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0038,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10148,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0034,
+   "sampled_at": "2026-12-22T09:29:00Z",
+   "batch": "2026-12-22T09:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 10119,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0016,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 9923,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10145,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.003,
+   "sampled_at": "2026-12-22T10:29:00Z",
+   "batch": "2026-12-22T10:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "row_count",
+   "value": 9979,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_raw_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.002,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "row_count",
+   "value": 10155,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_stg_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0025,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "row_count",
+   "value": 10006,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  },
+  {
+   "asset": "halcyon_int_sensor",
+   "metric": "null_rate",
+   "column": "ts_event",
+   "value": 0.0019,
+   "sampled_at": "2026-12-22T11:29:00Z",
+   "batch": "2026-12-22T11:00:00Z"
+  }
+ ]
+}

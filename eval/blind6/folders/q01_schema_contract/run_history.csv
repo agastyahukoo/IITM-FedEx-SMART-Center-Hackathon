@@ -1,0 +1,4 @@
+dag,task,run_date,start,end,state
+stock_levels_daily,stage_stock,2026-12-15,2026-12-16T04:00:02Z,2026-12-16T04:01:10Z,success
+stock_levels_daily,stage_stock,2026-12-16,2026-12-17T04:00:02Z,2026-12-17T04:01:12Z,success
+stock_levels_daily,stage_stock,2026-12-17,2026-12-18T04:00:03Z,2026-12-18T04:00:14Z,failed

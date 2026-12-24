@@ -1,0 +1,19 @@
+From 7ab19e04d2 Mon Sep 17 00:00:00 2001
+From: Platform Team <platform@example.com>
+Date: Tue, 15 Dec 2026 14:12:00 +0000
+Subject: [PATCH] right-size the batch cluster
+
+---
+ infra/enc_batch.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/infra/enc_batch.yaml b/infra/enc_batch.yaml
+index 3f1c2aa..90be771 100644
+--- a/infra/enc_batch.yaml
++++ b/infra/enc_batch.yaml
+@@ -3,5 +3,5 @@ cluster: enc-batch
+ workers: 6
+-executor_memory_gb: 28
++executor_memory_gb: 15
+ jobs:
+   - encode_catalog

@@ -1,0 +1,4 @@
+.root{position:relative;overflow:hidden;height:10px;border-radius:999px;background:#e6ecf3}
+.bar{height:100%;border-radius:999px;transition:transform .4s var(--ease)}
+.blue{background:linear-gradient(90deg,var(--blue-500),var(--blue-600))}
+.green{background:var(--green-700)}

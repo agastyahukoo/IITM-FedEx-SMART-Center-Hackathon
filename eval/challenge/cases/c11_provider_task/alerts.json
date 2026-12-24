@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-773fff43",
+   "fired_at": "2026-11-09T05:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "marlin_stage_voyage",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task marlin_stage_voyage failed",
+   "origin_ref": "run:sch-11090500:marlin_stage_voyage"
+  }
+ ]
+}

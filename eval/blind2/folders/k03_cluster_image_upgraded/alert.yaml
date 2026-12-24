@@ -1,0 +1,5 @@
+alert:
+  rule: task_failed
+  triggered_at: 2026-12-15T03:20:00Z
+  resource: score_claims
+  description: score_claims failed on the nightly cluster

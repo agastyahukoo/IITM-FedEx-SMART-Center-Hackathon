@@ -1,0 +1,14 @@
+[
+ {
+  "pipeline": "geo_tagger",
+  "start": "2026-12-18T05:00:00Z",
+  "end": "2026-12-18T05:21:00Z",
+  "state": "SUCCEEDED"
+ },
+ {
+  "pipeline": "geo_tagger",
+  "start": "2026-12-18T09:00:00Z",
+  "end": "2026-12-18T09:01:12Z",
+  "state": "FAILED"
+ }
+]

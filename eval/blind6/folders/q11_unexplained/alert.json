@@ -1,0 +1,6 @@
+{
+ "alert_name": "Task failed",
+ "triggered_at": "2026-12-18T02:30:00Z",
+ "dag_id": "kpi_mailer",
+ "task_id": "render_mail"
+}

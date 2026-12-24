@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-cobalt-rebate",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 286,
+   "sampled_at": "2026-10-02T07:00:00Z"
+  }
+ ]
+}

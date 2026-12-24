@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-09260305",
+   "fired_at": "2026-10-22T08:40:00",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "cobalt_fleet_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "cobalt_fleet_report is behind its delivery schedule"
+  }
+ ]
+}

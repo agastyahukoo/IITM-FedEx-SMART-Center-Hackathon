@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job58-160900-1",
+   "task": "build_vireo_payout_1",
+   "state": "DONE",
+   "created_at": "2026-10-16T09:02:10Z",
+   "ended_at": "2026-10-16T09:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_payout_1.sql",
+    "revision": "41ba099"
+   },
+   "referenced_tables": [
+    "src_vireo_payout"
+   ]
+  },
+  {
+   "job_id": "job58-160900-2",
+   "task": "build_vireo_payout_2",
+   "state": "DONE",
+   "created_at": "2026-10-16T09:08:10Z",
+   "ended_at": "2026-10-16T09:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_payout_2.sql",
+    "revision": "41ba099"
+   },
+   "referenced_tables": [
+    "base_vireo_payout"
+   ]
+  },
+  {
+   "job_id": "job58-161000-1",
+   "task": "build_vireo_payout_1",
+   "state": "DONE",
+   "created_at": "2026-10-16T10:02:10Z",
+   "ended_at": "2026-10-16T10:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_payout_1.sql",
+    "revision": "41ba099"
+   },
+   "referenced_tables": [
+    "src_vireo_payout"
+   ]
+  },
+  {
+   "job_id": "job58-161000-2",
+   "task": "build_vireo_payout_2",
+   "state": "DONE",
+   "created_at": "2026-10-16T10:08:10Z",
+   "ended_at": "2026-10-16T10:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_payout_2.sql",
+    "revision": "41ba099"
+   },
+   "referenced_tables": [
+    "base_vireo_payout"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "zephyr-orders-producer",
+   "metric": "requests_per_minute",
+   "limit": 1000,
+   "usage": 240,
+   "sampled_at": "2026-12-14T09:00:00Z"
+  }
+ ]
+}

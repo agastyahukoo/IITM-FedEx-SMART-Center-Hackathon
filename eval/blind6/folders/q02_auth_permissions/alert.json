@@ -1,0 +1,5 @@
+{
+ "alert_name": "Dataflow job failed",
+ "triggered_at": "2026-12-18T06:21:00Z",
+ "job": "refunds_stream_loader"
+}

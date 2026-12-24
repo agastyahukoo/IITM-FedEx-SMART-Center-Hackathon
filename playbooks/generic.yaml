@@ -1,0 +1,26 @@
+id: generic
+version: "1.0"
+name: Generic healthy versus failing comparison
+description: Always active. Finds the last verified healthy output and the first unhealthy one, compares their inputs, execution context, versions, policy and environment, and collects counterexamples from healthy peers.
+failure_class: other
+applies_to:
+  resource_types: [dashboard, table, task, pipeline, service, extract]
+routing: [always]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Compare the failing run with the most recent comparable success on code revision, configuration, identity, contract, source profile, quota and dependency health.
+mechanisms:
+  - id: unexplained_failure
+    description: The failure is real but none of the catalogued mechanisms explains it. It is described in plain language and the missing evidence is listed.
+    expected_observations: [no_known_mechanism_explains]
+    contradicting_observations: []
+    confirming_checks: []
+    disconfirming_checks: []
+redirects: []
+allowed_capabilities: [alert.get, policy.get, asset.get, runs.list, runs.get, metrics.query, lineage.list, data.profile.get, deploy.get]
+fallback_checks:
+  - {capability: deploy.get, role: failing_pipeline}
+  - {capability: data.profile.get, role: input_table}
+proposal:
+  allowed_response_types: [collect_evidence, escalation, monitor_review]
+  required_fields: [scope, owner]
+  safety_conditions: [no_modification_without_established_target]

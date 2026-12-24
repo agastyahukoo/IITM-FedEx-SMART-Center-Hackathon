@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-51d8f1fa",
+ "environment": "production",
+ "project": "juniper-prod",
+ "data_cutoff": "2026-11-21T09:55:00Z",
+ "primary_alert": "al-001"
+}

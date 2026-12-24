@@ -1,0 +1,3 @@
+job,scheduled_for,started,finished,status
+build_ad_spend,2026-12-15T03:00:00Z,2026-12-15T03:00:05Z,2026-12-15T03:20:00Z,success
+build_ad_spend,2026-12-16T03:00:00Z,2026-12-16T03:00:05Z,2026-12-16T03:20:00Z,success

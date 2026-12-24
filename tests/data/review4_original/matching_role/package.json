@@ -1,0 +1,1307 @@
+{
+  "review": {
+    "reason": null,
+    "question": null,
+    "decided_at": null,
+    "decision_state": "awaiting_review",
+    "schema_version": "1.0",
+    "review_required": true,
+    "follow_up_run_id": null,
+    "reviewer_reference": null,
+    "reviewed_fingerprint": null
+  },
+  "evidence": {
+    "records": [
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "38c7d88f2bfb5810bab0eaff8c902e94fea54fbfaa216ac5f987ddfd2d419a63",
+        "values": {
+          "rule": "task_failed",
+          "message": "load_invoices failed for the 06:00 batch",
+          "alert_id": "al-1",
+          "fired_at": "2026-12-18T06:20:00Z",
+          "resource": {
+            "name": "load_invoices",
+            "type": "task"
+          },
+          "environment": "production"
+        },
+        "excerpt": "alert_id: al-1; fired_at: 2026-12-18T06:20:00Z; rule: task_failed; resource: {'name': 'load_invoices', 'type': 'task'}; environment: production; message: load_invoices failed for the 06:00 batch",
+        "locator": {
+          "file": "alerts.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "alert.get",
+        "event_time": "2026-12-18T06:20:00Z",
+        "origin_key": "alert:al-1",
+        "redactions": [],
+        "evidence_id": "E1",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "alert",
+        "origin_group": "alert",
+        "retrieval_time": "2026-12-20T20:05:23.403239Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY59RD7CMHQKCM7948NAV",
+        "observation_time": "2026-12-18T06:20:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY59YJ7CPNHFVB2ZRT8XG",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "016398884de25b2c81f2e4a333f5124092afd8aea891c756b7eb4d9071894c33",
+        "values": {
+          "name": "load_invoices",
+          "type": "task",
+          "owner": "team-billing",
+          "criticality": "high"
+        },
+        "excerpt": "name: load_invoices; type: task; criticality: high; owner: team-billing",
+        "locator": {
+          "file": "catalog.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "asset.get",
+        "event_time": null,
+        "origin_key": "asset:load_invoices",
+        "redactions": [],
+        "evidence_id": "E2",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "asset_catalog",
+        "origin_group": "asset_catalog",
+        "retrieval_time": "2026-12-20T20:05:23.440822Z",
+        "schema_version": "1.0",
+        "original_offset": null,
+        "resource_handle": "rh_01MAAGY5B3C5XDMDF8ND9TPWPS",
+        "observation_time": null,
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5BBZVMD0ZB2Z3SQD62X",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "8f133241d63548e9c895ce824327a64c11c5338c4081ce570a31e240b87a4a01",
+        "values": {
+          "task": "load_invoices",
+          "batch": "2026-12-18T05:00:00Z",
+          "run_id": "r-0500",
+          "status": "success",
+          "attempt": 1,
+          "backfill": false,
+          "ended_at": "2026-12-18T05:02:00Z",
+          "pipeline": "billing",
+          "started_at": "2026-12-18T05:00:10Z",
+          "environment": "production",
+          "warehouse_job_id": "job-0500"
+        },
+        "excerpt": "run_id: r-0500; pipeline: billing; batch: 2026-12-18T05:00:00Z; task: load_invoices; status: success; attempt: 1; started_at: 2026-12-18T05:00:10Z; ended_at: 2026-12-18T05:02:00Z; warehouse_job_id: job-0500; environment: production; backfill: False",
+        "locator": {
+          "file": "pipeline_runs.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "runs.list",
+        "event_time": "2026-12-18T05:00:10Z",
+        "origin_key": "run:r-0500:load_invoices",
+        "redactions": [],
+        "evidence_id": "E3",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "task_run",
+        "origin_group": "task_run",
+        "retrieval_time": "2026-12-20T20:05:23.481771Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY5B3C5XDMDF8ND9TPWPS",
+        "observation_time": "2026-12-18T05:02:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5CKTBPVQQ2F61H9745D",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "a4f4cb69772af7ef98f963f75603b29a089cc2185238c074a63107985fa43d3a",
+        "values": {
+          "task": "load_invoices",
+          "batch": "2026-12-18T06:00:00Z",
+          "error": "Access Denied: Table example-project:billing.raw_invoices: User does not have permission bigquery.tables.getData",
+          "run_id": "r-0600",
+          "status": "failed",
+          "attempt": 1,
+          "backfill": false,
+          "ended_at": "2026-12-18T06:01:30Z",
+          "identity": "billing-loader",
+          "pipeline": "billing",
+          "started_at": "2026-12-18T06:00:10Z",
+          "environment": "production",
+          "warehouse_job_id": "job-0600"
+        },
+        "excerpt": "run_id: r-0600; pipeline: billing; batch: 2026-12-18T06:00:00Z; task: load_invoices; status: failed; attempt: 1; started_at: 2026-12-18T06:00:10Z; ended_at: 2026-12-18T06:01:30Z; warehouse_job_id: job-0600; environment: production; backfill: False; error: Access Denied: Table example-project:billing.raw_invoices: User does not have permission bigquery.tables.getData; identity: billing-loader",
+        "locator": {
+          "file": "pipeline_runs.json",
+          "index": 1
+        },
+        "revision": null,
+        "capability": "runs.list",
+        "event_time": "2026-12-18T06:00:10Z",
+        "origin_key": "run:r-0600:load_invoices",
+        "redactions": [],
+        "evidence_id": "E4",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "task_run",
+        "origin_group": "task_run",
+        "retrieval_time": "2026-12-20T20:05:23.481771Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY5B3C5XDMDF8ND9TPWPS",
+        "observation_time": "2026-12-18T06:01:30Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5CKTBPVQQ2F61H9745D",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "27e749569e2e7beb8d34293c6f3bd7af380531d82005030a747522d28907b935",
+        "values": {
+          "to": "load_invoices",
+          "from": "raw_invoices",
+          "kind": "data",
+          "verified": true,
+          "observed_at": "2026-12-18T05:00:00Z"
+        },
+        "excerpt": "from: raw_invoices; to: load_invoices; kind: data; verified: True; observed_at: 2026-12-18T05:00:00Z",
+        "locator": {
+          "file": "lineage.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "lineage.list",
+        "event_time": "2026-12-18T05:00:00Z",
+        "origin_key": "lineage:raw_invoices:load_invoices",
+        "redactions": [],
+        "evidence_id": "E5",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "lineage_edge",
+        "origin_group": "lineage_edge",
+        "retrieval_time": "2026-12-20T20:05:23.579046Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY5B3C5XDMDF8ND9TPWPS",
+        "observation_time": "2026-12-18T05:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5FP57JECKQPWJF5JJQR",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "6b4fd8ba10564e94da5a35f22aa26ec316bdcf21e5e2c3bbe801c2b4dc403250",
+        "values": {
+          "to": "invoices",
+          "from": "load_invoices",
+          "kind": "data",
+          "verified": true,
+          "observed_at": "2026-12-18T05:00:00Z"
+        },
+        "excerpt": "from: load_invoices; to: invoices; kind: data; verified: True; observed_at: 2026-12-18T05:00:00Z",
+        "locator": {
+          "file": "lineage.json",
+          "index": 1
+        },
+        "revision": null,
+        "capability": "lineage.list",
+        "event_time": "2026-12-18T05:00:00Z",
+        "origin_key": "lineage:load_invoices:invoices",
+        "redactions": [],
+        "evidence_id": "E6",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "lineage_edge",
+        "origin_group": "lineage_edge",
+        "retrieval_time": "2026-12-20T20:05:23.579046Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY5B3C5XDMDF8ND9TPWPS",
+        "observation_time": "2026-12-18T05:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5FP57JECKQPWJF5JJQR",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "fe7e34e702d157379ce70488233258df6aac48ff50a2eb7243da794c55c4005d",
+        "values": {
+          "task": "load_invoices",
+          "error": {
+            "reason": "accessDenied",
+            "message": "Access Denied: Table example-project:billing.raw_invoices: User does not have permission bigquery.tables.getData"
+          },
+          "state": "FAILED",
+          "job_id": "job-0600",
+          "ended_at": "2026-12-18T06:01:28Z",
+          "identity": "billing-loader",
+          "created_at": "2026-12-18T06:00:12Z",
+          "referenced_tables": [
+            "raw_invoices"
+          ]
+        },
+        "excerpt": "job_id: job-0600; task: load_invoices; state: FAILED; created_at: 2026-12-18T06:00:12Z; ended_at: 2026-12-18T06:01:28Z; error: {'reason': 'accessDenied', 'message': 'Access Denied: Table example-project:billing.raw_invoices: User does not have permission bigquery.tables.getData'}; referenced_tables: ['raw_invoices']; identity: billing-loader",
+        "locator": {
+          "file": "warehouse_jobs.json",
+          "index": 1
+        },
+        "revision": null,
+        "capability": "warehouse.job.get",
+        "event_time": "2026-12-18T06:00:12Z",
+        "origin_key": "job:job-0600",
+        "redactions": [],
+        "evidence_id": "E7",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "warehouse_job",
+        "origin_group": "warehouse_job",
+        "retrieval_time": "2026-12-20T20:05:23.824241Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY5EDPPEJ2BZJQH3WJ0GW",
+        "observation_time": "2026-12-18T06:01:28Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5PXPN34WSCSF4ANC061",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+        "sha256": "1474997366397f9614fb1fc1e8dddd4735e1a24a31bb10ed8397869b8654a16b",
+        "values": {
+          "kind": "identity",
+          "change": "removed",
+          "target": "billing",
+          "summary": "service account role cleanup",
+          "identity": "billing-loader",
+          "resource": "example-project:billing.raw_invoices",
+          "deploy_id": "d-1",
+          "permission": "roles/bigquery.dataViewer",
+          "deployed_at": "2026-12-18T05:40:00Z"
+        },
+        "excerpt": "deploy_id: d-1; target: billing; kind: identity; deployed_at: 2026-12-18T05:40:00Z; identity: billing-loader; permission: roles/bigquery.dataViewer; resource: example-project:billing.raw_invoices; change: removed; summary: service account role cleanup",
+        "locator": {
+          "file": "deployments.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "deploy.get",
+        "event_time": "2026-12-18T05:40:00Z",
+        "origin_key": "deploy:d-1",
+        "redactions": [],
+        "evidence_id": "E8",
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "source_type": "deployment_event",
+        "origin_group": "deployment_event",
+        "retrieval_time": "2026-12-20T20:05:24.090325Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY5D4A5R9GR1C3RSKGRD1",
+        "observation_time": "2026-12-18T05:40:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY5ZPJCEAJTVA61PQ8AVS",
+        "excerpt_omitted_reason": null
+      }
+    ],
+    "derivations": [
+      {
+        "kind": "alert_rule",
+        "inputs": [
+          "E1"
+        ],
+        "method": "the measure, comparison, threshold, window, status predicate and batch the alert states, read from its fields first and its wording second; anything it does not state falls back to configuration and is marked as such",
+        "result": {
+          "unit": null,
+          "basis": {
+            "batch": "alert"
+          },
+          "batch": "2026-12-18T06:00:00Z",
+          "column": null,
+          "metric": "error_share",
+          "statuses": "default",
+          "conflicts": [],
+          "threshold": null,
+          "comparator": "at_least",
+          "percentile": null,
+          "window_minutes": null,
+          "unsupported_comparator": null
+        },
+        "parameters": {
+          "resource_type": "task"
+        },
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "derivation_id": "D1",
+        "schema_version": "1.0"
+      },
+      {
+        "kind": "comparable_run",
+        "inputs": [
+          "E3",
+          "E4"
+        ],
+        "method": "latest earlier success with identical environment, region, partition type and backfill flag",
+        "result": {
+          "note": "comparable success found",
+          "healthy": "E3",
+          "differences": [
+            {
+              "failing": "billing-loader",
+              "healthy": null,
+              "attribute": "identity"
+            }
+          ]
+        },
+        "parameters": {
+          "task": "load_invoices"
+        },
+        "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+        "derivation_id": "D2",
+        "schema_version": "1.0"
+      }
+    ],
+    "schema_version": "1.0"
+  },
+  "identity": {
+    "run_id": "run_01MAAGY58V5FMHG0K8MH9C7MFZ",
+    "status": "awaiting_review",
+    "degraded": false,
+    "revision": 1,
+    "milestone": 2,
+    "reasoning": "rules_only",
+    "created_at": "2026-12-20T20:05:24.372551Z",
+    "data_cutoff": "2026-12-18T06:30:00Z",
+    "environment": "production",
+    "incident_id": "INC-01MAAGY58V5FMHG0K8MH9C7MFY",
+    "input_source": {
+      "mode": "recorded_bundle",
+      "files": 0,
+      "digest": null,
+      "snapshot": null,
+      "collected_at": null,
+      "schema_version": "1.0"
+    },
+    "what_changed": null,
+    "schema_version": "1.0",
+    "parent_revision": null,
+    "degraded_reasons": [],
+    "input_fingerprint": "32e62d9a95547edc74154b8e1fd866c9af99bbaadba5408395a7dff25945a578",
+    "follow_up_question": null
+  },
+  "diagnosis": {
+    "rival": {
+      "source": "playbook:data_pipeline",
+      "status": "unresolved",
+      "component": "load_invoices",
+      "mechanism": "downstream_step_failed_after_upstream_success",
+      "description": "Every upstream task succeeded and publication to the consumer failed afterwards.",
+      "evidence_for": [
+        "E4"
+      ],
+      "failure_class": "data_pipeline",
+      "hypothesis_id": "H7",
+      "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+      "schema_version": "1.0",
+      "evidence_against": [],
+      "defining_observed": false,
+      "expected_observations": [
+        "failure_after_successful_upstream",
+        "task_failed_for_batch"
+      ],
+      "contradicting_observations": [
+        "publish_skipped_by_upstream_failure"
+      ],
+      "cheapest_discriminating_check": "runs.list on failing_component"
+    },
+    "claims": [
+      {
+        "kind": "observed",
+        "object": "failed for batch 2026-12-18T06:00:00Z",
+        "origin": "deterministic",
+        "quoted": [],
+        "status": "established",
+        "values": [],
+        "subject": "load_invoices",
+        "claim_id": "C1",
+        "on_chain": true,
+        "relation": "failed",
+        "revision": null,
+        "statement": "load_invoices failed for batch 2026-12-18T06:00:00Z",
+        "cause_time": null,
+        "assumptions": [],
+        "effect_time": null,
+        "time_interval": null,
+        "mechanism_fact": null,
+        "schema_version": "1.0",
+        "supporting_ids": [
+          "E4"
+        ],
+        "conflicting_ids": [],
+        "validator_results": {
+          "grounding": "pass",
+          "mechanism": "n/a",
+          "relevance": "pass",
+          "propagation": "n/a",
+          "alternatives": "n/a",
+          "temporal_order": "n/a",
+          "citation_integrity": "pass"
+        }
+      },
+      {
+        "kind": "inferred",
+        "object": "failure of load_invoices",
+        "origin": "deterministic",
+        "quoted": [],
+        "status": "established",
+        "values": [],
+        "subject": "The failing operation was denied by authorisation.",
+        "claim_id": "C2",
+        "on_chain": true,
+        "relation": "caused",
+        "revision": null,
+        "statement": "The failing operation was denied by authorisation. This explains the failure of load_invoices.",
+        "cause_time": "2026-12-18T06:00:10Z",
+        "assumptions": [],
+        "effect_time": "2026-12-18T06:00:10Z",
+        "time_interval": null,
+        "mechanism_fact": "permission_denied_error",
+        "schema_version": "1.0",
+        "supporting_ids": [
+          "E4",
+          "E7"
+        ],
+        "conflicting_ids": [],
+        "validator_results": {
+          "grounding": "pass",
+          "mechanism": "pass",
+          "relevance": "pass",
+          "propagation": "n/a",
+          "alternatives": "pass",
+          "temporal_order": "pass",
+          "citation_integrity": "pass"
+        }
+      },
+      {
+        "kind": "inferred",
+        "object": "An identity or entitlement change preceded the failure.",
+        "origin": "deterministic",
+        "quoted": [],
+        "status": "established",
+        "values": [],
+        "subject": "the change before the failure",
+        "claim_id": "C3",
+        "on_chain": true,
+        "relation": "initiated",
+        "revision": null,
+        "statement": "Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure.",
+        "cause_time": "2026-12-18T05:40:00Z",
+        "assumptions": [],
+        "effect_time": "2026-12-18T06:00:10Z",
+        "time_interval": null,
+        "mechanism_fact": "identity_changed_before_failure",
+        "schema_version": "1.0",
+        "supporting_ids": [
+          "E8"
+        ],
+        "conflicting_ids": [],
+        "validator_results": {
+          "grounding": "pass",
+          "mechanism": "pass",
+          "relevance": "pass",
+          "propagation": "n/a",
+          "alternatives": "pass",
+          "temporal_order": "pass",
+          "citation_integrity": "pass"
+        }
+      }
+    ],
+    "symptom": "load_invoices failed for batch 2026-12-18T06:00:00Z",
+    "narrative": [
+      {
+        "text": "load_invoices failed for batch 2026-12-18T06:00:00Z",
+        "cites": [
+          "C1"
+        ],
+        "source": "rules",
+        "schema_version": "1.0"
+      },
+      {
+        "text": "The failing operation was denied by authorisation. This explains the failure of load_invoices.",
+        "cites": [
+          "C2"
+        ],
+        "source": "rules",
+        "schema_version": "1.0"
+      },
+      {
+        "text": "Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure.",
+        "cites": [
+          "C3"
+        ],
+        "source": "rules",
+        "schema_version": "1.0"
+      },
+      {
+        "text": "The failing operation was denied by authorisation. Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure. The cause is graded Medium.",
+        "cites": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "source": "rules",
+        "schema_version": "1.0"
+      }
+    ],
+    "root_cause": "C2",
+    "cause_grade": "Medium",
+    "causal_links": [
+      {
+        "order": 1,
+        "status": "established",
+        "claim_id": "C1",
+        "statement": "load_invoices failed for batch 2026-12-18T06:00:00Z",
+        "schema_version": "1.0",
+        "supporting_ids": [
+          "E4"
+        ],
+        "reversing_evidence": "evidence that failed for batch 2026-12-18T06:00:00Z did not hold would reverse this link",
+        "counterevidence_ids": []
+      },
+      {
+        "order": 2,
+        "status": "established",
+        "claim_id": "C2",
+        "statement": "The failing operation was denied by authorisation. This explains the failure of load_invoices.",
+        "schema_version": "1.0",
+        "supporting_ids": [
+          "E4",
+          "E7"
+        ],
+        "reversing_evidence": "evidence that failure of load_invoices did not hold would reverse this link",
+        "counterevidence_ids": []
+      },
+      {
+        "order": 3,
+        "status": "established",
+        "claim_id": "C3",
+        "statement": "Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure.",
+        "schema_version": "1.0",
+        "supporting_ids": [
+          "E8"
+        ],
+        "reversing_evidence": "evidence that An identity or entitlement change preceded the failure. did not hold would reverse this link",
+        "counterevidence_ids": []
+      }
+    ],
+    "failure_class": "auth_permissions",
+    "grade_reasons": [
+      "rival H7 is unresolved"
+    ],
+    "missing_checks": [],
+    "open_questions": [
+      "H7 (downstream_step_failed_after_upstream_success) is unresolved: further testing is unavailable: remaining observations cannot be read with permitted checks"
+    ],
+    "schema_version": "1.0",
+    "counterevidence": [],
+    "initiating_event": "Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure.",
+    "leading_standing": "supported",
+    "leading_mechanism": "entitlement_missing_or_revoked",
+    "root_cause_statement": "The failing operation was denied by authorisation. Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure."
+  },
+  "fingerprint": "15850af2847eb93bbcddaecaef873d2ea58b3921af1dcb9d33aee1541370e022",
+  "observation": {
+    "alerts": [
+      {
+        "rule": "task_failed",
+        "fired_at": "2026-12-18T06:20:00Z",
+        "signal_id": "E1",
+        "evidence_ids": [
+          "E1"
+        ],
+        "schema_version": "1.0",
+        "grouping_reason": "primary signal",
+        "source_event_id": "al-1"
+      }
+    ],
+    "policy": {},
+    "trigger": "alert on load_invoices",
+    "verdict": "REAL",
+    "lateness": {},
+    "severity": {
+      "rule": "impact cannot be established",
+      "basis": {
+        "signal": "runs",
+        "sla_breach": "no SLA breach is verified from the evidence read",
+        "business_impact": [
+          "no business consumer is shown to be affected"
+        ],
+        "downstream_spread": "0 consumer(s) confirmed affected, 0 at risk, 2 verified downstream edge target(s) known"
+      },
+      "level": "Unassessed",
+      "elements": [],
+      "evidence_ids": [],
+      "schema_version": "1.0",
+      "missing_policy_data": []
+    },
+    "locations": {
+      "evidence_ids": [
+        "E1",
+        "E4"
+      ],
+      "ordering_note": null,
+      "alerting_asset": "load_invoices",
+      "schema_version": "1.0",
+      "first_failing_time": "2026-12-18T06:01:30Z",
+      "initiating_change_time": "2026-12-18T05:40:00Z",
+      "first_failing_component": "load_invoices",
+      "suspected_initiating_change": "Change d-1 removed roles/bigquery.dataViewer on example-project:billing.raw_invoices for billing-loader before the failure."
+    },
+    "schema_version": "1.0",
+    "verdict_reason": "required task failed for the 2026-12-18T06:00:00Z batch (E4)",
+    "recovery_status": "not_recovered",
+    "failure_class_final": "auth_permissions",
+    "trigger_evidence_ids": [
+      "E1",
+      "E4"
+    ],
+    "failure_class_provisional": "data_pipeline"
+  },
+  "investigation": {
+    "edges": [
+      {
+        "kind": "data",
+        "valid_to": null,
+        "to_handle": "load_invoices",
+        "scoped_run": null,
+        "valid_from": null,
+        "from_handle": "raw_invoices",
+        "evidence_ids": [
+          "E5"
+        ],
+        "verification": "verified",
+        "schema_version": "1.0"
+      },
+      {
+        "kind": "data",
+        "valid_to": null,
+        "to_handle": "invoices",
+        "scoped_run": null,
+        "valid_from": null,
+        "from_handle": "load_invoices",
+        "evidence_ids": [
+          "E6"
+        ],
+        "verification": "verified",
+        "schema_version": "1.0"
+      }
+    ],
+    "loops": [],
+    "impact": [],
+    "handles": {
+      "rh_01MAAGY59RD7CMHQKCM7948NAV": "alert stream",
+      "rh_01MAAGY5B3C5XDMDF8ND9TPWPS": "load_invoices",
+      "rh_01MAAGY5D4A5R9GR1C3RSKGRD1": "billing",
+      "rh_01MAAGY5DCCARZSW9E3ZV230TV": "job-0500",
+      "rh_01MAAGY5EDPPEJ2BZJQH3WJ0GW": "job-0600",
+      "rh_01MAAGY5G49P7500CC2TT8RES6": "raw_invoices",
+      "rh_01MAAGY5H1RC6SZ7F6MDXCPHY2": "invoices"
+    },
+    "timeline": [
+      {
+        "kind": "deployment",
+        "time": "2026-12-18T05:40:00Z",
+        "label": "identity deployment None of billing",
+        "evidence_ids": [
+          "E8"
+        ],
+        "schema_version": "1.0",
+        "after_first_failure": false
+      },
+      {
+        "kind": "failure",
+        "time": "2026-12-18T06:00:10Z",
+        "label": "load_invoices failed for batch 2026-12-18T06:00:00Z",
+        "evidence_ids": [
+          "E4"
+        ],
+        "schema_version": "1.0",
+        "after_first_failure": false
+      }
+    ],
+    "hypotheses": [
+      {
+        "source": "generic",
+        "status": "rejected",
+        "component": "load_invoices",
+        "mechanism": "unexplained_failure",
+        "description": "The failure is real but none of the catalogued mechanisms explains it. It is described in plain language and the missing evidence is listed.",
+        "evidence_for": [],
+        "failure_class": "other",
+        "hypothesis_id": "H1",
+        "closure_reason": "defining observation not seen: Every catalogued mechanism has been rejected while a failing component is established.",
+        "schema_version": "1.0",
+        "evidence_against": [
+          "E4"
+        ],
+        "defining_observed": false,
+        "expected_observations": [
+          "no_known_mechanism_explains"
+        ],
+        "contradicting_observations": [],
+        "cheapest_discriminating_check": null
+      },
+      {
+        "source": "playbook:api_dependency",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "source_unavailable_or_incomplete",
+        "description": "The source dependency kept failing or throttling and the input for the batch is incomplete.",
+        "evidence_for": [],
+        "failure_class": "api_dependency",
+        "hypothesis_id": "H2",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "input_missing_or_incomplete",
+          "rate_limit_events_seen",
+          "retries_exhausted"
+        ],
+        "contradicting_observations": [
+          "retry_succeeded",
+          "input_complete"
+        ],
+        "cheapest_discriminating_check": "data.profile.get on input_table"
+      },
+      {
+        "source": "playbook:api_dependency",
+        "status": "rejected",
+        "component": "load_invoices",
+        "mechanism": "source_unavailable_then_recovered",
+        "description": "The source dependency throttled or was unavailable for a while, and a later retry succeeded, so the failure cleared without intervention.",
+        "evidence_for": [],
+        "failure_class": "api_dependency",
+        "hypothesis_id": "H3",
+        "closure_reason": "contradicted by observation: The latest attempt of the failing component for the affected batch failed.",
+        "schema_version": "1.0",
+        "evidence_against": [
+          "E4"
+        ],
+        "defining_observed": false,
+        "expected_observations": [
+          "rate_limit_events_seen",
+          "retry_succeeded"
+        ],
+        "contradicting_observations": [
+          "retries_exhausted",
+          "batch_still_failing"
+        ],
+        "cheapest_discriminating_check": "logs.query on producer"
+      },
+      {
+        "source": "playbook:auth_permissions",
+        "status": "supported",
+        "component": "load_invoices",
+        "mechanism": "entitlement_missing_or_revoked",
+        "description": "The failing operation was denied by authorisation, and an identity or entitlement change preceded it.",
+        "evidence_for": [
+          "E4",
+          "E7",
+          "E8"
+        ],
+        "failure_class": "auth_permissions",
+        "hypothesis_id": "H4",
+        "closure_reason": "every expected observation holds and no contradicting observation was seen",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": true,
+        "expected_observations": [
+          "permission_denied_error",
+          "identity_changed_before_failure"
+        ],
+        "contradicting_observations": [
+          "connection_failure_error"
+        ],
+        "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+      },
+      {
+        "source": "playbook:auth_permissions",
+        "status": "rejected",
+        "component": "load_invoices",
+        "mechanism": "connection_path_broken",
+        "description": "The request never reached authorisation because the connection or name resolution failed.",
+        "evidence_for": [],
+        "failure_class": "auth_permissions",
+        "hypothesis_id": "H5",
+        "closure_reason": "contradicted by observation: The failing operation was denied by authorisation.",
+        "schema_version": "1.0",
+        "evidence_against": [
+          "E4",
+          "E7"
+        ],
+        "defining_observed": false,
+        "expected_observations": [
+          "connection_failure_error"
+        ],
+        "contradicting_observations": [
+          "permission_denied_error"
+        ],
+        "cheapest_discriminating_check": "runs.list on failing_component"
+      },
+      {
+        "source": "playbook:data_pipeline",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "upstream_input_never_completed",
+        "description": "A required upstream partition never arrived or arrived incomplete, so the dependent task could not run on a full input.",
+        "evidence_for": [
+          "E4"
+        ],
+        "failure_class": "data_pipeline",
+        "hypothesis_id": "H6",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "input_missing_or_incomplete",
+          "task_failed_for_batch"
+        ],
+        "contradicting_observations": [
+          "input_complete"
+        ],
+        "cheapest_discriminating_check": "data.profile.get on input_table"
+      },
+      {
+        "source": "playbook:data_pipeline",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "downstream_step_failed_after_upstream_success",
+        "description": "Every upstream task succeeded and publication to the consumer failed afterwards.",
+        "evidence_for": [
+          "E4"
+        ],
+        "failure_class": "data_pipeline",
+        "hypothesis_id": "H7",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "failure_after_successful_upstream",
+          "task_failed_for_batch"
+        ],
+        "contradicting_observations": [
+          "publish_skipped_by_upstream_failure"
+        ],
+        "cheapest_discriminating_check": "runs.list on failing_component"
+      },
+      {
+        "source": "playbook:data_pipeline",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "expected_input_never_arrived",
+        "description": "The run expected for the batch never started because its input batch was never delivered.",
+        "evidence_for": [],
+        "failure_class": "data_pipeline",
+        "hypothesis_id": "H8",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "input_batch_absent",
+          "expected_run_absent"
+        ],
+        "contradicting_observations": [
+          "input_complete"
+        ],
+        "cheapest_discriminating_check": "data.profile.get on input_table"
+      },
+      {
+        "source": "playbook:framework_defect",
+        "status": "rejected",
+        "component": "load_invoices",
+        "mechanism": "runtime_or_code_defect",
+        "description": "The failure carries an application stack trace and a runtime or dependency version changed while the code stayed the same, or the code itself changed.",
+        "evidence_for": [],
+        "failure_class": "framework_defect",
+        "hypothesis_id": "H9",
+        "closure_reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+        "schema_version": "1.0",
+        "evidence_against": [
+          "E4"
+        ],
+        "defining_observed": false,
+        "expected_observations": [
+          "stack_trace_in_error",
+          "runtime_or_dependency_changed"
+        ],
+        "contradicting_observations": [],
+        "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+      },
+      {
+        "source": "playbook:infra_config",
+        "status": "rejected",
+        "component": "load_invoices",
+        "mechanism": "configuration_regression",
+        "description": "A configuration or infrastructure change reached the affected workload before the first failure.",
+        "evidence_for": [
+          "E4"
+        ],
+        "failure_class": "infra_config",
+        "hypothesis_id": "H10",
+        "closure_reason": "defining observation not seen: A configuration or infrastructure change preceded the failure. (no configuration change between the last healthy run and the failure)",
+        "schema_version": "1.0",
+        "evidence_against": [
+          "E8"
+        ],
+        "defining_observed": false,
+        "expected_observations": [
+          "config_change_before_failure",
+          "task_failed_for_batch"
+        ],
+        "contradicting_observations": [],
+        "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+      },
+      {
+        "source": "playbook:infra_config",
+        "status": "rejected",
+        "component": "load_invoices",
+        "mechanism": "resource_limit_reached",
+        "description": "The workload exhausted memory, disk or compute.",
+        "evidence_for": [],
+        "failure_class": "infra_config",
+        "hypothesis_id": "H11",
+        "closure_reason": "defining observation not seen: The failure reports exhausted memory, disk or compute.",
+        "schema_version": "1.0",
+        "evidence_against": [
+          "E4"
+        ],
+        "defining_observed": false,
+        "expected_observations": [
+          "resource_limit_error"
+        ],
+        "contradicting_observations": [],
+        "cheapest_discriminating_check": "runs.list on failing_component"
+      },
+      {
+        "source": "playbook:schema_contract",
+        "status": "weakened",
+        "component": "load_invoices",
+        "mechanism": "field_changed_at_source_reader_unchanged",
+        "description": "A field the reader depends on was removed or renamed at the source, and the reader code that ran in the failing batch still references it.",
+        "evidence_for": [],
+        "failure_class": "schema_contract",
+        "hypothesis_id": "H12",
+        "closure_reason": "expected observation not seen: A producer deployment landed after the last healthy run and before the first failure.",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "schema_field_removed",
+          "failure_references_removed_field",
+          "reader_unchanged_between_runs",
+          "reader_expects_removed_field",
+          "producer_change_before_failure"
+        ],
+        "contradicting_observations": [
+          "failure_references_name_present_in_input"
+        ],
+        "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+      },
+      {
+        "source": "playbook:sql_transformation",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "expression_or_join_defect",
+        "description": "The failing query references a name that exists in the actual input, or joins on keys that are not unique, so the defect is in the transformation itself.",
+        "evidence_for": [],
+        "failure_class": "sql_transformation",
+        "hypothesis_id": "H13",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "failure_references_name_present_in_input",
+          "reader_expects_removed_field"
+        ],
+        "contradicting_observations": [
+          "schema_field_removed"
+        ],
+        "cheapest_discriminating_check": "warehouse.job.get on failing_job"
+      },
+      {
+        "source": "playbook:sql_transformation",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "reader_references_absent_name",
+        "description": "A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code.",
+        "evidence_for": [],
+        "failure_class": "sql_transformation",
+        "hypothesis_id": "H14",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "reader_changed_between_runs",
+          "reader_line_names_failing_field",
+          "failure_names_field_absent_from_input",
+          "input_schema_unchanged"
+        ],
+        "contradicting_observations": [
+          "schema_field_removed"
+        ],
+        "cheapest_discriminating_check": "warehouse.job.get on failing_job"
+      },
+      {
+        "source": "playbook:sql_transformation",
+        "status": "unresolved",
+        "component": "load_invoices",
+        "mechanism": "duplicate_keys_upstream",
+        "description": "Duplicate keys already exist in the upstream input, which multiplies rows in a join.",
+        "evidence_for": [],
+        "failure_class": "sql_transformation",
+        "hypothesis_id": "H15",
+        "closure_reason": "further testing is unavailable: remaining observations cannot be read with permitted checks",
+        "schema_version": "1.0",
+        "evidence_against": [],
+        "defining_observed": false,
+        "expected_observations": [
+          "duplicate_keys_in_input"
+        ],
+        "contradicting_observations": [],
+        "cheapest_discriminating_check": "data.profile.get on input_table"
+      }
+    ],
+    "stop_reason": "grade reached or no further evidence is obtainable",
+    "coverage_gaps": [],
+    "first_bad_run": {
+      "task": "load_invoices",
+      "batch": "2026-12-18T06:00:00Z",
+      "run_id": "r-0600",
+      "status": "failed",
+      "evidence_id": "E4",
+      "code_revision": null
+    },
+    "history_hints": [],
+    "last_good_run": {
+      "task": "load_invoices",
+      "batch": "2026-12-18T05:00:00Z",
+      "run_id": "r-0500",
+      "status": "success",
+      "evidence_id": "E3",
+      "code_revision": null
+    },
+    "coverage_notes": [],
+    "schema_version": "1.0",
+    "skipped_checks": [],
+    "observed_differences": [
+      {
+        "failing": "billing-loader",
+        "healthy": null,
+        "attribute": "identity"
+      }
+    ]
+  },
+  "recommendation": {
+    "owner": null,
+    "risks": [
+      "The change has not been tested against production data.",
+      "Grant only the named permission; a broader role would widen access beyond what the failure shows."
+    ],
+    "scope": "auth_permissions",
+    "status": "proposed_not_applied",
+    "target": "load_invoices",
+    "rollback": "Remove the permission roles/bigquery.dataViewer from billing-loader again if the owner did not intend the restoration.",
+    "phase_note": null,
+    "validation": [
+      "Proposed check: confirm billing-loader holds roles/bigquery.dataViewer on example-project:billing.raw_invoices and that load_invoices succeeds for the affected batch"
+    ],
+    "assumptions": [],
+    "description": "Restore the permission roles/bigquery.dataViewer on example-project:billing.raw_invoices for the identity billing-loader, which load_invoices used when the operation was denied.",
+    "advice_grade": "Medium",
+    "before_after": null,
+    "evidence_ids": [
+      "E4",
+      "E7",
+      "E8"
+    ],
+    "prerequisites": [
+      "Confirm with the owner that the entitlement change d-1 (removed) was not intended"
+    ],
+    "response_type": "permission_review",
+    "schema_version": "1.0",
+    "withheld_reason": null
+  },
+  "schema_version": "1.0",
+  "ai_contribution": {
+    "roles": [
+      {
+        "role": "planner",
+        "status": "disabled",
+        "details": {},
+        "summary": "checks ordered by rules: identity resolution, separation of hypotheses, cost, name",
+        "accepted": 0,
+        "decision": {
+          "checks": [],
+          "effect": "none; checks ordered by rules: identity resolution, separation of hypotheses, cost, name",
+          "reason": "the model is disabled by configuration",
+          "accepted": [],
+          "rejected": [],
+          "result_ids": [],
+          "schema_version": "1.0"
+        },
+        "rejected": 0,
+        "schema_version": "1.0"
+      },
+      {
+        "role": "diagnostician",
+        "status": "disabled",
+        "details": {},
+        "summary": "claims and grade from rules only",
+        "accepted": 0,
+        "decision": {
+          "checks": [],
+          "effect": "none; claims and grade from rules only",
+          "reason": "the model is disabled by configuration",
+          "accepted": [],
+          "rejected": [],
+          "result_ids": [],
+          "schema_version": "1.0"
+        },
+        "rejected": 0,
+        "schema_version": "1.0"
+      },
+      {
+        "role": "adviser",
+        "status": "disabled",
+        "details": {},
+        "summary": "recommendation worded by rules",
+        "accepted": 0,
+        "decision": {
+          "checks": [],
+          "effect": "none; recommendation worded by rules",
+          "reason": "the model is disabled by configuration",
+          "accepted": [],
+          "rejected": [],
+          "result_ids": [],
+          "schema_version": "1.0"
+        },
+        "rejected": 0,
+        "schema_version": "1.0"
+      },
+      {
+        "role": "narrator",
+        "status": "disabled",
+        "details": {},
+        "summary": "summary built from the validated claims by rules",
+        "accepted": 0,
+        "decision": {
+          "checks": [],
+          "effect": "none; summary built from the validated claims by rules",
+          "reason": "the model is disabled by configuration",
+          "accepted": [],
+          "rejected": [],
+          "result_ids": [],
+          "schema_version": "1.0"
+        },
+        "rejected": 0,
+        "schema_version": "1.0"
+      }
+    ],
+    "statement": "The model did not take part in this run; every result comes from rules over the evidence.",
+    "model_name": "disabled",
+    "model_enabled": false,
+    "schema_version": "1.0"
+  },
+  "run_declaration": {
+    "seed": 42,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "denials": 0,
+    "repairs": 0,
+    "retries": 0,
+    "sampling": {
+      "num_ctx": 8192,
+      "thinking": false,
+      "temperature": 0.2
+    },
+    "elapsed_s": 1.0,
+    "cache_hits": 5,
+    "cost_basis": "local compute only; no external service",
+    "model_name": "disabled",
+    "model_calls": 0,
+    "model_digest": "none",
+    "model_time_s": 0.0,
+    "source_calls": {
+      "alert.get": 1,
+      "asset.get": 1,
+      "runs.list": 2,
+      "deploy.get": 1,
+      "policy.get": 1,
+      "contract.get": 1,
+      "lineage.list": 3,
+      "data.profile.get": 1,
+      "warehouse.job.get": 1,
+      "warehouse.schema.get": 1
+    },
+    "token_counts": "none",
+    "coverage_gaps": [],
+    "prompt_hashes": {
+      "repair": "e6c2e0abe1ce4d81f682dac1dad049aeefad0496aff6ea5b240d042c154e47ce",
+      "adviser": "449ad0110ca94fb06fe83e6eb47171117717d7095002fe653c06392e15c80aaa",
+      "planner": "649ac24e95efb208077e6107ffad0d44510adda51add00c58fd4c255d25c8f64",
+      "narrator": "f51314dc746375fea64cc2165c856cc8cb82518979dfca4cb394a984d95d1add",
+      "diagnostician": "239e4e302abd3a0620308ec450b66af3e3dcadd43f7ad39a2cc3b5b278ff43f0"
+    },
+    "ollama_version": null,
+    "schema_version": "1.0",
+    "prompt_versions": {
+      "repair": "2",
+      "adviser": "2",
+      "planner": "2",
+      "narrator": "1",
+      "diagnostician": "2"
+    },
+    "trace_reference": "/api/v1/runs/run_01MAAGY58V5FMHG0K8MH9C7MFZ/trace",
+    "external_services": [],
+    "playbook_versions": {
+      "generic": "1.0",
+      "gcp_service": "1.0",
+      "data_quality": "1.0",
+      "infra_config": "1.0",
+      "data_pipeline": "1.0",
+      "api_dependency": "1.0",
+      "schema_contract": "1.0",
+      "auth_permissions": "1.0",
+      "framework_defect": "1.0",
+      "sql_transformation": "1.0"
+    },
+    "model_calls_failed": 0,
+    "model_calls_completed": 0
+  }
+}

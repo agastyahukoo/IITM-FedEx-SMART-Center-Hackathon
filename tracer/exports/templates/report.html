@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Incident {{ p.identity.incident_id }} r{{ p.identity.revision }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+body{color-scheme:dark;background:#090909;color:#eee;font:15px/1.55 system-ui,sans-serif;max-width:65rem;margin:2rem auto;padding:0 1rem;overflow-wrap:anywhere}
+a{color:#c9ddff}h1{font-size:1.6rem}h2,summary{font-weight:550;font-size:1.1rem}h3{font-size:1rem}small{color:#bbb}
+table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{padding:.65rem;border-bottom:1px solid #303030;text-align:left;vertical-align:top}
+section,details,article{border:1px solid #292929;background:#121212;padding:1rem 1.2rem;margin:.8rem 0;border-radius:.7rem}
+section:target{border-color:#eee}summary{cursor:pointer}.warn{color:#edc188}
+pre,code{white-space:pre-wrap;font:13px/1.6 monospace;color:#cecfd1}pre{padding:1rem;background:#080808;border-radius:8px}
+.one h2{color:#bbb;font-size:.95rem;margin:1.1rem 0 .3rem}.one p{margin:.3rem 0}.lead{font-size:1.05rem}
+figure{margin:.7rem 0;border:1px solid #333;border-radius:8px;overflow:hidden}figcaption{padding:.45rem .8rem;background:#1a1a1a;font-size:.85rem}figcaption strong{color:#edc188}
+figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;padding:0 .8rem}.add{color:#a8dfb5;background:#11211a}.del{color:#f2b1ab;background:#251515}
+@media print{body,section,article,details,code,pre,a,.warn{color:black;background:white}details>*{display:block}}
+</style></head><body>
+{% set r = p.recommendation %}
+<small>TRACER / {{ p.identity.incident_id }} / Revision {{ p.identity.revision }}</small>
+<h1>{{ p.observation.locations.alerting_asset or 'Unresolved alert' }}</h1>
+<p>{{p.observation.verdict}} · {{p.observation.severity.level}} · {{p.diagnosis.failure_class}} · {{p.diagnosis.cause_grade}} confidence · {{p.review.decision_state}}</p>
+{% if p.identity.follow_up_question %}<p>Follow-up of revision {{ p.identity.parent_revision }}: {{ p.identity.follow_up_question }}</p>{% endif %}
+{% if p.identity.follow_up_answer %}<p>{{ p.identity.follow_up_answer }}</p>{% endif %}
+{% set changes = p.identity|change_lines %}{% if changes %}<div class="warn">{% for line in changes %}<p>{{ line }}</p>{% endfor %}</div>{% endif %}
+<article class="one">
+<h2>What broke</h2>
+<p><strong>{{p.observation.locations.first_failing_component or 'Unconfirmed component'}}</strong>{% if p.observation.locations.first_failing_time %} failed first, at {{ p.observation.locations.first_failing_time|replace('T',' ')|replace('Z','') }} UTC{% endif %}. {{p.observation.verdict_reason}}</p>
+<p>Impact · {{ p.investigation.impact|selectattr('status','equalto','confirmed_affected')|list|length }} affected, {{ p.investigation.impact|selectattr('status','equalto','at_risk')|list|length }} at risk · Severity {{p.observation.severity.level}}, {{p.observation.severity.rule}}</p>
+<h2>Why</h2>
+<p class="lead">{{p.diagnosis.root_cause_statement}}</p>
+<h2>What should change <span class="warn">· {{r.status|replace('_',' ')|capitalize}} · No change applied</span></h2>
+<p class="lead">{{r.description}} {% for e in r.evidence_ids %}<a href="#{{e}}">{{e}}</a> {% endfor %}</p>
+{% if r.proposed_change %}{% set c = r.proposed_change %}<figure><figcaption><strong>{{ c.label }}</strong> {{ [c.repository, c.file, ('line ' ~ c.line) if c.line else none, c.resource if not c.file else none]|select|join(' · ') }}</figcaption><pre>{% for line in c.diff.split('\n') %}<span class="{{ 'add' if line.startswith('+') else 'del' if line.startswith('-') else 'same' }}">{{ line }}</span>
+{% endfor %}</pre></figure>{% elif r.before_after %}<pre>{{r.before_after}}</pre>{% endif %}
+{% if r.withheld_reason %}<p class="warn">Withheld because {{r.withheld_reason}}</p>{% endif %}
+<h2>How sure</h2>
+<p><strong>{{p.diagnosis.cause_grade}} confidence.</strong> {{ p.diagnosis.grade_reasons[:2]|join(' · ') }}</p>
+{% if p.diagnosis.missing_checks or p.diagnosis.open_questions %}<p>Still open · {{ (p.diagnosis.missing_checks + p.diagnosis.open_questions)[0] }}</p>{% endif %}
+{% if p.investigation.history_hints %}<p>Similar past incident · {{ p.investigation.history_hints[0].incident_id }}, {{ p.investigation.history_hints[0].summary }} {% if p.investigation.history_hints[0].evidence_id %}<a href="#{{ p.investigation.history_hints[0].evidence_id }}">{{ p.investigation.history_hints[0].evidence_id }}</a>{% endif %}</p>{% endif %}
+</article>
+<details open><summary>How the failure unfolded</summary>
+{% if p.diagnosis.narrative %}{% for line in p.diagnosis.narrative %}<p>{{ line.text }} {% for e in line.cites %}<a href="#{{e}}">{{e}}</a> {% endfor %}</p>{% endfor %}{% else %}<p>No causal link was established.</p>{% endif %}
+{% set dep = p.investigation.dependencies %}{% if dep and dep.propagation %}<h3>Component by component</h3><ol>{% for s in dep.propagation %}<li><strong>{{ s.component }}</strong> {{ s.what }}{% if s.time %} · {{ s.time|replace('T',' ')|replace('Z','') }} UTC{% endif %} {% for e in s.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</li>{% endfor %}</ol>{% endif %}
+{% if dep and dep.note %}<p>{{ dep.note }}</p>{% endif %}
+{% set src = p.identity.input_source or {} %}<p><small>Input · {% if src.mode == 'live_collection' %}collected live at {{ src.collected_at }} UTC, {{ src.files }} files frozen as snapshot {{ src.snapshot }} (sha256 <code>{{ src.digest }}</code>){% elif src.mode == 'none' %}no evidence could be opened for this run{% else %}recorded bundle (replay){% endif %}</small></p>
+{% if p.investigation.history_hints %}<h3>Similar past incidents</h3><ul>{% for h in p.investigation.history_hints %}<li><strong>{{ h.incident_id }}</strong> · {{ h.summary }} · {{ h.similarity|join('; ') }} {% if h.evidence_id %}<a href="#{{ h.evidence_id }}">{{ h.evidence_id }}</a>{% endif %}</li>{% endfor %}</ul><p><small>Past incidents guide the search. They are never evidence for this cause.</small></p>{% endif %}
+</details>
+{% set k = p.knowledge %}{% if k %}<details open><summary>Confirmed, inferred, assumed and missing</summary>
+{% for name, items in [('Confirmed by the records', k.confirmed), ('Inferred, not confirmed', k.inferred)] %}{% if items %}<h3>{{ name }}</h3><ul>{% for s in items %}<li>{{ s.text }} {% for e in s.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+{% if k.assumed %}<h3>Assumed</h3><ul>{% for a in k.assumed %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+<h3>Evidence that was available</h3><p>{% for kind, n in k.evidence_available.items() %}{{ n }} {{ kind|replace('_', ' ') }}{{ ', ' if not loop.last }}{% else %}None{% endfor %}</p>
+<h3>Evidence that is missing</h3>{% if k.evidence_unavailable %}<ul>{% for m in k.evidence_unavailable %}<li>{{ m }}</li>{% endfor %}</ul>{% else %}<p>Nothing that the investigation asked for.</p>{% endif %}
+</details>{% endif %}
+<details><summary>Recommendation, risks and rollback</summary>
+<p>Target · {{r.target}} · Confidence {{r.advice_grade or "unassessed"}}</p>
+{% if r.affected_components %}<h3>Affected components</h3><ul>{% for c in r.affected_components %}<li><strong>{{ c.name }}</strong> · {{ c.effect }} {% for e in c.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</li>{% endfor %}</ul>{% endif %}
+{% for name,items in [('Prerequisites',r.prerequisites),('Assumptions',r.assumptions),('Risks',r.risks),('Validation plan, not executed',r.validation),('Stop conditions',r.stop_conditions)] %}
+{% if items %}<h3>{{name}}</h3><ul>{% for item in items %}<li>{{item}}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}<p>Rollback · {{r.rollback or 'No change proposed'}}</p></details>
+<details><summary>AI contribution</summary>
+<p>{{ p.ai_contribution.statement }} Reasoning: {{ (p.identity.reasoning or 'rules_only')|replace('_',' ') }}.</p>
+<table><tr><th>Role</th><th>Status</th><th>What it did</th><th>Effect</th></tr>
+{% for a in p.ai_contribution.roles %}<tr><td>{{ a.role }}</td><td>{{ a.status|replace('_',' ') }}</td><td>{{ a.summary }}</td><td>{{ a.decision.effect if a.decision else '' }}{% if a.decision and a.decision.result_ids %} ({{ a.decision.result_ids|join(', ') }}){% endif %}</td></tr>{% endfor %}</table></details>
+<details><summary>Review and provenance</summary>
+<pre>{{p.review|tojson(indent=2)}}</pre>
+<p>Review status: <strong>{{ p.review.decision_state }}</strong>{% if p.review.reviewer_reference %} by {{ p.review.reviewer_reference }} at {{ p.review.decided_at }}{% endif %} · fingerprint <code>{{ p.fingerprint }}</code> · data cutoff {{ p.identity.data_cutoff }}</p>
+{% if p.identity.degraded %}<p class="warn">Degraded run: {{ p.identity.degraded_reasons | join("; ") }}</p>{% endif %}
+</details><details open><summary>Observation and diagnosis</summary>
+<p>Verdict <strong>{{ p.observation.verdict }}</strong>: {{ p.observation.verdict_reason }}</p>
+<h3>Severity {{ p.observation.severity.level }}</h3><p>{{ p.observation.severity.rule }}</p>
+{% if p.observation.severity.factors %}<table><tr><th>What it depends on</th><th>What the records show</th><th>Effect</th><th>Evidence</th></tr>
+{% for f in p.observation.severity.factors %}<tr><td>{{ f.name }}</td><td>{{ f.finding }}</td><td>{{ 'raises it' if f.raises else 'noted' if f.recorded else 'not recorded' }}</td><td>{% for e in f.evidence_ids[:6] %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</td></tr>{% endfor %}</table>{% endif %}
+<table><tr><th>Alert</th><th>Rule</th><th>Fired</th><th>Grouping</th></tr>
+{% for a in p.observation.alerts %}<tr><td>{{ a.source_event_id }}</td><td>{{ a.rule }}</td><td>{{ a.fired_at }}</td><td>{{ a.grouping_reason }}</td></tr>{% endfor %}</table>
+<h2>Diagnosis <span class="grade">{{ p.diagnosis.cause_grade }}</span></h2>
+<p>{{ p.diagnosis.root_cause_statement }}</p>
+<ul>{% for r in p.diagnosis.grade_reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+<ol>{% for l in p.diagnosis.causal_links %}<li class="{{ l.status }}"><strong>{{ l.status }}</strong> {{ l.statement }}
+{% for e in l.supporting_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</li>{% endfor %}</ol>
+{% if p.diagnosis.missing_checks %}<h3>Missing evidence</h3><ul>{% for m in p.diagnosis.missing_checks %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% if p.diagnosis.open_questions %}<h3>Open questions</h3><ul>{% for m in p.diagnosis.open_questions %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+</details><details><summary>Impact</summary>
+<table><tr><th>Asset</th><th>Status</th><th>Reason</th><th>Evidence</th></tr>
+{% for i in p.investigation.impact %}<tr><td>{{ i.asset }}</td><td>{{ i.status }}</td><td>{{ i.reason }}</td><td>{% for e in i.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</td></tr>{% endfor %}</table>
+</details>{% if dep and (dep.upstream or dep.downstream) %}<details><summary>Dependencies of {{ dep.centre }}</summary>
+<table><tr><th>Direction</th><th>Component</th><th>Steps away</th><th>State</th><th>Evidence</th></tr>
+{% for way, items in [('upstream', dep.upstream), ('downstream', dep.downstream)] %}{% for n in items %}<tr><td>{{ way }}</td><td>{{ n.component }} ({{ n.component_type }})</td><td>{{ n.distance }}</td><td>{{ n.condition }}</td><td>{% for e in n.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</td></tr>{% endfor %}{% endfor %}</table>
+</details>{% endif %}<details><summary>Hypotheses</summary>
+<table><tr><th>Id</th><th>Status</th><th>Explanation</th><th>Mechanism</th><th>Reason</th></tr>
+{% for h in p.investigation.hypotheses|by_standing %}<tr><td><a href="#{{ h.hypothesis_id }}">{{ h.hypothesis_id }}</a></td><td>{{ h.status }}</td><td>{{ h.description }}</td><td>{{ h.mechanism }}</td><td>{{ h.closure_reason }}</td></tr>{% endfor %}</table>
+</details><details><summary>Timeline</summary>
+<table>{% for t in p.investigation.timeline %}<tr><td>{{ t.time }}</td><td>{{ t.kind }}</td><td>{{ t.label }}</td><td>{% for e in t.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</td></tr>{% endfor %}</table>
+</details>{% if p.investigation.coverage_notes %}<details><summary>Source coverage notes</summary><ul>{% for n in p.investigation.coverage_notes %}<li>{{ n }}</li>{% endfor %}</ul></details>{% endif %}<details><summary>Usage and coverage</summary><pre>{{p.run_declaration|tojson(indent=2)}}</pre></details>
+<details><summary>Full approval package · JSON</summary><pre>{{p|tojson(indent=2)}}</pre></details>
+<h2>Claims</h2>
+{% for c in p.diagnosis.claims %}<section id="{{ c.claim_id }}"><h3>{{ c.claim_id }} · {{ c.status }} · {{ 'model' if c.origin == 'model' else 'rules' }}</h3><p>{{ c.statement }}</p>
+<p>Supported by {% for e in c.supporting_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}{% if c.conflicting_ids %} · conflicting {% for e in c.conflicting_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}{% endif %}</p></section>{% endfor %}
+<h2>Hypotheses</h2>
+{% for h in p.investigation.hypotheses|by_standing %}<section id="{{ h.hypothesis_id }}"><h3>{{ h.hypothesis_id }} · {{ h.mechanism }} · {{ h.status }}</h3><p>{{ h.description }}</p>{% if h.closure_reason %}<p>{{ h.closure_reason }}</p>{% endif %}
+<p>For {% for e in h.evidence_for %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}· against {% for e in h.evidence_against %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</p></section>{% endfor %}
+<h2>Evidence</h2>
+{% for e in p.evidence.records %}<section id="{{ e.evidence_id }}"><h3>{{ e.evidence_id }} · {{ e.source_type }}</h3>
+<p>{{ e.capability }} · event time {{ e.event_time }} · origin {{ e.origin_key }}{% if e.revision %} · revision {{ e.revision }}{% endif %}</p>
+{% if e.excerpt %}<pre>{{ e.excerpt }}</pre>{% elif e.excerpt_omitted_reason %}<p><em>{{ e.excerpt_omitted_reason }}</em></p>{% endif %}
+{% if e.flags %}<p class="warn">Flags: {{ e.flags|map(attribute="kind")|map("replace", "_", " ")|unique|join(", ") }}</p>{% endif %}</section>{% endfor %}
+{% for d in p.evidence.derivations %}<section id="{{ d.derivation_id }}"><h3>{{ d.derivation_id }} · {{ d.kind }}</h3><p>{{ d.method }}</p><p>Inputs {% for e in d.inputs %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</p><pre>{{ d.result | tojson(indent=1) }}</pre></section>{% endfor %}
+</body></html>

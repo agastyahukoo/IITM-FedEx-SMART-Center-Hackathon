@@ -1,0 +1,6 @@
+{
+ "alert_name": "task_failed",
+ "fired_at": "2026-12-15T09:20:00Z",
+ "resource": "compact_ledger",
+ "message": "compact_ledger failed"
+}

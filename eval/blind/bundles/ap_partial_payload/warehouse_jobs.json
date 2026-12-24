@@ -1,0 +1,70 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_teal_pull_bookings_0800",
+   "task": "teal_pull_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "teal_bookings_raw"
+   ],
+   "destination_table": "teal_bookings"
+  },
+  {
+   "job_id": "job_teal_pull_bookings_0801",
+   "task": "teal_pull_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "teal_bookings_raw"
+   ],
+   "destination_table": "teal_bookings"
+  },
+  {
+   "job_id": "job_teal_pull_bookings_0802",
+   "task": "teal_pull_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "teal_bookings_raw"
+   ],
+   "destination_table": "teal_bookings"
+  },
+  {
+   "job_id": "job_teal_pull_bookings_0803",
+   "task": "teal_pull_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "teal_bookings_raw"
+   ],
+   "destination_table": "teal_bookings"
+  },
+  {
+   "job_id": "job_teal_pull_bookings_0804",
+   "task": "teal_pull_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "teal_bookings_raw"
+   ],
+   "destination_table": "teal_bookings"
+  },
+  {
+   "job_id": "job_teal_pull_bookings_0805",
+   "task": "teal_pull_bookings",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "teal_bookings_raw"
+   ],
+   "destination_table": "teal_bookings"
+  }
+ ]
+}

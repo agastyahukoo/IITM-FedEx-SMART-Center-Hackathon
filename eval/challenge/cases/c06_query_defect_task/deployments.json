@@ -1,0 +1,39 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1897",
+   "target": "sorrel-tariff-feed",
+   "kind": "producer",
+   "revision": "v4.8.5",
+   "deployed_at": "2026-12-10T06:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5370",
+   "target": "sorrel_tariff_dag",
+   "kind": "reader",
+   "repo": "sorrel-transforms",
+   "revision": "r233",
+   "deployed_at": "2026-12-11T06:00:00Z",
+   "files": [
+    "models/sorrel_stage_tariff.sql",
+    "models/sorrel_enrich_tariff.sql",
+    "models/sorrel_conform_tariff.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-64916",
+   "deployed_at": "2026-12-13T05:40:00Z",
+   "target": "sorrel_tariff_dag",
+   "kind": "reader",
+   "repo": "sorrel-transforms",
+   "revision": "r233b",
+   "previous_revision": "r233",
+   "files": [
+    "models/sorrel_conform_tariff.sql"
+   ],
+   "summary": "refactor column list"
+  }
+ ]
+}

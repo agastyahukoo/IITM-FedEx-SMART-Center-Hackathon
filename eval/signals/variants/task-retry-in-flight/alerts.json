@@ -1,0 +1,16 @@
+{
+  "alerts": [
+    {
+      "alert_id": "sig-1",
+      "source_event_id": "evt-task",
+      "fired_at": "2026-12-03T14:30:00Z",
+      "resource": {
+        "type": "task",
+        "name": "yard_load_manifest"
+      },
+      "environment": "staging",
+      "rule": "task_failed",
+      "message": "The 14:00 UTC batch of yard_load_manifest failed"
+    }
+  ]
+}

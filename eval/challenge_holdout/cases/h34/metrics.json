@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 9893,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 10119,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0029,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10064,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0033,
+   "sampled_at": "2026-10-15T08:29:00Z",
+   "batch": "2026-10-15T08:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0016,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 9927,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10093,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0017,
+   "sampled_at": "2026-10-15T09:29:00Z",
+   "batch": "2026-10-15T09:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 9894,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 9978,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0017,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10144,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-10-15T10:29:00Z",
+   "batch": "2026-10-15T10:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0032,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 9955,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0013,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10169,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0032,
+   "sampled_at": "2026-10-15T11:29:00Z",
+   "batch": "2026-10-15T11:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10022,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0012,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 9997,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0019,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10020,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0034,
+   "sampled_at": "2026-10-15T12:29:00Z",
+   "batch": "2026-10-15T12:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10092,
+   "sampled_at": "2026-10-15T13:29:00Z",
+   "batch": "2026-10-15T13:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0016,
+   "sampled_at": "2026-10-15T13:29:00Z",
+   "batch": "2026-10-15T13:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 10045,
+   "sampled_at": "2026-10-15T13:29:00Z",
+   "batch": "2026-10-15T13:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0035,
+   "sampled_at": "2026-10-15T13:29:00Z",
+   "batch": "2026-10-15T13:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10189,
+   "sampled_at": "2026-10-15T13:29:00Z",
+   "batch": "2026-10-15T13:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0037,
+   "sampled_at": "2026-10-15T13:29:00Z",
+   "batch": "2026-10-15T13:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10057,
+   "sampled_at": "2026-10-15T14:29:00Z",
+   "batch": "2026-10-15T14:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0025,
+   "sampled_at": "2026-10-15T14:29:00Z",
+   "batch": "2026-10-15T14:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 10026,
+   "sampled_at": "2026-10-15T14:29:00Z",
+   "batch": "2026-10-15T14:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0031,
+   "sampled_at": "2026-10-15T14:29:00Z",
+   "batch": "2026-10-15T14:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10166,
+   "sampled_at": "2026-10-15T14:29:00Z",
+   "batch": "2026-10-15T14:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0014,
+   "sampled_at": "2026-10-15T14:29:00Z",
+   "batch": "2026-10-15T14:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10096,
+   "sampled_at": "2026-10-15T15:29:00Z",
+   "batch": "2026-10-15T15:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-10-15T15:29:00Z",
+   "batch": "2026-10-15T15:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 9999,
+   "sampled_at": "2026-10-15T15:29:00Z",
+   "batch": "2026-10-15T15:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0034,
+   "sampled_at": "2026-10-15T15:29:00Z",
+   "batch": "2026-10-15T15:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10032,
+   "sampled_at": "2026-10-15T15:29:00Z",
+   "batch": "2026-10-15T15:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0033,
+   "sampled_at": "2026-10-15T15:29:00Z",
+   "batch": "2026-10-15T15:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 9892,
+   "sampled_at": "2026-10-15T16:29:00Z",
+   "batch": "2026-10-15T16:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-10-15T16:29:00Z",
+   "batch": "2026-10-15T16:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 10109,
+   "sampled_at": "2026-10-15T16:29:00Z",
+   "batch": "2026-10-15T16:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0027,
+   "sampled_at": "2026-10-15T16:29:00Z",
+   "batch": "2026-10-15T16:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10054,
+   "sampled_at": "2026-10-15T16:29:00Z",
+   "batch": "2026-10-15T16:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0023,
+   "sampled_at": "2026-10-15T16:29:00Z",
+   "batch": "2026-10-15T16:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "row_count",
+   "value": 10049,
+   "sampled_at": "2026-10-15T17:29:00Z",
+   "batch": "2026-10-15T17:00:00Z"
+  },
+  {
+   "asset": "src_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0021,
+   "sampled_at": "2026-10-15T17:29:00Z",
+   "batch": "2026-10-15T17:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "row_count",
+   "value": 10072,
+   "sampled_at": "2026-10-15T17:29:00Z",
+   "batch": "2026-10-15T17:00:00Z"
+  },
+  {
+   "asset": "base_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0039,
+   "sampled_at": "2026-10-15T17:29:00Z",
+   "batch": "2026-10-15T17:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "row_count",
+   "value": 10152,
+   "sampled_at": "2026-10-15T17:29:00Z",
+   "batch": "2026-10-15T17:00:00Z"
+  },
+  {
+   "asset": "joined_drift_fleet",
+   "metric": "null_rate",
+   "column": "site_code",
+   "value": 0.0033,
+   "sampled_at": "2026-10-15T17:29:00Z",
+   "batch": "2026-10-15T17:00:00Z"
+  }
+ ]
+}

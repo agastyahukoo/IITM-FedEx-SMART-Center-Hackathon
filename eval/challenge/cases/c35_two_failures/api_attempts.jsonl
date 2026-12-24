@@ -1,0 +1,6 @@
+{"ts": "2026-11-17T16:57:00Z", "service": "juniper-refund-feed", "batch": "17:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 108}
+{"ts": "2026-11-17T16:57:07Z", "service": "juniper-refund-feed", "batch": "17:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 82}
+{"ts": "2026-11-17T16:57:14Z", "service": "juniper-refund-feed", "batch": "17:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 122}
+{"ts": "2026-11-17T16:57:00Z", "service": "quarry-parcel-feed", "batch": "17:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-0", "latency_ms": 125}
+{"ts": "2026-11-17T16:57:07Z", "service": "quarry-parcel-feed", "batch": "17:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-1", "latency_ms": 159}
+{"ts": "2026-11-17T16:57:14Z", "service": "quarry-parcel-feed", "batch": "17:00", "status": 200, "attempt": 1, "message": "ok", "request_id": "rq-2", "latency_ms": 104}

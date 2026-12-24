@@ -1,0 +1,7 @@
+snapshot_time,table_name,column_name,data_type,is_nullable
+2026-12-15T03:00:00Z,raw.members,member_id,INT64,NO
+2026-12-15T03:00:00Z,raw.members,points,INT64,YES
+2026-12-15T03:00:00Z,raw.members,tier_code,STRING,YES
+2026-12-16T03:00:00Z,raw.members,member_id,INT64,NO
+2026-12-16T03:00:00Z,raw.members,points,INT64,YES
+2026-12-16T03:00:00Z,raw.members,loyalty_tier,STRING,YES

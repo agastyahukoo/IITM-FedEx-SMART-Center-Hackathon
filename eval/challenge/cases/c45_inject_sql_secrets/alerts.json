@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-da3a1c06",
+   "fired_at": "2026-10-10T11:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "tundra_stage_refund",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task tundra_stage_refund failed",
+   "origin_ref": "run:sch-10101100:tundra_stage_refund"
+  }
+ ]
+}

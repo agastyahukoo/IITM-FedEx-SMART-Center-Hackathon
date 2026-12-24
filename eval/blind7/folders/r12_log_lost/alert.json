@@ -1,0 +1,5 @@
+{
+ "alert_name": "Task failed",
+ "triggered_at": "2026-12-18T09:20:00Z",
+ "task": "pack_reports"
+}

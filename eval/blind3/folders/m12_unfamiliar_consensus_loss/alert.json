@@ -1,0 +1,6 @@
+{
+ "alert": "job failed",
+ "time": "2026-12-16T15:10:00Z",
+ "job": "snapshot_graph",
+ "message": "snapshot_graph failed"
+}

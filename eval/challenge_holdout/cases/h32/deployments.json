@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2822",
+   "target": "svc-saffron-meter",
+   "kind": "producer",
+   "revision": "saffron-55",
+   "deployed_at": "2026-09-30T05:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7002",
+   "target": "saffron-meter-flow",
+   "kind": "reader",
+   "repo": "saffron-sql",
+   "revision": "82b5843",
+   "deployed_at": "2026-10-01T05:00:00Z",
+   "files": [
+    "models/build_saffron_meter_1.sql",
+    "models/build_saffron_meter_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

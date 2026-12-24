@@ -1,0 +1,2 @@
+deployed_at,component,type,version,previous_version,notes
+2026-12-14T19:00:00Z,claims_nightly,runtime image,2.2-debian12,2.1-debian11,cluster image refresh

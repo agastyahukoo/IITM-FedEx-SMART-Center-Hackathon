@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-140600",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T06:00:00Z",
+   "sealed_at": "2026-10-14T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10140600"
+  },
+  {
+   "manifest_id": "mf-140700",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T07:00:00Z",
+   "sealed_at": "2026-10-14T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10140700"
+  },
+  {
+   "manifest_id": "mf-140800",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T08:00:00Z",
+   "sealed_at": "2026-10-14T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10140800"
+  },
+  {
+   "manifest_id": "mf-140900",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T09:00:00Z",
+   "sealed_at": "2026-10-14T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10140900"
+  },
+  {
+   "manifest_id": "mf-141000",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T10:00:00Z",
+   "sealed_at": "2026-10-14T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10141000"
+  },
+  {
+   "manifest_id": "mf-141100",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T11:00:00Z",
+   "sealed_at": "2026-10-14T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10141100"
+  },
+  {
+   "manifest_id": "mf-141200",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T12:00:00Z",
+   "sealed_at": "2026-10-14T12:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10141200"
+  },
+  {
+   "manifest_id": "mf-141300",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T13:00:00Z",
+   "sealed_at": "2026-10-14T13:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10141300"
+  },
+  {
+   "manifest_id": "mf-141400",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T14:00:00Z",
+   "sealed_at": "2026-10-14T14:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10141400"
+  },
+  {
+   "manifest_id": "mf-141500",
+   "asset": "osprey_raw_ledger",
+   "batch": "2026-10-14T15:00:00Z",
+   "sealed_at": "2026-10-14T15:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 5,
+   "count_check": "failed",
+   "producer_revision": "v4.2.2",
+   "run_id": "sch-10141500"
+  }
+ ]
+}

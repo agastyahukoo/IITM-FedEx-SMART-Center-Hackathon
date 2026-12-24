@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-granite-depot",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 285,
+   "sampled_at": "2026-12-03T14:00:00Z"
+  }
+ ]
+}

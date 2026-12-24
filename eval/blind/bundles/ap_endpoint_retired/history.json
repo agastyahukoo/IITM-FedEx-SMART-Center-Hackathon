@@ -1,0 +1,11 @@
+{
+ "incidents": [
+  {
+   "incident_id": "PM-0977",
+   "closed_at": "2026-10-28T06:00:00Z",
+   "summary": "plum_pull_fx stopped when the vendor retired an endpoint version; the client was moved to the next version",
+   "failure_class": "api_dependency",
+   "operation": "pull_fx"
+  }
+ ]
+}

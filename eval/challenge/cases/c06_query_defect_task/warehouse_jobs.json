@@ -1,0 +1,102 @@
+{
+ "jobs": [
+  {
+   "job_id": "job73-130500-1",
+   "task": "sorrel_stage_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-13T05:02:10Z",
+   "ended_at": "2026-12-13T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_tariff.sql",
+    "revision": "r233"
+   },
+   "referenced_tables": [
+    "sorrel_raw_tariff"
+   ]
+  },
+  {
+   "job_id": "job73-130500-2",
+   "task": "sorrel_enrich_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-13T05:08:10Z",
+   "ended_at": "2026-12-13T05:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_tariff.sql",
+    "revision": "r233"
+   },
+   "referenced_tables": [
+    "sorrel_stg_tariff"
+   ]
+  },
+  {
+   "job_id": "job73-130500-3",
+   "task": "sorrel_conform_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-13T05:14:10Z",
+   "ended_at": "2026-12-13T05:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_conform_tariff.sql",
+    "revision": "r233"
+   },
+   "referenced_tables": [
+    "sorrel_int_tariff"
+   ]
+  },
+  {
+   "job_id": "job73-130600-1",
+   "task": "sorrel_stage_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-13T06:02:10Z",
+   "ended_at": "2026-12-13T06:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_stage_tariff.sql",
+    "revision": "r233"
+   },
+   "referenced_tables": [
+    "sorrel_raw_tariff"
+   ]
+  },
+  {
+   "job_id": "job73-130600-2",
+   "task": "sorrel_enrich_tariff",
+   "state": "DONE",
+   "created_at": "2026-12-13T06:08:10Z",
+   "ended_at": "2026-12-13T06:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_enrich_tariff.sql",
+    "revision": "r233"
+   },
+   "referenced_tables": [
+    "sorrel_stg_tariff"
+   ]
+  },
+  {
+   "job_id": "job73-130600-3",
+   "task": "sorrel_conform_tariff",
+   "state": "FAILED",
+   "created_at": "2026-12-13T06:14:10Z",
+   "ended_at": "2026-12-13T06:17:00Z",
+   "error": {
+    "message": "SQL compilation error: error line 24 at position 27\ninvalid identifier 'CUST_ID_X'"
+   },
+   "query_file": {
+    "repo": "sorrel-transforms",
+    "path": "models/sorrel_conform_tariff.sql",
+    "revision": "r233b"
+   },
+   "referenced_tables": [
+    "sorrel_int_tariff"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job41-100400-1",
+   "task": "build_granite_meter_1",
+   "state": "DONE",
+   "created_at": "2026-10-10T04:02:10Z",
+   "ended_at": "2026-10-10T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_meter_1.sql",
+    "revision": "c4d565d"
+   },
+   "referenced_tables": [
+    "src_granite_meter"
+   ]
+  },
+  {
+   "job_id": "job41-100400-2",
+   "task": "build_granite_meter_2",
+   "state": "DONE",
+   "created_at": "2026-10-10T04:08:10Z",
+   "ended_at": "2026-10-10T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_meter_2.sql",
+    "revision": "c4d565d"
+   },
+   "referenced_tables": [
+    "base_granite_meter"
+   ]
+  },
+  {
+   "job_id": "job41-100500-1",
+   "task": "build_granite_meter_1",
+   "state": "FAILED",
+   "created_at": "2026-10-10T05:02:10Z",
+   "ended_at": "2026-10-10T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "granite-sql",
+    "path": "models/build_granite_meter_1.sql",
+    "revision": "c4d565d"
+   },
+   "referenced_tables": [
+    "src_granite_meter"
+   ]
+  }
+ ]
+}

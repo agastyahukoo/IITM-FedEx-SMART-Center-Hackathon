@@ -1,0 +1,18 @@
+{
+ "case": "unknown_deadlock",
+ "failure_class": "data_pipeline",
+ "first_failing_component": "kestrel_stage_parcel",
+ "grade": [
+  "Medium",
+  "Low"
+ ],
+ "mechanism": "lock_conflict",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

@@ -1,0 +1,46 @@
+{
+ "edges": [
+  {
+   "from": "lumen-ledger",
+   "to": "lumen_accounts_raw",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "lumen-ledger",
+   "to": "lumen_payments_raw",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "lumen_accounts_raw",
+   "to": "lumen_build_invoices",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "lumen_payments_raw",
+   "to": "lumen_build_invoices",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "lumen_build_invoices",
+   "to": "lumen_invoices",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "lumen_invoices",
+   "to": "lumen-billing-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

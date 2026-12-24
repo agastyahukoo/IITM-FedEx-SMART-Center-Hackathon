@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_cobalt_freight",
+   "captured_at": "2026-12-05T13:00:40Z",
+   "version": "cobalt-29",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_cobalt_freight",
+   "captured_at": "2026-12-05T14:00:40Z",
+   "version": "cobalt-29",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

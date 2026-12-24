@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-saffron-fleet",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 303,
+   "sampled_at": "2026-12-07T10:00:00Z"
+  }
+ ]
+}

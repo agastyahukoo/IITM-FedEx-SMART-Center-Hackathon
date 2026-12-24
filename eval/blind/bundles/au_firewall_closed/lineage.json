@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "cobalt-wms-db",
+   "to": "cobalt_wms_stock",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "cobalt_wms_stock",
+   "to": "cobalt_sync_stock",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "cobalt_sync_stock",
+   "to": "cobalt_stock",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "cobalt_stock",
+   "to": "cobalt-store-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

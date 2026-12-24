@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "halcyon_raw_cargo",
+   "captured_at": "2026-10-06T04:00:40Z",
+   "version": "v2.9.4",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_g",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "halcyon_raw_cargo",
+   "captured_at": "2026-10-06T05:00:40Z",
+   "version": "v2.9.4-next",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "weight_grams",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

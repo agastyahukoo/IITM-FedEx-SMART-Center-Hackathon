@@ -1,0 +1,5 @@
+2026-12-17 09:00:01 INFO starting score_leads build 7f3e1aa
+2026-12-17 09:01:12 ERROR Traceback (most recent call last):
+  File "scoring/features.py", line 2, in rate
+    return won / total
+ZeroDivisionError: division by zero

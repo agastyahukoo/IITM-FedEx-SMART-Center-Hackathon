@@ -1,0 +1,15 @@
+[
+ {
+  "task": "read_binlog",
+  "start": "2026-12-18T09:00:00Z",
+  "end": "2026-12-18T09:20:00Z",
+  "status": "succeeded"
+ },
+ {
+  "task": "read_binlog",
+  "start": "2026-12-18T10:00:00Z",
+  "end": "2026-12-18T10:30:00Z",
+  "status": "failed",
+  "error": "Connection to billing-db.corp:3306 timed out (connect timeout=30)"
+ }
+]

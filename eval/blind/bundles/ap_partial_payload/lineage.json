@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "teal-booking-api",
+   "to": "teal_bookings_raw",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "teal_bookings_raw",
+   "to": "teal_pull_bookings",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "teal_pull_bookings",
+   "to": "teal_bookings",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "teal_bookings",
+   "to": "teal-hotel-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

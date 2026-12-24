@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4165",
+   "target": "marlin-voyage-feed",
+   "kind": "producer",
+   "revision": "v6.6.5",
+   "deployed_at": "2026-12-02T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5097",
+   "target": "marlin_voyage_dag",
+   "kind": "reader",
+   "repo": "marlin-transforms",
+   "revision": "r878",
+   "deployed_at": "2026-12-03T14:00:00Z",
+   "files": [
+    "models/marlin_stage_voyage.sql",
+    "models/marlin_enrich_voyage.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-50771",
+   "deployed_at": "2026-12-05T13:30:00Z",
+   "target": "marlin_voyage_dag",
+   "kind": "dependency",
+   "revision": "framelib 3.1.0",
+   "previous_revision": "framelib 3.0.4",
+   "summary": "dependency upgrade"
+  }
+ ]
+}

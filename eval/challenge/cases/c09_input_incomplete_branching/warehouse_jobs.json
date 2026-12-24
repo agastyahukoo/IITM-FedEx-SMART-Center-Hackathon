@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "job_id": "job14-221500-1",
+   "task": "osprey_stage_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-22T15:02:10Z",
+   "ended_at": "2026-11-22T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_cargo.sql",
+    "revision": "r194"
+   },
+   "referenced_tables": [
+    "osprey_raw_cargo"
+   ]
+  },
+  {
+   "job_id": "job14-221500-2",
+   "task": "osprey_enrich_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-22T15:08:10Z",
+   "ended_at": "2026-11-22T15:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_enrich_cargo.sql",
+    "revision": "r194"
+   },
+   "referenced_tables": [
+    "osprey_stg_cargo"
+   ]
+  },
+  {
+   "job_id": "job14-221500-3",
+   "task": "osprey_conform_cargo",
+   "state": "DONE",
+   "created_at": "2026-11-22T15:14:10Z",
+   "ended_at": "2026-11-22T15:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_conform_cargo.sql",
+    "revision": "r194"
+   },
+   "referenced_tables": [
+    "osprey_int_cargo"
+   ]
+  },
+  {
+   "job_id": "job14-221600-1",
+   "task": "osprey_stage_cargo",
+   "state": "FAILED",
+   "created_at": "2026-11-22T16:02:10Z",
+   "ended_at": "2026-11-22T16:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "osprey-transforms",
+    "path": "models/osprey_stage_cargo.sql",
+    "revision": "r194"
+   },
+   "referenced_tables": [
+    "osprey_raw_cargo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "fd-12",
+   "target": "ferro_calls_flow",
+   "kind": "reader",
+   "repo": "ferro-sql",
+   "revision": "rev-fs-12",
+   "deployed_at": "2026-11-01T09:00:00Z",
+   "files": [
+    "sql/shape_calls.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "fd-81",
+   "target": "ferro-dock-api",
+   "kind": "producer",
+   "revision": "v5.3.0",
+   "previous_revision": "v5.2.0",
+   "deployed_at": "2026-11-03T13:40:00Z",
+   "summary": "emit berth_id instead of berth_code"
+  }
+ ]
+}

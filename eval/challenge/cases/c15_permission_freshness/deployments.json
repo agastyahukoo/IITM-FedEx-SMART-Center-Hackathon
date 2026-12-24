@@ -1,0 +1,37 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4880",
+   "target": "osprey-invoice-feed",
+   "kind": "producer",
+   "revision": "v2.2.1",
+   "deployed_at": "2026-10-10T06:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8251",
+   "target": "osprey_invoice_dag",
+   "kind": "reader",
+   "repo": "osprey-transforms",
+   "revision": "r645",
+   "deployed_at": "2026-10-11T06:00:00Z",
+   "files": [
+    "models/osprey_stage_invoice.sql",
+    "models/osprey_enrich_invoice.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-40124",
+   "deployed_at": "2026-10-13T05:48:00Z",
+   "target": "osprey_invoice_dag",
+   "kind": "identity",
+   "revision": "iam-13",
+   "summary": "tighten access",
+   "identity": "sa-etl-runner",
+   "permission": "tables.getData",
+   "resource": "osprey_raw_invoice",
+   "change": "binding_removed"
+  }
+ ]
+}

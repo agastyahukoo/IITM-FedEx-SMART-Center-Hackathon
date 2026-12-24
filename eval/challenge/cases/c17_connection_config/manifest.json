@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-429bdab4",
+ "environment": "production",
+ "project": "tundra-prod",
+ "data_cutoff": "2026-11-24T06:45:00Z",
+ "primary_alert": "al-001"
+}

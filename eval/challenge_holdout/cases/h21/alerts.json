@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-c1ab0de9",
+   "fired_at": "2026-10-10T05:01:00Z",
+   "rule": "api_latency",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "svc-granite-meter",
+    "type": "service"
+   },
+   "environment": "production",
+   "message": "svc-granite-meter p95 latency above 10 s"
+  }
+ ]
+}

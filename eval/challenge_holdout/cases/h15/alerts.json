@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-a3fd4847",
+   "fired_at": "2026-10-20T12:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "vireo_freight_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "vireo_freight_report is behind its delivery schedule"
+  }
+ ]
+}

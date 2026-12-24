@@ -1,0 +1,10 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "basalt_shape_readings",
+ "failure_class": "data_quality",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "abnormal_source_data",
+ "ungrouped": [
+  "basalt-parking-lookup"
+ ]
+}

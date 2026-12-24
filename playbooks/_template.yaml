@@ -1,0 +1,26 @@
+id: replace_with_class_id
+version: "1.0"
+name: Human readable class name
+description: One or two sentences shown to the planner. Say what is tested, never what the answer is.
+failure_class: replace_with_class_id
+applies_to:
+  resource_types: [task]
+routing: [failed_task]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Describe the healthy versus failing comparison to run first.
+mechanisms:
+  - id: replace_with_mechanism_id
+    description: What would have to be true for this mechanism.
+    expected_observations: [task_failed_for_batch]
+    corroborating_observations: []
+    trigger_observations: []
+    contradicting_observations: []
+    confirming_checks: []
+    disconfirming_checks: []
+redirects: []
+allowed_capabilities: [runs.list]
+fallback_checks: []
+proposal:
+  allowed_response_types: [collect_evidence, escalation]
+  required_fields: []
+  safety_conditions: []

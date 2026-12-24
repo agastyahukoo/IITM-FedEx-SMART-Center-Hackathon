@@ -1,0 +1,7 @@
+{
+ "alert_name": "BigQuery load job failed",
+ "triggered_at": "2026-12-18T04:06:00Z",
+ "severity": "P2",
+ "pipeline": "stock_levels_daily",
+ "description": "Task stage_stock failed in stock_levels_daily"
+}

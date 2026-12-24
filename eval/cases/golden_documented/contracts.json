@@ -1,0 +1,35 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-orders-213",
+   "asset": "zephyr_raw_orders",
+   "version": "2.13",
+   "effective": "2026-11-02T00:00:00Z",
+   "fields": [
+    {
+     "name": "net_cents",
+     "type": "integer",
+     "unit": "USD cents",
+     "nullable": false
+    }
+   ],
+   "migration_note": ""
+  },
+  {
+   "contract_id": "ct-orders-214",
+   "asset": "zephyr_raw_orders",
+   "version": "2.14",
+   "effective": "2026-12-14T08:56:00Z",
+   "fields": [
+    {
+     "name": "net_amount_minor",
+     "type": "integer",
+     "unit": "USD cents",
+     "nullable": false,
+     "replaces": "net_cents"
+    }
+   ],
+   "migration_note": "net_cents was renamed to net_amount_minor. Same unit (USD cents), same scale and null policy. The old name is no longer emitted."
+  }
+ ]
+}

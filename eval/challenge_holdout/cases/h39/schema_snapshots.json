@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_cobalt_claimline",
+   "captured_at": "2026-11-05T18:30:40+05:30",
+   "version": "cobalt-65",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_cobalt_claimline",
+   "captured_at": "2026-11-05T19:30:40+05:30",
+   "version": "cobalt-65",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

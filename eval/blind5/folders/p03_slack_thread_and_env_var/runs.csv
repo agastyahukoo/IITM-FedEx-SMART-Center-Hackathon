@@ -1,0 +1,3 @@
+job_name,job_status,started,ended,failure_reason
+publish_feed,ok,2026-12-18T06:00:00Z,2026-12-18T06:02:00Z,
+publish_feed,failed,2026-12-19T06:00:00Z,2026-12-19T06:00:20Z,"dial tcp: lookup cache-new.int on 10.0.0.2:53: no such host"

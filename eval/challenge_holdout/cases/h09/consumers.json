@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "pelican_fleet_report",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-11-26T14:00:00Z",
+   "last_run_status": "stale",
+   "last_run_at": "2026-11-26T12:30:00Z"
+  },
+  {
+   "asset": "pelican_fleet_feed_file",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-11-26T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-11-25T23:00:00Z"
+  }
+ ]
+}

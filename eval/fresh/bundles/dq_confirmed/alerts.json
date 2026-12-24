@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "fa-1",
+   "source_event_id": "evt-fresh-dq_confirmed",
+   "fired_at": "2026-11-03T14:09:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "ferro_load_calls",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "ferro_load_calls failed for the 14:00 batch"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "consumers": [
+  {
+   "asset": "lumen-billing-board",
+   "type": "dashboard",
+   "schedule": "hourly",
+   "next_due": "2026-12-08T07:30:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-08T05:20:00Z"
+  }
+ ]
+}

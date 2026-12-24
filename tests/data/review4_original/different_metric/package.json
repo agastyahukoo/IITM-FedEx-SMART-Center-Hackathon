@@ -1,0 +1,718 @@
+{
+  "review": {
+    "reason": null,
+    "question": null,
+    "decided_at": null,
+    "decision_state": "awaiting_review",
+    "schema_version": "1.0",
+    "review_required": true,
+    "follow_up_run_id": null,
+    "reviewer_reference": null,
+    "reviewed_fingerprint": null
+  },
+  "evidence": {
+    "records": [
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "dba2a872c2f11f9f76b6b485662b324cf67479f327450dd7fae3d69d2e5a5512",
+        "values": {
+          "rule": "unit_price_high",
+          "batch": "2026-12-18T10:00:00Z",
+          "metric": "unit_price",
+          "message": "Unit price above 90",
+          "alert_id": "signal",
+          "fired_at": "2026-12-18T10:03:00Z",
+          "resource": {
+            "name": "shipment_units",
+            "type": "table"
+          },
+          "threshold": 90,
+          "comparator": "above",
+          "environment": "production",
+          "source_event_id": "above_limit"
+        },
+        "excerpt": "alert_id: signal; source_event_id: above_limit; fired_at: 2026-12-18T10:03:00Z; rule: unit_price_high; metric: unit_price; threshold: 90; comparator: above; resource: {'name': 'shipment_units', 'type': 'table'}; environment: production; message: Unit price above 90; batch: 2026-12-18T10:00:00Z",
+        "locator": {
+          "file": "alerts.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "alert.get",
+        "event_time": "2026-12-18T10:03:00Z",
+        "origin_key": "alert:signal",
+        "redactions": [],
+        "evidence_id": "E1",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "alert",
+        "origin_group": "alert",
+        "retrieval_time": "2026-12-20T20:05:20.250408Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY276EGPPA5R4PD2BWPJS",
+        "observation_time": "2026-12-18T10:03:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY27ESE72MSNF6Q54QEA8",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "d30b912532d42c4cf25513065d3a1d984b83193dcf9bb60f01e73c8e2653ceea",
+        "values": {
+          "name": "shipment_units",
+          "type": "table",
+          "owner": "ops",
+          "criticality": "critical"
+        },
+        "excerpt": "name: shipment_units; type: table; criticality: critical; owner: ops",
+        "locator": {
+          "file": "catalog.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "asset.get",
+        "event_time": null,
+        "origin_key": "asset:shipment_units",
+        "redactions": [],
+        "evidence_id": "E2",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "asset_catalog",
+        "origin_group": "asset_catalog",
+        "retrieval_time": "2026-12-20T20:05:20.310597Z",
+        "schema_version": "1.0",
+        "original_offset": null,
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": null,
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY294H1T3ERRGJFPM3Y2C",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "379670ce324796c4e79e6a9e6a2524671439add60423b51a2ae0f1d24ea944ec",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T01:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T01:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T01:00:00Z; batch: 2026-12-18T01:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 0
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T01:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T01:00:00Z",
+        "redactions": [],
+        "evidence_id": "E3",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T01:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "65d9645fc23de4580af15dafc442f11c0f7a37ab9df30b5c3e730757381c49ab",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T02:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T02:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T02:00:00Z; batch: 2026-12-18T02:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 1
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T02:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T02:00:00Z",
+        "redactions": [],
+        "evidence_id": "E4",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T02:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "c3f9cee10cc0342225a4de480a57c1cf70eeb0d9360f5120ddc99e894096dcaf",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T03:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T03:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T03:00:00Z; batch: 2026-12-18T03:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 2
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T03:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T03:00:00Z",
+        "redactions": [],
+        "evidence_id": "E5",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T03:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "05899156a9cc70049fd645124960a71b371454b739eae0ed54bf9bf653425456",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T04:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T04:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T04:00:00Z; batch: 2026-12-18T04:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 3
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T04:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T04:00:00Z",
+        "redactions": [],
+        "evidence_id": "E6",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T04:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "0684842aaf2d77b8041413d9b92345a506b349a3383635f6d696e528d66daa1d",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T05:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T05:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T05:00:00Z; batch: 2026-12-18T05:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 4
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T05:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T05:00:00Z",
+        "redactions": [],
+        "evidence_id": "E7",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T05:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "631f00cb582764fd701669d3607946ee7ec97b217b794d8b8a4a2c1e590b9132",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T06:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T06:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T06:00:00Z; batch: 2026-12-18T06:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 5
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T06:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T06:00:00Z",
+        "redactions": [],
+        "evidence_id": "E8",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T06:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "5c27d020510ba730f8a9e7bfb812e34b166b001cba107b80284d8260aaa4125f",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T07:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T07:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T07:00:00Z; batch: 2026-12-18T07:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 6
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T07:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T07:00:00Z",
+        "redactions": [],
+        "evidence_id": "E9",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T07:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "7b764c48b3afbc43c0717991e61699d1cc2ec87c6fd894b8869403d1c4c43587",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T08:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T08:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T08:00:00Z; batch: 2026-12-18T08:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 7
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T08:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T08:00:00Z",
+        "redactions": [],
+        "evidence_id": "E10",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T08:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "31c2bd47d3ff4e19602d40024cf315f8c2e084428bb6736df0574e2e0c800eb8",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T09:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T09:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T09:00:00Z; batch: 2026-12-18T09:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 8
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T09:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T09:00:00Z",
+        "redactions": [],
+        "evidence_id": "E11",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T09:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      },
+      {
+        "flags": [],
+        "units": {},
+        "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+        "sha256": "abacc6c8a61bdef1e93378f0120d44f7e32d46ea4ea1b23f45b4a143eeeded7d",
+        "values": {
+          "asset": "shipment_units",
+          "batch": "2026-12-18T10:00:00Z",
+          "value": 100,
+          "metric": "row_count",
+          "sampled_at": "2026-12-18T10:00:00Z"
+        },
+        "excerpt": "asset: shipment_units; metric: row_count; value: 100; sampled_at: 2026-12-18T10:00:00Z; batch: 2026-12-18T10:00:00Z",
+        "locator": {
+          "file": "metrics.json",
+          "index": 9
+        },
+        "revision": null,
+        "capability": "metrics.query",
+        "event_time": "2026-12-18T10:00:00Z",
+        "origin_key": "metric:shipment_units:row_count:2026-12-18T10:00:00Z",
+        "redactions": [],
+        "evidence_id": "E12",
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "source_type": "metric_sample",
+        "origin_group": "metric_sample",
+        "retrieval_time": "2026-12-20T20:05:20.310657Z",
+        "schema_version": "1.0",
+        "original_offset": "+00:00",
+        "resource_handle": "rh_01MAAGY28NGT0RRVSJMARG7NQR",
+        "observation_time": "2026-12-18T10:00:00Z",
+        "clock_uncertainty_ms": null,
+        "retrieved_by_attempt": "att_01MAAGY29AA87GVW80GGES8S98",
+        "excerpt_omitted_reason": null
+      }
+    ],
+    "derivations": [
+      {
+        "kind": "metric_anomaly",
+        "inputs": [
+          "E10",
+          "E11",
+          "E12",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "method": "modified z-score of the latest row_count against its recent history",
+        "result": {
+          "median": 100,
+          "reason": "within absolute tolerance",
+          "flagged": false,
+          "observed": 100,
+          "direction": "down",
+          "modified_z": null
+        },
+        "parameters": {
+          "asset": "shipment_units",
+          "column": "",
+          "metric": "row_count",
+          "threshold": 3.5
+        },
+        "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+        "derivation_id": "D1",
+        "schema_version": "1.0"
+      }
+    ],
+    "schema_version": "1.0"
+  },
+  "identity": {
+    "run_id": "run_01MAAGY267N8YKAQXZKW9B7V0J",
+    "status": "awaiting_review",
+    "degraded": false,
+    "revision": 1,
+    "milestone": 2,
+    "reasoning": "rules_only",
+    "created_at": "2026-12-20T20:05:20.698720Z",
+    "data_cutoff": "2026-12-18T10:03:00Z",
+    "environment": "production",
+    "incident_id": "INC-01MAAGY267N8YKAQXZKW9B7V0H",
+    "input_source": {
+      "mode": "recorded_bundle",
+      "files": 0,
+      "digest": null,
+      "snapshot": null,
+      "collected_at": null,
+      "schema_version": "1.0"
+    },
+    "what_changed": null,
+    "schema_version": "1.0",
+    "parent_revision": null,
+    "degraded_reasons": [],
+    "input_fingerprint": "cbb9d9b465000efe77d89bcbf7dd9c94ec394b1864a785933a00e8372ebfc785",
+    "follow_up_question": null
+  },
+  "diagnosis": {
+    "rival": null,
+    "claims": [],
+    "symptom": "every recorded metric of shipment_units is within its normal range (D1)",
+    "narrative": [
+      {
+        "text": "No cause is established. The cause is graded Low.",
+        "cites": [],
+        "source": "rules",
+        "schema_version": "1.0"
+      }
+    ],
+    "root_cause": null,
+    "cause_grade": "Low",
+    "causal_links": [],
+    "failure_class": "data_pipeline",
+    "grade_reasons": [],
+    "missing_checks": [],
+    "open_questions": [],
+    "schema_version": "1.0",
+    "counterevidence": [],
+    "initiating_event": null,
+    "leading_standing": "none",
+    "leading_mechanism": null,
+    "root_cause_statement": "No cause is established."
+  },
+  "fingerprint": "ca8ef14cac3e15f9733642eb98310fb3ae1392507b0f7e98dd889b57bb564b24",
+  "observation": {
+    "alerts": [
+      {
+        "rule": "unit_price_high",
+        "fired_at": "2026-12-18T10:03:00Z",
+        "signal_id": "E1",
+        "evidence_ids": [
+          "E1"
+        ],
+        "schema_version": "1.0",
+        "grouping_reason": "primary signal",
+        "source_event_id": "above_limit"
+      }
+    ],
+    "policy": {},
+    "trigger": "alert on shipment_units",
+    "verdict": "FALSE_ALARM",
+    "lateness": {},
+    "severity": {
+      "rule": "not assessed",
+      "basis": {},
+      "level": "Unassessed",
+      "elements": [],
+      "evidence_ids": [],
+      "schema_version": "1.0",
+      "missing_policy_data": []
+    },
+    "locations": {
+      "evidence_ids": [
+        "E1",
+        "D1"
+      ],
+      "ordering_note": null,
+      "alerting_asset": "shipment_units",
+      "schema_version": "1.0",
+      "first_failing_time": null,
+      "initiating_change_time": null,
+      "first_failing_component": null,
+      "suspected_initiating_change": null
+    },
+    "schema_version": "1.0",
+    "verdict_reason": "every recorded metric of shipment_units is within its normal range (D1)",
+    "recovery_status": "not_applicable",
+    "failure_class_final": null,
+    "trigger_evidence_ids": [
+      "E1",
+      "D1"
+    ],
+    "failure_class_provisional": "data_pipeline"
+  },
+  "investigation": {
+    "edges": [],
+    "loops": [],
+    "impact": [],
+    "handles": {
+      "rh_01MAAGY276EGPPA5R4PD2BWPJS": "alert stream",
+      "rh_01MAAGY28NGT0RRVSJMARG7NQR": "shipment_units"
+    },
+    "timeline": [],
+    "hypotheses": [],
+    "stop_reason": null,
+    "coverage_gaps": [],
+    "first_bad_run": null,
+    "history_hints": [],
+    "last_good_run": null,
+    "coverage_notes": [],
+    "schema_version": "1.0",
+    "skipped_checks": [],
+    "observed_differences": []
+  },
+  "recommendation": {
+    "owner": null,
+    "risks": [],
+    "scope": "alert rule review",
+    "status": "none",
+    "target": "shipment_units",
+    "rollback": "Nothing is changed by this advice.",
+    "phase_note": null,
+    "validation": [
+      "Proposed check: compare the alert rule threshold with the delivery policy"
+    ],
+    "assumptions": [],
+    "description": "No incident: every recorded metric of shipment_units is within its normal range (D1). Review whether the alert rule matches the delivery policy.",
+    "advice_grade": null,
+    "before_after": null,
+    "evidence_ids": [
+      "E1",
+      "D1"
+    ],
+    "prerequisites": [],
+    "response_type": "monitor_review",
+    "schema_version": "1.0",
+    "withheld_reason": null
+  },
+  "schema_version": "1.0",
+  "ai_contribution": {
+    "roles": [
+      {
+        "role": "narrator",
+        "status": "skipped",
+        "details": {},
+        "summary": "no validated claims to summarise",
+        "accepted": 0,
+        "decision": {
+          "checks": [],
+          "effect": "none",
+          "reason": null,
+          "accepted": [],
+          "rejected": [],
+          "result_ids": [],
+          "schema_version": "1.0"
+        },
+        "rejected": 0,
+        "schema_version": "1.0"
+      }
+    ],
+    "statement": "The model did not take part in this run; every result comes from rules over the evidence.",
+    "model_name": "disabled",
+    "model_enabled": false,
+    "schema_version": "1.0"
+  },
+  "run_declaration": {
+    "seed": 42,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "denials": 0,
+    "repairs": 0,
+    "retries": 0,
+    "sampling": {
+      "num_ctx": 8192,
+      "thinking": false,
+      "temperature": 0.2
+    },
+    "elapsed_s": 0.5,
+    "cache_hits": 1,
+    "cost_basis": "local compute only; no external service",
+    "model_name": "disabled",
+    "model_calls": 0,
+    "model_digest": "none",
+    "model_time_s": 0.0,
+    "source_calls": {
+      "alert.get": 1,
+      "asset.get": 1,
+      "policy.get": 1,
+      "lineage.list": 1,
+      "metrics.query": 1
+    },
+    "token_counts": "none",
+    "coverage_gaps": [],
+    "prompt_hashes": {
+      "repair": "e6c2e0abe1ce4d81f682dac1dad049aeefad0496aff6ea5b240d042c154e47ce",
+      "adviser": "449ad0110ca94fb06fe83e6eb47171117717d7095002fe653c06392e15c80aaa",
+      "planner": "649ac24e95efb208077e6107ffad0d44510adda51add00c58fd4c255d25c8f64",
+      "narrator": "f51314dc746375fea64cc2165c856cc8cb82518979dfca4cb394a984d95d1add",
+      "diagnostician": "239e4e302abd3a0620308ec450b66af3e3dcadd43f7ad39a2cc3b5b278ff43f0"
+    },
+    "ollama_version": null,
+    "schema_version": "1.0",
+    "prompt_versions": {
+      "repair": "2",
+      "adviser": "2",
+      "planner": "2",
+      "narrator": "1",
+      "diagnostician": "2"
+    },
+    "trace_reference": "/api/v1/runs/run_01MAAGY267N8YKAQXZKW9B7V0J/trace",
+    "external_services": [],
+    "playbook_versions": {
+      "generic": "1.0",
+      "gcp_service": "1.0",
+      "data_quality": "1.0",
+      "infra_config": "1.0",
+      "data_pipeline": "1.0",
+      "api_dependency": "1.0",
+      "schema_contract": "1.0",
+      "auth_permissions": "1.0",
+      "framework_defect": "1.0",
+      "sql_transformation": "1.0"
+    },
+    "model_calls_failed": 0,
+    "model_calls_completed": 0
+  }
+}

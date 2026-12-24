@@ -1,0 +1,6 @@
+{
+ "AlarmName": "consumer-failing",
+ "StateChangeTime": "2026-12-18T11:20:00Z",
+ "AlarmDescription": "drain_events is failing",
+ "job": "drain_events"
+}

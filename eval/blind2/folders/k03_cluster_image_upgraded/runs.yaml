@@ -1,0 +1,18 @@
+runs:
+- ended_at: '2026-12-13T03:15:00Z'
+  pipeline: claims_nightly
+  started_at: '2026-12-13T03:00:00Z'
+  status: success
+  task: score_claims
+- ended_at: '2026-12-14T03:15:00Z'
+  pipeline: claims_nightly
+  started_at: '2026-12-14T03:00:00Z'
+  status: success
+  task: score_claims
+- ended_at: '2026-12-15T03:15:00Z'
+  error: "Exception in thread \"main\" java.lang.NoSuchMethodError: org.apache.spark.sql.functions.udf\n\
+    \tat com.acme.Score.run(Score.scala:41)"
+  pipeline: claims_nightly
+  started_at: '2026-12-15T03:00:00Z'
+  status: failed
+  task: score_claims

@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-ember-shipment",
+   "to": "src_ember_shipment",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "from": "src_ember_shipment",
+   "to": "build_ember_shipment_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "from": "build_ember_shipment_1",
+   "to": "base_ember_shipment",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "from": "base_ember_shipment",
+   "to": "build_ember_shipment_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "from": "build_ember_shipment_2",
+   "to": "joined_ember_shipment",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "from": "joined_ember_shipment",
+   "to": "ember_shipment_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "from": "joined_ember_shipment",
+   "to": "ember_shipment_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-19T11:00:00Z"
+  }
+ ]
+}

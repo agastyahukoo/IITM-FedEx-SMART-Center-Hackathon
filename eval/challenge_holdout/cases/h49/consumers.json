@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "granite_depot_report",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-12-03T15:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-03T13:30:00Z"
+  },
+  {
+   "asset": "granite_depot_feed_file",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-12-03T23:00:00Z",
+   "last_run_status": "success",
+   "last_run_at": "2026-12-02T23:00:00Z"
+  }
+ ]
+}

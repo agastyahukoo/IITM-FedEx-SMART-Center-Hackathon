@@ -1,0 +1,12 @@
+[
+ {
+  "change_id": "CHG-12",
+  "service": "customer_agg_nightly",
+  "timestamp": "2026-12-10T15:10:00Z",
+  "type": "config",
+  "parameter": "spark.executor.memory",
+  "old_value": "8g",
+  "new_value": "4g",
+  "description": "cost saving"
+ }
+]

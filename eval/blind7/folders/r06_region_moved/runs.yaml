@@ -1,0 +1,9 @@
+- task: export_tariffs
+  started_at: 2026-12-17T04:40:00Z
+  ended_at: 2026-12-17T04:43:00Z
+  status: success
+- task: export_tariffs
+  started_at: 2026-12-18T04:40:00Z
+  ended_at: 2026-12-18T04:40:20Z
+  status: failed
+  error: 'Cannot read and write in different locations: source: EU, destination: US'

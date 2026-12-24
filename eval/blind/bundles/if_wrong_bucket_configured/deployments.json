@@ -1,0 +1,24 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "onyx_scans_dag",
+   "kind": "config",
+   "deployed_at": "2026-12-08T05:27:00Z",
+   "setting": "source_bucket",
+   "previous_value": "onyx-scans-prod",
+   "new_value": "onyx-scans-stage",
+   "summary": "environment variables refactor"
+  },
+  {
+   "deploy_id": "chg-302",
+   "target": "coral-unrelated-site",
+   "kind": "config",
+   "deployed_at": "2026-12-08T05:50:00Z",
+   "setting": "banner_color",
+   "previous_value": "blue",
+   "new_value": "green",
+   "summary": "festive banner"
+  }
+ ]
+}

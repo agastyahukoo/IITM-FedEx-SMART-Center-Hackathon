@@ -1,0 +1,454 @@
+{
+ "samples": [
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 10053,
+   "sampled_at": "2026-12-10T03:29:00Z",
+   "batch": "2026-12-10T03:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0014,
+   "sampled_at": "2026-12-10T03:29:00Z",
+   "batch": "2026-12-10T03:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10076,
+   "sampled_at": "2026-12-10T03:29:00Z",
+   "batch": "2026-12-10T03:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-12-10T03:29:00Z",
+   "batch": "2026-12-10T03:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 9994,
+   "sampled_at": "2026-12-10T03:29:00Z",
+   "batch": "2026-12-10T03:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0016,
+   "sampled_at": "2026-12-10T03:29:00Z",
+   "batch": "2026-12-10T03:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 10009,
+   "sampled_at": "2026-12-10T04:29:00Z",
+   "batch": "2026-12-10T04:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0028,
+   "sampled_at": "2026-12-10T04:29:00Z",
+   "batch": "2026-12-10T04:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10141,
+   "sampled_at": "2026-12-10T04:29:00Z",
+   "batch": "2026-12-10T04:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0015,
+   "sampled_at": "2026-12-10T04:29:00Z",
+   "batch": "2026-12-10T04:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 9981,
+   "sampled_at": "2026-12-10T04:29:00Z",
+   "batch": "2026-12-10T04:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-12-10T04:29:00Z",
+   "batch": "2026-12-10T04:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9902,
+   "sampled_at": "2026-12-10T05:29:00Z",
+   "batch": "2026-12-10T05:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0015,
+   "sampled_at": "2026-12-10T05:29:00Z",
+   "batch": "2026-12-10T05:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10000,
+   "sampled_at": "2026-12-10T05:29:00Z",
+   "batch": "2026-12-10T05:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0013,
+   "sampled_at": "2026-12-10T05:29:00Z",
+   "batch": "2026-12-10T05:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 10002,
+   "sampled_at": "2026-12-10T05:29:00Z",
+   "batch": "2026-12-10T05:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0026,
+   "sampled_at": "2026-12-10T05:29:00Z",
+   "batch": "2026-12-10T05:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9952,
+   "sampled_at": "2026-12-10T06:29:00Z",
+   "batch": "2026-12-10T06:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-12-10T06:29:00Z",
+   "batch": "2026-12-10T06:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 9955,
+   "sampled_at": "2026-12-10T06:29:00Z",
+   "batch": "2026-12-10T06:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.003,
+   "sampled_at": "2026-12-10T06:29:00Z",
+   "batch": "2026-12-10T06:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 10165,
+   "sampled_at": "2026-12-10T06:29:00Z",
+   "batch": "2026-12-10T06:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0038,
+   "sampled_at": "2026-12-10T06:29:00Z",
+   "batch": "2026-12-10T06:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9891,
+   "sampled_at": "2026-12-10T07:29:00Z",
+   "batch": "2026-12-10T07:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0027,
+   "sampled_at": "2026-12-10T07:29:00Z",
+   "batch": "2026-12-10T07:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10035,
+   "sampled_at": "2026-12-10T07:29:00Z",
+   "batch": "2026-12-10T07:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0039,
+   "sampled_at": "2026-12-10T07:29:00Z",
+   "batch": "2026-12-10T07:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 9996,
+   "sampled_at": "2026-12-10T07:29:00Z",
+   "batch": "2026-12-10T07:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.004,
+   "sampled_at": "2026-12-10T07:29:00Z",
+   "batch": "2026-12-10T07:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9969,
+   "sampled_at": "2026-12-10T08:29:00Z",
+   "batch": "2026-12-10T08:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-12-10T08:29:00Z",
+   "batch": "2026-12-10T08:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10028,
+   "sampled_at": "2026-12-10T08:29:00Z",
+   "batch": "2026-12-10T08:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0029,
+   "sampled_at": "2026-12-10T08:29:00Z",
+   "batch": "2026-12-10T08:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 9988,
+   "sampled_at": "2026-12-10T08:29:00Z",
+   "batch": "2026-12-10T08:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-12-10T08:29:00Z",
+   "batch": "2026-12-10T08:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9941,
+   "sampled_at": "2026-12-10T09:29:00Z",
+   "batch": "2026-12-10T09:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-12-10T09:29:00Z",
+   "batch": "2026-12-10T09:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10018,
+   "sampled_at": "2026-12-10T09:29:00Z",
+   "batch": "2026-12-10T09:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0012,
+   "sampled_at": "2026-12-10T09:29:00Z",
+   "batch": "2026-12-10T09:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 9993,
+   "sampled_at": "2026-12-10T09:29:00Z",
+   "batch": "2026-12-10T09:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0022,
+   "sampled_at": "2026-12-10T09:29:00Z",
+   "batch": "2026-12-10T09:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9910,
+   "sampled_at": "2026-12-10T10:29:00Z",
+   "batch": "2026-12-10T10:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0035,
+   "sampled_at": "2026-12-10T10:29:00Z",
+   "batch": "2026-12-10T10:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 9947,
+   "sampled_at": "2026-12-10T10:29:00Z",
+   "batch": "2026-12-10T10:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-12-10T10:29:00Z",
+   "batch": "2026-12-10T10:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 10073,
+   "sampled_at": "2026-12-10T10:29:00Z",
+   "batch": "2026-12-10T10:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0014,
+   "sampled_at": "2026-12-10T10:29:00Z",
+   "batch": "2026-12-10T10:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 10087,
+   "sampled_at": "2026-12-10T11:29:00Z",
+   "batch": "2026-12-10T11:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-12-10T11:29:00Z",
+   "batch": "2026-12-10T11:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10078,
+   "sampled_at": "2026-12-10T11:29:00Z",
+   "batch": "2026-12-10T11:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-12-10T11:29:00Z",
+   "batch": "2026-12-10T11:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 9991,
+   "sampled_at": "2026-12-10T11:29:00Z",
+   "batch": "2026-12-10T11:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0037,
+   "sampled_at": "2026-12-10T11:29:00Z",
+   "batch": "2026-12-10T11:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "row_count",
+   "value": 9976,
+   "sampled_at": "2026-12-10T12:29:00Z",
+   "batch": "2026-12-10T12:00:00Z"
+  },
+  {
+   "asset": "src_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-12-10T12:29:00Z",
+   "batch": "2026-12-10T12:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "row_count",
+   "value": 10157,
+   "sampled_at": "2026-12-10T12:29:00Z",
+   "batch": "2026-12-10T12:00:00Z"
+  },
+  {
+   "asset": "base_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0013,
+   "sampled_at": "2026-12-10T12:29:00Z",
+   "batch": "2026-12-10T12:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "row_count",
+   "value": 10008,
+   "sampled_at": "2026-12-10T12:29:00Z",
+   "batch": "2026-12-10T12:00:00Z"
+  },
+  {
+   "asset": "joined_vireo_claimline",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0027,
+   "sampled_at": "2026-12-10T12:29:00Z",
+   "batch": "2026-12-10T12:00:00Z"
+  }
+ ]
+}

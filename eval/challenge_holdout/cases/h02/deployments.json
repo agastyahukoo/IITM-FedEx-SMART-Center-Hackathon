@@ -1,0 +1,32 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1758",
+   "target": "svc-cobalt-meter",
+   "kind": "producer",
+   "revision": "cobalt-62",
+   "deployed_at": "2026-12-16T15:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5420",
+   "target": "cobalt-meter-flow",
+   "kind": "reader",
+   "repo": "cobalt-sql",
+   "revision": "c9edbf5",
+   "deployed_at": "2026-12-17T15:00:00Z",
+   "files": [
+    "models/build_cobalt_meter_1.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-66433",
+   "deployed_at": "2026-12-19T14:51:00Z",
+   "target": "svc-cobalt-meter",
+   "kind": "producer",
+   "revision": "cobalt-62-next",
+   "summary": "emit site_ref instead of site_code"
+  }
+ ]
+}

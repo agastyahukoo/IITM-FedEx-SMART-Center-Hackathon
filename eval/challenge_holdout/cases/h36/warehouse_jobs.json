@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "job_id": "job79-130400-1",
+   "task": "build_larch_payout_1",
+   "state": "DONE",
+   "created_at": "2026-11-13T04:02:10Z",
+   "ended_at": "2026-11-13T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_payout_1.sql",
+    "revision": "17222a4"
+   },
+   "referenced_tables": [
+    "src_larch_payout"
+   ]
+  },
+  {
+   "job_id": "job79-130400-2",
+   "task": "build_larch_payout_2",
+   "state": "DONE",
+   "created_at": "2026-11-13T04:08:10Z",
+   "ended_at": "2026-11-13T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_payout_2.sql",
+    "revision": "17222a4"
+   },
+   "referenced_tables": [
+    "base_larch_payout"
+   ]
+  },
+  {
+   "job_id": "job79-130500-1",
+   "task": "build_larch_payout_1",
+   "state": "FAILED",
+   "created_at": "2026-11-13T05:02:10Z",
+   "ended_at": "2026-11-13T05:05:00Z",
+   "error": {
+    "message": "Database Error in model build_larch_payout_1 (models/build_larch_payout_1.sql)\n  column \"price_pence\" does not exist\n  compiled Code at target/run/build_larch_payout_1.sql",
+    "reason": "invalidQuery",
+    "line": 30,
+    "column": 8,
+    "field": "price_pence"
+   },
+   "query_file": {
+    "repo": "larch-sql",
+    "path": "models/build_larch_payout_1.sql",
+    "revision": "17222a4"
+   },
+   "referenced_tables": [
+    "src_larch_payout"
+   ]
+  }
+ ]
+}

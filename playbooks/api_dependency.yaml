@@ -1,0 +1,69 @@
+id: api_dependency
+version: "1.3"
+name: API, rate limit or dependency
+description: Attempt history, latency, quota headers, pagination, retry results and payload completeness are examined. Tests whether the source stayed unavailable or incomplete, or whether a retry completed before the deadline and the input manifest is complete so the cause lies downstream.
+failure_class: api_dependency
+applies_to:
+  resource_types: [service, table, task]
+routing: [rate_limit_events, late_partition, failed_task]
+minimum_observations: [task_failed_for_batch]
+first_comparison: Attempt history and input completeness for the affected batch against the last healthy batch.
+mechanisms:
+  - id: source_unavailable_or_incomplete
+    description: The source dependency kept failing or throttling and the input for the batch is incomplete.
+    expected_observations: [input_missing_or_incomplete, rate_limit_events_seen, retries_exhausted]
+    contradicting_observations: [retry_succeeded, input_complete]
+    confirming_checks:
+      - {capability: data.profile.get, role: input_table}
+      - {capability: logs.query, role: producer}
+    disconfirming_checks:
+      - {capability: logs.query, role: producer}
+      - {capability: data.profile.get, role: input_table}
+  - id: dependency_errors_left_input_incomplete
+    description: The dependency returned errors for this batch before the run failed and the input is incomplete. The records do not show whether the failed calls were made good.
+    expected_observations: [rate_limit_events_seen, input_missing_or_incomplete]
+    contradicting_observations: [retry_succeeded, input_complete]
+    confirming_checks:
+      - {capability: logs.query, role: producer}
+    disconfirming_checks:
+      - {capability: logs.query, role: producer}
+  - id: source_unavailable_then_recovered
+    description: The source dependency throttled or was unavailable for a while, and a later retry succeeded, so the failure cleared without intervention.
+    expected_observations: [rate_limit_events_seen, retry_succeeded]
+    contradicting_observations: [retries_exhausted, batch_still_failing]
+    confirming_checks:
+      - {capability: logs.query, role: producer}
+    disconfirming_checks:
+      - {capability: runs.list, role: failing_component}
+  - id: request_refused_before_input_arrived
+    description: The dependency refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so the input never arrived in full.
+    expected_observations: [dependency_rejected_request, input_missing_or_incomplete, task_failed_for_batch]
+    contradicting_observations: [retry_succeeded, input_complete]
+    confirming_checks:
+      - {capability: logs.query, role: producer}
+    disconfirming_checks:
+      - {capability: data.profile.get, role: input_table}
+  - id: request_refused_by_dependency
+    description: The dependency answered and refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so retrying cannot succeed.
+    expected_observations: [dependency_rejected_request]
+    contradicting_observations: [retry_succeeded]
+    confirming_checks:
+      - {capability: logs.query, role: producer}
+    disconfirming_checks:
+      - {capability: logs.query, role: producer}
+  - id: dependency_throttled_or_down
+    description: The failing component reports that the dependency throttled its requests.
+    expected_observations: [throttling_error]
+    contradicting_observations: [retry_succeeded]
+  - id: dependency_reported_unavailable
+    description: The failing component reports that the dependency was unavailable or did not reply.
+    expected_observations: [dependency_unavailable_error]
+    contradicting_observations: [retry_succeeded, delivery_unanswered_error]
+redirects: []
+allowed_capabilities: [logs.query, data.profile.get, runs.list, service_health.list, quota.get]
+fallback_checks:
+  - {capability: logs.query, role: producer}
+proposal:
+  allowed_response_types: [config_change, wait_and_recheck, escalation, collect_evidence]
+  required_fields: [scope, owner]
+  safety_conditions: [check_duplicate_and_ordering_risk_before_retry]

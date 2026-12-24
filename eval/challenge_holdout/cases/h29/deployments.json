@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2016",
+   "target": "svc-pelican-rebate",
+   "kind": "producer",
+   "revision": "pelican-96",
+   "deployed_at": "2026-10-05T08:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-8344",
+   "target": "pelican-rebate-flow",
+   "kind": "reader",
+   "repo": "pelican-sql",
+   "revision": "b953391",
+   "deployed_at": "2026-10-06T08:00:00Z",
+   "files": [
+    "models/build_pelican_rebate_1.sql",
+    "models/build_pelican_rebate_2.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

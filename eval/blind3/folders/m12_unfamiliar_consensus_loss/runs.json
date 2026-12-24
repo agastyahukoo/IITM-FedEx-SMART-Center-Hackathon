@@ -1,0 +1,15 @@
+[
+ {
+  "job": "snapshot_graph",
+  "status": "success",
+  "start": "2026-12-15T15:00:00Z",
+  "end": "2026-12-15T15:05:00Z"
+ },
+ {
+  "job": "snapshot_graph",
+  "status": "failed",
+  "start": "2026-12-16T15:00:00Z",
+  "end": "2026-12-16T15:08:00Z",
+  "error": "merkle root mismatch between shard replicas 3 and 5 after leaf 88120"
+ }
+]

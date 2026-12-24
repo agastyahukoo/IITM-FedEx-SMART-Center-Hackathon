@@ -1,0 +1,22 @@
+{
+ "accept_component": [
+  "osprey-invoice-feed"
+ ],
+ "case": "quota_alert",
+ "failure_class": "gcp_service",
+ "first_failing_component": "osprey_stage_invoice",
+ "grade": [
+  "Medium",
+  "Low",
+  "High"
+ ],
+ "mechanism": "quota_exhausted",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "quota",
+ "truth_known": true,
+ "verdict": "REAL"
+}

@@ -1,0 +1,90 @@
+{
+ "jobs": [
+  {
+   "job_id": "job47-170400-1",
+   "task": "build_vireo_fleet_1",
+   "state": "DONE",
+   "created_at": "2026-11-17T04:02:10Z",
+   "ended_at": "2026-11-17T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_fleet_1.sql",
+    "revision": "d268e6c"
+   },
+   "referenced_tables": [
+    "src_vireo_fleet"
+   ]
+  },
+  {
+   "job_id": "job47-170400-2",
+   "task": "build_vireo_fleet_2",
+   "state": "DONE",
+   "created_at": "2026-11-17T04:08:10Z",
+   "ended_at": "2026-11-17T04:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_fleet_2.sql",
+    "revision": "d268e6c"
+   },
+   "referenced_tables": [
+    "base_vireo_fleet"
+   ]
+  },
+  {
+   "job_id": "job47-170500-1",
+   "task": "build_vireo_fleet_1",
+   "state": "FAILED",
+   "created_at": "2026-11-17T05:02:10Z",
+   "ended_at": "2026-11-17T05:05:00Z",
+   "error": {
+    "message": "Database Error in model build_vireo_fleet_1 (models/build_vireo_fleet_1.sql)\n  column \"price_pence\" does not exist\n  compiled Code at target/run/build_vireo_fleet_1.sql",
+    "reason": "invalidQuery",
+    "line": 9,
+    "column": 6,
+    "field": "price_pence"
+   },
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_fleet_1.sql",
+    "revision": "d268e6c"
+   },
+   "referenced_tables": [
+    "src_vireo_fleet"
+   ]
+  },
+  {
+   "job_id": "job15-170400-1",
+   "task": "build_pelican_depot_1",
+   "state": "DONE",
+   "created_at": "2026-11-17T04:02:10Z",
+   "ended_at": "2026-11-17T04:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "pelican-sql",
+    "path": "models/build_pelican_depot_1.sql",
+    "revision": "d818013"
+   },
+   "referenced_tables": [
+    "src_pelican_depot"
+   ]
+  },
+  {
+   "job_id": "job15-170500-1",
+   "task": "build_pelican_depot_1",
+   "state": "FAILED",
+   "created_at": "2026-11-17T05:02:10Z",
+   "ended_at": "2026-11-17T05:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "pelican-sql",
+    "path": "models/build_pelican_depot_1.sql",
+    "revision": "d818013"
+   },
+   "referenced_tables": [
+    "src_pelican_depot"
+   ]
+  }
+ ]
+}

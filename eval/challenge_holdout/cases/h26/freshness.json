@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "larch_meter_report",
+   "sampled_at": "2026-12-23T04:40:00Z",
+   "latest_published_batch": "2026-12-23T04:00:00Z",
+   "latest_published_at": "2026-12-23T04:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

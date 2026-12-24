@@ -1,0 +1,6 @@
+{
+ "verdict": "REAL",
+ "first_failing_component": "zephyr_stage_orders",
+ "cause_grade": "Medium_or_High",
+ "supported_mechanism": "local_quota_limit"
+}

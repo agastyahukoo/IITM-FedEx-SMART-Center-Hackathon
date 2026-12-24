@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-220200",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T02:00:00Z",
+   "sealed_at": "2026-12-22T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220200"
+  },
+  {
+   "manifest_id": "mf-220300",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T03:00:00Z",
+   "sealed_at": "2026-12-22T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220300"
+  },
+  {
+   "manifest_id": "mf-220400",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T04:00:00Z",
+   "sealed_at": "2026-12-22T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220400"
+  },
+  {
+   "manifest_id": "mf-220500",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T05:00:00Z",
+   "sealed_at": "2026-12-22T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220500"
+  },
+  {
+   "manifest_id": "mf-220600",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T06:00:00Z",
+   "sealed_at": "2026-12-22T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220600"
+  },
+  {
+   "manifest_id": "mf-220700",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T07:00:00Z",
+   "sealed_at": "2026-12-22T07:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220700"
+  },
+  {
+   "manifest_id": "mf-220800",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T08:00:00Z",
+   "sealed_at": "2026-12-22T08:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220800"
+  },
+  {
+   "manifest_id": "mf-220900",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T09:00:00Z",
+   "sealed_at": "2026-12-22T09:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12220900"
+  },
+  {
+   "manifest_id": "mf-221000",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T10:00:00Z",
+   "sealed_at": "2026-12-22T10:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12221000"
+  },
+  {
+   "manifest_id": "mf-221100",
+   "asset": "halcyon_raw_sensor",
+   "batch": "2026-12-22T11:00:00Z",
+   "sealed_at": "2026-12-22T11:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.4.5",
+   "run_id": "sch-12221100"
+  }
+ ]
+}

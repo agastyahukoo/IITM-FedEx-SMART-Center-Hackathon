@@ -1,0 +1,9 @@
+[
+ {
+  "time": "2026-12-15T15:41:00Z",
+  "member": "invoice-exporter@acme-fin-prod.iam.gserviceaccount.com",
+  "role": "roles/storage.objectCreator",
+  "resource": "invoice-archive",
+  "operation": "REMOVE"
+ }
+]

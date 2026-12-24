@@ -1,0 +1,13 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "fd-93",
+   "target": "ferro_sync_tariffs",
+   "kind": "producer",
+   "revision": "v1.4.0",
+   "previous_revision": "v1.3.9",
+   "deployed_at": "2026-11-03T13:40:00Z",
+   "summary": "tariff exporter release"
+  }
+ ]
+}

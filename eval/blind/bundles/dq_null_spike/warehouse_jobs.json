@@ -1,0 +1,114 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_ruby_clean_leads_0721",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-07T21:08:05Z",
+   "ended_at": "2026-12-07T21:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0722",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-07T22:08:05Z",
+   "ended_at": "2026-12-07T22:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0723",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-07T23:08:05Z",
+   "ended_at": "2026-12-07T23:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0800",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0801",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0802",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0803",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0804",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0805",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  },
+  {
+   "job_id": "job_ruby_clean_leads_0806",
+   "task": "ruby_clean_leads",
+   "state": "DONE",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "ruby_raw_leads"
+   ],
+   "destination_table": "ruby_leads"
+  }
+ ]
+}

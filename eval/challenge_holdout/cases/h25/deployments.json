@@ -1,0 +1,34 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3788",
+   "target": "svc-pelican-rebate",
+   "kind": "producer",
+   "revision": "pelican-64",
+   "deployed_at": "2026-11-14T16:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7492",
+   "target": "pelican-rebate-flow",
+   "kind": "reader",
+   "repo": "pelican-sql",
+   "revision": "0b6a594",
+   "deployed_at": "2026-11-15T16:00:00Z",
+   "files": [
+    "models/build_pelican_rebate_1.sql",
+    "models/build_pelican_rebate_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-24567",
+   "deployed_at": "2026-11-17T15:30:00Z",
+   "target": "pelican-rebate-flow",
+   "kind": "dependency",
+   "revision": "framelib 3.1.0",
+   "previous_revision": "framelib 3.0.4",
+   "summary": "dependency upgrade"
+  }
+ ]
+}

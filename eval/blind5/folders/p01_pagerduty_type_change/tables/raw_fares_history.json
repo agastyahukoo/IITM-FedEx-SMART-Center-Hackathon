@@ -1,0 +1,30 @@
+[
+ {
+  "tableId": "raw.fares",
+  "modifiedAt": "2026-12-10T00:00:00Z",
+  "fields": [
+   {
+    "name": "trip",
+    "type": "STRING"
+   },
+   {
+    "name": "fare_amount",
+    "type": "NUMERIC"
+   }
+  ]
+ },
+ {
+  "tableId": "raw.fares",
+  "modifiedAt": "2026-12-17T20:05:00Z",
+  "fields": [
+   {
+    "name": "trip",
+    "type": "STRING"
+   },
+   {
+    "name": "fare_amount",
+    "type": "STRING"
+   }
+  ]
+ }
+]

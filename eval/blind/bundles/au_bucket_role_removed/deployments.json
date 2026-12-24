@@ -1,0 +1,15 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "violet_exports_dag",
+   "kind": "identity",
+   "deployed_at": "2026-12-08T05:05:00Z",
+   "identity": "violet-loader@acme-data-prod.iam.gserviceaccount.com",
+   "permission": "roles/storage.objectViewer",
+   "resource": "violet_raw_exports",
+   "change": "removed",
+   "summary": "quarterly access review"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2028",
+   "target": "svc-cobalt-claimline",
+   "kind": "producer",
+   "revision": "cobalt-65",
+   "deployed_at": "2026-11-02T19:30:00+05:30",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5699",
+   "target": "cobalt-claimline-flow",
+   "kind": "reader",
+   "repo": "cobalt-sql",
+   "revision": "c835a56",
+   "deployed_at": "2026-11-03T19:30:00+05:30",
+   "files": [
+    "models/build_cobalt_claimline_1.sql",
+    "models/build_cobalt_claimline_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-29317",
+   "deployed_at": "2026-11-05T19:18:00+05:30",
+   "target": "cobalt-claimline-flow",
+   "kind": "identity",
+   "revision": "iam-15",
+   "summary": "tighten access",
+   "identity": "sa-transform",
+   "permission": "tables.getData",
+   "resource": "src_cobalt_claimline",
+   "change": "binding_removed"
+  }
+ ]
+}

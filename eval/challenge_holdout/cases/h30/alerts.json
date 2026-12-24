@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-521dc19a",
+   "fired_at": "2026-10-16T10:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "vireo_payout_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "vireo_payout_report may be stale"
+  }
+ ]
+}

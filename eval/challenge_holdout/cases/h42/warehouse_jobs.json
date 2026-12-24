@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "job_id": "job77-070700-1",
+   "task": "build_vireo_rebate_1",
+   "state": "DONE",
+   "created_at": "2026-10-07T07:02:10Z",
+   "ended_at": "2026-10-07T07:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_rebate_1.sql",
+    "revision": "02d5cf0"
+   },
+   "referenced_tables": [
+    "src_vireo_rebate"
+   ]
+  },
+  {
+   "job_id": "job77-070700-2",
+   "task": "build_vireo_rebate_2",
+   "state": "DONE",
+   "created_at": "2026-10-07T07:08:10Z",
+   "ended_at": "2026-10-07T07:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_rebate_2.sql",
+    "revision": "02d5cf0"
+   },
+   "referenced_tables": [
+    "base_vireo_rebate"
+   ]
+  },
+  {
+   "job_id": "job77-070800-1",
+   "task": "build_vireo_rebate_1",
+   "state": "FAILED",
+   "created_at": "2026-10-07T08:02:10Z",
+   "ended_at": "2026-10-07T08:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "vireo-sql",
+    "path": "models/build_vireo_rebate_1.sql",
+    "revision": "02d5cf0"
+   },
+   "referenced_tables": [
+    "src_vireo_rebate"
+   ]
+  }
+ ]
+}

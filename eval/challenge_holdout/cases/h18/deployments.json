@@ -1,0 +1,38 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-1668",
+   "target": "svc-drift-shipment",
+   "kind": "producer",
+   "revision": "drift-22",
+   "deployed_at": "2026-12-13T09:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-5729",
+   "target": "drift-shipment-flow",
+   "kind": "reader",
+   "repo": "drift-sql",
+   "revision": "741f2d9",
+   "deployed_at": "2026-12-14T09:00:00Z",
+   "files": [
+    "models/build_drift_shipment_1.sql",
+    "models/build_drift_shipment_2.sql",
+    "models/build_drift_shipment_3.sql",
+    "models/build_drift_shipment_4.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-68894",
+   "deployed_at": "2026-12-16T08:35:00Z",
+   "target": "drift-shipment-flow",
+   "kind": "config",
+   "revision": "cfg-39",
+   "summary": "right-size workers",
+   "setting": "worker_memory",
+   "previous_value": "8Gi",
+   "new_value": "2Gi"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "jobs": [
+  {
+   "job_id": "job_jade_copy_ledger_0800",
+   "task": "jade_copy_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-08T00:08:05Z",
+   "ended_at": "2026-12-08T00:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger"
+  },
+  {
+   "job_id": "job_jade_copy_ledger_0801",
+   "task": "jade_copy_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-08T01:08:05Z",
+   "ended_at": "2026-12-08T01:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger"
+  },
+  {
+   "job_id": "job_jade_copy_ledger_0802",
+   "task": "jade_copy_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-08T02:08:05Z",
+   "ended_at": "2026-12-08T02:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger"
+  },
+  {
+   "job_id": "job_jade_copy_ledger_0803",
+   "task": "jade_copy_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-08T03:08:05Z",
+   "ended_at": "2026-12-08T03:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger"
+  },
+  {
+   "job_id": "job_jade_copy_ledger_0804",
+   "task": "jade_copy_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-08T04:08:05Z",
+   "ended_at": "2026-12-08T04:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger"
+  },
+  {
+   "job_id": "job_jade_copy_ledger_0805",
+   "task": "jade_copy_ledger",
+   "state": "DONE",
+   "created_at": "2026-12-08T05:08:05Z",
+   "ended_at": "2026-12-08T05:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger"
+  },
+  {
+   "job_id": "job_jade_copy_ledger_0806",
+   "task": "jade_copy_ledger",
+   "state": "FAILED",
+   "created_at": "2026-12-08T06:08:05Z",
+   "ended_at": "2026-12-08T06:11:50Z",
+   "referenced_tables": [
+    "jade_raw_ledger"
+   ],
+   "destination_table": "jade_ledger",
+   "error": {
+    "message": "Cannot read and write in different locations: source: EU, destination: US"
+   }
+  }
+ ]
+}

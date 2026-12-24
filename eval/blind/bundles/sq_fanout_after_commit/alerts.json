@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-basil_visits_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "row_count_anomaly",
+   "resource": {
+    "name": "basil_visits",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "basil_visits row count is far above its usual level"
+  }
+ ]
+}

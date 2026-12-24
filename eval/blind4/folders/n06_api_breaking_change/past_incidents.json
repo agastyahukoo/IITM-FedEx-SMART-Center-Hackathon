@@ -1,0 +1,9 @@
+[
+ {
+  "id": "INC-4410",
+  "date": "2026-05-02",
+  "title": "pull_orders failed after an API version was retired",
+  "root_cause": "vendor removed the v1 endpoint",
+  "resolution": "moved the client to v2"
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "environment": "production",
+  "project": "zephyr-prod",
+  "source": "monitoring",
+  "rule": "task_failed",
+  "fired_at": "2026-12-14T09:03:00Z",
+  "resource": {"name": "zephyr_stage_orders", "type": "task"},
+  "message": "task zephyr_stage_orders failed for batch 09:00"
+}

@@ -1,0 +1,3 @@
+task,status,started_at,ended_at,error
+train_ranker,success,2026-12-14T05:00:00Z,2026-12-14T05:40:00Z,
+train_ranker,failed,2026-12-15T05:00:00Z,2026-12-15T05:45:00Z,

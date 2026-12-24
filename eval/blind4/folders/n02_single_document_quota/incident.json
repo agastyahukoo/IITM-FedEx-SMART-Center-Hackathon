@@ -1,0 +1,38 @@
+{
+ "incident_id": "INC-7731",
+ "title": "Nightly export did not complete",
+ "alert": {
+  "source": "Cloud Monitoring",
+  "fired_at": "2026-12-17T03:32:00Z",
+  "resource": "export_ledger",
+  "message": "export_ledger has failed"
+ },
+ "logs": [
+  "2026-12-17T03:30:01Z INFO export_ledger starting",
+  "2026-12-17T03:30:40Z ERROR export_ledger 403 Quota exceeded: Your project exceeded quota for extract bytes per day. reason: quotaExceeded"
+ ],
+ "executions": [
+  {
+   "job": "export_ledger",
+   "status": "SUCCESS",
+   "started": "2026-12-16T03:30:00Z",
+   "ended": "2026-12-16T03:41:00Z"
+  },
+  {
+   "job": "export_ledger",
+   "status": "FAILURE",
+   "started": "2026-12-17T03:30:00Z",
+   "ended": "2026-12-17T03:30:41Z",
+   "error": "403 Quota exceeded: Your project exceeded quota for extract bytes per day. reason: quotaExceeded"
+  }
+ ],
+ "quotas": [
+  {
+   "service": "bigquery.googleapis.com",
+   "quota_name": "extract_bytes_per_day",
+   "limit": 50000000000000,
+   "current_usage": 50000000000000,
+   "observed_at": "2026-12-17T03:30:00Z"
+  }
+ ]
+}

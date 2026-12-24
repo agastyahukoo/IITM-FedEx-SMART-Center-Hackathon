@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "osprey_raw_invoice",
+   "captured_at": "2026-12-08T07:00:40Z",
+   "version": "v5.2.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "osprey_raw_invoice",
+   "captured_at": "2026-12-08T08:00:40Z",
+   "version": "v5.2.1",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "gross_pennies",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

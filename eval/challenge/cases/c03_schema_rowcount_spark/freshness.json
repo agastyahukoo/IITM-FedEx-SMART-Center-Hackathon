@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {
+   "asset": "sorrel-voyage-board",
+   "sampled_at": "2026-10-18T13:40:00Z",
+   "latest_published_batch": "2026-10-18T13:00:00Z",
+   "latest_published_at": "2026-10-18T13:30:00Z",
+   "state": "fresh"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+measured_at,table,column,null_fraction,row_count
+2026-12-06T07:30:00Z,crm.leads,country,0.01,40078
+2026-12-07T07:30:00Z,crm.leads,country,0.011,40091
+2026-12-08T07:30:00Z,crm.leads,country,0.012,40104
+2026-12-09T07:30:00Z,crm.leads,country,0.01,40117
+2026-12-10T07:30:00Z,crm.leads,country,0.011,40130
+2026-12-11T07:30:00Z,crm.leads,country,0.012,40143
+2026-12-12T07:30:00Z,crm.leads,country,0.01,40156
+2026-12-13T07:30:00Z,crm.leads,country,0.011,40169
+2026-12-14T07:30:00Z,crm.leads,country,0.012,40182
+2026-12-15T07:30:00Z,crm.leads,country,0.01,40195
+2026-12-16T07:30:00Z,crm.leads,country,0.61,40190

@@ -1,0 +1,114 @@
+{
+ "manifests": [
+  {
+   "manifest_id": "mf-232100",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-23T21:00:00Z",
+   "sealed_at": "2026-11-23T21:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11232100"
+  },
+  {
+   "manifest_id": "mf-232200",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-23T22:00:00Z",
+   "sealed_at": "2026-11-23T22:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11232200"
+  },
+  {
+   "manifest_id": "mf-232300",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-23T23:00:00Z",
+   "sealed_at": "2026-11-23T23:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11232300"
+  },
+  {
+   "manifest_id": "mf-240000",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T00:00:00Z",
+   "sealed_at": "2026-11-24T00:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240000"
+  },
+  {
+   "manifest_id": "mf-240100",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T01:00:00Z",
+   "sealed_at": "2026-11-24T01:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240100"
+  },
+  {
+   "manifest_id": "mf-240200",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T02:00:00Z",
+   "sealed_at": "2026-11-24T02:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240200"
+  },
+  {
+   "manifest_id": "mf-240300",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T03:00:00Z",
+   "sealed_at": "2026-11-24T03:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240300"
+  },
+  {
+   "manifest_id": "mf-240400",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T04:00:00Z",
+   "sealed_at": "2026-11-24T04:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240400"
+  },
+  {
+   "manifest_id": "mf-240500",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T05:00:00Z",
+   "sealed_at": "2026-11-24T05:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240500"
+  },
+  {
+   "manifest_id": "mf-240600",
+   "asset": "tundra_raw_parcel",
+   "batch": "2026-11-24T06:00:00Z",
+   "sealed_at": "2026-11-24T06:01:00Z",
+   "partitions_expected": 8,
+   "partitions_arrived": 8,
+   "count_check": "passed",
+   "producer_revision": "v3.9.5",
+   "run_id": "sch-11240600"
+  }
+ ]
+}

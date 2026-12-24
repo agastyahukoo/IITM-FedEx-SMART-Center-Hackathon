@@ -1,0 +1,95 @@
+{
+ "edges": [
+  {
+   "from": "marlin-cargo-feed",
+   "to": "marlin_raw_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_raw_cargo",
+   "to": "marlin_stage_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_stage_cargo",
+   "to": "marlin_stg_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_stg_cargo",
+   "to": "marlin_enrich_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_enrich_cargo",
+   "to": "marlin_int_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_int_cargo",
+   "to": "marlin_conform_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_conform_cargo",
+   "to": "marlin_core_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_core_cargo",
+   "to": "marlin_publish_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_publish_cargo",
+   "to": "marlin_mart_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_mart_cargo",
+   "to": "marlin_rollup_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_rollup_cargo",
+   "to": "marlin_agg_cargo",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_agg_cargo",
+   "to": "marlin-cargo-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  },
+  {
+   "from": "marlin_agg_cargo",
+   "to": "marlin-cargo-export",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-11-21T02:00:00Z"
+  }
+ ]
+}

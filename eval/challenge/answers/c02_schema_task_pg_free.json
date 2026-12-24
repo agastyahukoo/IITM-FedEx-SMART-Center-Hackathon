@@ -1,0 +1,17 @@
+{
+ "case": "schema_task_pg_free",
+ "failure_class": "schema_contract",
+ "first_failing_component": "kestrel_stage_ledger",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "task",
+ "truth_known": true,
+ "verdict": "REAL"
+}

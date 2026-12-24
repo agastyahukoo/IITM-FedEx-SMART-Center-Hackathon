@@ -1,0 +1,5 @@
+{
+ "alert_name": "Load failed",
+ "triggered_at": "2026-12-18T01:31:00Z",
+ "task": "load_meters"
+}

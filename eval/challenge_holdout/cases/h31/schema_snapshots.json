@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_larch_fleet",
+   "captured_at": "2026-12-24T10:00:40Z",
+   "version": "larch-89",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_larch_fleet",
+   "captured_at": "2026-12-24T11:00:40Z",
+   "version": "larch-89",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "qty",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

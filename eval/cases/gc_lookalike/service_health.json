@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "hv-2190",
+   "service": "zephyr-orders-producer",
+   "region": "eu",
+   "started_at": "2026-12-14T08:10:00Z",
+   "ended_at": "2026-12-14T08:40:00Z",
+   "summary": "elevated error rates in the eu region"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2822",
+   "target": "svc-cobalt-rebate",
+   "kind": "producer",
+   "revision": "cobalt-59",
+   "deployed_at": "2026-09-29T07:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7015",
+   "target": "cobalt-rebate-flow",
+   "kind": "reader",
+   "repo": "cobalt-sql",
+   "revision": "20babcc",
+   "deployed_at": "2026-09-30T07:00:00Z",
+   "files": [
+    "models/build_cobalt_rebate_1.sql",
+    "models/build_cobalt_rebate_2.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-76913",
+   "deployed_at": "2026-10-02T06:51:00Z",
+   "target": "svc-cobalt-rebate",
+   "kind": "producer",
+   "revision": "cobalt-59-next",
+   "summary": "emit site_ref instead of site_code"
+  }
+ ]
+}

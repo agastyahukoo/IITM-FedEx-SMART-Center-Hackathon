@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-larch-payout",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 444,
+   "sampled_at": "2026-11-05T16:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:0 1.1rem;border-radius:var(--radius-sm);border:1px solid transparent;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap;transition:background .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease),transform .1s var(--ease)}
+.button:active:not(:disabled){transform:translateY(1px)}
+.button:disabled{cursor:not-allowed;opacity:.55}
+.small{min-height:2.1rem;padding:0 .8rem;font-size:.88rem}
+.primary{background:var(--blue-600);color:#111;box-shadow:var(--shadow-sm)}
+.primary:hover:not(:disabled){background:var(--blue-700)}
+.secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.secondary:hover:not(:disabled){background:var(--blue-50);border-color:var(--blue-100)}
+.ghost{background:transparent;color:var(--blue-600)}
+.ghost:hover:not(:disabled){background:var(--blue-50)}
+.danger{background:var(--surface);color:var(--red-700);border-color:var(--line)}
+.danger:hover:not(:disabled){background:var(--red-50);border-color:#f0b8c0}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}

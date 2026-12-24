@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "b-fe30f522",
+ "environment": "production",
+ "project": "vireo-prod",
+ "data_cutoff": "2026-12-10T12:45:00Z",
+ "primary_alert": "al-001"
+}

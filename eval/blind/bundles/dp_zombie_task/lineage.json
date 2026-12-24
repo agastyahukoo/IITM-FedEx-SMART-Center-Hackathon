@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "orca-ais-feed",
+   "to": "orca_raw_positions",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "orca_raw_positions",
+   "to": "orca_merge_positions",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "orca_merge_positions",
+   "to": "orca_positions",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "orca_positions",
+   "to": "orca-fleet-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

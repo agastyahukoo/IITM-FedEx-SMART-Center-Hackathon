@@ -1,0 +1,20 @@
+{
+  "alerts": [
+    {
+      "alert_id": "sig-1",
+      "source_event_id": "evt-service",
+      "fired_at": "2026-12-03T14:30:00Z",
+      "resource": {
+        "type": "service",
+        "name": "berth-quote-api"
+      },
+      "environment": "staging",
+      "rule": "svc_slo",
+      "metric": "latency",
+      "percentile": 50,
+      "threshold": 800,
+      "window": "PT15M",
+      "message": "SLO burn"
+    }
+  ]
+}

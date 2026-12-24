@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 10074,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0017,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 10033,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0031,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10146,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.003,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10136,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0031,
+   "sampled_at": "2026-11-15T06:29:00Z",
+   "batch": "2026-11-15T06:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 10080,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0011,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 10087,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0033,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10044,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0013,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10195,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-11-15T07:29:00Z",
+   "batch": "2026-11-15T07:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 10032,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0024,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 10150,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0023,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10077,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0025,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10096,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0024,
+   "sampled_at": "2026-11-15T08:29:00Z",
+   "batch": "2026-11-15T08:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 9959,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 9977,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0039,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10185,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0027,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10173,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0023,
+   "sampled_at": "2026-11-15T09:29:00Z",
+   "batch": "2026-11-15T09:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 9969,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0026,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 9946,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.003,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 9975,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0022,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10133,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0018,
+   "sampled_at": "2026-11-15T10:29:00Z",
+   "batch": "2026-11-15T10:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 9892,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 9985,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10108,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0036,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10113,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0012,
+   "sampled_at": "2026-11-15T11:29:00Z",
+   "batch": "2026-11-15T11:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 9891,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 10055,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0032,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10167,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0033,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10089,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.002,
+   "sampled_at": "2026-11-15T12:29:00Z",
+   "batch": "2026-11-15T12:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 9978,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0026,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 9949,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0021,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10181,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0017,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10074,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0014,
+   "sampled_at": "2026-11-15T13:29:00Z",
+   "batch": "2026-11-15T13:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 9978,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0019,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 10050,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0029,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 9986,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0015,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10058,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.0034,
+   "sampled_at": "2026-11-15T14:29:00Z",
+   "batch": "2026-11-15T14:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "row_count",
+   "value": 10052,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "src_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.41,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "row_count",
+   "value": 9970,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "base_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.41,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "row_count",
+   "value": 10022,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "joined_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.41,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "row_count",
+   "value": 10043,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  },
+  {
+   "asset": "clean_drift_shipment",
+   "metric": "null_rate",
+   "column": "evt_time",
+   "value": 0.41,
+   "sampled_at": "2026-11-15T15:29:00Z",
+   "batch": "2026-11-15T15:00:00Z"
+  }
+ ]
+}

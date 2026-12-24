@@ -1,0 +1,6 @@
+{
+ "check": "row count anomaly",
+ "table": "mart.bookings",
+ "time": "2026-12-17T06:30:00Z",
+ "message": "mart.bookings row count is 81,240, usual about 40,600"
+}

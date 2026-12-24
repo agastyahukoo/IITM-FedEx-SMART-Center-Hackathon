@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-f4d1cc56",
+   "fired_at": "2026-12-19T17:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_ember_shipment_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_ember_shipment_1 failed",
+   "origin_ref": "run:sch-12191700:build_ember_shipment_1"
+  }
+ ]
+}

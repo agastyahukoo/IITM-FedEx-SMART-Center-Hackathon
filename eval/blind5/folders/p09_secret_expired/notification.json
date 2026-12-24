@@ -1,0 +1,6 @@
+{
+ "subject": "Pipeline failure: sync_hr",
+ "sent_at": "2026-12-18T06:33:00Z",
+ "body": "sync_hr did not finish",
+ "job": "sync_hr"
+}

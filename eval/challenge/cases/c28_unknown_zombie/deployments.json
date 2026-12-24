@@ -1,0 +1,25 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2552",
+   "target": "quarry-voyage-feed",
+   "kind": "producer",
+   "revision": "v6.7.1",
+   "deployed_at": "2026-12-20T17:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-7780",
+   "target": "quarry_voyage_dag",
+   "kind": "reader",
+   "repo": "quarry-transforms",
+   "revision": "r412",
+   "deployed_at": "2026-12-21T17:00:00Z",
+   "files": [
+    "models/quarry_stage_voyage.sql",
+    "models/quarry_enrich_voyage.sql"
+   ],
+   "summary": "reader release"
+  }
+ ]
+}

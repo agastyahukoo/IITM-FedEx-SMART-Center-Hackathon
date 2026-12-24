@@ -1,0 +1,16 @@
+{
+ "page": {
+  "name": "FXHub"
+ },
+ "incidents": [
+  {
+   "name": "Elevated error rates on the rates API",
+   "status": "investigating",
+   "started_at": "2026-12-18T08:52:00Z",
+   "resolved_at": null,
+   "components": [
+    "rates API"
+   ]
+  }
+ ]
+}

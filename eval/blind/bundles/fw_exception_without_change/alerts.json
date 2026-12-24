@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-umber_wallets_dag-1",
+   "fired_at": "2026-12-08T06:15:00Z",
+   "rule": "task_failed",
+   "resource": {
+    "name": "umber_settle_wallets",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "umber_settle_wallets failed for the 06:00 UTC batch"
+  }
+ ]
+}

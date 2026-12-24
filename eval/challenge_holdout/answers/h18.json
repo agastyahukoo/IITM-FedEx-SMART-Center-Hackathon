@@ -1,0 +1,23 @@
+{
+ "accept_mechanism": [
+  "resource_exhausted",
+  "config_regression"
+ ],
+ "case": "memory_config_freshness",
+ "failure_class": "infra_config",
+ "first_failing_component": "build_drift_shipment_4",
+ "grade": [
+  "Medium",
+  "Low",
+  "High"
+ ],
+ "mechanism": "config_regression",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "verdict": "REAL"
+}

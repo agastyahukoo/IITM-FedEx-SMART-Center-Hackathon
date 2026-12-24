@@ -1,0 +1,32 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-2139",
+   "target": "svc-granite-depot",
+   "kind": "producer",
+   "revision": "granite-58",
+   "deployed_at": "2026-11-30T14:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6998",
+   "target": "granite-depot-flow",
+   "kind": "reader",
+   "repo": "granite-sql",
+   "revision": "3e5c380",
+   "deployed_at": "2026-12-01T14:00:00Z",
+   "files": [
+    "models/build_granite_depot_1.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-14176",
+   "deployed_at": "2026-12-03T13:51:00Z",
+   "target": "svc-granite-depot",
+   "kind": "producer",
+   "revision": "granite-58-next",
+   "summary": "emit site_ref instead of site_code"
+  }
+ ]
+}

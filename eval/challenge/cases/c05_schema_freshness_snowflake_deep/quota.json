@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "marlin-cargo-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 264,
+   "sampled_at": "2026-11-21T08:00:00Z"
+  }
+ ]
+}

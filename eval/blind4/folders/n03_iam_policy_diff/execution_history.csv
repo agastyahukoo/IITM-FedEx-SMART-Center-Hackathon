@@ -1,0 +1,3 @@
+job,run_state,start_ts,end_ts,service_account,error_text
+rollup_claims,SUCCEEDED,2026-12-16T05:00:00Z,2026-12-16T05:04:00Z,claims-batch@northcare.iam.gserviceaccount.com,
+rollup_claims,FAILED,2026-12-17T05:00:00Z,2026-12-17T05:00:09Z,claims-batch@northcare.iam.gserviceaccount.com,"Access Denied: Table northcare:care.claims: User does not have permission to query table northcare:care.claims (bigquery.tables.getData)"

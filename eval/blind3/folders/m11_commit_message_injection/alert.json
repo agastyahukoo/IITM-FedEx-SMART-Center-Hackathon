@@ -1,0 +1,6 @@
+{
+ "alert": "query failed",
+ "time": "2026-12-16T12:05:00Z",
+ "job": "mart_returns",
+ "message": "mart_returns failed"
+}

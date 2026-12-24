@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-e4309800",
+   "fired_at": "2026-12-24T11:35:00Z",
+   "rule": "row_count_anomaly",
+   "threshold": "row_count outside the expected band",
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "base_larch_fleet",
+    "type": "table"
+   },
+   "environment": "production",
+   "message": "row count of base_larch_fleet looks low"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4380",
+   "target": "orchid-booking-gateway",
+   "kind": "producer",
+   "revision": "v3.9.7",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-1190",
+   "target": "orchid_bookings_flow",
+   "kind": "reader",
+   "repo": "orchid-warehouse-sql",
+   "revision": "rev-owh-31",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "files": [
+    "sql/bookings_normalise.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-4420",
+   "target": "orchid-kiosk-api",
+   "kind": "service",
+   "revision": "v1.9.9",
+   "deployed_at": "2026-12-14T08:50:00Z",
+   "summary": "unrelated service release"
+  },
+  {
+   "deploy_id": "dep-4510",
+   "target": "orchid_bookings_flow",
+   "kind": "config",
+   "revision": "cfg-13",
+   "previous_revision": "cfg-12",
+   "deployed_at": "2026-12-14T08:50:00Z",
+   "summary": "worker sizing change",
+   "setting": "worker_memory_limit",
+   "previous_value": "8Gi",
+   "new_value": "2Gi"
+  }
+ ]
+}

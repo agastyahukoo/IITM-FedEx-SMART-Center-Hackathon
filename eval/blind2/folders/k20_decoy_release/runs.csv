@@ -1,0 +1,3 @@
+job,status,started_at,ended_at,error
+export_invoices,success,2026-12-15T15:00:00Z,2026-12-15T15:03:00Z,
+export_invoices,failed,2026-12-15T16:00:00Z,2026-12-15T16:01:00Z,403 Forbidden: invoice-exporter@acme-fin-prod.iam.gserviceaccount.com does not have storage.objects.create access to the Google Cloud Storage bucket invoice-archive.

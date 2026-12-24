@@ -1,0 +1,4 @@
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.gpu{background:var(--green-50);color:var(--green-700)}
+.cpu{background:var(--amber-50);color:var(--amber-800)}
+.wont_fit{background:var(--red-50);color:var(--red-700)}

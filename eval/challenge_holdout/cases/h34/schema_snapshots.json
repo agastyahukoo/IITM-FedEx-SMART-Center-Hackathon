@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_drift_fleet",
+   "captured_at": "2026-10-15T16:00:40Z",
+   "version": "drift-72",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_drift_fleet",
+   "captured_at": "2026-10-15T17:00:40Z",
+   "version": "drift-72",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

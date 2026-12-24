@@ -1,0 +1,4 @@
+[
+ {"insertId": "a1f0", "logName": "projects/acct-warehouse/logs/run.googleapis.com%2Frequests", "resource": {"type": "cloud_run_revision", "labels": {"service_name": "ledger-export", "project_id": "acct-warehouse"}}, "timestamp": "2026-12-18T02:01:12.004Z", "severity": "INFO", "httpRequest": {"status": 200, "latency": "0.412s"}, "textPayload": "export batch 2026-12-18 written"},
+ {"insertId": "a1f1", "logName": "projects/acct-warehouse/logs/run.googleapis.com%2Fstdout", "resource": {"type": "cloud_run_revision", "labels": {"service_name": "ledger-export", "project_id": "acct-warehouse"}}, "timestamp": "2026-12-18T02:01:13.551Z", "severity": "INFO", "jsonPayload": {"message": "schema version 7 applied", "component": "writer"}, "trace": "projects/acct-warehouse/traces/abc"}
+]

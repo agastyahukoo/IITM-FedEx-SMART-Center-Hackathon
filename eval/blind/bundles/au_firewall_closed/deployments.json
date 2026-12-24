@@ -1,0 +1,14 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "chg-301",
+   "target": "cobalt_stock_dag",
+   "kind": "infrastructure",
+   "deployed_at": "2026-12-08T05:12:00Z",
+   "setting": "network_egress_allowlist",
+   "previous_value": "10.20.0.0/16",
+   "new_value": "10.30.0.0/16",
+   "summary": "tighten egress rules"
+  }
+ ]
+}

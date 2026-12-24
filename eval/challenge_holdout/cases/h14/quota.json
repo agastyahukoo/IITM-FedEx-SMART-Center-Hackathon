@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-vireo-freight",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 1200,
+   "sampled_at": "2026-10-18T13:01:00Z"
+  }
+ ]
+}

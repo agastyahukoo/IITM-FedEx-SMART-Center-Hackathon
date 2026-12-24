@@ -1,0 +1,12 @@
+{
+ "events": [
+  {
+   "event_id": "hx-386",
+   "service": "marlin-voyage-feed",
+   "region": "eu",
+   "started_at": "2026-11-09T04:54:00Z",
+   "ended_at": null,
+   "summary": "elevated error rates in eu"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "svc-pelican-rebate",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 424,
+   "sampled_at": "2026-10-08T08:00:00Z"
+  }
+ ]
+}

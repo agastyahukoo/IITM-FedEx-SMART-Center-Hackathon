@@ -1,0 +1,19 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-977c87e7",
+   "fired_at": "2026-12-19T15:30:00Z",
+   "rule": "task_failed",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "build_cobalt_meter_1",
+    "type": "task"
+   },
+   "environment": "production",
+   "message": "task build_cobalt_meter_1 failed",
+   "origin_ref": "run:sch-12191500:build_cobalt_meter_1"
+  }
+ ]
+}

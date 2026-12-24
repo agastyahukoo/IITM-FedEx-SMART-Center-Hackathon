@@ -1,0 +1,58 @@
+{
+ "snapshots": [
+  {
+   "table": "ferro_calls",
+   "captured_at": "2026-11-03T13:00:30Z",
+   "version": "v5.2.0",
+   "columns": [
+    {
+     "name": "call_id",
+     "type": "STRING"
+    },
+    {
+     "name": "vessel_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "arrived_at",
+     "type": "STRING"
+    },
+    {
+     "name": "departed_at",
+     "type": "STRING"
+    },
+    {
+     "name": "berth_code",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "ferro_calls",
+   "captured_at": "2026-11-03T14:00:30Z",
+   "version": "v5.3.0",
+   "columns": [
+    {
+     "name": "call_id",
+     "type": "STRING"
+    },
+    {
+     "name": "vessel_ref",
+     "type": "STRING"
+    },
+    {
+     "name": "arrived_at",
+     "type": "STRING"
+    },
+    {
+     "name": "departed_at",
+     "type": "STRING"
+    },
+    {
+     "name": "berth_id",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

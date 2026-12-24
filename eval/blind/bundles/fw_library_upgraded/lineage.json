@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "olive-app",
+   "to": "olive_events",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "olive_events",
+   "to": "olive_build_features",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "olive_build_features",
+   "to": "olive_features",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "olive_features",
+   "to": "olive-ml-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

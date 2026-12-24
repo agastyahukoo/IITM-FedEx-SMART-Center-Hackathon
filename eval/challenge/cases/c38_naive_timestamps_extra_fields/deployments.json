@@ -1,0 +1,33 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-3047",
+   "target": "juniper-parcel-feed",
+   "kind": "producer",
+   "revision": "v2.8.6",
+   "deployed_at": "2026-10-05T07:00:00",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-6222",
+   "target": "juniper_parcel_dag",
+   "kind": "reader",
+   "repo": "juniper-transforms",
+   "revision": "r129",
+   "deployed_at": "2026-10-06T07:00:00",
+   "files": [
+    "models/juniper_stage_parcel.sql",
+    "models/juniper_enrich_parcel.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-57125",
+   "deployed_at": "2026-10-08T06:51:00",
+   "target": "juniper-parcel-feed",
+   "kind": "producer",
+   "revision": "v2.8.6-next",
+   "summary": "emit customer_key instead of cust_id"
+  }
+ ]
+}

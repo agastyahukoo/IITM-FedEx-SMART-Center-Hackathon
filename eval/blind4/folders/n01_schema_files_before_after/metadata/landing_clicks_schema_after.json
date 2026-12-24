@@ -1,0 +1,12 @@
+[
+ {
+  "name": "event_id",
+  "type": "STRING",
+  "mode": "REQUIRED"
+ },
+ {
+  "name": "visitor_id",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ }
+]

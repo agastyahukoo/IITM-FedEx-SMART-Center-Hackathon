@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_granite_meter",
+   "captured_at": "2026-10-10T04:00:40Z",
+   "version": "granite-26",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_granite_meter",
+   "captured_at": "2026-10-10T05:00:40Z",
+   "version": "granite-26",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "site_code",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

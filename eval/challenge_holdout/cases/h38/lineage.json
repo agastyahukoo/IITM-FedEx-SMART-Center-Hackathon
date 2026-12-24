@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-cobalt-fleet",
+   "to": "src_cobalt_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  },
+  {
+   "from": "src_cobalt_fleet",
+   "to": "build_cobalt_fleet_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  },
+  {
+   "from": "build_cobalt_fleet_1",
+   "to": "base_cobalt_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  },
+  {
+   "from": "base_cobalt_fleet",
+   "to": "build_cobalt_fleet_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  },
+  {
+   "from": "build_cobalt_fleet_2",
+   "to": "joined_cobalt_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  },
+  {
+   "from": "joined_cobalt_fleet",
+   "to": "cobalt_fleet_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  },
+  {
+   "from": "joined_cobalt_fleet",
+   "to": "cobalt_fleet_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-22T02:00:00"
+  }
+ ]
+}

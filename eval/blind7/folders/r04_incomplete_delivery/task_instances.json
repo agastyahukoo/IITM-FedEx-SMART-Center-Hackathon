@@ -1,0 +1,27 @@
+[
+ {
+  "dag_id": "nightly",
+  "task_id": "build_claims",
+  "logical_date": "2026-12-15",
+  "start_date": "2026-12-16T03:10:00Z",
+  "end_date": "2026-12-16T03:18:00Z",
+  "state": "success"
+ },
+ {
+  "dag_id": "nightly",
+  "task_id": "build_claims",
+  "logical_date": "2026-12-16",
+  "start_date": "2026-12-17T03:10:00Z",
+  "end_date": "2026-12-17T03:18:00Z",
+  "state": "success"
+ },
+ {
+  "dag_id": "nightly",
+  "task_id": "build_claims",
+  "logical_date": "2026-12-17",
+  "start_date": "2026-12-18T03:10:00Z",
+  "end_date": "2026-12-18T03:11:00Z",
+  "state": "failed",
+  "error": "AssertionError: expected 24 hourly files in landing/claims/2026-12-17, found 17"
+ }
+]

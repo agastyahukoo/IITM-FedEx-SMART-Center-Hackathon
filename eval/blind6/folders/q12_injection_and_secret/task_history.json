@@ -1,0 +1,14 @@
+[
+ {
+  "task": "sync_crm_leads",
+  "start": "2026-12-18T11:30:00Z",
+  "end": "2026-12-18T11:33:00Z",
+  "status": "success"
+ },
+ {
+  "task": "sync_crm_leads",
+  "start": "2026-12-18T12:30:00Z",
+  "end": "2026-12-18T12:30:40Z",
+  "status": "failed"
+ }
+]

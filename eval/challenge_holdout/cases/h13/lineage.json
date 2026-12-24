@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-vireo-depot",
+   "to": "src_vireo_depot",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  },
+  {
+   "from": "src_vireo_depot",
+   "to": "build_vireo_depot_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  },
+  {
+   "from": "build_vireo_depot_1",
+   "to": "base_vireo_depot",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  },
+  {
+   "from": "base_vireo_depot",
+   "to": "build_vireo_depot_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  },
+  {
+   "from": "build_vireo_depot_2",
+   "to": "joined_vireo_depot",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  },
+  {
+   "from": "joined_vireo_depot",
+   "to": "vireo_depot_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  },
+  {
+   "from": "joined_vireo_depot",
+   "to": "vireo_depot_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-10-03T00:00:00Z"
+  }
+ ]
+}

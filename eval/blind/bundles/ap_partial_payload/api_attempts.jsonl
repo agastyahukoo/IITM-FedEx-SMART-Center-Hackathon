@@ -1,0 +1,4 @@
+{"ts": "2026-12-08T06:01:00Z", "service": "teal-booking-api", "batch": "2026-12-08T06:00:00Z", "status": 200, "severity": "INFO", "attempt": 1, "message": "page 1 of 24", "request_id": "rq-1", "latency_ms": 180}
+{"ts": "2026-12-08T06:02:00Z", "service": "teal-booking-api", "batch": "2026-12-08T06:00:00Z", "status": 200, "severity": "INFO", "attempt": 2, "message": "page 11 of 24", "request_id": "rq-2", "latency_ms": 180}
+{"ts": "2026-12-08T06:03:00Z", "service": "teal-booking-api", "batch": "2026-12-08T06:00:00Z", "status": 503, "severity": "ERROR", "attempt": 3, "message": "upstream unavailable", "request_id": "rq-3", "latency_ms": 180}
+{"ts": "2026-12-08T06:05:00Z", "service": "teal-booking-api", "batch": "2026-12-08T06:00:00Z", "status": 503, "severity": "ERROR", "attempt": 4, "message": "upstream unavailable", "request_id": "rq-4", "latency_ms": 180}

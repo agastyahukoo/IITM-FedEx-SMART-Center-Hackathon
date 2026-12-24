@@ -1,0 +1,17 @@
+{
+ "status": "firing",
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "KubeJobFailed",
+    "job_name": "vectorize_docs",
+    "severity": "critical"
+   },
+   "annotations": {
+    "summary": "Job vectorize_docs failed"
+   },
+   "startsAt": "2026-12-17T10:26:00Z"
+  }
+ ]
+}

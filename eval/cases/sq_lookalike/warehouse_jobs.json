@@ -1,0 +1,42 @@
+{
+ "jobs": [
+  {
+   "job_id": "bjob-0900-stage",
+   "task": "basalt_shape_readings",
+   "state": "FAILED",
+   "created_at": "2026-12-14T09:00:25Z",
+   "ended_at": "2026-12-14T09:02:00Z",
+   "error": {
+    "reason": "invalidQuery",
+    "message": "Unrecognized name: temp_mcz at [20:12]",
+    "line": 20,
+    "column": 12,
+    "field": "temp_mcz"
+   },
+   "query_file": {
+    "repo": "basalt-analytics-models",
+    "path": "models/readings_shape.sql",
+    "revision": "rev-bam-8"
+   },
+   "referenced_tables": [
+    "basalt_sensor_feed"
+   ]
+  },
+  {
+   "job_id": "bjob-0830-stage",
+   "task": "basalt_shape_readings",
+   "state": "DONE",
+   "created_at": "2026-12-14T08:30:25Z",
+   "ended_at": "2026-12-14T08:30:50Z",
+   "error": null,
+   "query_file": {
+    "repo": "basalt-analytics-models",
+    "path": "models/readings_shape.sql",
+    "revision": "rev-bam-8"
+   },
+   "referenced_tables": [
+    "basalt_sensor_feed"
+   ]
+  }
+ ]
+}

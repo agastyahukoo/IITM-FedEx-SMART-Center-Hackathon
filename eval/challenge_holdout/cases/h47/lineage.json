@@ -1,0 +1,95 @@
+{
+ "edges": [
+  {
+   "from": "svc-saffron-fleet",
+   "to": "src_saffron_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "src_saffron_fleet",
+   "to": "build_saffron_fleet_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "build_saffron_fleet_1",
+   "to": "base_saffron_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "base_saffron_fleet",
+   "to": "build_saffron_fleet_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "build_saffron_fleet_2",
+   "to": "joined_saffron_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "joined_saffron_fleet",
+   "to": "build_saffron_fleet_3",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "build_saffron_fleet_3",
+   "to": "clean_saffron_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "clean_saffron_fleet",
+   "to": "build_saffron_fleet_4",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "build_saffron_fleet_4",
+   "to": "final_saffron_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "final_saffron_fleet",
+   "to": "build_saffron_fleet_5",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "build_saffron_fleet_5",
+   "to": "summary_saffron_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "summary_saffron_fleet",
+   "to": "saffron_fleet_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  },
+  {
+   "from": "summary_saffron_fleet",
+   "to": "saffron_fleet_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T04:00:00Z"
+  }
+ ]
+}

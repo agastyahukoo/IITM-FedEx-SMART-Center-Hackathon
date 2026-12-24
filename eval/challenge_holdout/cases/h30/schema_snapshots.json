@@ -1,0 +1,50 @@
+{
+ "snapshots": [
+  {
+   "table": "src_vireo_payout",
+   "captured_at": "2026-10-16T09:00:40Z",
+   "version": "vireo-27",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  },
+  {
+   "table": "src_vireo_payout",
+   "captured_at": "2026-10-16T10:00:40Z",
+   "version": "vireo-27",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING"
+    },
+    {
+     "name": "price_pence",
+     "type": "INT64"
+    },
+    {
+     "name": "status",
+     "type": "STRING"
+    },
+    {
+     "name": "updated_at",
+     "type": "STRING"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-1",
+   "fired_at": "2026-12-18T06:20:00Z",
+   "rule": "task_failed",
+   "resource": {"name": "load_invoices", "type": "task"},
+   "environment": "production",
+   "message": "load_invoices failed for the 06:00 batch"
+  }
+ ]
+}

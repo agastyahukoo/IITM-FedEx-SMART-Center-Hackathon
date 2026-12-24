@@ -1,0 +1,37 @@
+{
+ "deployments": [
+  {
+   "deploy_id": "dep-4380",
+   "target": "orchid-booking-gateway",
+   "kind": "producer",
+   "revision": "v3.9.7",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "summary": "routine release"
+  },
+  {
+   "deploy_id": "dep-1190",
+   "target": "orchid_bookings_flow",
+   "kind": "reader",
+   "repo": "orchid-warehouse-sql",
+   "revision": "rev-owh-31",
+   "deployed_at": "2026-12-12T10:00:00Z",
+   "files": [
+    "sql/bookings_normalise.sql"
+   ],
+   "summary": "reader release"
+  },
+  {
+   "deploy_id": "dep-4502",
+   "target": "orchid_bookings_flow",
+   "kind": "identity",
+   "revision": "iam-r41",
+   "previous_revision": "iam-r40",
+   "deployed_at": "2026-12-14T08:50:00Z",
+   "summary": "entitlement change",
+   "identity": "sa-orchid-ingest",
+   "permission": "bigquery.tables.getData",
+   "resource": "orchid_booking_events",
+   "change": "binding_removed"
+  }
+ ]
+}

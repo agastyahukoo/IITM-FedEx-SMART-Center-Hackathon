@@ -1,0 +1,11 @@
+{
+ "quotas": [
+  {
+   "service": "sorrel-cargo-feed",
+   "metric": "requests_per_minute",
+   "limit": 1200,
+   "usage": 398,
+   "sampled_at": "2026-10-22T14:00:00Z"
+  }
+ ]
+}

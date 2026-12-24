@@ -1,0 +1,32 @@
+{
+ "edges": [
+  {
+   "from": "jade-core-bank",
+   "to": "jade_raw_ledger",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "jade_raw_ledger",
+   "to": "jade_copy_ledger",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "jade_copy_ledger",
+   "to": "jade_ledger",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  },
+  {
+   "from": "jade_ledger",
+   "to": "jade-treasury-board",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-07T06:00:00Z"
+  }
+ ]
+}

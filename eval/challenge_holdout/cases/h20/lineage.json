@@ -1,0 +1,53 @@
+{
+ "edges": [
+  {
+   "from": "svc-drift-fleet",
+   "to": "src_drift_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  },
+  {
+   "from": "src_drift_fleet",
+   "to": "build_drift_fleet_1",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  },
+  {
+   "from": "build_drift_fleet_1",
+   "to": "base_drift_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  },
+  {
+   "from": "base_drift_fleet",
+   "to": "build_drift_fleet_2",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  },
+  {
+   "from": "build_drift_fleet_2",
+   "to": "joined_drift_fleet",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  },
+  {
+   "from": "joined_drift_fleet",
+   "to": "drift_fleet_report",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  },
+  {
+   "from": "joined_drift_fleet",
+   "to": "drift_fleet_feed_file",
+   "kind": "data",
+   "verified": true,
+   "observed_at": "2026-12-23T01:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"ts": "2026-11-26T10:05:00Z", "service": "parcel-lookup", "batch": "10:00", "severity": "INFO", "status": 200, "request_id": "harbor-0", "attempt": 1, "message": "OK"}
+{"ts": "2026-11-26T10:05:01Z", "service": "parcel-lookup", "batch": "10:00", "severity": "INFO", "status": 200, "request_id": "harbor-1", "attempt": 2, "message": "OK"}
+{"ts": "2026-11-26T10:05:02Z", "service": "parcel-lookup", "batch": "10:00", "severity": "INFO", "status": 200, "request_id": "harbor-2", "attempt": 3, "message": "OK"}
+{"ts": "2026-11-26T10:05:03Z", "service": "parcel-lookup", "batch": "10:00", "severity": "INFO", "status": 200, "request_id": "harbor-3", "attempt": 4, "message": "OK"}
+{"ts": "2026-11-26T10:05:04Z", "service": "parcel-lookup", "batch": "10:00", "severity": "INFO", "status": 200, "request_id": "harbor-4", "attempt": 5, "message": "OK"}

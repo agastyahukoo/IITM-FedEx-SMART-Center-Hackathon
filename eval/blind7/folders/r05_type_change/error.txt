@@ -1,0 +1,1 @@
+2026-12-18T01:30:40Z ERROR load_meters: Provided Schema does not match Table acme:iot.meters. Field reading has changed type from FLOAT to STRING

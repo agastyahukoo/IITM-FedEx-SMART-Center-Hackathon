@@ -1,0 +1,20 @@
+{
+ "consumers": [
+  {
+   "asset": "kestrel-voyage-board",
+   "type": "dashboard",
+   "schedule": "every 60 minutes",
+   "next_due": "2026-10-13T14:30:00+05:30",
+   "last_run_status": "stale",
+   "last_run_at": "2026-10-13T13:00:00+05:30"
+  },
+  {
+   "asset": "kestrel-voyage-export",
+   "type": "extract",
+   "schedule": "daily 23:00 UTC",
+   "next_due": "2026-10-14T04:30:00+05:30",
+   "last_run_status": "success",
+   "last_run_at": "2026-10-13T04:30:00+05:30"
+  }
+ ]
+}

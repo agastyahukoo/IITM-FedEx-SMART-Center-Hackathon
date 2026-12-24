@@ -1,0 +1,21 @@
+{
+ "accept_component": [
+  "svc-granite-meter"
+ ],
+ "case": "ratelimit_latency",
+ "failure_class": "api_dependency",
+ "first_failing_component": "build_granite_meter_1",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "dependency_unavailable",
+ "recommendation_status": [
+  "proposed_not_applied",
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "latency",
+ "truth_known": true,
+ "verdict": "REAL"
+}

@@ -1,0 +1,20 @@
+{
+ "case": "two_failures",
+ "failure_class": "schema_contract",
+ "first_failing_component": "build_vireo_fleet_1",
+ "grade": [
+  "High",
+  "Medium"
+ ],
+ "mechanism": "source_field_renamed",
+ "recommendation_status": [
+  "withheld_pending_evidence",
+  "none"
+ ],
+ "signal": "freshness",
+ "truth_known": true,
+ "ungrouped": [
+  "pelican_depot_report"
+ ],
+ "verdict": "REAL"
+}

@@ -1,0 +1,16 @@
+{
+ "alerts": [
+  {
+   "alert_id": "alrt-1",
+   "source_event_id": "evt-metro_ridership_dag-1",
+   "fired_at": "2026-12-08T06:28:00Z",
+   "rule": "freshness",
+   "resource": {
+    "name": "metro-ops-board",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "metro-ops-board has not refreshed since 05:00 UTC"
+  }
+ ]
+}

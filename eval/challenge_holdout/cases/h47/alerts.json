@@ -1,0 +1,18 @@
+{
+ "alerts": [
+  {
+   "alert_id": "al-001",
+   "source_event_id": "ev-51a0be1b",
+   "fired_at": "2026-12-07T10:40:00Z",
+   "rule": "dashboard_freshness",
+   "threshold": null,
+   "reporting_interval": "PT5M",
+   "resource": {
+    "name": "saffron_fleet_report",
+    "type": "dashboard"
+   },
+   "environment": "production",
+   "message": "saffron_fleet_report is behind its delivery schedule"
+  }
+ ]
+}

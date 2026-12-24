@@ -1,0 +1,8 @@
+{
+ "schema": "tracer-bundle/1",
+ "scenario_id": "a-21b4cb57",
+ "environment": "production",
+ "project": "kestrel-prod",
+ "data_cutoff": "2026-12-19T05:45:00Z",
+ "primary_alert": "al-001"
+}

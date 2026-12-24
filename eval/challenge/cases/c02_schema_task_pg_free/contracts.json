@@ -1,0 +1,20 @@
+{
+ "contracts": [
+  {
+   "contract_id": "ct-251",
+   "asset": "kestrel_raw_ledger",
+   "version": "2.0",
+   "effective": "2026-11-14T15:51:00Z",
+   "fields": [
+    {
+     "name": "event_ts",
+     "type": "integer",
+     "unit": "minor units",
+     "nullable": false,
+     "replaces": "ts_event"
+    }
+   ],
+   "migration_note": "ts_event was renamed to event_ts. Same unit, same scale and null policy."
+  }
+ ]
+}

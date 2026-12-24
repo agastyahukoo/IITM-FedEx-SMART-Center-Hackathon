@@ -1,0 +1,100 @@
+{
+ "jobs": [
+  {
+   "job_id": "job54-151400-1",
+   "task": "build_drift_shipment_1",
+   "state": "DONE",
+   "created_at": "2026-11-15T14:02:10Z",
+   "ended_at": "2026-11-15T14:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_shipment_1.sql",
+    "revision": "4b6dafb"
+   },
+   "referenced_tables": [
+    "src_drift_shipment"
+   ]
+  },
+  {
+   "job_id": "job54-151400-2",
+   "task": "build_drift_shipment_2",
+   "state": "DONE",
+   "created_at": "2026-11-15T14:08:10Z",
+   "ended_at": "2026-11-15T14:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_shipment_2.sql",
+    "revision": "4b6dafb"
+   },
+   "referenced_tables": [
+    "base_drift_shipment"
+   ]
+  },
+  {
+   "job_id": "job54-151400-3",
+   "task": "build_drift_shipment_3",
+   "state": "DONE",
+   "created_at": "2026-11-15T14:14:10Z",
+   "ended_at": "2026-11-15T14:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_shipment_3.sql",
+    "revision": "4b6dafb"
+   },
+   "referenced_tables": [
+    "joined_drift_shipment"
+   ]
+  },
+  {
+   "job_id": "job54-151500-1",
+   "task": "build_drift_shipment_1",
+   "state": "DONE",
+   "created_at": "2026-11-15T15:02:10Z",
+   "ended_at": "2026-11-15T15:05:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_shipment_1.sql",
+    "revision": "4b6dafb"
+   },
+   "referenced_tables": [
+    "src_drift_shipment"
+   ]
+  },
+  {
+   "job_id": "job54-151500-2",
+   "task": "build_drift_shipment_2",
+   "state": "DONE",
+   "created_at": "2026-11-15T15:08:10Z",
+   "ended_at": "2026-11-15T15:11:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_shipment_2.sql",
+    "revision": "4b6dafb"
+   },
+   "referenced_tables": [
+    "base_drift_shipment"
+   ]
+  },
+  {
+   "job_id": "job54-151500-3",
+   "task": "build_drift_shipment_3",
+   "state": "DONE",
+   "created_at": "2026-11-15T15:14:10Z",
+   "ended_at": "2026-11-15T15:17:00Z",
+   "error": null,
+   "query_file": {
+    "repo": "drift-sql",
+    "path": "models/build_drift_shipment_3.sql",
+    "revision": "4b6dafb"
+   },
+   "referenced_tables": [
+    "joined_drift_shipment"
+   ]
+  }
+ ]
+}

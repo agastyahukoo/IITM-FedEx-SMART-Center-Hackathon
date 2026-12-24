@@ -1,0 +1,5 @@
+{
+ "alert_name": "Consumer error rate above 20%",
+ "triggered_at": "2026-12-18T15:10:00Z",
+ "service": "parcel-events-consumer"
+}

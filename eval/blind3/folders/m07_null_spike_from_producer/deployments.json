@@ -1,0 +1,8 @@
+[
+ {
+  "service": "lead-form",
+  "version": "8.0.0",
+  "time": "2026-12-15T21:00:00Z",
+  "notes": "country field made optional on the sign-up form"
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "status": "firing",
+ "labels": {
+  "alertname": "RowCountLow",
+  "table": "gold.visits"
+ },
+ "annotations": {
+  "summary": "row_count of gold.visits looks low"
+ },
+ "startsAt": "2026-12-18T07:00:00Z"
+}

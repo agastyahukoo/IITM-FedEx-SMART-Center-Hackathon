@@ -1,0 +1,6 @@
+pipeline,task,status,started_at,ended_at,commit,error
+profiles,enrich_profiles,success,2026-12-10T04:00:00Z,2026-12-10T04:03:00Z,91ab3c4,
+profiles,enrich_profiles,failed,2026-12-11T04:00:00Z,2026-12-11T04:01:00Z,c07de11,"Traceback (most recent call last):
+  File ""/app/enrich.py"", line 6, in enrich
+    city = row['address']['city']
+KeyError: 'address'"
