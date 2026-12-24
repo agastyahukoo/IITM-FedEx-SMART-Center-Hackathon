@@ -8,6 +8,7 @@ import pytest
 from tracer.gateway.adapters.base import RawRecord
 from tracer.gateway.sanitise.aliases import MemoryAliasStore
 from tracer.gateway.sanitise.credentials import mask_credentials
+from tracer.gateway.sanitise.pii import mask_free_text_pii, mask_pattern_pii
 from tracer.gateway.sanitise.pipeline import Sanitiser
 from tracer.worker.stages.prepare import screen, unsafe
 
@@ -130,6 +131,46 @@ def test_the_same_secret_gets_the_same_alias_within_an_incident() -> None:
     )
     alias_a = result.values["a"].split()[-1]
     assert alias_a.startswith("[SECRET-") and alias_a in result.values["b"]
+
+
+@pytest.mark.parametrize(
+    ("text", "hidden"),
+    [
+        ("row 1042 rejected: Aadhaar 4821 7734 9012", "4821 7734 9012"),
+        ("row 1042 rejected: 4821-7734-9012", "4821-7734-9012"),
+        ('{"aadhaar_number": "482177349012"}', "482177349012"),
+        ("PAN ABCPI1234K is already registered", "ABCPI1234K"),
+    ],
+)
+def test_indian_identity_numbers_are_masked(text: str, hidden: str) -> None:
+    masked, count = mask_pattern_pii(text, lambda kind, _: f"[{kind}-1]")
+    assert count == 1 and hidden not in masked and "[ID-1]" in masked
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "project 482177349012 exceeded its quota",
+        "processed 4821773490125 bytes at 2026-12-20T09:00:00Z",
+        "card 4821 7734 9012 3456",
+        "job_482177349012 failed",
+    ],
+)
+def test_ordinary_long_numbers_are_not_taken_for_an_aadhaar(text: str) -> None:
+    assert mask_pattern_pii(text, lambda kind, _: f"[{kind}-1]") == (text, 0)
+
+
+def test_column_types_are_not_taken_for_names() -> None:
+    text = "No matching signature for operator * for argument types: STRING, FLOAT64 at [6:9]"
+    assert mask_free_text_pii(text, lambda kind, _: f"[{kind}-1]") == (text, 0)
+
+
+def test_an_already_masked_connection_string_stays_readable() -> None:
+    raw = f"could not connect: postgres://svc:{fresh(10)}@10.2.3.4/crm"
+    record = RawRecord("service_log", {}, {"error": raw}, ["error"], ["error"], "x")
+    masked = Sanitiser(MemoryAliasStore()).run("i", record).values["error"]
+    assert "postgres://svc:[SECRET-1]@[IP-1]/crm" in masked
+    assert not unsafe(masked) and unsafe(raw)
 
 
 @pytest.mark.parametrize(

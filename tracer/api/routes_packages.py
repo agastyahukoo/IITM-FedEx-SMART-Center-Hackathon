@@ -13,6 +13,7 @@ from tracer.exports.trace import trace_ndjson, usage_of
 from tracer.gateway.adapters.base import RawRecord
 from tracer.gateway.sanitise.aliases import MemoryAliasStore
 from tracer.gateway.sanitise.pipeline import Sanitiser
+from tracer.gateway.sanitise.text import WITHHELD, iter_strings
 
 router = APIRouter()
 Engines = Annotated[Engine, Depends(get_engine)]
@@ -39,6 +40,11 @@ def load_package(connection: Connection, incident_id: str, revision: int) -> dic
         raise HTTPException(status_code=404, detail="package not found")
     content: dict[str, Any] = row[0]
     return content
+
+
+def unreadable(package: dict[str, Any]) -> bool:
+    decided = [package["diagnosis"]["root_cause_statement"], package["recommendation"]]
+    return any(WITHHELD in value for part in decided for _, value in iter_strings(part))
 
 
 def review_record(connection: Connection, incident_id: str, revision: int) -> dict[str, Any]:
@@ -151,6 +157,11 @@ def review(
             return JSONResponse({"detail": "the package changed", "latest": latest}, status_code=409)
         if review_record(connection, incident_id, revision)["decision_state"] != "awaiting_review":
             raise HTTPException(status_code=409, detail="this revision already has a decision")
+        if body.decision == "approve" and unreadable(package):
+            raise HTTPException(
+                status_code=422,
+                detail="part of the cause or the proposal was withheld, so it cannot be approved; reject it or request more",
+            )
         follow_up = None
         if body.decision == "request_more":
             follow_up = queue_follow_up(

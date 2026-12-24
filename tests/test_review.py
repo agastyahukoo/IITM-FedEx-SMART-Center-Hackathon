@@ -5,15 +5,17 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from eval.export_check import disagreements
 from tests.helpers import make_settings
 from tests.test_api_core import login
 from tests.test_worker_e2e import run_case
+from tracer.api import routes_packages
 from tracer.api.app import create_app
 from tracer.api.deps import ensure_reviewer
 from tracer.exports.render import render_html
+from tracer.gateway.sanitise.text import WITHHELD
 
 
 @pytest.fixture
@@ -120,6 +122,31 @@ async def test_decision_is_recorded_once_and_replays_by_idempotency_key(
         assert "applied" not in {
             r[0] for r in connection.execute(text("select distinct status from incidents"))
         }
+
+
+async def test_a_proposal_with_withheld_text_cannot_be_approved(
+    tmp_path: Path,
+    client: TestClient,
+    migrator_engine: Engine,
+    gateway_db: Engine,
+    worker_db: Engine,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    content = await published(tmp_path, migrator_engine, gateway_db, worker_db)
+    load = routes_packages.load_package
+
+    def blanked(connection: Connection, incident_id: str, revision: int) -> dict:
+        package = load(connection, incident_id, revision)
+        package["recommendation"]["description"] = WITHHELD
+        return package
+
+    monkeypatch.setattr(routes_packages, "load_package", blanked)
+    url = f"/api/v1/incidents/{content['identity']['incident_id']}/packages/1/review"
+    csrf = login(client)
+    refused = client.post(url, json=body(content, "key-blank-01"), headers=csrf)
+    assert refused.status_code == 422 and "withheld" in refused.json()["detail"]
+    rejected = client.post(url, json=body(content, "key-blank-02", "reject", reason="blank"), headers=csrf)
+    assert rejected.status_code == 200
 
 
 async def test_request_more_queues_a_linked_run_with_a_bounded_question(

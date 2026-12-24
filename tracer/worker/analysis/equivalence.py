@@ -255,7 +255,7 @@ def compared_scale(old: Described, new: Described, unit: Compared) -> Compared:
     if found.reason or found.old is not None or found.new is not None:
         return found
     before, now = (None if CURRENCY.fullmatch(canonical_unit(u) or "") else u for u in (unit.old, unit.new))
-    if not re.fullmatch(
+    if unit.old is not None and not re.fullmatch(
         r"(?:[a-z]{3} )?(?:cents?|dollars?|pence|pounds?|rupees?|paise|minor units?|major units?|grams?|kilograms?|kg|g|mg|metres?|meters?|m|km|seconds?|s|ms|bytes?|counts?|items?|units?)",
         canonical_unit(before) or "",
     ):

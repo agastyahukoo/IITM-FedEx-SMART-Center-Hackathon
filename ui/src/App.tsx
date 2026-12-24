@@ -359,7 +359,12 @@ function Review({ pack, reload, canReview }: { pack: Pack; reload: () => void; c
         reload();
         return;
       }
-      setError("Decision not saved. Check your session and retry.");
+      const refused = e instanceof ApiError && e.status === 422 ? (e.body as { detail?: unknown } | null)?.detail : null;
+      setError(
+        typeof refused === "string"
+          ? `Decision not saved: ${refused}.`
+          : "Decision not saved. Check your session and retry.",
+      );
       setBusy(false);
     }
   }

@@ -3,6 +3,7 @@ from collections.abc import Callable
 from typing import Any
 
 PLACEHOLDER = re.compile(r"\[(SECRET|EMAIL|PERSON|PHONE|IP|CARD|ID|IBAN)-\d+\]")
+WITHHELD = "[WITHHELD: possible secret or personal data found at the final screen]"
 
 
 def map_strings(value: Any, fn: Callable[[str, str], str], path: str = "") -> Any:

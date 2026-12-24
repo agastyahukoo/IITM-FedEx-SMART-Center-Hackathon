@@ -31,7 +31,7 @@ from tracer.domain.reasoning import Claim, ClaimStatus, Hypothesis
 from tracer.gateway.sanitise.credentials import mask_credentials, secret_fields
 from tracer.gateway.sanitise.pii import mask_pattern_pii
 from tracer.gateway.sanitise.pipeline import TOKEN, looks_secret
-from tracer.gateway.sanitise.text import PLACEHOLDER
+from tracer.gateway.sanitise.text import PLACEHOLDER, WITHHELD
 from tracer.model.client import DisabledModelClient, ModelInfo, ModelUnavailable
 from tracer.worker.analysis.revisions import follow_up_answer, what_changed
 from tracer.worker.book import reads_of
@@ -195,9 +195,6 @@ IDENTIFIER = re.compile(
     r"[a-z]+(?:_[a-z]+)+|(?:INC|run|bdl|att|rh)[-_][0-9A-Za-z]+|[0-9a-f]{32,64}|/api/v1/runs/run_[0-9A-Z]+/trace"
     r"|[a-z0-9_.\-]+(?:/[a-z0-9_.\-]+)+"
 )
-
-
-WITHHELD = "[WITHHELD: possible secret or personal data found at the final screen]"
 
 
 def unsafe(value: str) -> bool:

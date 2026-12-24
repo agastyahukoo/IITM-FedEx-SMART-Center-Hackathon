@@ -191,7 +191,8 @@ def mask_credentials(value: str, alias: Callable[[str], str]) -> tuple[str, int]
             start, end = match.span(group)
             name = re.split(r"[\"']?\s*[=:]", match.group(0), maxsplit=1)[0]
             ordinary = pattern in (ENV_STYLE, LOWER_STYLE) and not names_a_secret(name)
-            if ordinary or re.match(MASKED, value[start:]) or is_quantity(name, value[start:end]):
+            masked = PLACEHOLDER.fullmatch(value[start:end]) or re.match(MASKED, value[start:])
+            if ordinary or masked or is_quantity(name, value[start:end]):
                 quantities.add(value[start:end])
                 position = end
                 continue

@@ -22,6 +22,12 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 SERVICE_ACCOUNT = re.compile(r"(?i)@[a-z0-9.\-]*\bgserviceaccount\.com$")
 IDENTIFIER = re.compile(r"^`?[A-Za-z][A-Za-z0-9]*(?:[_.][A-Za-z0-9]+)+`?$")
 PHONE = re.compile(r"(?<![\w.])\+\d{1,3}(?:[ \-.]?\(?\d{1,5}\)?){2,5}(?!\w)")
+AADHAAR_LABEL = r"(?:aadhaar|aadhar|uidai|uid)"
+AADHAAR = re.compile(
+    r"(?<![\w.\-])(?<!\d[ ])[2-9]\d{3}([ \-])\d{4}\1\d{4}(?![ \-]?\d)(?!\w)"
+    rf"|(?i:(?<![a-z]){AADHAAR_LABEL}(?![a-z])[^0-9\r\n]{{0,24}})(?P<bare>[2-9]\d{{11}})(?!\d)"
+)
+PAN = re.compile(r"(?<![A-Za-z0-9])[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z](?![A-Za-z0-9])")
 NAME_SCORE = 0.85
 
 OPERATIONAL_TEXT = """
@@ -39,6 +45,9 @@ scheduler schema scope secret sensor server service session shuffle sink snapsho
 spanner spark sql stage storage stream subscriber subscription table tableau task template tenant
 terraform thread timeout token topic trigger trino unknown user value vault version volume warehouse
 webhook worker workflow zone
+array bigint bignumeric binary boolean bytes char date datetime decimal double enum float geography int
+integer interval map nullable number numeric repeated smallint string struct text time timestamp tinyint
+uuid varbinary varchar
 """
 OPERATIONAL_WORDS = frozenset(OPERATIONAL_TEXT.split())
 
@@ -91,7 +100,15 @@ def mask_pattern_pii(value: str, alias: Callable[[str, str], str]) -> tuple[str,
 
         return replace
 
+    def replace_aadhaar(match: re.Match[str]) -> str:
+        nonlocal count
+        count += 1
+        number = match["bare"] or match[0]
+        return match[0].removesuffix(number) + alias("ID", re.sub(r"\D", "", number))
+
     value = EMAIL.sub(swap("EMAIL"), value)
+    value = AADHAAR.sub(replace_aadhaar, value)
+    value = PAN.sub(swap("ID"), value)
     return PHONE.sub(swap("PHONE"), value), count
 
 

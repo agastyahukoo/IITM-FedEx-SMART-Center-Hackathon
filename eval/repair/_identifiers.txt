@@ -9,7 +9,6 @@ basalt_shape_readings
 billing
 billing-loader
 bjob-0830-stage
-currency
 customer_ref
 example-project
 invoices
