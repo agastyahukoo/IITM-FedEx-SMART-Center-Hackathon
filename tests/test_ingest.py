@@ -200,8 +200,8 @@ async def test_documented_minimal_example_runs(
     tmp_path: Path, migrator_engine: Engine, gateway_db: Engine, worker_db: Engine
 ) -> None:
     example = Path(__file__).parent.parent / "docs/examples/minimal"
-    doc = (Path(__file__).parent.parent / "docs/BUNDLE_FORMAT.md").read_text()
-    assert all((example / name).read_text().strip() in doc for name in ("alerts.json", "pipeline_runs.json"))
+    doc = (Path(__file__).parent.parent / "docs/GUIDE.md").read_text()
+    assert "(examples/minimal)" in doc and all(f"`{path.name}`" in doc for path in example.iterdir())
     convert(example, tmp_path / "bundles/minimal")
     runner = Runner(
         Engines(migrator_engine, gateway_db, worker_db), settings_for(tmp_path / "bundles", tmp_path / "runs")

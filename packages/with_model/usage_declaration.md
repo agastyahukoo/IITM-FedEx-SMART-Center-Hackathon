@@ -71,8 +71,8 @@ Every tool is a read through the gateway.
 | NetworkX | 3.7 | walks the lineage graph |
 | PostgreSQL | 16 or 17 | stores runs, evidence and packages |
 
-No hosted model, paid service or cloud account is used. The full list with licences is in
-`docs/ATTRIBUTION.md`. That file also names the tools used to build the project.
+No hosted model, paid service or cloud account is used. The main libraries and their licences are in
+`docs/GUIDE.md`. That file also names the tools used to build the project.
 
 ## How the model is used
 

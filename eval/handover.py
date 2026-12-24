@@ -30,8 +30,8 @@ ITEMS: list[tuple[str, str, dict[str, str]]] = [
     ("2_source_code", "Source code, as one archive", {}),
     (
         "3_readme",
-        "README, and where to check each criterion",
-        {"README.md": "README.md", "CRITERIA.md": "docs/CRITERIA.md"},
+        "README and user guide",
+        {"README.md": "README.md", "GUIDE.md": "docs/GUIDE.md"},
     ),
     (
         "4_demonstration_video",
@@ -55,7 +55,6 @@ ITEMS: list[tuple[str, str, dict[str, str]]] = [
             "usage_declaration.md": "packages/level2/usage_declaration.md",
             "usage_declaration_level1.md": "packages/level1/usage_declaration.md",
             "usage_declaration_with_local_model.md": "packages/with_model/usage_declaration.md",
-            "attribution.md": "docs/ATTRIBUTION.md",
         },
     ),
 ]

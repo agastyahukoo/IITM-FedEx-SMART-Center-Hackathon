@@ -7,27 +7,18 @@ from eval.inprocess import ROOT
 from tracer.gateway.catalog import CAPABILITIES
 from tracer.worker.analysis.facts import FACTS
 
-SECTIONS = (
-    "Overview",
-    "System requirements",
-    "Software dependencies",
-    "Installation",
-    "Environment configuration",
-    "API and model configuration",
-    "Incident input format",
-    "Execution",
-    "Expected output",
-    "Sample incident",
-    "Known limitations",
-)
+DOCUMENTS = ("README.md", "docs/DESIGN.md", "docs/GUIDE.md")
 
 
-def test_usage_guide_sections() -> None:
-    headings = re.findall(r"^## \d+\. (.+)$", (ROOT / "docs/USAGE.md").read_text(), re.M)
-    assert tuple(headings[: len(SECTIONS)]) == SECTIONS
+def test_there_are_three_documents_and_their_links_work() -> None:
+    assert sorted(p.name for p in (ROOT / "docs").glob("*.md")) == ["DESIGN.md", "GUIDE.md"]
+    for name in DOCUMENTS:
+        page = ROOT / name
+        for link in re.findall(r"\]\((?!https?://|#)([^)#]+)", page.read_text()):
+            assert (page.parent / link).exists(), f"{name}: {link}"
 
 
-def test_readme_launchers_and_links() -> None:
+def test_readme_launchers() -> None:
     readme = (ROOT / "README.md").read_text()
     for command, launcher in (
         (r".\Demo-Tracer.cmd", "Demo-Tracer.cmd"),
@@ -37,9 +28,7 @@ def test_readme_launchers_and_links() -> None:
     ):
         assert command in readme
         assert (ROOT / launcher).is_file()
-    assert "(docs/USAGE.md)" in readme
-    for link in re.findall(r"\]\((?!https?://)([^)]+)\)", readme):
-        assert (ROOT / link).exists()
+    assert "(docs/GUIDE.md)" in readme and "(docs/DESIGN.md)" in readme
 
 
 def resolve(schema: dict, node: dict) -> list[dict]:
@@ -55,9 +44,9 @@ def unwrap(schema: dict, node: dict) -> list[dict]:
 
 def test_every_documented_field_exists() -> None:
     schema = json.loads((ROOT / "schemas/approval_package.schema.json").read_text())
-    text = (ROOT / "docs/OUTPUT_FORMAT.md").read_text()
+    text = (ROOT / "docs/GUIDE.md").read_text()
     paths = [p for p in re.findall(r"`([a-z_]+(?:\[\])?(?:\.[a-z_]+(?:\[\])?)+)`", text)]
-    paths = [p for p in paths if p.split(".")[-1] not in {"json", "html", "ndjson"}]
+    paths = [p for p in paths if p.split(".")[-1] not in {"json", "jsonl", "html", "ndjson", "lock"}]
     assert len(paths) > 25
     for path in paths:
         nodes = [schema]
@@ -84,7 +73,7 @@ def test_the_design_document_counts_what_there_is() -> None:
 
 
 def test_the_published_platform_results_are_the_recorded_ones() -> None:
-    text = (ROOT / "docs/EVALUATION_REPORT.md").read_text()
+    text = (ROOT / "docs/DESIGN.md").read_text()
     first, later = (
         json.loads((ROOT / f"eval/lab_results/{name}.json").read_text())["totals"]
         for name in ("first_run", "after_fixes")

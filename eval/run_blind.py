@@ -1,6 +1,6 @@
 """Score the independent suites: what broke, where, why, what to change, and how sure the agent is.
 
-`bundles` are written to docs/BUNDLE_FORMAT.md; `folders` are raw evidence folders that go through the importer first, and `exports` are folders of tool output
+`bundles` are written to docs/GUIDE.md; `folders` are raw evidence folders that go through the importer first, and `exports` are folders of tool output
 (dbt, Airflow, git, Cloud Audit Logs) and `handover` folders laid out by a platform team that do too.
 """
 

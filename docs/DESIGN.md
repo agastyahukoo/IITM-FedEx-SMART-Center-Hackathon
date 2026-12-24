@@ -1,113 +1,102 @@
-# Tracer: technical design
+# How Tracer works
 
-Tracer takes one abnormal signal from a data platform and works out whether it is real, what failed first, why, and what should change. It hands a person one package to approve, reject or send back. It cannot act on the systems it reads.
+Tracer takes one warning sign from a data platform and works out whether it is real, what failed first, why, and what should change. A person then approves, rejects or sends back the result. Tracer cannot act on the systems it reads.
 
-## 1. Architecture
+## 1. The parts
 
 ![Services and what each may reach](architecture.svg)
 
-Each service has its own database role and network. Only the gateway can read a source, and no service can write to one. State, budgets and trace are saved in one transaction after each stage, so a crashed worker resumes from the last finished stage.
+- **Gateway:** the only part that can read your data. It masks secrets and personal details before anything is stored.
+- **Worker:** does the investigating. It sees only what the gateway gives it.
+- **API and review page:** where a person reads the report and decides.
+- **Database:** each part has its own restricted login. Progress is saved after every stage, so a crashed run can resume.
 
-**Signals.** An investigation starts from a signed webhook alert, a problem in plain words, a ticket, a folder of evidence, or Tracer's own scheduled check of a project's records. The check looks for failed runs, late deliveries, unusual measurements and failing calls, and groups those that one cause explains.
+An investigation can start from an alert, a problem described in plain words, a folder of evidence, or Tracer's own scheduled check.
 
-## 2. Agentic workflow and orchestration
+## 2. The five stages
 
-LangGraph runs five stages. The agent decides which records to read next, when to go back and when to stop.
+LangGraph runs these stages in order:
 
-1. **Observe.** The alert is tested against its own rule: lateness against the delivery policy, run history, table metrics, or a service's errors and quota. The result is real, recovered, false alarm or inconclusive. The lineage is walked upstream to the first component that failed or never started.
-2. **Investigate.** The failing run is compared with the last healthy one. Symptoms select playbooks, and each mechanism becomes a hypothesis. Permitted reads are ranked by how well they separate the open hypotheses, up to four in a round.
-3. **Diagnose.** Claims are built from the leading hypothesis and checked. If the grade is below High and a useful read remains, the run returns to step 2, at most twice, and records why.
-4. **Recommend** (Level 2). When the records hold the earlier state, the advice carries one small change, labelled "PROPOSED, NOT APPLIED", with the components it touches, risks, prerequisites, checks, stop conditions and a rollback. Otherwise the change is withheld and the missing evidence is named.
-5. **Prepare.** The package is checked against its schema, scanned again for secrets, fingerprinted and stored as a fixed revision.
+1. **Observe.** Is the warning real? Tracer checks it against the records, then walks upstream to the first step that failed.
+2. **Investigate.** It compares the failed run with the last good one, lists possible causes, and reads whatever best separates them.
+3. **Diagnose.** It builds the explanation and checks every claim. If it is still unsure and more reading could help, it goes back to stage 2, at most twice.
+4. **Recommend.** It proposes one small change with its risks, checks and rollback. If the evidence is too thin, it proposes no change and says what is missing. Level 1 skips this stage.
+5. **Prepare.** It checks the report, scans it again for secrets and saves it as a fixed version.
 
-| The agent decides | From |
+**Example.** A dashboard is 15 minutes late. Two steps upstream, a job failed on the field `net_cents`. The records show that a release renamed the field to `net_amount_minor` four minutes earlier, while the query still used the old name. Both versions of the data contract say the two fields mean the same thing, so Tracer proposes a one-line change to the query.
+
+## 3. How it finds a cause
+
+Each of the nine failure types has a playbook, with 49 mechanisms in all. A mechanism is one specific way to fail. It lists what must be seen, what would rule it out and what to read next. Each of the 70 observations is a small function that answers yes, no or unknown, and points to its evidence.
+
+- If nothing matches, Tracer says that no cause is established, quotes the error and lists what to check next.
+- Two events being close in time is never enough to call one the cause.
+- The code contains no names from the test data, and a test checks this.
+
+| Confidence | Meaning |
 |---|---|
-| whether the signal is real | the alert's own rule, tested on the records |
-| which explanations to open and close | the observations each one needs, and those that rule it out |
-| which record to read next | how many open explanations the answer would separate |
-| whether to go back or stop | the grade, the reads left, and the time and token budget |
-| whether to propose a change or withhold it | the grade, and whether the earlier state is on record |
+| High | every link is proven, two independent sources agree, and no other cause has evidence behind it |
+| Medium | the cause is supported, but one link or another possible cause is still open |
+| Low | only symptoms are known, so no change is proposed |
 
-A person decides everything after that.
+## 4. Tools and the AI model
 
-**Example.** A dashboard is 15 minutes late. Two steps upstream, `zephyr_stage_orders` failed on `net_cents`. Two schema captures show that the field became `net_amount_minor`; the unchanged query still reads the old name; the batch carries the revision that the producer released four minutes before. Both contract versions give the two fields the same type, unit, scale and null policy, so Tracer proposes one changed line of SQL. It set aside a defect in the query, because the same code succeeded half an hour earlier.
+The agent has 19 read capabilities, such as runs, logs, schemas, metrics, deployments and quotas. None of them accepts a query, a web address or a command.
 
-## 3. Framework and playbooks
+The optional model is Qwen3, running locally in Ollama. We chose it because it is open, free to run and keeps the data on the machine. The rules do the exact reasoning, and every model answer is checked:
 
-There is one playbook for each of the nine failure classes, with 49 mechanisms in all. A mechanism lists the observations that must hold, those that rule it out, and the reads that would settle it. Each of the 70 observations is a small function that answers yes, no or unknown and cites its records.
-
-```yaml
-- id: field_changed_at_source_reader_unchanged
-  expected_observations:
-    - schema_field_removed
-    - failure_references_removed_field
-    - reader_unchanged_between_runs
-    - reader_expects_removed_field
-    - producer_change_before_failure
-  contradicting_observations: [failure_references_name_present_in_input]
-  confirming_checks: [{capability: warehouse.schema.get, role: input_table}]
-```
-
-**Unknown failures.** A generic playbook is always active. It compares the failing run with the last healthy one, quotes the error, says what the records rule out and asks for the next reads. It never proposes a change.
-
-**Adding a failure class** takes a playbook, not a change to the agent: copy `playbooks/_template.yaml`, describe the mechanisms with registered observations (or add a function for a new one), name the confirming reads and the allowed responses, then run `make validate-playbooks` and add a test incident. `tests/test_temporary_playbook.py` adds a class this way. Details: `docs/ADDING_A_CLASS.md`.
-
-## 4. Data sources and tool integrations
-
-The agent's tools are 19 read capabilities. Each names one kind of record and accepts an opaque handle, a time window and a limit.
-
-| Source | Capabilities |
-|---|---|
-| Orchestrator (Airflow, Composer) | runs and attempts, deployments, repository file at a known revision |
-| Warehouse (BigQuery, others) | jobs, schemas, load and quality profile, lineage |
-| Services and cloud | logs, metrics, service health, quotas |
-| Governance | catalogue, delivery policy, data contracts, alerts, past incidents |
-
-Exports in other shapes are recognised by what their columns mean and converted. A new source needs a mapping in `config/source_mappings`, not code in the agent.
-
-**Model.** Qwen3 8B, or 4B without a GPU, runs locally in Ollama. We chose a small open-weights model because the rules carry the reasoning that must be exact. It returns JSON to a fixed schema, runs on an ordinary laptop, costs nothing per call, and keeps records on the machine. Its version is pinned by digest. It fills four roles, and each answer is checked before use:
-
-| Role | May | May not |
+| Role | It may | It may not |
 |---|---|---|
-| Planner | order permitted reads, suggest two more mechanisms | read outside the catalogue |
-| Diagnostician | add cited claims, lower a grade for a recorded doubt | raise a grade |
-| Adviser | add risks and checks | extend or loosen the action |
-| Narrator | choose which validated claims the summary tells | change what they say |
+| Planner | choose which permitted record to read first | read anything else |
+| Diagnostician | add claims with evidence, or lower the confidence | raise the confidence |
+| Adviser | add risks and checks | change the proposed action |
+| Narrator | choose which checked claims to tell | change the facts |
 
-If the model is off, slow or wrong, the rules finish the package, which records each role's status.
+If the model is off, slow or wrong, the rules finish the report.
 
-## 5. Evidence retrieval, correlation and confidence
+## 5. Safety
 
-Every record keeps its source, position, time, digest and masked fields under an evidence ID. Records are joined by run, batch, revision, identity and lineage; closeness in time alone never links two events. A change counts as a cause only when its resource, identity, operation, direction and time all fit the failure, and a release only when a record ties it to the failing batch. The rest are listed as set aside, with the reason.
+- **Read-only.** Source folders are mounted read-only, and Tracer has no way to apply a change.
+- **A person decides.** Approval is tied to one exact version of the report. A proposal with withheld text cannot be approved.
+- **Private data is masked.** This covers passwords, tokens, names, emails, phone numbers, card numbers, Aadhaar and PAN.
+- **Text in the evidence is never obeyed.** Text that looks like an instruction to the agent is set aside and flagged.
+- **Limits.** Each run gets 15 minutes, six model calls and 28,000 tokens. Usage is recorded in every report.
 
-Every claim passes six checks: its citations exist and contain what it quotes; the record belongs to that run; cause comes before effect; a mechanism links them; impact is shown, not only reachable; and the strongest rival is rejected or listed as open.
+For a real Google Cloud project, use a service account with viewer roles only: BigQuery metadata and resource viewer, logging, monitoring, asset, quota and service health viewer. Do not give it `bigquery.dataViewer`, `editor` or `owner`.
 
-| Grade | Rule |
-|---|---|
-| High | every link is established, two independent sources agree, nothing contradicts, no rival has a record behind it |
-| Medium | the mechanism is supported, but a link or a rival is open |
-| Low | only symptoms, or one second-hand message; no change is proposed |
+## 6. Results
 
-**Severity** follows from six recorded factors: criticality, affected dependencies, business impact, data availability, agreed deadline, and duration. A severity without a recorded business impact is marked provisional.
+We built both the test cases and the agent, and ran these tests with the model turned off. "First run" is the score before we fixed what the suite found. The later score shows only that those fixes work.
 
-## 6. Security controls and guardrails
+| Test suite | First run | After fixes |
+|---|---:|---:|
+| 1. Incidents in Tracer's own format | 14 of 32 | 32 of 32 |
+| 2. Raw evidence folders | 17 of 20 | 20 of 20 |
+| 3. Exports from common tools | 2 of 12 | 12 of 12 |
+| 4. Reports, spreadsheets and notes | 4 of 12 | 12 of 12 |
+| 5. Nested events and status pages | 4 of 12 | 12 of 12 |
+| 6. More tool exports | 5 of 12 | 12 of 12 (one answer key corrected) |
+| 7. More tool exports, other failures | 7 of 12 | 12 of 12 (one answer key widened) |
 
-- **Read-only.** There is no SQL, URL, path or command parameter. Scope, window and budget are checked before any read, and refusals are logged. `docs/ACCESS.md` lists the rights of each part and the matching cloud roles.
-- **Human gate.** Every run ends at "awaiting review". A decision names the exact revision. No "applied" state exists.
-- **Untrusted data.** Text that reads like an instruction is taken out of the record, flagged in the trace and shown as a warning.
-- **Sensitive data.** Credentials and personal data are masked in the gateway, before storage and before the model.
-- **Budget.** 15 minutes, six model calls and 28,000 tokens for each run. Time, tokens, tool calls, processor time and memory are reported.
-- **Reproducible.** Model digest, prompt hashes, seed and settings are in every package. A test compares two whole packages.
-- **No hard-coding.** A test searches the product code for every name used in the test data. Renaming every asset gives the same diagnosis.
+We also broke the parcel system 35 times and ran three healthy checks, without telling Tracer:
 
-## 7. Assumptions and limitations
+| Measure | First run | After fixes, new seeds |
+|---|---:|---:|
+| Noticed, or rightly stayed silent | **38 of 38** | 38 of 38 |
+| One incident for one break | **34 of 35** | 35 of 35 |
+| First failing component | **32 of 35** | 35 of 35 |
+| Failure class (34 scored later) | **24 of 35** | 34 of 34 |
+| Cause | **23 of 35** | 35 of 35 |
+| No wrong cause stated as supported | **35 of 35** | 35 of 35 |
 
-**Assumptions.** Recorded times are correct within a stated margin; a time without a zone is UTC. Lineage marked verified is right. The last successful run is a fair picture of normal. Each assumption used is listed in the package.
+The parcel results are saved in [eval/lab_results](../eval/lab_results).
 
-**Limitations**
+## 7. Limits
 
-- Sources are exported records. There is no live connection to a cloud project yet; the gateway's adapter interface is where one would go.
-- A cause outside the 49 mechanisms gets Low and a list of next reads, not an explanation.
-- Checks on model text compare words, so only rule-built claims carry the causal chain.
-- When two unrelated failures overlap, the earliest leads and the other is listed.
-- All test incidents are synthetic. First-run results on unseen ones are in `docs/EVALUATION_REPORT.md`.
+- Tracer reads exported files. It has not been run against a live cloud project.
+- A cause outside its playbooks gets a Low grade and a list of next steps, not an explanation.
+- It can miss a cause such as a sudden jump in input volume, or a related change that no record links to the failure.
+- If two unrelated things break at once, it explains the first and lists the other.
+- A 12-digit Aadhaar number without spaces is masked only when a word such as "Aadhaar" comes before it.
+- Times without a time zone are read as UTC.
+- All test incidents are made up.
