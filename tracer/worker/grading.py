@@ -163,6 +163,7 @@ def grade_cause(
 ) -> CauseGrade:
     leading = pick_leading(hypotheses, facts)
     rival = strongest_rival([h for h in hypotheses if leading is None or competes(h, leading)])
+    apart = [h for h in hypotheses if h.relation == "independent" and h is not leading]
     if leading is None:
         reasons = ["no mechanism is supported by the evidence read"]
         if (known := facts.get("no_known_mechanism_explains")) is not None and known.note:
@@ -184,7 +185,14 @@ def grade_cause(
         idle = rival is not None and not rival_rejected and unsupported_rival(rival, leading, facts, located)
         contradictions = [c for c in chain if c.conflicting_ids]
         triggered = trigger_known(leading, facts)
-        if established and origins >= 2 and (rival_rejected or idle) and not contradictions and triggered:
+        if (
+            established
+            and origins >= 2
+            and not apart
+            and (rival_rejected or idle)
+            and not contradictions
+            and triggered
+        ):
             reasons = [
                 "mechanism claim established",
                 "every link from trigger to symptom established"
@@ -203,8 +211,15 @@ def grade_cause(
             reasons.append("at least one causal link is inferred, not established")
         if origins < 2:
             reasons.append(f"only {origins} independent origin supports the chain")
-        if not rival_rejected and rival is not None:
-            reasons.append(f"rival {rival.hypothesis_id} is {rival.status.value}")
+        if apart:
+            reasons.append(
+                f"{', '.join(h.hypothesis_id for h in apart)} is supported on records of its own, so this may not be the whole cause"
+            )
+        elif not rival_rejected and rival is not None:
+            reasons.append(
+                f"rival {rival.hypothesis_id} is {rival.status.value}"
+                + (f"; {rival.separating_check} would separate them" if rival.separating_check else "")
+            )
         if contradictions:
             reasons.append("conflicting records remain on the chain")
         if not triggered:

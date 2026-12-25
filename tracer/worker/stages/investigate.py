@@ -11,7 +11,7 @@ from tracer.domain.package import AiRole, RoleDecision, TimelineEntry
 from tracer.domain.reasoning import Hypothesis, HypothesisStatus
 from tracer.gateway.catalog import CAPABILITIES
 from tracer.model.prompts import trusted
-from tracer.model.schemas import PlannerOutput
+from tracer.model.schemas import PlannerOutput, ProposedCheck
 from tracer.model.structured import call_structured, model_fallback
 from tracer.playbooks.schema import Check
 from tracer.worker.analysis.comparison import TaskRun, select_comparison
@@ -397,6 +397,54 @@ def relevant_facts(state: WorkflowState, deps: Deps, fc: FactContext) -> list[st
     return sorted(f for f in FACTS if f in asked or fc.other(f).holds)
 
 
+def suggestion(c: CandidateCheck, source: str, ranks: dict[str, int]) -> dict[str, Any]:
+    return {
+        "key": c.key,
+        "check": f"{c.capability} on {c.handle.display_name}",
+        "capability": c.capability,
+        "resource": c.handle.display_name,
+        "revision": c.known_revision,
+        "parameters": dict(c.parameters),
+        "source": source,
+        "rule_rank": ranks.get(c.key),
+        "outcome": "skipped",
+        "reason": "",
+        "evidence_ids": [],
+    }
+
+
+def bind_check(
+    ctx: RunContext, named: ProposedCheck, permitted: dict[str, CandidateCheck]
+) -> CandidateCheck | dict[str, Any] | None:
+    """The one permitted read that a proposal names, or the record of it when it was already made."""
+
+    def fits(c: CandidateCheck) -> bool:
+        return (c.capability, c.handle.display_name) == (named.capability, named.resource)
+
+    if named.key is not None:
+        chosen = permitted.get(named.key)
+        return chosen if chosen is not None and fits(chosen) else None
+    if matching := [c for c in permitted.values() if fits(c)]:
+        return matching[0]
+    read = [
+        e.evidence_id
+        for e in ctx.book.items.values()
+        if e.capability == named.capability and ctx.book.name_of(e) == named.resource
+    ]
+    if not read:
+        return None
+    return {
+        "key": f"{named.capability}|{named.resource}",
+        "check": f"{named.capability} on {named.resource}",
+        "capability": named.capability,
+        "resource": named.resource,
+        "source": "mechanism",
+        "outcome": "already_read",
+        "reason": "it was read before the model was asked",
+        "evidence_ids": read[:20],
+    }
+
+
 async def consult_planner(
     ctx: RunContext, state: WorkflowState, deps: Deps, fc: FactContext, ranked: list[CandidateCheck]
 ) -> list[CandidateCheck]:
@@ -447,6 +495,8 @@ async def consult_planner(
     reordered = [permitted[k] for k in order] + [c for c in ranked if c.key not in chosen]
     known = {r.display_name for r in fc.roles.values()}
     capabilities = {c.capability for c in ranked}
+    ranks = {c.key: n for n, c in enumerate(ranked, 1)}
+    state.model_checks = [suggestion(permitted[k], "order", ranks) for k in order]
     accepted: list[str] = []
     refused: list[dict[str, str]] = []
     for position, planned in enumerate(plan.hypotheses[:2], 1):
@@ -460,6 +510,8 @@ async def consult_planner(
             if planned.check.resource not in known
             else "capability not permitted now"
             if planned.check.capability not in capabilities
+            else "no permitted check reads that from this resource"
+            if (bound := bind_check(ctx, planned.check, permitted)) is None
             else "unknown failure class"
             if planned.failure_class not in shows
             else "no observation of its own class: the place, the time or another class does not show it"
@@ -490,6 +542,12 @@ async def consult_planner(
             )
         )
         accepted.append(f"H{number}")
+        assert bound is not None
+        if isinstance(bound, CandidateCheck):
+            if all(s["key"] != bound.key for s in state.model_checks):
+                state.model_checks.append(suggestion(bound, "mechanism", ranks))
+        else:
+            state.model_checks.append(bound)
         opened(ctx, state.hypotheses[-1:])
     moved = [c.key for c in reordered] != [c.key for c in ranked]
     if order:
@@ -607,6 +665,8 @@ async def run_round(ctx: RunContext, state: WorkflowState, deps: Deps) -> bool:
         ranked.sort(key=relevance, reverse=True)
     if not any(r.role == "planner" for r in state.ai_roles):
         ranked = await consult_planner(ctx, state, deps, fc, ranked)
+    wanted = {s["key"]: n for n, s in enumerate(state.model_checks) if s["outcome"] == "skipped"}
+    ranked.sort(key=lambda c: wanted.get(c.key, len(wanted)))
     baseline = baseline_checks(fc.roles, values, done) if not state.checks_done else []
     keys = {c.key for c in baseline}
     chosen: list[CandidateCheck] = (
@@ -630,16 +690,21 @@ async def run_round(ctx: RunContext, state: WorkflowState, deps: Deps) -> bool:
         }
         for c in chosen
     }
-    picked = state.model_check
-    if picked and not picked["executed"] and picked["key"] in pending:
+    for picked in [s for s in state.model_checks if s["outcome"] == "skipped" and s["key"] in pending]:
         request: dict[str, Any] = pending.pop(picked["key"])
         request["reason"] = "selected by the planner among the permitted checks"
         result = await ctx.read(**request)
-        picked["executed"] = result.response is not None
-        picked["evidence_ids"] = [r.evidence_id for r in result.records]
-        picked["outcome"] = result.skipped_reason or (
+        returned = [r.evidence_id for r in result.records]
+        said = result.skipped_reason or (
             str(result.response.source_status.outcome) if result.response else "not read"
         )
+        picked["evidence_ids"] = returned
+        picked["outcome"] = "returned" if returned else "executed" if result.response else "skipped"
+        picked["reason"] = said
+        if state.model_check and state.model_check["key"] == picked["key"]:
+            state.model_check.update(
+                executed=result.response is not None, evidence_ids=returned, outcome=said
+            )
     await ctx.read_many(list(pending.values()))
     state.checks_done.extend(c.key for c in chosen)
     return True

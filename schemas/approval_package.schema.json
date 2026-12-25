@@ -1236,10 +1236,45 @@
           "title": "Mechanism",
           "type": "string"
         },
+        "related_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Related To"
+        },
+        "relation": {
+          "default": "none",
+          "enum": [
+            "none",
+            "refined",
+            "competes",
+            "independent"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
         "schema_version": {
           "default": "1.0",
           "title": "Schema Version",
           "type": "string"
+        },
+        "separating_check": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Separating Check"
         },
         "source": {
           "default": "generic",
@@ -1939,6 +1974,13 @@
         "locations": {
           "$ref": "#/$defs/Locations"
         },
+        "other_alerts": {
+          "items": {
+            "$ref": "#/$defs/GroupedAlert"
+          },
+          "title": "Other Alerts",
+          "type": "array"
+        },
         "policy": {
           "additionalProperties": true,
           "title": "Policy",
@@ -1952,6 +1994,13 @@
           "default": "1.0",
           "title": "Schema Version",
           "type": "string"
+        },
+        "separate_issues": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "title": "Separate Issues",
+          "type": "array"
         },
         "severity": {
           "$ref": "#/$defs/SeverityResult"
@@ -2722,6 +2771,13 @@
           },
           "title": "Selected Evidence",
           "type": "array"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/$defs/Suggestion"
+          },
+          "title": "Suggestions",
+          "type": "array"
         }
       },
       "title": "RoleDecision",
@@ -3039,6 +3095,103 @@
         "text"
       ],
       "title": "Statement",
+      "type": "object"
+    },
+    "Suggestion": {
+      "additionalProperties": false,
+      "description": "A check that the model picked, tied to the one permitted read it names, and what became of it.",
+      "properties": {
+        "capability": {
+          "title": "Capability",
+          "type": "string"
+        },
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "outcome": {
+          "default": "skipped",
+          "enum": [
+            "cited",
+            "returned",
+            "executed",
+            "already_read",
+            "skipped"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resource": {
+          "title": "Resource",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "rule_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Rank"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "default": "order",
+          "enum": [
+            "order",
+            "mechanism"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "check",
+        "capability",
+        "resource"
+      ],
+      "title": "Suggestion",
       "type": "object"
     },
     "TimeInterval": {

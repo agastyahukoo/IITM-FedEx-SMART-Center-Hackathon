@@ -522,6 +522,7 @@ def deciding_case(state: WorkflowState, fc: FactContext, deps: Deps) -> Case:
         str(state.locations.get("first_failing_component") or state.alerting_asset or "the component"),
         deps.registry.policy_for(leading.source if leading else None),
         leading.mechanism if leading else None,
+        tuple(h for h in state.hypotheses if leading and h.related_to == leading.hypothesis_id),
     )
 
 

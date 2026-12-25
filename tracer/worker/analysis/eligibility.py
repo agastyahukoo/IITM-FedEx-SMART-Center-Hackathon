@@ -16,6 +16,7 @@ from tracer.domain.reasoning import (
     ChangeScope,
     Claim,
     ClaimStatus,
+    Hypothesis,
     Operation,
     Premise,
     PremiseResult,
@@ -46,6 +47,7 @@ class Case:
     component: str
     playbook: Playbook
     mechanism: str | None = None
+    rivals: tuple[Hypothesis, ...] = ()
 
     def change_record(self, change: ProposedChange) -> Evidence | None:
         cited = (self.fc.book.items.get(i) for i in change.evidence_ids)
@@ -98,6 +100,41 @@ def cause_premise(case: Case) -> Premise:
         against=[i for c in held for i in c.conflicting_ids],
         needed=f"The records that establish why {case.component} failed",
     )
+
+
+def rival_premises(case: Case, change: ProposedChange) -> list[Premise]:
+    """A tied rival blocks an edit that would not also answer it. A second cause is left for a person to weigh."""
+    found = []
+    for rival in case.rivals:
+        what = rival.description.rstrip(".") or rival.mechanism.replace("_", " ")
+        if rival.relation == "independent":
+            found.append(
+                premise(
+                    "other_cause",
+                    "Is this the only cause of the failure?",
+                    None,
+                    f"{rival.hypothesis_id} is supported as well: {what}",
+                    rival.evidence_for,
+                    needed=f"Settle {rival.hypothesis_id} too; this change does not correct it: {what}",
+                    stage=PremiseStage.before_applying,
+                )
+            )
+        elif rival.relation == "competes":
+            answers = bool(set(change.evidence_ids) & set(rival.evidence_for))
+            found.append(
+                premise(
+                    "no_tied_rival",
+                    "Would this change also be right if the tied explanation is the true one?",
+                    True if answers else None,
+                    f"it answers {rival.hypothesis_id} as well, which rests on the same record"
+                    if answers
+                    else f"the records support {rival.hypothesis_id} equally: {what}",
+                    rival.evidence_for,
+                    needed=rival.separating_check
+                    or f"A record that tells this cause from {rival.hypothesis_id}: {what}",
+                )
+            )
+    return found
 
 
 # Code changes
@@ -760,7 +797,7 @@ def change_premises(rec: Recommendation, case: Case) -> list[Premise]:
     if change is None:
         renamed = case.mechanism == RENAMED and case.grade is not Grade.low
         return [cause_premise(case), *meaning_premises(case)] if renamed else []
-    found = [cause_premise(case)]
+    found = [cause_premise(case), *rival_premises(case, change)]
     if change.kind is ChangeKind.code_patch:
         found += [
             reader_premise(case, change),

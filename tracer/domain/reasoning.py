@@ -32,6 +32,9 @@ class Hypothesis(TracerModel):
     evidence_against: list[str] = Field(default_factory=list)
     source: str = "generic"
     defining_observed: bool = False
+    relation: Literal["none", "refined", "competes", "independent"] = "none"
+    related_to: str | None = None
+    separating_check: str | None = None
 
 
 class ClaimKind(StrEnum):

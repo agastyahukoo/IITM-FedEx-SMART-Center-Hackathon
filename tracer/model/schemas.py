@@ -9,6 +9,7 @@ class Strict(BaseModel):
 
 
 class ProposedCheck(Strict):
+    key: str | None = None
     capability: str
     resource: str
 

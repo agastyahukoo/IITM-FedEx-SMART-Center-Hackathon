@@ -25,6 +25,8 @@ from tracer.domain.package import (
     RunDeclaration,
     SeverityFactor,
     SeverityResult,
+    Statement,
+    Suggestion,
 )
 from tracer.domain.reasoning import (
     Claim,
@@ -123,23 +125,29 @@ def diagnosis_of(state: WorkflowState) -> Diagnosis:
     )
 
 
+def alerts_of(state: WorkflowState, grouped: bool) -> list[GroupedAlert]:
+    return [
+        GroupedAlert(
+            signal_id=a["signal_id"],
+            source_event_id=a["source_event_id"],
+            rule=a["rule"],
+            fired_at=a["fired_at"],
+            grouping_reason=a["grouping_reason"],
+            evidence_ids=a.get("evidence_ids", []),
+        )
+        for a in state.alerts
+        if a.get("grouped", True) is grouped
+    ]
+
+
 def observation_of(state: WorkflowState) -> Observation:
     severity = state.severity
     return Observation(
         trigger=f"alert on {state.alerting_asset}",
         trigger_evidence_ids=state.locations.get("trigger_evidence_ids", []),
-        alerts=[
-            GroupedAlert(
-                signal_id=a["signal_id"],
-                source_event_id=a["source_event_id"],
-                rule=a["rule"],
-                fired_at=a["fired_at"],
-                grouping_reason=a["grouping_reason"],
-                evidence_ids=a.get("evidence_ids", []),
-            )
-            for a in state.alerts
-            if a.get("grouped", True)
-        ],
+        alerts=alerts_of(state, True),
+        other_alerts=alerts_of(state, False),
+        separate_issues=[Statement(**issue) for issue in state.separate_issues],
         verdict=state.verdict or Verdict.inconclusive,
         verdict_reason=state.verdict_reason,
         recovery_status=state.recovery_status,
@@ -271,6 +279,20 @@ def token_counts(state: BudgetState) -> Literal["reported", "partly_estimated", 
     return "partly_estimated" if state.token_counts_estimated else "reported"
 
 
+def followed(picked: dict[str, Any], state: WorkflowState, claims: list[Any]) -> Suggestion:
+    ids = set(picked["evidence_ids"])
+    cited = [c.claim_id for c in claims if ids & set(c.supporting_ids)]
+    found = Suggestion(**picked)
+    if cited and found.outcome == "returned":
+        return found.model_copy(update={"outcome": "cited", "reason": f"cited in {', '.join(cited[:6])}"})
+    if found.outcome == "returned":
+        return found.model_copy(update={"reason": "it returned records that no published claim cites"})
+    if found.outcome == "skipped" and not found.reason:
+        why = state.stop_reason or "every open mechanism was settled first"
+        return found.model_copy(update={"reason": f"not reached: {why}"})
+    return found
+
+
 def planner_results(state: WorkflowState, records: list[Evidence], claims: list[Any]) -> None:
     for role in state.ai_roles:
         if role.role == "planner" and role.status == "used" and (picked := state.model_check):
@@ -297,6 +319,7 @@ def planner_results(state: WorkflowState, records: list[Evidence], claims: list[
                 + (f". {decision.effect}" if decision.effect and decision.effect != "none" else "")
             )
         if role.role == "planner" and role.status == "used":
+            role.decision.suggestions = [followed(s, state, claims) for s in state.model_checks]
             role.decision.result_ids = [
                 e.evidence_id
                 for e in records

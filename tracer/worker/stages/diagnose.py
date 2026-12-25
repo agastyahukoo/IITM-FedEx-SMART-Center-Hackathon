@@ -632,7 +632,15 @@ def note_open_rival(state: WorkflowState, leading: Hypothesis | None = None) -> 
         return
     what = (rival.description or rival.mechanism.replace("_", " ")).rstrip(".")
     reason = (rival.closure_reason or "not yet tested").rstrip(".")
-    if reason.startswith("explained by the more specific mechanism"):
+    if rival.relation == "independent":
+        question = f"Which part of the failure does the other cause explain ({rival.hypothesis_id})? {what}. It is {reason}."
+        issue = {
+            "text": f"A second cause is supported as well ({rival.hypothesis_id}): {what}. Correcting the first cause alone may not be enough.",
+            "evidence_ids": rival.evidence_for,
+        }
+        if issue not in state.separate_issues:
+            state.separate_issues.append(issue)
+    elif rival.relation == "refined":
         question = f"A less specific reading also fits ({rival.hypothesis_id}): {what}. It is {reason}."
     elif rival.defining_observed or rival.evidence_for:
         question = f"Could another cause fit ({rival.hypothesis_id})? {what}. It stays {rival.status.value}: {reason}."

@@ -1,5 +1,6 @@
 from collections.abc import Iterable
 
+from tracer.domain.evidence import Evidence
 from tracer.domain.reasoning import Hypothesis, HypothesisStatus
 from tracer.playbooks.schema import Playbook
 from tracer.worker.analysis.facts import (
@@ -120,25 +121,7 @@ def evaluate(
                 }
             )
         updated.append(judged)
-    best = [h for h in updated if h.status is HypothesisStatus.supported]
-    if len(best) > 1:
-        ranked = sorted(best, key=lambda h: strength(h, fc.results), reverse=True)
-        winner = ranked[0]
-        updated = [
-            h.model_copy(
-                update={
-                    "status": HypothesisStatus.weakened,
-                    "closure_reason": (
-                        f"tied with {winner.hypothesis_id} on the evidence read; the records do not separate them"
-                        if strength(h, fc.results)[:2] == strength(winner, fc.results)[:2]
-                        else f"explained by the more specific mechanism {winner.hypothesis_id}, which satisfies more discriminating observations"
-                    ),
-                }
-            )
-            if h in best and h is not winner
-            else h
-            for h in updated
-        ]
+    updated = relate(updated, fc)
     final = []
     for hypothesis in updated:
         if hypothesis.source == "generic":
@@ -147,6 +130,111 @@ def evaluate(
             hypothesis = judge(hypothesis, fc, False)
         final.append(hypothesis)
     return final
+
+
+def own_evidence(h: Hypothesis, fc: FactContext) -> set[str]:
+    """Records behind what this mechanism alone would leave, without the place, the time or the symptom."""
+    facts = [*h.expected_observations, *h.corroborating_observations, *h.trigger_observations]
+    return {
+        i
+        for f in facts
+        if f not in CONTEXT_FACTS and (r := fc.results.get(f)) is not None and r.holds is True
+        for i in r.evidence_ids
+    }
+
+
+def separating(a: Hypothesis, b: Hypothesis, facts: dict[str, FactResult]) -> str | None:
+    """The cheapest permitted read whose answer would differ under the two mechanisms."""
+
+    def stance(h: Hypothesis, fact_id: str) -> int:
+        if fact_id in h.contradicting_observations:
+            return -1
+        return int(
+            fact_id in {*h.expected_observations, *h.trigger_observations, *h.corroborating_observations}
+        )
+
+    open_facts = [
+        f
+        for h in (a, b)
+        for f in (*h.contradicting_observations, *h.trigger_observations, *h.corroborating_observations)
+        if stance(a, f) != stance(b, f)
+        and FACTS[f].needs
+        and (r := facts.get(f)) is not None
+        and r.holds is None
+    ]
+    if not open_facts:
+        return None
+    first = min(open_facts, key=lambda f: (stance(a, f) * stance(b, f), f))
+    capability, role = FACTS[first].needs[0]
+    text = FACTS[first].description.rstrip(".")
+    return f"{capability} on the {role.replace('_', ' ')}, to settle whether {text[0].lower()}{text[1:]}"
+
+
+def same_release(general: Hypothesis, specific: Hypothesis, fc: FactContext) -> bool:
+    """Whether the change behind one mechanism is only the release that carried the change behind the other."""
+
+    def changes(h: Hypothesis) -> list[Evidence]:
+        found = [fc.book.items.get(i) for i in sorted(own_evidence(h, fc))]
+        return [e for e in found if e is not None and e.source_type == "deployment_event"]
+
+    parts = [e.values for e in changes(specific) if e.values.get("setting")]
+    return bool(parts) and any(
+        part.get("target") == release.values.get("target")
+        and set(release.values.get("files") or []) <= set(part.get("files") or [])
+        for release in changes(general)
+        if release.values.get("revision") and not release.values.get("setting")
+        for part in parts
+    )
+
+
+def relate(hypotheses: list[Hypothesis], fc: FactContext) -> list[Hypothesis]:
+    """Compare every supported mechanism with the strongest one.
+
+    A mechanism that rests on the same records is either a broader reading of the strongest one or a rival to
+    it. One that rests on records of its own is a cause of its own and stays supported.
+    """
+    best = [h for h in hypotheses if h.status is HypothesisStatus.supported]
+    if len(best) < 2:
+        return hypotheses
+    ranked = sorted(best, key=lambda h: strength(h, fc.results), reverse=True)
+    winner = ranked[0]
+    lead = winner.hypothesis_id
+    held = own_evidence(winner, fc)
+    changed: dict[str, dict[str, object]] = {}
+    for h in ranked[1:]:
+        own = own_evidence(h, fc)
+        if own and not own & held and h.failure_class != winner.failure_class:
+            changed[h.hypothesis_id] = {
+                "relation": "independent",
+                "closure_reason": f"supported on records of its own, apart from those behind {lead}",
+            }
+        elif same_release(h, winner, fc):
+            changed[h.hypothesis_id] = {
+                "status": HypothesisStatus.weakened,
+                "relation": "refined",
+                "closure_reason": f"a broader reading of {lead}: the release it names is the one that carried that change",
+            }
+        elif strength(h, fc.results)[:2] == strength(winner, fc.results)[:2]:
+            read = separating(winner, h, fc.results)
+            changed[h.hypothesis_id] = {
+                "status": HypothesisStatus.unresolved,
+                "relation": "competes",
+                "separating_check": read,
+                "closure_reason": f"tied with {lead} on the evidence read; "
+                + (f"what would separate them is {read}" if read else "the records do not separate them"),
+            }
+        else:
+            changed[h.hypothesis_id] = {
+                "status": HypothesisStatus.weakened,
+                "relation": "refined",
+                "closure_reason": f"explained by the more specific mechanism {lead}, which satisfies more discriminating observations",
+            }
+    return [
+        h.model_copy(update={**changed[h.hypothesis_id], "related_to": lead})
+        if h.hypothesis_id in changed
+        else h
+        for h in hypotheses
+    ]
 
 
 SEARCHED = {
@@ -239,5 +327,8 @@ def judge(hypothesis: Hypothesis, fc: FactContext, more_checks: bool) -> Hypothe
             "evidence_for": evidence_for,
             "evidence_against": evidence_against,
             "defining_observed": bool(defining and expected[defining].holds is True),
+            "relation": "none",
+            "related_to": None,
+            "separating_check": None,
         }
     )

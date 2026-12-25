@@ -25,6 +25,7 @@ class WorkflowState(TracerModel):
     signal_kind: str | None = None
     signal_verified: bool = True
     disputes: list[dict[str, Any]] = Field(default_factory=list)
+    separate_issues: list[dict[str, Any]] = Field(default_factory=list)
     alerts: list[dict[str, Any]] = Field(default_factory=list)
     lateness: dict[str, Any] = Field(default_factory=dict)
     policy: dict[str, Any] = Field(default_factory=dict)
@@ -66,6 +67,7 @@ class WorkflowState(TracerModel):
     follow_up_question: str | None = None
     follow_up_context: dict[str, Any] = Field(default_factory=dict)
     model_check: dict[str, Any] | None = None
+    model_checks: list[dict[str, Any]] = Field(default_factory=list)
 
     def mark_degraded(self, reason: str) -> None:
         self.degraded = True

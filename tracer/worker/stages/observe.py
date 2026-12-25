@@ -11,7 +11,14 @@ from tracer.domain.evidence import Evidence
 from tracer.gateway.catalog import ASSET_TYPES, CAPABILITIES
 from tracer.worker.analysis.alert_rule import AlertRule, read_rule
 from tracer.worker.analysis.anomaly import detect
-from tracer.worker.analysis.grouping import AlertInfo, group_alerts
+from tracer.worker.analysis.grouping import (
+    AlertInfo,
+    Grouping,
+    failed_executions,
+    group_alerts,
+    verified_partitions,
+    verified_runs,
+)
 from tracer.worker.analysis.runs import (
     attempts_for,
     batch_of,
@@ -39,12 +46,94 @@ from tracer.worker.stages.signals import (
 )
 from tracer.worker.state import WorkflowState
 
+OTHER_ALERTS, OTHER_HOPS, OTHER_READS = 3, 3, 6
 PROCESS_TYPES = frozenset({"task", "pipeline", "service"})
 
 
 def fired_at(alert: Evidence, state: WorkflowState) -> datetime:
     said = alert.values.get("fired_at")
     return parse_ts(str(said)) if said else state.data_cutoff
+
+
+async def trace_other_alerts(ctx: RunContext, state: WorkflowState, others: list[AlertInfo]) -> None:
+    """Read what other alerts depend on, up to the part of the graph that is already known."""
+    graph = graph_of(state)
+    asset = state.alerting_asset or ""
+    known = {asset} | (
+        set(nx.ancestors(graph, asset) | nx.descendants(graph, asset)) if asset in graph else set()
+    )
+    start = sorted({a.asset for a in others} - known)[:OTHER_ALERTS]
+    seen, frontier = set(start), start
+    for _ in range(OTHER_HOPS):
+        handles = [
+            h for n in frontier if (h := ctx.book.handle_by_name(n)) and h.resource_type in ASSET_TYPES
+        ]
+        if not handles or not ctx.budget.can_read():
+            return
+        reads = [
+            {
+                "capability": "lineage.list",
+                "handle": h,
+                "question": f"What does the other alert depend on at {h.display_name}?",
+                "reason": "Check whether this alert shares a failed dependency with the primary alert.",
+            }
+            for h in handles
+        ] + [
+            {"capability": "runs.list", "handle": h, "question": f"Did {h.display_name} fail too?"}
+            for h in handles
+            if h.resource_type == "task"
+        ]
+        await ctx.read_many(reads[:OTHER_READS])
+        merge_lineage(ctx.book, state)
+        names = {h.display_name for h in handles}
+        feeds = {e["from"] for e in state.edges if e["to"] in names and e["verification"] == "verified"}
+        frontier = sorted(feeds - seen - known)
+        seen.update(frontier)
+
+
+def relate_alerts(
+    ctx: RunContext, state: WorkflowState, primary: AlertInfo, others: list[AlertInfo]
+) -> Grouping:
+    graph = graph_of(state)
+    component = state.locations.get("first_failing_component")
+
+    def identified(alert: AlertInfo, batch: datetime | None = None) -> AlertInfo:
+        record = ctx.book.items[alert.signal_id]
+        named = batch_of(record) if batch is None else batch
+        placed = replace(alert, environment=str(record.values.get("environment") or state.environment))
+        return replace(
+            placed,
+            failures=failed_executions(ctx.book, graph, placed, named),
+            run_ids=verified_runs(ctx.book, placed, str(record.values.get("origin_ref") or "")),
+            partitions=verified_partitions(ctx.book, placed),
+        )
+
+    main = identified(primary, state.target_batch)
+    diagnosed = frozenset(f for f in main.failures if f.component == component)
+    delay = timedelta(minutes=ctx.settings.grouping.propagation_delay_min.get("default", 30))
+    grouping = group_alerts(
+        replace(main, failures=diagnosed or main.failures),
+        [identified(a) for a in others],
+        graph,
+        delay,
+        frozenset(state.healthy_nodes),
+    )
+    for alert, why in grouping.separate:
+        state.separate_issues.append(
+            {
+                "text": f"The alert on {alert.asset} is a separate issue ({why.removeprefix('not grouped: ')}); this diagnosis does not explain it.",
+                "evidence_ids": [alert.signal_id],
+            }
+        )
+    for name in state.locations.get("additional_failing_components") or []:
+        run = first_failed_attempt(ctx.book, name, state.target_batch) if state.target_batch else None
+        state.separate_issues.append(
+            {
+                "text": f"{name} also failed on its own for the same batch; this diagnosis covers {component} only, so {name} needs its own investigation.",
+                "evidence_ids": [run.evidence_id] if run else [],
+            }
+        )
+    return grouping
 
 
 def alert_infos(ctx: RunContext, state: WorkflowState, records: list[Evidence]) -> list[AlertInfo]:
@@ -651,19 +740,6 @@ async def observe(ctx: RunContext, state: WorkflowState) -> WorkflowState:
         origin_keys=frozenset({primary.origin_key}),
     )
     await explore_upstream(ctx, state, state.alerting_asset)
-    for info in other_alerts:
-        if info.asset != state.alerting_asset and not any(
-            e["to"] == info.asset or e["from"] == info.asset for e in state.edges
-        ):
-            other_handle = ctx.book.handle_by_name(info.asset)
-            if other_handle and other_handle.resource_type in ASSET_TYPES:
-                await ctx.read(
-                    "lineage.list",
-                    other_handle,
-                    question=f"What does the alert on {info.asset} depend on?",
-                    reason="Check whether this alert shares a verified dependency with the primary alert.",
-                )
-                merge_lineage(ctx.book, state)
     if verdict is not Verdict.false_alarm:
         if handle.resource_type in {"service", "table", "pipeline"} or verdict is Verdict.inconclusive:
             await explore_downstream(ctx, state, state.alerting_asset)
@@ -721,11 +797,9 @@ async def observe(ctx: RunContext, state: WorkflowState) -> WorkflowState:
         if state.locations.get("first_failing_component") is not None:
             state.coverage_gaps = [g for g in state.coverage_gaps if not g.startswith("no failed component")]
         await silent_failure_check(ctx, state)
-    graph = build_graph([(e["from"], e["to"], e["verification"]) for e in state.edges])
-    delay = timedelta(minutes=ctx.settings.grouping.propagation_delay_min.get("default", 30))
-    group, duplicates, separate = group_alerts(
-        primary_info, [a for a in other_alerts if a.evidence_ids != primary_info.evidence_ids], graph, delay
-    )
+    others = [a for a in other_alerts if a.evidence_ids != primary_info.evidence_ids]
+    await trace_other_alerts(ctx, state, others)
+    grouping = relate_alerts(ctx, state, primary_info, others)
     state.alerts = [
         {
             "signal_id": primary.evidence_id,
@@ -737,7 +811,7 @@ async def observe(ctx: RunContext, state: WorkflowState) -> WorkflowState:
             "grouped": True,
         }
     ]
-    for member, why in group.members:
+    for member, why in grouping.group.members:
         record = ctx.book.items[member.signal_id]
         state.alerts.append(
             {
@@ -750,13 +824,9 @@ async def observe(ctx: RunContext, state: WorkflowState) -> WorkflowState:
                 "grouped": True,
             }
         )
-    for alert in [*duplicates, *separate]:
+    apart = [(a, "duplicate event id collapsed") for a in grouping.duplicates] + grouping.separate
+    for alert, label in apart:
         record = ctx.book.items[alert.signal_id]
-        label = (
-            "duplicate event id collapsed"
-            if alert in duplicates
-            else "not grouped: no shared verified run, partition or dependency within the propagation window"
-        )
         state.alerts.append(
             {
                 "signal_id": alert.signal_id,

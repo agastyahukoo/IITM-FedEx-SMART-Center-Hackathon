@@ -17,6 +17,22 @@ class NarrativeLine(TracerModel):
     wording: Literal["claims", "model"] = "claims"
 
 
+class Suggestion(TracerModel):
+    """A check that the model picked, tied to the one permitted read it names, and what became of it."""
+
+    key: str
+    check: str
+    capability: str
+    resource: str
+    revision: str | None = None
+    parameters: dict[str, Any] = Field(default_factory=dict)
+    source: Literal["order", "mechanism"] = "order"
+    rule_rank: int | None = None
+    outcome: Literal["cited", "returned", "executed", "already_read", "skipped"] = "skipped"
+    reason: str = ""
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class RoleDecision(TracerModel):
     checks: list[str] = Field(default_factory=list)
     result_ids: list[str] = Field(default_factory=list)
@@ -28,6 +44,7 @@ class RoleDecision(TracerModel):
     selected_evidence: list[str] = Field(default_factory=list)
     cited_by: list[str] = Field(default_factory=list)
     influence: Literal["none", "executed", "cited"] = "none"
+    suggestions: list[Suggestion] = Field(default_factory=list)
 
 
 class AiRole(TracerModel):
@@ -77,6 +94,11 @@ class Identity(TracerModel):
     input_source: InputSource = Field(default_factory=lambda: InputSource())
 
 
+class Statement(TracerModel):
+    text: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class GroupedAlert(TracerModel):
     signal_id: str
     source_event_id: str
@@ -121,6 +143,8 @@ class Observation(TracerModel):
     trigger: str
     trigger_evidence_ids: list[str]
     alerts: list[GroupedAlert]
+    other_alerts: list[GroupedAlert] = Field(default_factory=list)
+    separate_issues: list[Statement] = Field(default_factory=list)
     verdict: Verdict
     verdict_reason: str
     recovery_status: str
@@ -181,11 +205,6 @@ class Dependencies(TracerModel):
     downstream: list[Dependency] = Field(default_factory=list)
     propagation: list[PropagationStep] = Field(default_factory=list)
     note: str = ""
-
-
-class Statement(TracerModel):
-    text: str
-    evidence_ids: list[str] = Field(default_factory=list)
 
 
 class Knowledge(TracerModel):

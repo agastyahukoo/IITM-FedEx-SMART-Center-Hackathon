@@ -71,11 +71,13 @@ def downstream(graph: "nx.DiGraph[str]", start: str, max_hops: int = 10, max_nod
     return walk(graph, start, True, max_hops, max_nodes)
 
 
-def connected(graph: "nx.DiGraph[str]", a: str, b: str) -> bool:
+def connected(graph: "nx.DiGraph[str]", a: str, b: str, healthy: frozenset[str] = frozenset()) -> bool:
+    """Whether a failure of one could have reached the other: a directed path that no healthy node interrupts."""
     if a not in graph or b not in graph:
         return False
-    return (
-        nx.has_path(graph, a, b)
-        or nx.has_path(graph, b, a)
-        or bool(nx.ancestors(graph, a) & nx.ancestors(graph, b))
-    )
+    open_nodes = graph.subgraph(n for n in graph if n not in healthy or n in {a, b})
+    return nx.has_path(open_nodes, a, b) or nx.has_path(open_nodes, b, a)
+
+
+def share_ancestor(graph: "nx.DiGraph[str]", a: str, b: str) -> bool:
+    return a in graph and b in graph and bool(nx.ancestors(graph, a) & nx.ancestors(graph, b))

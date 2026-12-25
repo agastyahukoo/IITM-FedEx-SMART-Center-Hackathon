@@ -241,12 +241,18 @@ def check_propagation(claim: Claim, vc: ValidationContext) -> str:
 
 
 def strongest_rival(hypotheses: list[Hypothesis]) -> Hypothesis | None:
-    others = [h for h in hypotheses if h.status is not HypothesisStatus.supported and h.source != "generic"]
+    others = [
+        h
+        for h in hypotheses
+        if h.source != "generic"
+        and (h.status is not HypothesisStatus.supported or h.relation == "independent")
+    ]
     if not others:
         return None
     return max(
         others,
         key=lambda h: (
+            h.relation in {"competes", "independent"},
             h.status is not HypothesisStatus.rejected and h.defining_observed,
             h.status is not HypothesisStatus.rejected and bool(h.evidence_for),
             len(h.evidence_for),

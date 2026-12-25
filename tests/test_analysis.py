@@ -171,17 +171,18 @@ def test_grouping_connected_alerts_group_and_unrelated_stays_separate() -> None:
     primary = alert("1", "dash", t(9, 15), t(9, 30))
     related = alert("2", "stage", t(9, 3), t(9, 3))
     unrelated = alert("3", "hr", t(9, 20), t(9, 20))
-    group, dups, separate = group_alerts(primary, [related, unrelated], graph, timedelta(minutes=30))
-    assert [m.signal_id for m, _ in group.members] == ["2"] and [s.signal_id for s in separate] == ["3"]
-    assert "dependency path" in group.members[0][1] and dups == []
+    found = group_alerts(primary, [related, unrelated], graph, timedelta(minutes=30))
+    [(member, reason)], [(apart, _)] = found.group.members, found.separate
+    assert (member.signal_id, apart.signal_id) == ("2", "3")
+    assert "dependency path" in reason and found.duplicates == []
 
 
 def test_grouping_needs_overlap_and_ignores_similar_messages() -> None:
     graph = build_graph([("stage", "dash", "verified")])
     primary = alert("1", "dash", t(9, 15), t(9, 30))
     far = alert("2", "stage", t(3, 0), t(3, 0))
-    group, _, separate = group_alerts(primary, [far], graph, timedelta(minutes=30))
-    assert not group.members and separate
+    found = group_alerts(primary, [far], graph, timedelta(minutes=30))
+    assert not found.group.members and found.separate
 
 
 def test_grouping_collapses_duplicate_event_ids_and_uses_shared_run() -> None:
@@ -189,8 +190,9 @@ def test_grouping_collapses_duplicate_event_ids_and_uses_shared_run() -> None:
     primary = alert("1", "dash", t(9, 15), t(9, 30), run_ids=frozenset({"run-9"}))
     twin = AlertInfo("9", "evt-1", "dash", t(9, 15), t(9, 30))
     by_run = alert("2", "other", t(9, 20), t(9, 25), run_ids=frozenset({"run-9"}))
-    group, dups, _ = group_alerts(primary, [twin, by_run], graph, timedelta(minutes=30))
-    assert [d.signal_id for d in dups] == ["9"] and group.members[0][1] == "shared verified run run-9"
+    found = group_alerts(primary, [twin, by_run], graph, timedelta(minutes=30))
+    assert [d.signal_id for d in found.duplicates] == ["9"]
+    assert found.group.members[0][1] == "shared verified run run-9"
 
 
 @pytest.mark.parametrize(

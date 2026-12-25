@@ -100,8 +100,10 @@ def gather_candidates(
     informs: dict[str, set[str]] = {}
     templates: dict[str, CandidateCheck] = {}
     waiting: list[str] = []
+    contested = {h.related_to for h in hypotheses if h.relation == "competes"}
     for hypothesis in hypotheses:
-        if hypothesis.status in {HypothesisStatus.rejected, HypothesisStatus.supported}:
+        settled = hypothesis.status in {HypothesisStatus.rejected, HypothesisStatus.supported}
+        if settled and hypothesis.hypothesis_id not in contested:
             continue
         playbook_id = hypothesis.source.split(":", 1)[-1]
         playbook = playbooks.get(playbook_id)
@@ -142,10 +144,12 @@ def gather_candidates(
 
 def separation(check: CandidateCheck, hypotheses: list[Hypothesis]) -> int:
     resolved = facts_resolved_by(check.capability, check.role)
+    contested = {h.related_to for h in hypotheses if h.relation == "competes"}
     live = [
         h
         for h in hypotheses
-        if h.status in {HypothesisStatus.open, HypothesisStatus.unresolved, HypothesisStatus.weakened}
+        if h.hypothesis_id in contested
+        or h.status in {HypothesisStatus.open, HypothesisStatus.unresolved, HypothesisStatus.weakened}
     ]
 
     def stance(h: Hypothesis) -> tuple[int, ...]:
