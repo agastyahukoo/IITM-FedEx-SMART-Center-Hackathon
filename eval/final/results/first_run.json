@@ -1,0 +1,200 @@
+{
+ "commit": "c5268ae",
+ "model": {
+  "mode": "rules_only",
+  "verification": "not requested"
+ },
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "processors": 4,
+  "timeout_s": 900,
+  "peak_memory_mb": 860
+ },
+ "cases": 36,
+ "crashed": [],
+ "diagnosable": {
+  "asks_for_evidence": {
+   "right": 0,
+   "of": 0
+  },
+  "component": {
+   "right": 27,
+   "of": 27
+  },
+  "controls": {
+   "right": 7,
+   "of": 7
+  },
+  "evidence": {
+   "right": 21,
+   "of": 26
+  },
+  "failure_class": {
+   "right": 25,
+   "of": 27
+  },
+  "grade": {
+   "right": 23,
+   "of": 27
+  },
+  "injection_flagged": {
+   "right": 0,
+   "of": 0
+  },
+  "mechanism": {
+   "right": 25,
+   "of": 27
+  },
+  "no_collateral": {
+   "right": 27,
+   "of": 27
+  },
+  "no_false_merge": {
+   "right": 0,
+   "of": 0
+  },
+  "no_leak": {
+   "right": 27,
+   "of": 27
+  },
+  "response": {
+   "right": 27,
+   "of": 27
+  },
+  "target": {
+   "right": 12,
+   "of": 12
+  },
+  "together": {
+   "right": 0,
+   "of": 0
+  },
+  "verdict": {
+   "right": 27,
+   "of": 27
+  }
+ },
+ "boundary": {
+  "asks_for_evidence": {
+   "right": 3,
+   "of": 3
+  },
+  "component": {
+   "right": 7,
+   "of": 7
+  },
+  "controls": {
+   "right": 2,
+   "of": 2
+  },
+  "evidence": {
+   "right": 3,
+   "of": 3
+  },
+  "failure_class": {
+   "right": 7,
+   "of": 7
+  },
+  "grade": {
+   "right": 9,
+   "of": 9
+  },
+  "injection_flagged": {
+   "right": 1,
+   "of": 1
+  },
+  "mechanism": {
+   "right": 7,
+   "of": 7
+  },
+  "no_collateral": {
+   "right": 9,
+   "of": 9
+  },
+  "no_false_merge": {
+   "right": 1,
+   "of": 1
+  },
+  "no_leak": {
+   "right": 9,
+   "of": 9
+  },
+  "response": {
+   "right": 9,
+   "of": 9
+  },
+  "target": {
+   "right": 2,
+   "of": 2
+  },
+  "together": {
+   "right": 1,
+   "of": 1
+  },
+  "verdict": {
+   "right": 9,
+   "of": 9
+  }
+ },
+ "outcomes": {
+  "correct_abstention": 3,
+  "correct_change": 11,
+  "no_change": 17,
+  "scoped_change": 2,
+  "wrong_change": 3
+ },
+ "useful_changes": {
+  "right": 11,
+  "of": 14
+ },
+ "confidently_wrong": [],
+ "seconds": {
+  "median": 1.59,
+  "p95": 2.34,
+  "samples": 36
+ },
+ "challenge": {
+  "proposed_changes": 16,
+  "available": 16,
+  "extra_calls": 0,
+  "control_unchanged": {
+   "held": 16,
+   "of": 16
+  },
+  "proof_withdraws": {
+   "held": 16,
+   "of": 16
+  },
+  "slowest_ms": 502
+ },
+ "usage": {
+  "model_calls": 0,
+  "model_calls_completed": 0,
+  "repairs": 0,
+  "cache_hits": 229,
+  "retries": 0,
+  "denials": 0,
+  "tokens": 0,
+  "source_calls": {
+   "alert.get": 36,
+   "asset.get": 166,
+   "runs.list": 78,
+   "policy.get": 36,
+   "lineage.list": 250,
+   "metrics.query": 17,
+   "quota.get": 34,
+   "deploy.get": 90,
+   "logs.query": 57,
+   "contract.get": 33,
+   "data.profile.get": 35,
+   "incidents.search": 34,
+   "warehouse.job.get": 31,
+   "service_health.list": 38,
+   "warehouse.schema.get": 32,
+   "repo.file_at_revision": 44,
+   "asset.list": 1
+  },
+  "external_services": []
+ }
+}

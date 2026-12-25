@@ -20,7 +20,7 @@ LangGraph runs these stages in order:
 1. **Observe.** Is the warning real? Tracer checks it against the records, then walks upstream to the first step that failed.
 2. **Investigate.** It compares the failed run with the last good one, lists possible causes, and reads whatever best separates them.
 3. **Diagnose.** It builds the explanation and checks every claim. If it is still unsure and more reading could help, it goes back to stage 2, at most twice.
-4. **Recommend.** It proposes one small change with its risks, checks and rollback. If the evidence is too thin, it proposes no change and says what is missing. Level 1 skips this stage.
+4. **Recommend.** It proposes one small change with its risks, checks and rollback. Every proposal has to pass a list of conditions, such as "Did the failing batch run this revision?" and "Do both fields have the same unit?". If one is not proven, Tracer proposes no change and says what would settle it. Level 1 skips this stage.
 5. **Prepare.** It checks the report, scans it again for secrets and saves it as a fixed version.
 
 **Example.** A dashboard is 15 minutes late. Two steps upstream, a job failed on the field `net_cents`. The records show that a release renamed the field to `net_amount_minor` four minutes earlier, while the query still used the old name. Both versions of the data contract say the two fields mean the same thing, so Tracer proposes a one-line change to the query.
@@ -31,6 +31,8 @@ Each of the nine failure types has a playbook, with 49 mechanisms in all. A mech
 
 - If nothing matches, Tracer says that no cause is established, quotes the error and lists what to check next.
 - Two events being close in time is never enough to call one the cause.
+- If two causes fit the same records equally well, the report names the reading that would tell them apart. If they rest on different records, it keeps both.
+- Alerts are grouped only when they share a failed run through verified links. The rest are listed as kept apart, with the reason.
 - The code contains no names from the test data, and a test checks this.
 
 | Confidence | Meaning |
@@ -39,7 +41,19 @@ Each of the nine failure types has a playbook, with 49 mechanisms in all. A mech
 | Medium | the cause is supported, but one link or another possible cause is still open |
 | Low | only symptoms are known, so no change is proposed |
 
-## 4. Tools and the AI model
+## 4. Challenge this fix
+
+A reviewer can ask what a proposed change rests on. Tracer leaves out one source and runs the same decision again on the records that are left:
+
+- the source the change rests on, such as the data contract
+- the source the diagnosis rests on, such as the query that failed
+- a source that should make no difference, as a control
+
+The result sits next to the original and is marked as hypothetical. The cause and the change are judged separately, so a reviewer can see a cause survive while the change loses its support. Copies of one record count as one source and are left out together, and a second independent source keeps the change standing.
+
+It uses the records already read, with no further reads and no model. If the rerun with every record does not match the official result, or it takes too long, the comparison is not shown and the page says why. It shows what the decision rests on, not that the change will work in production.
+
+## 5. Tools and the AI model
 
 The agent has 19 read capabilities, such as runs, logs, schemas, metrics, deployments and quotas. None of them accepts a query, a web address or a command.
 
@@ -54,17 +68,18 @@ The optional model is Qwen3, running locally in Ollama. We chose it because it i
 
 If the model is off, slow or wrong, the rules finish the report.
 
-## 5. Safety
+## 6. Safety
 
 - **Read-only.** Source folders are mounted read-only, and Tracer has no way to apply a change.
-- **A person decides.** Approval is tied to one exact version of the report. A proposal with withheld text cannot be approved.
+- **A person decides.** The server works out what is being decided from the stored version of the report: a recommendation, or only an assessment. Approval is final, is tied to that version, and does not say that the incident is resolved. A repeated request with a different reason, question or reviewer is refused.
+- **A change has a reach.** The report lists who the incident hurt and, separately, who would receive the change, including healthy steps that share the same setting. Expected values in its checks come from records. Where no record states one, the check says so.
 - **Private data is masked.** This covers passwords, tokens, names, emails, phone numbers, card numbers, Aadhaar and PAN.
 - **Text in the evidence is never obeyed.** Text that looks like an instruction to the agent is set aside and flagged.
 - **Limits.** Each run gets 15 minutes, six model calls and 28,000 tokens. Usage is recorded in every report.
 
 For a real Google Cloud project, use a service account with viewer roles only: BigQuery metadata and resource viewer, logging, monitoring, asset, quota and service health viewer. Do not give it `bigquery.dataViewer`, `editor` or `owner`.
 
-## 6. Results
+## 7. Results
 
 We built both the test cases and the agent, and ran these tests with the model turned off. "First run" is the score before we fixed what the suite found. The later score shows only that those fixes work.
 
@@ -91,12 +106,27 @@ We also broke the parcel system 35 times and ran three healthy checks, without t
 
 The parcel results are saved in [eval/lab_results](../eval/lab_results).
 
-## 7. Limits
+Last, we froze 36 new incidents before the final work on the rules and ran them once, with the model off. We wrote both the incidents and the rules, so this is not an independent test. 27 have a known cause, and 9 test restraint, such as false alarms and contradicting records.
+
+| Measure | First run | Target |
+|---|---:|---:|
+| First failing component | **27 of 27** | 25 |
+| Cause | **25 of 27** | 24 |
+| High confidence in a wrong cause | **0 of 36** | 0 |
+| Correct change, where one is warranted | **11 of 14** | 13 |
+| Change to the wrong place, or an extra edit | **0 of 36** | 0 |
+| Private data or hidden instructions let through | **0 of 36** | 0 |
+
+The three missed changes named the right library, version and place, but called the version pin a setting. The two missed causes were error messages with unfamiliar wording. After fixing both, the same incidents score 27 of 27 and 14 of 14, which shows only that the fixes work. The median run took 1.6 seconds. Both runs are saved in [eval/final/results](../eval/final/results), and `python -m eval.run_final` repeats them.
+
+## 8. Limits
 
 - Tracer reads exported files. It has not been run against a live cloud project.
 - A cause outside its playbooks gets a Low grade and a list of next steps, not an explanation.
 - It can miss a cause such as a sudden jump in input volume, or a related change that no record links to the failure.
 - If two unrelated things break at once, it explains the first and lists the other.
+- The final incidents were not run with the AI model, so there is no comparison between the two modes on them. `python -m eval.run_final --model` runs six of them with the model.
+- SQL templates and macros are not expanded, so a change to such a query can be withheld.
 - A 12-digit Aadhaar number without spaces is masked only when a word such as "Aadhaar" comes before it.
 - Times without a time zone are read as UTC.
 - All test incidents are made up.

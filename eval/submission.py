@@ -17,7 +17,7 @@ from eval.inprocess import ROOT, Engines, Runner, keep_earlier, prepare_database
 from eval.lab import cases as lab_cases
 from eval.lab import label_of, prepare
 from eval.model_mode import ModelRequestFailed, add_argument, model_for
-from tracer.exports.render import render_html
+from tracer.exports.render import render_html, reviewed
 from tracer.exports.trace import trace_ndjson, usage_of
 from tracer.ingest.convert import convert
 from tracer.model.client import ModelClient
@@ -185,7 +185,7 @@ async def export_suite(
         with engines.migrator.connect() as connection:
             trace = trace_ndjson(connection, run_id)
             usage = usage_of(connection, run_id) or {}
-        (folder / "package.json").write_text(json.dumps(run.package, indent=1))
+        (folder / "package.json").write_text(json.dumps(reviewed(run.package), indent=1))
         (folder / "report.html").write_text(render_html(run.package))
         (folder / "trace.ndjson").write_text(trace)
         (folder / "usage.json").write_text(json.dumps(usage, indent=1))

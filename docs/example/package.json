@@ -1,8 +1,49 @@
 {
  "review": {
+  "brief": {
+   "component": "zephyr_stage_orders",
+   "consequence": {
+    "text": "zephyr-sales-dashboard is affected: delivery is past its deadline. zephyr-finance-extract is at risk.",
+    "evidence_ids": [
+     "D1",
+     "E2",
+     "E3",
+     "E5"
+    ]
+   },
+   "cause": "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor. The failing work still asks for net_cents. zephyr_stage_orders reported: \u201cUnrecognized name: net_cents at [16:12]\u201d. zephyr-orders-producer deployed revision v2.14.0, 4 minutes before the failing run started.",
+   "response": "Read the new field net_amount_minor where the query reads net_cents; the output name net_cents stays.",
+   "proposed": true,
+   "cause_confidence": "High",
+   "advice_confidence": "High",
+   "objection": {
+    "text": "The proposal rests on one source: data contract version 2.14 of zephyr_raw_orders.",
+    "evidence_ids": [
+     "E27"
+    ]
+   },
+   "blocker": {
+    "text": "Confirm that models/orders_stage.sql still has the state shown here",
+    "evidence_ids": []
+   },
+   "decisive": {
+    "evidence_id": "E27",
+    "text": "Data contract",
+    "why": "the proposal rests on it"
+   }
+  },
   "reason": null,
+  "outcome": "Awaiting review",
+  "subject": {
+   "kind": "recommendation",
+   "text": "the proposed code change for zephyr_stage_orders, in models/orders_stage.sql",
+   "approve_label": "Approve recommendation",
+   "revision": 1,
+   "fingerprint": "2ce293ed7c94128e67c2debd6d6654f5ab15698c088091d9607902fb149c76e0"
+  },
   "question": null,
   "decided_at": null,
+  "resolution": null,
   "decision_state": "awaiting_review",
   "schema_version": "1.0",
   "review_required": true,
@@ -15,7 +56,7 @@
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "938a7aca08a0b6bfc96046351e8124596b07ff41c12485922c355099556858f4",
     "values": {
      "rule": "task_failed",
@@ -43,22 +84,22 @@
     "origin_key": "run:sched-0900:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E1",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "alert",
     "origin_group": "alert",
-    "retrieval_time": "2026-12-24T09:36:57.598585Z",
+    "retrieval_time": "2026-12-25T15:03:51.771543Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB7RXFYCGMSHT46J6KCS",
+    "resource_handle": "rh_01MAPVNMPEDR4P0W7Y1AE9NY34",
     "observation_time": "2026-12-14T09:03:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB7TJSYYW1FVZ4S1KSMZ",
+    "retrieved_by_attempt": "att_01MAPVNMPKRGTQ1HVDFD0SDJM6",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "902b9b237f3538e3e089a9cf5721a6d1f9d5914828bf757953266e2a30ba9739",
     "values": {
      "rule": "dashboard_freshness",
@@ -85,22 +126,22 @@
     "origin_key": "alert:al-1001",
     "redactions": [],
     "evidence_id": "E2",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "alert",
     "origin_group": "alert",
-    "retrieval_time": "2026-12-24T09:36:57.598585Z",
+    "retrieval_time": "2026-12-25T15:03:51.771543Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB7RXFYCGMSHT46J6KCS",
+    "resource_handle": "rh_01MAPVNMPEDR4P0W7Y1AE9NY34",
     "observation_time": "2026-12-14T09:30:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB7TJSYYW1FVZ4S1KSMZ",
+    "retrieved_by_attempt": "att_01MAPVNMPKRGTQ1HVDFD0SDJM6",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "bc02402de53497be94c0ed39be6a0ab544091892789e134de6b7013a6b28ae83",
     "values": {
      "name": "zephyr-sales-dashboard",
@@ -120,22 +161,22 @@
     "origin_key": "asset:zephyr-sales-dashboard",
     "redactions": [],
     "evidence_id": "E3",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-24T09:36:57.625346Z",
+    "retrieval_time": "2026-12-25T15:03:51.823800Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB8P3X6ZHHBPFA26RWCP",
+    "retrieved_by_attempt": "att_01MAPVNMRA8Y71RSQZB2AA66V2",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "b1ef526d18240a8b5ffedbcd048275a2f5591fa1345b53aec7e1e680e403229e",
     "values": {
      "asset": "zephyr-sales-dashboard",
@@ -155,22 +196,22 @@
     "origin_key": "freshness:zephyr-sales-dashboard:2026-12-14T08:45:00Z",
     "redactions": [],
     "evidence_id": "E4",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "freshness_sample",
     "origin_group": "freshness_sample",
-    "retrieval_time": "2026-12-24T09:36:57.634307Z",
+    "retrieval_time": "2026-12-25T15:03:51.842335Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": "2026-12-14T08:45:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB8ZHRVSSE59YXV2ZABS",
+    "retrieved_by_attempt": "att_01MAPVNMRX258Q97KKCN561GRS",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "2df28c8459b568c4d23ecf6435293c6cace4d3163260633ee7053e16bed924cb",
     "values": {
      "asset": "zephyr-sales-dashboard",
@@ -190,22 +231,22 @@
     "origin_key": "freshness:zephyr-sales-dashboard:2026-12-14T09:30:00Z",
     "redactions": [],
     "evidence_id": "E5",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "freshness_sample",
     "origin_group": "freshness_sample",
-    "retrieval_time": "2026-12-24T09:36:57.634307Z",
+    "retrieval_time": "2026-12-25T15:03:51.842335Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": "2026-12-14T09:30:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB8ZHRVSSE59YXV2ZABS",
+    "retrieved_by_attempt": "att_01MAPVNMRX258Q97KKCN561GRS",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "380871942ea91ff64128bf09f96b75cb95e48c9649e740ef4f5978b5d50c0059",
     "values": {
      "end": "2026-12-14T03:30:00Z",
@@ -223,16 +264,16 @@
     "origin_key": "maintenance:zephyr-sales-dashboard:2026-12-14T03:00:00Z",
     "redactions": [],
     "evidence_id": "E6",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "maintenance_window",
     "origin_group": "maintenance_window",
-    "retrieval_time": "2026-12-24T09:36:57.646910Z",
+    "retrieval_time": "2026-12-25T15:03:51.863109Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": "2026-12-14T03:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB9CAWYK12TD14P00FBB",
+    "retrieved_by_attempt": "att_01MAPVNMSJZCNGVT3Q28XTEAT4",
     "excerpt_omitted_reason": null
    },
    {
@@ -241,7 +282,7 @@
      "grace_minutes": "minutes",
      "cadence_minutes": "minutes"
     },
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "90e7351cb0b92e819650ce7e90015a27eef90d45609cc2b3825086a784b3aeb7",
     "values": {
      "kind": "delivery",
@@ -263,22 +304,22 @@
     "origin_key": "policy:pol-delivery-1",
     "redactions": [],
     "evidence_id": "E7",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "delivery_policy",
     "origin_group": "delivery_policy",
-    "retrieval_time": "2026-12-24T09:36:57.646910Z",
+    "retrieval_time": "2026-12-25T15:03:51.863109Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB9CAWYK12TD14P00FBB",
+    "retrieved_by_attempt": "att_01MAPVNMSJZCNGVT3Q28XTEAT4",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "f0fe0ca5e8c60b025f3e1253d26794eee932984a251bdaff7420b1430ff9f42d",
     "values": {
      "to": "zephyr-sales-dashboard",
@@ -298,22 +339,22 @@
     "origin_key": "lineage:zephyr_publish_orders:zephyr-sales-dashboard",
     "redactions": [],
     "evidence_id": "E8",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-24T09:36:57.660671Z",
+    "retrieval_time": "2026-12-25T15:03:51.890991Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": "2026-12-14T08:41:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB9S57JEMM2EVRWA3T71",
+    "retrieved_by_attempt": "att_01MAPVNMTD7J2P3B32PS5W06PK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "8c9099b39867a18021e74e2a712d5effa1691bb4832adcf5db3368d79d4cb69f",
     "values": {
      "type": "dashboard",
@@ -334,22 +375,22 @@
     "origin_key": "consumer:zephyr-sales-dashboard",
     "redactions": [],
     "evidence_id": "E9",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "consumer_schedule",
     "origin_group": "consumer_schedule",
-    "retrieval_time": "2026-12-24T09:36:57.660671Z",
+    "retrieval_time": "2026-12-25T15:03:51.890991Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAKPJB8KCX35XHFEHQGB81CX",
+    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJB9S57JEMM2EVRWA3T71",
+    "retrieved_by_attempt": "att_01MAPVNMTD7J2P3B32PS5W06PK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "ba2dea519f87adea8571532a5ac4b65d159ff70975015a91bb3623e5f40780f9",
     "values": {
      "task": "zephyr_publish_orders",
@@ -379,22 +420,22 @@
     "origin_key": "run:sched-0730:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E10",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.673498Z",
+    "retrieval_time": "2026-12-25T15:03:51.918025Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBA0371JYQ91585CMH1N",
+    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
     "observation_time": "2026-12-14T07:40:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBA61JH9AW4GZ0AR7NHW",
+    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "465a7e1c22c36abe330ecebc90873e3c4272b433532c6fac014ab72927399835",
     "values": {
      "task": "zephyr_publish_orders",
@@ -424,22 +465,22 @@
     "origin_key": "run:sched-0800:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E11",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.673498Z",
+    "retrieval_time": "2026-12-25T15:03:51.918025Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBA0371JYQ91585CMH1N",
+    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
     "observation_time": "2026-12-14T08:10:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBA61JH9AW4GZ0AR7NHW",
+    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "5f1c5375ff233ee9ea2376522b826f349541241c85acf5d7e871272c382b9644",
     "values": {
      "task": "zephyr_publish_orders",
@@ -469,22 +510,22 @@
     "origin_key": "run:sched-0830:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E12",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.673498Z",
+    "retrieval_time": "2026-12-25T15:03:51.918025Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBA0371JYQ91585CMH1N",
+    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
     "observation_time": "2026-12-14T08:40:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBA61JH9AW4GZ0AR7NHW",
+    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "48d1dc91cb74fc3c866eb6b16c70832bf1943a3435e2efac62b6c4d8e1954e5c",
     "values": {
      "task": "zephyr_publish_orders",
@@ -516,22 +557,22 @@
     "origin_key": "run:sched-0900:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E13",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.673498Z",
+    "retrieval_time": "2026-12-25T15:03:51.918025Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBA0371JYQ91585CMH1N",
+    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
     "observation_time": "2026-12-14T09:02:05Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBA61JH9AW4GZ0AR7NHW",
+    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "83b1760d9938f4826ff6339d523f620490642778fddbf86b232e64e61e7d4a1d",
     "values": {
      "to": "zephyr_publish_orders",
@@ -551,22 +592,22 @@
     "origin_key": "lineage:zephyr_stage_orders:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E14",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-24T09:36:57.698466Z",
+    "retrieval_time": "2026-12-25T15:03:51.960439Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBA0371JYQ91585CMH1N",
+    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
     "observation_time": "2026-12-14T08:31:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBAZRST9Z8BJ5TKSXRJH",
+    "retrieved_by_attempt": "att_01MAPVNMWMJDBB657FSDK6XFB9",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "e135bb1f7bc8e724d3275b7620032a6233635ac0836dcb39f970a586ba50029c",
     "values": {
      "to": "zephyr-finance-extract",
@@ -586,22 +627,22 @@
     "origin_key": "lineage:zephyr_publish_orders:zephyr-finance-extract",
     "redactions": [],
     "evidence_id": "E15",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-24T09:36:57.698466Z",
+    "retrieval_time": "2026-12-25T15:03:51.960439Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBA0371JYQ91585CMH1N",
+    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
     "observation_time": "2026-12-14T08:41:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBAZRST9Z8BJ5TKSXRJH",
+    "retrieved_by_attempt": "att_01MAPVNMWMJDBB657FSDK6XFB9",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "16acbf0f923ac763b987abcf9902a590fc501293d1dfefc0042f570f7ce38cc6",
     "values": {
      "task": "zephyr_stage_orders",
@@ -631,22 +672,22 @@
     "origin_key": "run:backfill-0800:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E16",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.715441Z",
+    "retrieval_time": "2026-12-25T15:03:51.984766Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB88EJY2NT9VN0CE1R1R",
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
     "observation_time": "2026-12-14T06:05:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBBGZ3ZEB3H4BCWS8QJF",
+    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "d0136a4c95f8a78f0177bfc7a1de8ffda7217b73bb895488619c2f4927be03a4",
     "values": {
      "task": "zephyr_stage_orders",
@@ -676,22 +717,22 @@
     "origin_key": "run:sched-0730:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E17",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.715441Z",
+    "retrieval_time": "2026-12-25T15:03:51.984766Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB88EJY2NT9VN0CE1R1R",
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
     "observation_time": "2026-12-14T07:30:50Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBBGZ3ZEB3H4BCWS8QJF",
+    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "38cc9bbe6347aee1d4eabffbb8dfe8aa253b8350b5275fb86fca4378bcf22812",
     "values": {
      "task": "zephyr_stage_orders",
@@ -721,22 +762,22 @@
     "origin_key": "run:sched-0800:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E18",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.715441Z",
+    "retrieval_time": "2026-12-25T15:03:51.984766Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB88EJY2NT9VN0CE1R1R",
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
     "observation_time": "2026-12-14T08:00:50Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBBGZ3ZEB3H4BCWS8QJF",
+    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "ff73121dc5c5e38950a6c396cad33242c7836ccd705c33524cefdcde9548a1e0",
     "values": {
      "task": "zephyr_stage_orders",
@@ -766,22 +807,22 @@
     "origin_key": "run:sched-0830:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E19",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.715441Z",
+    "retrieval_time": "2026-12-25T15:03:51.984766Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB88EJY2NT9VN0CE1R1R",
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
     "observation_time": "2026-12-14T08:30:50Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBBGZ3ZEB3H4BCWS8QJF",
+    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "40dd46394465881640a9f6b77b75d1257b2556108fc95185a035fdfe0dc1546b",
     "values": {
      "task": "zephyr_stage_orders",
@@ -812,22 +853,22 @@
     "origin_key": "run:sched-0900:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E20",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-24T09:36:57.715441Z",
+    "retrieval_time": "2026-12-25T15:03:51.984766Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB88EJY2NT9VN0CE1R1R",
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
     "observation_time": "2026-12-14T09:02:05Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBBGZ3ZEB3H4BCWS8QJF",
+    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "ba2506d9c4c7f8fcb6c345636819e34481fb7eb11d11c52410290da8f86486c9",
     "values": {
      "to": "zephyr_stage_orders",
@@ -847,22 +888,22 @@
     "origin_key": "lineage:zephyr_raw_orders:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E21",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-24T09:36:57.759576Z",
+    "retrieval_time": "2026-12-25T15:03:52.040090Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB88EJY2NT9VN0CE1R1R",
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
     "observation_time": "2026-12-14T08:31:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBCW23Q3NHKBEB4FA3F2",
+    "retrieved_by_attempt": "att_01MAPVNMZ390MVDS418WG9REXX",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "79455a25ec47e4f226990f3071866eef84e6ab9d4445b3da831e2839951e1b86",
     "values": {
      "to": "zephyr_raw_orders",
@@ -882,22 +923,22 @@
     "origin_key": "lineage:zephyr-orders-producer:zephyr_raw_orders",
     "redactions": [],
     "evidence_id": "E22",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-24T09:36:57.772639Z",
+    "retrieval_time": "2026-12-25T15:03:52.058595Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-12-14T08:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBDAZ6HFYTPFQPTMM9QD",
+    "retrieved_by_attempt": "att_01MAPVNMZPHTD35NNMF62JWBGF",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "e5c795cc2637892aa201b58619321ce0f06430165f847a51489113e738b5f0ca",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -921,22 +962,22 @@
     "origin_key": "manifest:mf-0830",
     "redactions": [],
     "evidence_id": "E23",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "batch_manifest",
     "origin_group": "batch_manifest",
-    "retrieval_time": "2026-12-24T09:36:57.795173Z",
+    "retrieval_time": "2026-12-25T15:03:52.101959Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-12-14T08:31:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBE0JHF861BJMXJ5CBZ4",
+    "retrieved_by_attempt": "att_01MAPVNN114YB8AP9YJT7JSYYP",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "b5bdb188a79d23e740a06bf6d9f0feb039c29624cb229a4bca84c4738536e590",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -960,22 +1001,22 @@
     "origin_key": "manifest:mf-0900",
     "redactions": [],
     "evidence_id": "E24",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "batch_manifest",
     "origin_group": "batch_manifest",
-    "retrieval_time": "2026-12-24T09:36:57.795173Z",
+    "retrieval_time": "2026-12-25T15:03:52.101959Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-12-14T09:01:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBE0JHF861BJMXJ5CBZ4",
+    "retrieved_by_attempt": "att_01MAPVNN114YB8AP9YJT7JSYYP",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "61d53a851a6dad800f0f32ea788b4b4918edfb4bf22118dc8a1ada80f3d3b80b",
     "values": {
      "kind": "producer",
@@ -996,22 +1037,22 @@
     "origin_key": "deploy:dep-4411",
     "redactions": [],
     "evidence_id": "E25",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "deployment_event",
     "origin_group": "deployment_event",
-    "retrieval_time": "2026-12-24T09:36:57.853980Z",
+    "retrieval_time": "2026-12-25T15:03:52.182789Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJB7RXFYCGMSHT46J6KCS",
+    "resource_handle": "rh_01MAPVNMPEDR4P0W7Y1AE9NY34",
     "observation_time": "2026-12-14T08:56:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBFTXP168C9MZZN75X83",
+    "retrieved_by_attempt": "att_01MAPVNN3JRCGA8YY2V5G2H8J9",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "6d7fe85ebd763288eb472d79169503b9f65b5a5b104e898255fc5ea2a1b36b1c",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -1038,22 +1079,22 @@
     "origin_key": "contract:ct-orders-213",
     "redactions": [],
     "evidence_id": "E26",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "data_contract",
     "origin_group": "data_contract",
-    "retrieval_time": "2026-12-24T09:36:58.082709Z",
+    "retrieval_time": "2026-12-25T15:03:52.305593Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-11-02T00:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBPZ8VJP8S3Q0J7FWE9P",
+    "retrieved_by_attempt": "att_01MAPVNN7CV7HB9J6BEN56G4N8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "e9ca185be646ba8342aebdc8023e729a84e389dd34e16159ee268875d8769a78",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -1082,22 +1123,22 @@
     "origin_key": "contract:ct-orders-214",
     "redactions": [],
     "evidence_id": "E27",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "data_contract",
     "origin_group": "data_contract",
-    "retrieval_time": "2026-12-24T09:36:58.082709Z",
+    "retrieval_time": "2026-12-25T15:03:52.305593Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-12-14T08:56:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBPZ8VJP8S3Q0J7FWE9P",
+    "retrieved_by_attempt": "att_01MAPVNN7CV7HB9J6BEN56G4N8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "406d714496800edf91ec5102ad9e13684f304054f25acfdba40cf5a34570f027",
     "values": {
      "kind": "producer",
@@ -1118,22 +1159,22 @@
     "origin_key": "deploy:dep-4380",
     "redactions": [],
     "evidence_id": "E28",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "deployment_event",
     "origin_group": "deployment_event",
-    "retrieval_time": "2026-12-24T09:36:58.103234Z",
+    "retrieval_time": "2026-12-25T15:03:52.342307Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBDG9AW1WJHS97NRSHBC",
+    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
     "observation_time": "2026-12-12T10:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBQMWHVPFRGBEYJFKXK6",
+    "retrieved_by_attempt": "att_01MAPVNN8JCKXTRQWCZ5DEXBQS",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "12c1f858d15bc83e02b99d90a79f66640d099641566e069f28003a98e8614331",
     "values": {
      "batch": "09:00",
@@ -1174,22 +1215,22 @@
     "origin_key": "api_attempts:zephyr-orders-producer:0",
     "redactions": [],
     "evidence_id": "E29",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "service_log",
     "origin_group": "service_log",
-    "retrieval_time": "2026-12-24T09:36:58.122872Z",
+    "retrieval_time": "2026-12-25T15:03:52.374185Z",
     "schema_version": "1.0",
     "original_offset": "+01:00",
-    "resource_handle": "rh_01MAKPJBDG9AW1WJHS97NRSHBC",
+    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
     "observation_time": "2026-12-14T08:58:12Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBR8V09C43FNVTB82VY3",
+    "retrieved_by_attempt": "att_01MAPVNN9HX18EZQDH2CVYQ718",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "25ee49a6231e953f9e13a63cd0c7b07ed53c484d10bd1c5c36119157a667471f",
     "values": {
      "batch": "09:00",
@@ -1230,22 +1271,22 @@
     "origin_key": "api_attempts:zephyr-orders-producer:1",
     "redactions": [],
     "evidence_id": "E30",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "service_log",
     "origin_group": "service_log",
-    "retrieval_time": "2026-12-24T09:36:58.122872Z",
+    "retrieval_time": "2026-12-25T15:03:52.374185Z",
     "schema_version": "1.0",
     "original_offset": "+01:00",
-    "resource_handle": "rh_01MAKPJBDG9AW1WJHS97NRSHBC",
+    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
     "observation_time": "2026-12-14T08:59:03Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBR8V09C43FNVTB82VY3",
+    "retrieved_by_attempt": "att_01MAPVNN9HX18EZQDH2CVYQ718",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "c676da0e04946288f5852bc1fd6230ff3b3c00744e9b1ea5063edf5d29c5ee43",
     "values": {
      "task": "zephyr_stage_orders",
@@ -1280,22 +1321,22 @@
     "origin_key": "job:zjob-0900-stage",
     "redactions": [],
     "evidence_id": "E31",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "warehouse_job",
     "origin_group": "warehouse_job",
-    "retrieval_time": "2026-12-24T09:36:58.168264Z",
+    "retrieval_time": "2026-12-25T15:03:52.439826Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBCS3KJAFJMAT57946PH",
+    "resource_handle": "rh_01MAPVNMYW1Q9XEDJJP3Q5QBPF",
     "observation_time": "2026-12-14T09:02:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBSMZ9PVPE578Y5ZXFRX",
+    "retrieved_by_attempt": "att_01MAPVNNBM0184BTXYS2570Y7B",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "a96831e5e60ffed7a175a66ec59f7fa70049a56df5f9ea60e44215d786445710",
     "values": {
      "path": "models/orders_stage.sql",
@@ -1340,22 +1381,22 @@
     "origin_key": "repo:zephyr-finance-models:models/orders_stage.sql:rev-zfm-77:1-21",
     "redactions": [],
     "evidence_id": "E32",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "repo_file",
     "origin_group": "repo_file",
-    "retrieval_time": "2026-12-24T09:36:58.312759Z",
+    "retrieval_time": "2026-12-25T15:03:52.610362Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAKPJBT3FMFPSR68DG9ZJT7S",
+    "resource_handle": "rh_01MAPVNNC5ZECXG3H2E4VZ3A2S",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBY63YBXNMA6K9XKEMEK",
+    "retrieved_by_attempt": "att_01MAPVNNGY23WB1NYD2YWDDD6Z",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "fc0e4fb703df435f513b5638996296ed5b2a21c7f037cb275974871238e4ad5e",
     "values": {
      "table": "zephyr_raw_orders",
@@ -1391,22 +1432,22 @@
     "origin_key": "schema:zephyr_raw_orders:2026-12-14T08:30:10Z",
     "redactions": [],
     "evidence_id": "E33",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "schema_snapshot",
     "origin_group": "schema_snapshot",
-    "retrieval_time": "2026-12-24T09:36:58.337821Z",
+    "retrieval_time": "2026-12-25T15:03:52.644334Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-12-14T08:30:10Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBYZ3EW2VNQ9TBTJE5D9",
+    "retrieved_by_attempt": "att_01MAPVNNHZTBQ9DZ2XB924GYGC",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "1149ab56a723bbb4abd70b54af1f564fa9053d40ec087a260fba92249ab9c9bb",
     "values": {
      "table": "zephyr_raw_orders",
@@ -1442,22 +1483,22 @@
     "origin_key": "schema:zephyr_raw_orders:2026-12-14T09:00:10Z",
     "redactions": [],
     "evidence_id": "E34",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "schema_snapshot",
     "origin_group": "schema_snapshot",
-    "retrieval_time": "2026-12-24T09:36:58.337821Z",
+    "retrieval_time": "2026-12-25T15:03:52.644334Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAKPJBD379EXWP5XP23CVQYH",
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
     "observation_time": "2026-12-14T09:00:10Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJBYZ3EW2VNQ9TBTJE5D9",
+    "retrieved_by_attempt": "att_01MAPVNNHZTBQ9DZ2XB924GYGC",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "ee54f64d76a42e3b7c21f18b03aa62b62e1d8b1ff5b922c25bc8e0d8248e69f5",
     "values": {
      "type": "extract",
@@ -1478,22 +1519,22 @@
     "origin_key": "consumer:zephyr-finance-extract",
     "redactions": [],
     "evidence_id": "E35",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "consumer_schedule",
     "origin_group": "consumer_schedule",
-    "retrieval_time": "2026-12-24T09:36:58.649441Z",
+    "retrieval_time": "2026-12-25T15:03:52.893343Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAKPJBBDQSYFXPK82CTQN4QR",
+    "resource_handle": "rh_01MAPVNMX746P33NKNYXM429K5",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJC8P1TDDETRTZB7ERCC5",
+    "retrieved_by_attempt": "att_01MAPVNNSR2NHVTHT49HV0RFRW",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
     "sha256": "91c57297b830c850d5d7ba284f7dce5e1cb1b538ff5b29dd55dfa406e52fadca",
     "values": {
      "name": "zephyr-finance-extract",
@@ -1513,16 +1554,121 @@
     "origin_key": "asset:zephyr-finance-extract",
     "redactions": [],
     "evidence_id": "E36",
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-24T09:36:58.682645Z",
+    "retrieval_time": "2026-12-25T15:03:52.949411Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAKPJBBDQSYFXPK82CTQN4QR",
+    "resource_handle": "rh_01MAPVNMX746P33NKNYXM429K5",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAKPJC9PBRF2JHW7BDNC8QBD",
+    "retrieved_by_attempt": "att_01MAPVNNVGK6EZGTGZZ2M7NSC5",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "sha256": "110e00125e6bc7162d153111914f809f94a5274c293b50dbee6f36677851e39a",
+    "values": {
+     "name": "zephyr-orders-producer",
+     "type": "service",
+     "owner": "team-orders",
+     "policy_id": null,
+     "criticality": "standard"
+    },
+    "excerpt": "name: zephyr-orders-producer; type: service; criticality: standard; owner: team-orders; policy_id: None",
+    "locator": {
+     "file": "catalog.json",
+     "index": 5
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:zephyr-orders-producer",
+    "redactions": [],
+    "evidence_id": "E37",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-25T15:03:52.975915Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MAPVNNWBG4XQG8JT97CS1SE7",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "sha256": "01d15d76c4cf9725c937c037369e0cc3a2952256ea31cc9d77388b86ca48887f",
+    "values": {
+     "name": "zephyr_raw_orders",
+     "type": "table",
+     "owner": "team-orders",
+     "policy_id": null,
+     "criticality": "standard"
+    },
+    "excerpt": "name: zephyr_raw_orders; type: table; criticality: standard; owner: team-orders; policy_id: None",
+    "locator": {
+     "file": "catalog.json",
+     "index": 4
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:zephyr_raw_orders",
+    "redactions": [],
+    "evidence_id": "E38",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-25T15:03:52.989876Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MAPVNNWSC05HHTC9YRVYSFNV",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "sha256": "05d91aa62bd5822500e78279395e016eb30fbc921d8d6b6828599a429caa7032",
+    "values": {
+     "name": "zephyr_stage_orders",
+     "type": "task",
+     "owner": "team-data-platform",
+     "policy_id": null,
+     "criticality": "standard"
+    },
+    "excerpt": "name: zephyr_stage_orders; type: task; criticality: standard; owner: team-data-platform; policy_id: None",
+    "locator": {
+     "file": "catalog.json",
+     "index": 2
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:zephyr_stage_orders",
+    "redactions": [],
+    "evidence_id": "E39",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-25T15:03:53.005585Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MAPVNNX8HEBAVMEREJM0CPRG",
     "excerpt_omitted_reason": null
    }
   ],
@@ -1550,7 +1696,7 @@
      "policy_id": "pol-delivery-1",
      "observed_at": "2026-12-14T09:30:00Z"
     },
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "derivation_id": "D1",
     "schema_version": "1.0"
    },
@@ -1569,7 +1715,7 @@
     "parameters": {
      "task": "zephyr_stage_orders"
     },
-    "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
     "derivation_id": "D2",
     "schema_version": "1.0"
    }
@@ -1577,16 +1723,16 @@
   "schema_version": "1.0"
  },
  "identity": {
-  "run_id": "run_01MAKPJB79K7MF1MN05AK201BG",
+  "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
   "status": "awaiting_review",
   "degraded": false,
   "revision": 1,
   "milestone": 2,
   "reasoning": "rules_only",
-  "created_at": "2026-12-24T09:36:58.924427Z",
+  "created_at": "2026-12-25T15:03:53.625296Z",
   "data_cutoff": "2026-12-14T09:35:00Z",
   "environment": "production",
-  "incident_id": "INC-01MAKPJB78VEBQ8T9H559B4SFP",
+  "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
   "input_source": {
    "mode": "recorded_bundle",
    "files": 0,
@@ -1597,18 +1743,314 @@
   },
   "what_changed": null,
   "schema_version": "1.0",
+  "follow_up_basis": null,
   "parent_revision": null,
   "degraded_reasons": [],
   "follow_up_answer": null,
-  "input_fingerprint": "803808a3e1a23feeada0a73662265f2d93af934a8fffec6bf722b6e360a43f45",
+  "input_fingerprint": "0eccef454b4d3bb59b38dd6d9ce293d2586af9564fa19eb202816392449a6a4b",
   "follow_up_question": null
+ },
+ "challenge": {
+  "change": "a documented field replacement",
+  "reason": null,
+  "status": "available",
+  "version": "1.0",
+  "component": "zephyr_stage_orders",
+  "mechanism": "field_changed_at_source_reader_unchanged",
+  "scenarios": [
+   {
+    "role": "change_proof",
+    "request": "The contract of zephyr_raw_orders in force for the failing batch that names the replacement",
+    "excluded": {
+     "label": "data contract version 2.14 of zephyr_raw_orders",
+     "origins": [
+      "contract:ct-orders-214"
+     ],
+     "evidence_ids": [
+      "E27"
+     ],
+     "derivation_ids": [],
+     "schema_version": "1.0"
+    },
+    "proposal": "withheld",
+    "diagnosis": "cause_supported",
+    "cause_grade": "High",
+    "explanation": "Without the data contract version 2.14 of zephyr_raw_orders, the cause stands as before. Tracer would withhold the change: no contract in force names an added field as the replacement of net_cents.",
+    "scenario_id": "S1",
+    "reason_codes": [
+     "replacement_documented:supported->unknown",
+     "output_preserved:supported->unknown",
+     "same_type:supported->unknown",
+     "same_unit:supported->unknown",
+     "same_scale:supported->unknown",
+     "same_null_policy:supported->unknown",
+     "same_currency:supported->unknown"
+    ],
+    "remaining_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7",
+     "E19",
+     "E20",
+     "E23",
+     "E24",
+     "E25",
+     "E31",
+     "E32",
+     "E33",
+     "E34"
+    ],
+    "schema_version": "1.0",
+    "kept_statements": [
+     "zephyr-sales-dashboard \u2014 delivery is 15 minutes past deadline",
+     "zephyr_stage_orders failed for batch 2026-12-14T09:00:00Z",
+     "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor.",
+     "Both runs used the same reader code revision.",
+     "Line 16 of models/orders_stage.sql still reads net_cents.",
+     "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor. The failing work still asks for net_cents. zephyr_stage_orders reported: \u201cUnrecognized name: net_cents at [16:12]\u201d. This explains the failure of zephyr_stage_orders.",
+     "zephyr-orders-producer deployed revision v2.14.0, 4 minutes before the failing run started."
+    ],
+    "lost_statements": [],
+    "changed_premises": [
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "The contract of zephyr_raw_orders in force for the failing batch that names the replacement",
+      "finding": "no contract in force names an added field as the replacement of net_cents",
+      "question": "Does a contract in force name what replaced net_cents?",
+      "premise_id": "replacement_documented",
+      "evidence_ids": [
+       "E26"
+      ],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "The complete query of zephyr_stage_orders, with each column tied to its input",
+      "finding": "the edit cannot be derived from these records",
+      "question": "Does the edited query keep every output column, its name and its order?",
+      "premise_id": "output_preserved",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": null,
+      "finding": "the records left do not reach this question",
+      "question": "Do both fields have the same data type?",
+      "premise_id": "same_type",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": null,
+      "finding": "the records left do not reach this question",
+      "question": "Do both fields have the same unit?",
+      "premise_id": "same_unit",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": null,
+      "finding": "the records left do not reach this question",
+      "question": "Do both fields have the same scale?",
+      "premise_id": "same_scale",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": null,
+      "finding": "the records left do not reach this question",
+      "question": "Do both fields have the same null policy?",
+      "premise_id": "same_null_policy",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": null,
+      "finding": "the records left do not reach this question",
+      "question": "Do both fields have the same currency?",
+      "premise_id": "same_currency",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     }
+    ]
+   },
+   {
+    "role": "diagnosis_proof",
+    "request": "models/orders_stage.sql at revision rev-zfm-77",
+    "excluded": {
+     "label": "code file models/orders_stage.sql at rev-zfm-77",
+     "origins": [
+      "repo:zephyr-finance-models:models/orders_stage.sql:rev-zfm-77"
+     ],
+     "evidence_ids": [
+      "E32"
+     ],
+     "derivation_ids": [],
+     "schema_version": "1.0"
+    },
+    "proposal": "withheld",
+    "diagnosis": "cause_needs_evidence",
+    "cause_grade": "Low",
+    "explanation": "Without the code file models/orders_stage.sql at rev-zfm-77, the records left no longer support the cause. Tracer would withhold the change: the run names revision rev-zfm-77, but models/orders_stage.sql was not read at that revision.",
+    "scenario_id": "S2",
+    "reason_codes": [
+     "revision_deployed:supported->unknown",
+     "lines_match:supported->unknown",
+     "output_preserved:supported->unknown",
+     "cause:High->Low"
+    ],
+    "remaining_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7",
+     "E19",
+     "E20",
+     "E23",
+     "E24",
+     "E25",
+     "E26",
+     "E27",
+     "E31",
+     "E33",
+     "E34"
+    ],
+    "schema_version": "1.0",
+    "kept_statements": [
+     "zephyr-sales-dashboard \u2014 delivery is 15 minutes past deadline",
+     "zephyr_stage_orders failed for batch 2026-12-14T09:00:00Z",
+     "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor.",
+     "Both runs used the same reader code revision.",
+     "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor. The failing work still asks for net_cents. zephyr_stage_orders reported: \u201cUnrecognized name: net_cents at [16:12]\u201d. This explains the failure of zephyr_stage_orders.",
+     "zephyr-orders-producer deployed revision v2.14.0, 4 minutes before the failing run started."
+    ],
+    "lost_statements": [
+     "Line 16 of models/orders_stage.sql still reads net_cents."
+    ],
+    "changed_premises": [
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "models/orders_stage.sql at revision rev-zfm-77",
+      "finding": "the run names revision rev-zfm-77, but models/orders_stage.sql was not read at that revision",
+      "question": "Did the failing batch run revision rev-zfm-77?",
+      "premise_id": "revision_deployed",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "models/orders_stage.sql at revision rev-zfm-77, with every line around the edit",
+      "finding": "models/orders_stage.sql was not read",
+      "question": "Do the lines in the diff match the file as it was read?",
+      "premise_id": "lines_match",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "The complete query of zephyr_stage_orders, with each column tied to its input",
+      "finding": "the file of the failing task was not read",
+      "question": "Does the edited query keep every output column, its name and its order?",
+      "premise_id": "output_preserved",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     }
+    ]
+   },
+   {
+    "role": "control",
+    "request": null,
+    "excluded": {
+     "label": "change record v2.13.2 on zephyr-orders-producer",
+     "origins": [
+      "deploy:dep-4380"
+     ],
+     "evidence_ids": [
+      "E28"
+     ],
+     "derivation_ids": [],
+     "schema_version": "1.0"
+    },
+    "proposal": "still_supported",
+    "diagnosis": "cause_supported",
+    "cause_grade": "High",
+    "explanation": "Without the change record v2.13.2 on zephyr-orders-producer, the cause stands as before. The change does not depend on this record.",
+    "scenario_id": "S3",
+    "reason_codes": [
+     "nothing_changed"
+    ],
+    "remaining_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7",
+     "E19",
+     "E20",
+     "E23",
+     "E24",
+     "E25",
+     "E26",
+     "E27",
+     "E31",
+     "E32",
+     "E33",
+     "E34"
+    ],
+    "schema_version": "1.0",
+    "kept_statements": [
+     "zephyr-sales-dashboard \u2014 delivery is 15 minutes past deadline",
+     "zephyr_stage_orders failed for batch 2026-12-14T09:00:00Z",
+     "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor.",
+     "Both runs used the same reader code revision.",
+     "Line 16 of models/orders_stage.sql still reads net_cents.",
+     "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor. The failing work still asks for net_cents. zephyr_stage_orders reported: \u201cUnrecognized name: net_cents at [16:12]\u201d. This explains the failure of zephyr_stage_orders.",
+     "zephyr-orders-producer deployed revision v2.14.0, 4 minutes before the failing run started."
+    ],
+    "lost_statements": [],
+    "changed_premises": []
+   }
+  ],
+  "runtime_ms": 245.5,
+  "cause_grade": "High",
+  "limitations": [
+   "Only records that this investigation had already read were weighed again; nothing was read, run or changed.",
+   "It shows what the decision rests on. It does not show that the change will work in production.",
+   "models/orders_stage.sql was read as plain SQL in the lines retrieved; templates and macros are not expanded.",
+   "No record says whether older partitions are still read, or what contracts downstream consumers hold."
+  ],
+  "model_calls": 0,
+  "source_reads": 0,
+  "policy_version": "1.0",
+  "schema_version": "1.0",
+  "premises_checked": 13
  },
  "diagnosis": {
   "rival": {
    "source": "playbook:schema_contract",
    "status": "rejected",
+   "relation": "none",
    "component": "zephyr_stage_orders",
    "mechanism": "field_type_changed_at_source",
+   "related_to": null,
    "description": "A field changed its data type at the source, and the unchanged reader still treats it as the old type.",
    "evidence_for": [
     "E19",
@@ -1625,6 +2067,7 @@
     "E33",
     "E34"
    ],
+   "separating_check": null,
    "defining_observed": false,
    "trigger_observations": [
     "producer_change_before_failure"
@@ -2227,7 +2670,7 @@
    "repo_file": 1,
    "service_log": 2,
    "lineage_edge": 5,
-   "asset_catalog": 2,
+   "asset_catalog": 5,
    "data_contract": 2,
    "warehouse_job": 1,
    "batch_manifest": 2,
@@ -2242,7 +2685,7 @@
    "silent-failure baseline for zephyr_raw_orders: only 1 comparable points, need 7"
   ]
  },
- "fingerprint": "dec82a7c7439c2fba162bfcf14585708d054dc955d59dae45969e06e30e6dfef",
+ "fingerprint": "2ce293ed7c94128e67c2debd6d6654f5ab15698c088091d9607902fb149c76e0",
  "observation": {
   "alerts": [
    {
@@ -2264,7 +2707,7 @@
      "E1"
     ],
     "schema_version": "1.0",
-    "grouping_reason": "verified dependency path between zephyr-sales-dashboard and zephyr_stage_orders",
+    "grouping_reason": "shares the failed execution of zephyr_stage_orders for batch 2026-12-14T09:00:00Z through a verified dependency path",
     "source_event_id": "evt-golden_documented-2"
    }
   ],
@@ -2439,9 +2882,11 @@
    "first_failing_component": "zephyr_stage_orders",
    "suspected_initiating_change": "zephyr-orders-producer deployed revision v2.14.0, 4 minutes before the failing run started."
   },
+  "other_alerts": [],
   "schema_version": "1.0",
   "verdict_reason": "verified policy violation: 15 min past the deadline for the 2026-12-14T09:00:00Z batch (D1)",
   "recovery_status": "not_recovered",
+  "separate_issues": [],
   "failure_class_final": "schema_contract",
   "trigger_evidence_ids": [
    "E2",
@@ -2552,20 +2997,20 @@
    }
   ],
   "handles": {
-   "rh_01MAKPJB7RXFYCGMSHT46J6KCS": "alert stream",
-   "rh_01MAKPJB88EJY2NT9VN0CE1R1R": "zephyr_stage_orders",
-   "rh_01MAKPJB8KCX35XHFEHQGB81CX": "zephyr-sales-dashboard",
-   "rh_01MAKPJBA0371JYQ91585CMH1N": "zephyr_publish_orders",
-   "rh_01MAKPJBAD85AV6BHDC4PMF784": "zephyr_orders_pipeline",
-   "rh_01MAKPJBBDQSYFXPK82CTQN4QR": "zephyr-finance-extract",
-   "rh_01MAKPJBBRC7Y7138BW3Q0QXQ9": "zjob-bf-stage",
-   "rh_01MAKPJBBZMA3779KY9VBZ5EDA": "zjob-0730-stage",
-   "rh_01MAKPJBC8C4AD2G2942VVRFCB": "zjob-0800-stage",
-   "rh_01MAKPJBCEAED6PNBBZ6Y422W8": "zjob-0830-stage",
-   "rh_01MAKPJBCS3KJAFJMAT57946PH": "zjob-0900-stage",
-   "rh_01MAKPJBD379EXWP5XP23CVQYH": "zephyr_raw_orders",
-   "rh_01MAKPJBDG9AW1WJHS97NRSHBC": "zephyr-orders-producer",
-   "rh_01MAKPJBT3FMFPSR68DG9ZJT7S": "zephyr-finance-models:models/orders_stage.sql"
+   "rh_01MAPVNMPEDR4P0W7Y1AE9NY34": "alert stream",
+   "rh_01MAPVNMQDFEK5ZPM05A2143TB": "zephyr_stage_orders",
+   "rh_01MAPVNMR28GXVE33NG92XSTZE": "zephyr-sales-dashboard",
+   "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY": "zephyr_publish_orders",
+   "rh_01MAPVNMVNH6EAQD6FSQE31Z6Z": "zephyr_orders_pipeline",
+   "rh_01MAPVNMX746P33NKNYXM429K5": "zephyr-finance-extract",
+   "rh_01MAPVNMXSQAENA61D9TC5KSHZ": "zjob-bf-stage",
+   "rh_01MAPVNMY1GKCARTXJWS74ZN4M": "zjob-0730-stage",
+   "rh_01MAPVNMY8WA2N8KW2W9KS3HC4": "zjob-0800-stage",
+   "rh_01MAPVNMYF35EW3MWZWN9MNVRK": "zjob-0830-stage",
+   "rh_01MAPVNMYW1Q9XEDJJP3Q5QBPF": "zjob-0900-stage",
+   "rh_01MAPVNMZDR4TBAW1XK19HCK3Y": "zephyr_raw_orders",
+   "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ": "zephyr-orders-producer",
+   "rh_01MAPVNNC5ZECXG3H2E4VZ3A2S": "zephyr-finance-models:models/orders_stage.sql"
   },
   "timeline": [
    {
@@ -2674,8 +3119,10 @@
    {
     "source": "generic",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "unexplained_failure",
+    "related_to": null,
     "description": "The failure is real but none of the catalogued mechanisms explains it. It is described in plain language and the missing evidence is listed.",
     "evidence_for": [],
     "failure_class": "other",
@@ -2685,6 +3132,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2697,8 +3145,10 @@
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "source_unavailable_or_incomplete",
+    "related_to": null,
     "description": "The source dependency kept failing or throttling and the input for the batch is incomplete.",
     "evidence_for": [
      "E29"
@@ -2712,6 +3162,7 @@
      "E29",
      "E30"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2729,8 +3180,10 @@
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "dependency_errors_left_input_incomplete",
+    "related_to": null,
     "description": "The dependency returned errors for this batch before the run failed and the input is incomplete. The records do not show whether the failed calls were made good.",
     "evidence_for": [
      "E29"
@@ -2744,6 +3197,7 @@
      "E29",
      "E30"
     ],
+    "separating_check": null,
     "defining_observed": true,
     "trigger_observations": [],
     "expected_observations": [
@@ -2760,8 +3214,10 @@
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "source_unavailable_then_recovered",
+    "related_to": null,
     "description": "The source dependency throttled or was unavailable for a while, and a later retry succeeded, so the failure cleared without intervention.",
     "evidence_for": [
      "E29",
@@ -2774,6 +3230,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": true,
     "trigger_observations": [],
     "expected_observations": [
@@ -2790,8 +3247,10 @@
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "request_refused_before_input_arrived",
+    "related_to": null,
     "description": "The dependency refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so the input never arrived in full.",
     "evidence_for": [
      "E20"
@@ -2805,6 +3264,7 @@
      "E29",
      "E30"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2822,8 +3282,10 @@
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "request_refused_by_dependency",
+    "related_to": null,
     "description": "The dependency answered and refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so retrying cannot succeed.",
     "evidence_for": [],
     "failure_class": "api_dependency",
@@ -2834,6 +3296,7 @@
      "E29",
      "E30"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2848,10 +3311,14 @@
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "dependency_throttled_or_down",
+    "related_to": null,
     "description": "The failing component reports that the dependency throttled its requests.",
-    "evidence_for": [],
+    "evidence_for": [
+     "E29"
+    ],
     "failure_class": "api_dependency",
     "hypothesis_id": "H7",
     "closure_reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
@@ -2861,6 +3328,7 @@
      "E29",
      "E30"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2869,16 +3337,22 @@
     "contradicting_observations": [
      "retry_succeeded"
     ],
-    "corroborating_observations": [],
+    "corroborating_observations": [
+     "rate_limit_events_seen"
+    ],
     "cheapest_discriminating_check": null
    },
    {
     "source": "playbook:api_dependency",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "dependency_reported_unavailable",
+    "related_to": null,
     "description": "The failing component reports that the dependency was unavailable or did not reply.",
-    "evidence_for": [],
+    "evidence_for": [
+     "E29"
+    ],
     "failure_class": "api_dependency",
     "hypothesis_id": "H8",
     "closure_reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
@@ -2888,6 +3362,7 @@
      "E29",
      "E30"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2897,14 +3372,18 @@
      "retry_succeeded",
      "delivery_unanswered_error"
     ],
-    "corroborating_observations": [],
+    "corroborating_observations": [
+     "rate_limit_events_seen"
+    ],
     "cheapest_discriminating_check": null
    },
    {
     "source": "playbook:auth_permissions",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "entitlement_missing_or_revoked",
+    "related_to": null,
     "description": "The failing operation was denied by authorisation, and an identity or entitlement change preceded it.",
     "evidence_for": [],
     "failure_class": "auth_permissions",
@@ -2914,6 +3393,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2929,8 +3409,10 @@
    {
     "source": "playbook:auth_permissions",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "connection_path_broken",
+    "related_to": null,
     "description": "The request never reached authorisation because the connection or name resolution failed.",
     "evidence_for": [],
     "failure_class": "auth_permissions",
@@ -2940,6 +3422,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2954,8 +3437,10 @@
    {
     "source": "playbook:auth_permissions",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "access_missing_without_recorded_change",
+    "related_to": null,
     "description": "The identity lacks the access the operation needs, and no recorded change removed it.",
     "evidence_for": [],
     "failure_class": "auth_permissions",
@@ -2965,6 +3450,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -2979,8 +3465,10 @@
    {
     "source": "playbook:auth_permissions",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "credential_replaced_by_change",
+    "related_to": null,
     "description": "The credential was rejected after a configuration change replaced or altered it.",
     "evidence_for": [
      "E20"
@@ -2992,6 +3480,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3006,8 +3495,10 @@
    {
     "source": "playbook:auth_permissions",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "credential_rejected",
+    "related_to": null,
     "description": "The service rejected the credential itself, because it expired, was revoked or was replaced.",
     "evidence_for": [],
     "failure_class": "auth_permissions",
@@ -3017,6 +3508,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3029,8 +3521,10 @@
    {
     "source": "playbook:auth_permissions",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "certificate_rejected",
+    "related_to": null,
     "description": "The connection was refused because a certificate expired or could not be verified.",
     "evidence_for": [],
     "failure_class": "auth_permissions",
@@ -3040,6 +3534,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3052,8 +3547,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "upstream_input_never_completed",
+    "related_to": null,
     "description": "A required upstream partition never arrived or arrived incomplete, so the dependent task could not run on a full input.",
     "evidence_for": [
      "E20"
@@ -3065,6 +3562,7 @@
     "evidence_against": [
      "E24"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3080,8 +3578,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "downstream_step_failed_after_upstream_success",
+    "related_to": null,
     "description": "Every upstream task succeeded, and the request with which the last step delivers the result to its consumer got no reply.",
     "evidence_for": [
      "E20"
@@ -3093,6 +3593,7 @@
     "evidence_against": [
      "E13"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3109,8 +3610,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "expected_input_never_arrived",
+    "related_to": null,
     "description": "The run expected for the batch never started because its input batch was never delivered.",
     "evidence_for": [],
     "failure_class": "data_pipeline",
@@ -3121,6 +3624,7 @@
      "E20",
      "E24"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3136,8 +3640,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "scheduled_run_stopped_by_change",
+    "related_to": null,
     "description": "A recorded change paused, disabled or moved the job, so the run that was due did not start.",
     "evidence_for": [],
     "failure_class": "data_pipeline",
@@ -3147,6 +3653,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3162,8 +3669,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "scheduled_run_never_started",
+    "related_to": null,
     "description": "The run that was due did not start, and nothing that was read says why.",
     "evidence_for": [],
     "failure_class": "data_pipeline",
@@ -3173,6 +3682,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3187,8 +3697,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "upstream_rescheduled_past_consumer",
+    "related_to": null,
     "description": "An upstream task was moved to a later time, so the consumer ran before its input was ready.",
     "evidence_for": [
      "E20"
@@ -3200,6 +3712,7 @@
     "evidence_against": [
      "E13"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3218,8 +3731,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "input_not_ready_when_run_started",
+    "related_to": null,
     "description": "The consumer started before its upstream task had finished the batch.",
     "evidence_for": [
      "E20"
@@ -3231,6 +3746,7 @@
     "evidence_against": [
      "E13"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3248,8 +3764,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "conflicting_concurrent_work",
+    "related_to": null,
     "description": "The task lost a lock or serialisation conflict with other work on the same data.",
     "evidence_for": [],
     "failure_class": "data_pipeline",
@@ -3259,6 +3777,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3271,8 +3790,10 @@
    {
     "source": "playbook:data_pipeline",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "referenced_object_absent",
+    "related_to": null,
     "description": "The task needed a table, file or object that did not exist when it ran.",
     "evidence_for": [],
     "failure_class": "data_pipeline",
@@ -3282,6 +3803,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3294,8 +3816,10 @@
    {
     "source": "playbook:framework_defect",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "runtime_or_code_defect",
+    "related_to": null,
     "description": "The failure carries an application stack trace and a runtime or dependency version changed while the code stayed the same, or the code itself changed.",
     "evidence_for": [],
     "failure_class": "framework_defect",
@@ -3305,6 +3829,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3320,8 +3845,10 @@
    {
     "source": "playbook:framework_defect",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "code_release_introduced_failure",
+    "related_to": null,
     "description": "The application raised an exception and a code release had reached it after the last healthy run.",
     "evidence_for": [],
     "failure_class": "framework_defect",
@@ -3332,6 +3859,7 @@
      "E19",
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3347,8 +3875,10 @@
    {
     "source": "playbook:infra_config",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "configuration_regression",
+    "related_to": null,
     "description": "A configuration or infrastructure change reached the affected workload before the first failure.",
     "evidence_for": [
      "E20"
@@ -3361,6 +3891,7 @@
      "E25",
      "E28"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3376,8 +3907,10 @@
    {
     "source": "playbook:infra_config",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "resource_limit_reached",
+    "related_to": null,
     "description": "The workload exhausted memory, disk or compute.",
     "evidence_for": [],
     "failure_class": "infra_config",
@@ -3387,6 +3920,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3399,8 +3933,10 @@
    {
     "source": "playbook:infra_config",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "time_limit_reached",
+    "related_to": null,
     "description": "The workload ran past the time limit set for it.",
     "evidence_for": [],
     "failure_class": "infra_config",
@@ -3410,6 +3946,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3425,8 +3962,10 @@
    {
     "source": "playbook:infra_config",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "worker_stopped_before_completion",
+    "related_to": null,
     "description": "The worker running the task was stopped or lost contact before the task finished.",
     "evidence_for": [],
     "failure_class": "infra_config",
@@ -3436,6 +3975,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3450,8 +3990,10 @@
    {
     "source": "playbook:schema_contract",
     "status": "supported",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "field_changed_at_source_reader_unchanged",
+    "related_to": null,
     "description": "A field the reader depends on was removed or renamed at the source, and the reader code that ran in the failing batch still references it.",
     "evidence_for": [
      "E19",
@@ -3469,6 +4011,7 @@
     "closure_reason": "every expected observation holds and no contradicting observation was seen",
     "schema_version": "1.0",
     "evidence_against": [],
+    "separating_check": null,
     "defining_observed": true,
     "trigger_observations": [
      "producer_change_before_failure"
@@ -3490,8 +4033,10 @@
    {
     "source": "playbook:schema_contract",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "field_type_changed_at_source",
+    "related_to": null,
     "description": "A field changed its data type at the source, and the unchanged reader still treats it as the old type.",
     "evidence_for": [
      "E19",
@@ -3508,6 +4053,7 @@
      "E33",
      "E34"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [
      "producer_change_before_failure"
@@ -3524,8 +4070,10 @@
    {
     "source": "playbook:schema_contract",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "required_field_became_optional",
+    "related_to": null,
     "description": "A field that had to be present became optional at the source, and the output still requires it.",
     "evidence_for": [
      "E23",
@@ -3541,6 +4089,7 @@
      "E33",
      "E34"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [
      "producer_change_before_failure"
@@ -3557,8 +4106,10 @@
    {
     "source": "playbook:schema_contract",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "arriving_data_does_not_fit_table",
+    "related_to": null,
     "description": "The table refused what arrived, because its columns or their types are not the declared ones.",
     "evidence_for": [],
     "failure_class": "schema_contract",
@@ -3570,6 +4121,7 @@
      "E33",
      "E34"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3585,8 +4137,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "expression_or_join_defect",
+    "related_to": null,
     "description": "The failing query references a name that exists in the actual input, or joins on keys that are not unique, so the defect is in the transformation itself.",
     "evidence_for": [
      "E32"
@@ -3600,6 +4154,7 @@
      "E33",
      "E34"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3615,8 +4170,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "reader_references_absent_name",
+    "related_to": null,
     "description": "A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code.",
     "evidence_for": [
      "E20",
@@ -3633,6 +4190,7 @@
      "E33",
      "E34"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3650,8 +4208,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "unresolved",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "duplicate_keys_upstream",
+    "related_to": null,
     "description": "Duplicate keys already exist in the upstream input, which multiplies rows in a join.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
@@ -3659,6 +4219,7 @@
     "closure_reason": "the records that would settle it are not among those available to read",
     "schema_version": "1.0",
     "evidence_against": [],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3673,8 +4234,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "query_change_introduced_failure",
+    "related_to": null,
     "description": "The warehouse rejected the query, and a release had changed the query after the last healthy run.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
@@ -3687,6 +4250,7 @@
      "E33",
      "E34"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3704,8 +4268,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "query_error_in_unchanged_code",
+    "related_to": null,
     "description": "The warehouse rejected the query although its code did not change, so the data now reaches a case the query does not handle.",
     "evidence_for": [
      "E19",
@@ -3718,6 +4284,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3734,8 +4301,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "query_change_altered_output",
+    "related_to": null,
     "description": "The output became abnormal while the input stayed normal, and a release had changed the transformation.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
@@ -3746,6 +4315,7 @@
      "E19",
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3759,8 +4329,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "commit_altered_output",
+    "related_to": null,
     "description": "The output became abnormal while the input stayed normal, and a commit had changed the transformation; no record says which revision ran.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
@@ -3771,6 +4343,7 @@
      "E25",
      "E28"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3784,8 +4357,10 @@
    {
     "source": "playbook:sql_transformation",
     "status": "rejected",
+    "relation": "none",
     "component": "zephyr_stage_orders",
     "mechanism": "key_not_unique_in_statement",
+    "related_to": null,
     "description": "The statement found more than one row for a key it requires to be unique.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
@@ -3795,6 +4370,7 @@
     "evidence_against": [
      "E20"
     ],
+    "separating_check": null,
     "defining_observed": false,
     "trigger_observations": [],
     "expected_observations": [
@@ -3952,7 +4528,7 @@
   "observed_differences": []
  },
  "recommendation": {
-  "owner": null,
+  "owner": "team-data-platform",
   "risks": [
    "The change has not been tested against production data.",
    "Replaying the affected batch can duplicate or partially overwrite output; check the output for existing rows first."
@@ -3964,7 +4540,353 @@
    "line": 16,
    "revision": "rev-zfm-77"
   },
+  "decision": {
+   "scope": {
+    "file": "models/orders_stage.sql",
+    "kind": "code_patch",
+    "lines": [
+     16
+    ],
+    "setting": null,
+    "resource": null,
+    "revision": "rev-zfm-77",
+    "repository": "zephyr-finance-models",
+    "schema_version": "1.0"
+   },
+   "outcome": "proposed",
+   "reasons": [],
+   "playbook": "schema_contract 1.4",
+   "premises": [
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "net_cents was removed from zephyr_raw_orders, which now has net_amount_minor. The failing work still asks for net_cents. zephyr_stage_orders reported: \u201cUnrecognized name: net_cents at [16:12]\u201d. This explains the failure of zephyr_stage_orders.",
+     "question": "Is the cause that this change addresses supported by the records?",
+     "premise_id": "cause_supported",
+     "evidence_ids": [
+      "E31",
+      "E33",
+      "E34"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "a run, job or release record of zephyr_stage_orders names it",
+     "question": "Is models/orders_stage.sql the file that the failing work ran?",
+     "premise_id": "file_identified",
+     "evidence_ids": [
+      "E31"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "the run and the file carry the same revision",
+     "question": "Did the failing batch run revision rev-zfm-77?",
+     "premise_id": "revision_deployed",
+     "evidence_ids": [
+      "E32",
+      "E20",
+      "E31"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "every line shown was read in one piece",
+     "question": "Do the lines in the diff match the file as it was read?",
+     "premise_id": "lines_match",
+     "evidence_ids": [
+      "E32"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "the failure names line 16, which the edit changes",
+     "question": "Does the edit touch the code that the failure points to?",
+     "premise_id": "edit_causal",
+     "evidence_ids": [
+      "E20",
+      "E31"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "net_amount_minor is documented as the replacement of net_cents",
+     "question": "Does a contract in force name what replaced net_cents?",
+     "premise_id": "replacement_documented",
+     "evidence_ids": [
+      "E27"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "both INT64",
+     "question": "Do both fields have the same data type?",
+     "premise_id": "same_type",
+     "evidence_ids": [
+      "E26",
+      "E27"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "both USD cents",
+     "question": "Do both fields have the same unit?",
+     "premise_id": "same_unit",
+     "evidence_ids": [
+      "E26",
+      "E27"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "both USD cents",
+     "question": "Do both fields have the same scale?",
+     "premise_id": "same_scale",
+     "evidence_ids": [
+      "E26",
+      "E27"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "both no nulls",
+     "question": "Do both fields have the same null policy?",
+     "premise_id": "same_null_policy",
+     "evidence_ids": [
+      "E26",
+      "E27"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "both USD",
+     "question": "Do both fields have the same currency?",
+     "premise_id": "same_currency",
+     "evidence_ids": [
+      "E26",
+      "E27"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "checked on the parsed query: the output name net_cents stays",
+     "question": "Does the edited query keep every output column, its name and its order?",
+     "premise_id": "output_preserved",
+     "evidence_ids": [
+      "E32"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_applying",
+     "needed": "Confirm that models/orders_stage.sql still has the state shown here",
+     "result": "unknown",
+     "finding": "no later change is on record up to the cutoff; the live state was not read",
+     "question": "Is models/orders_stage.sql still as this advice found it?",
+     "premise_id": "still_current",
+     "evidence_ids": [],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "code change is among the responses that the schema_contract playbook declares",
+     "question": "Does the schema_contract playbook allow this kind of response?",
+     "premise_id": "response_allowed",
+     "evidence_ids": [],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_applying",
+     "needed": "Confirm whether older partitions must still be readable; if so, use a version-aware mapping",
+     "result": "unknown",
+     "finding": "only a person can settle this before the change is carried out",
+     "question": "Do consumers still read partitions written before the change?",
+     "premise_id": "check_older_partitions",
+     "evidence_ids": [],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    }
+   ],
+   "policy_version": "1.0",
+   "schema_version": "1.0"
+  },
+  "exposure": {
+   "assets": [
+    {
+     "name": "zephyr-finance-extract",
+     "state": "at_risk",
+     "effect": "next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+     "distance": 2,
+     "asset_type": "extract",
+     "criticality": "critical",
+     "evidence_ids": [
+      "E15",
+      "E35",
+      "E36"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "zephyr-sales-dashboard",
+     "state": "hurt",
+     "effect": "delivery is past its deadline",
+     "distance": 2,
+     "asset_type": "dashboard",
+     "criticality": "critical",
+     "evidence_ids": [
+      "E8",
+      "D1",
+      "E2",
+      "E3",
+      "E5",
+      "E6"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "zephyr_publish_orders",
+     "state": "unknown",
+     "effect": "no record says how it is now",
+     "distance": 1,
+     "asset_type": "task",
+     "criticality": "unknown",
+     "evidence_ids": [
+      "E14"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "zephyr_stage_orders",
+     "state": "hurt",
+     "effect": "it failed for the affected batch",
+     "distance": 0,
+     "asset_type": "task",
+     "criticality": "standard",
+     "evidence_ids": [
+      "E20",
+      "E39"
+     ],
+     "schema_version": "1.0"
+    }
+   ],
+   "target": "models/orders_stage.sql",
+   "reached": 4,
+   "unknown": [],
+   "starts_at": [
+    "zephyr_stage_orders"
+   ],
+   "truncated": false,
+   "schema_version": "1.0"
+  },
   "rollback": "If reconciliation fails, withhold the new partition and keep the last verified output marked stale. Restore a compatible reader and producer together before retrying.",
+  "acceptance": [
+   {
+    "known": true,
+    "stage": "before",
+    "if_not": "Stop: the lines may differ, so the edit has to be worked out again from the deployed file.",
+    "expected": "rev-zfm-77, the revision of the failing run",
+    "question": "Which revision of models/orders_stage.sql is deployed now?",
+    "evidence_ids": [
+     "E20",
+     "E32",
+     "E33",
+     "E34"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "known": true,
+    "stage": "before",
+    "if_not": "Do not rerun. Have the owner remove or complete the partial output first.",
+    "expected": "no rows",
+    "question": "Does the output of zephyr_stage_orders already hold rows of the affected batch?",
+    "evidence_ids": [
+     "E20"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "known": true,
+    "stage": "after",
+    "if_not": "Take the edit back: the values do not mean what the reader needs. Keep the last verified output marked stale and do not release the batch.",
+    "expected": "integer, USD cents, no nulls, as contract ct-orders-214 says",
+    "question": "What does net_amount_minor hold in the affected batch?",
+    "evidence_ids": [
+     "E27"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "known": true,
+    "stage": "after",
+    "if_not": "Keep the last verified output marked stale and do not release the batch.",
+    "expected": "one output row for each source row that passes the query's own filters, and no repeated key",
+    "question": "Do rows, keys and totals of the output match the source batch?",
+    "evidence_ids": [
+     "E32"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "known": true,
+    "stage": "after",
+    "if_not": "If reconciliation fails, withhold the new partition and keep the last verified output marked stale. Restore a compatible reader and producer together before retrying.",
+    "expected": "it succeeds, with one published output for the batch",
+    "question": "How does zephyr_stage_orders end for the affected batch?",
+    "evidence_ids": [],
+    "schema_version": "1.0"
+   }
+  ],
   "phase_note": null,
   "validation": [
    "Proposed check: confirm zephyr_stage_orders succeeds for the affected batch with the corrected line",
@@ -3993,6 +4915,8 @@
    "E34"
   ],
   "prerequisites": [
+   "The owner confirms that rev-zfm-77 is still the deployed revision",
+   "Confirm that models/orders_stage.sql still has the state shown here",
    "Confirm whether older partitions must still be readable; if so, use a version-aware mapping"
   ],
   "response_type": "code_change",
@@ -4007,6 +4931,7 @@
    "setting": null,
    "resource": null,
    "revision": "rev-zfm-77",
+   "operation": "rename_field",
    "repository": "zephyr-finance-models",
    "evidence_ids": [
     "E32",
@@ -4086,6 +5011,7 @@
      "rejected": [],
      "influence": "none",
      "result_ids": [],
+     "suggestions": [],
      "schema_version": "1.0",
      "selected_check": null,
      "selected_evidence": []
@@ -4108,6 +5034,7 @@
      "rejected": [],
      "influence": "none",
      "result_ids": [],
+     "suggestions": [],
      "schema_version": "1.0",
      "selected_check": null,
      "selected_evidence": []
@@ -4130,6 +5057,7 @@
      "rejected": [],
      "influence": "none",
      "result_ids": [],
+     "suggestions": [],
      "schema_version": "1.0",
      "selected_check": null,
      "selected_evidence": []
@@ -4152,6 +5080,7 @@
      "rejected": [],
      "influence": "none",
      "result_ids": [],
+     "suggestions": [],
      "schema_version": "1.0",
      "selected_check": null,
      "selected_evidence": []
@@ -4179,10 +5108,10 @@
    "thinking": false,
    "temperature": 0.2
   },
-  "elapsed_s": 1.3,
+  "elapsed_s": 1.9,
   "resources": {
-   "worker_cpu_seconds": 1.17,
-   "worker_peak_memory_mb": 861
+   "worker_cpu_seconds": 1.63,
+   "worker_peak_memory_mb": 855
   },
   "cache_hits": 5,
   "cost_basis": "local compute only; no external service",
@@ -4192,7 +5121,7 @@
   "model_time_s": 0.0,
   "source_calls": {
    "alert.get": 1,
-   "asset.get": 2,
+   "asset.get": 5,
    "quota.get": 1,
    "runs.list": 2,
    "deploy.get": 2,
@@ -4215,7 +5144,7 @@
   "prompt_hashes": {
    "repair": "e6c2e0abe1ce4d81f682dac1dad049aeefad0496aff6ea5b240d042c154e47ce",
    "adviser": "759a0e72c7f632c15db4d49e0ac74471d45bcafd0c8e5e29a0012ed8b7159738",
-   "planner": "25e0af9f4f7811bb4695e763f2960eb0cff58195bf866b7aa7d1bde1b7583cd7",
+   "planner": "af9dbd8becfc137868ee3aa64d10b4c70194a7696cbf5803f518221f1625c08b",
    "narrator": "c60c8bf5ab5d6876543f50e12839e0edd2baf17111d58af7a46b9d1c50abefbe",
    "diagnostician": "a3a9525d408d6eb49f5d21b2fb3d97ab1e75f9f98df55b8e5168161777e2f8d1"
   },
@@ -4224,23 +5153,23 @@
   "prompt_versions": {
    "repair": "2",
    "adviser": "3",
-   "planner": "3",
+   "planner": "4",
    "narrator": "3",
    "diagnostician": "3"
   },
-  "trace_reference": "/api/v1/runs/run_01MAKPJB79K7MF1MN05AK201BG/trace",
+  "trace_reference": "/api/v1/runs/run_01MAPVNMN16EMHC92Z8W23QM7B/trace",
   "external_services": [],
   "playbook_versions": {
    "generic": "1.0",
-   "gcp_service": "1.1",
+   "gcp_service": "1.2",
    "data_quality": "1.1",
    "infra_config": "1.1",
    "data_pipeline": "1.2",
-   "api_dependency": "1.3",
-   "schema_contract": "1.3",
-   "auth_permissions": "1.1",
+   "api_dependency": "1.4",
+   "schema_contract": "1.4",
+   "auth_permissions": "1.2",
    "framework_defect": "1.2",
-   "sql_transformation": "1.1"
+   "sql_transformation": "1.2"
   },
   "model_calls_failed": 0,
   "model_calls_completed": 0
