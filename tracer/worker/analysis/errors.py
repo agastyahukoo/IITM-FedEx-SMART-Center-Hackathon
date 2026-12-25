@@ -412,7 +412,7 @@ THROTTLED = (
     re.compile(r"\bThrottlingException\b|(?i:\brate exceeded\b)"),
     re.compile(r"(?i)\b429\b[:\s-]*(?:(?:client|server) error|too many requests|rate)|\btoo many requests\b"),
     re.compile(r"(?i)\b(?:http ?error|status(?:[_ ]code)?|http(?:/\d(?:\.\d)?)?)[=: ]+429\b"),
-    re.compile(r"(?i)\brequest (?:rate|limit|quota) (?:is |was )?(?:above|over|exceed(?:s|ed)|reached)\b"),
+    re.compile(r"(?i)\brequest (?:rate|limit) (?:is |was )?(?:above|over|exceed(?:s|ed)|reached)\b"),
     re.compile(r"(?i)\brate[ -]?limit(?:ed|ing)?\b|\bthrottl(?:ed|ing)\b"),
 )
 UNAVAILABLE = (

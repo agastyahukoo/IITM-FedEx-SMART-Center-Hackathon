@@ -291,3 +291,53 @@ def test_the_scorer_sees_false_merges_leaks_and_confident_mistakes() -> None:
     found = examine(KEY, bad)
     assert found["confidently_wrong"] and found["checks"]["mechanism"] is False
     assert found["checks"]["no_false_merge"] is False and found["checks"]["no_leak"] is False
+
+
+def turned_away(files: Files) -> None:
+    """The failing step only says 429. The log of the service it calls holds the same refusals."""
+    for name in ("contracts.json", "schema_snapshots.json", "warehouse_jobs.json"):
+        files.pop(name)
+    failed = next(r for r in files["pipeline_runs.json"]["runs"] if r["status"] == "failed")
+    failed.update({"error": "HTTPError: HTTP Error 429: come back later", "warehouse_job_id": None})
+    call = files["api_attempts.jsonl"][0]
+    files["api_attempts.jsonl"] = [
+        {**call, "attempt": n, "request_id": f"rq-{n}", "ts": f"2026-12-14T09:01:{n * 9:02d}+00:00"}
+        for n in range(1, 5)
+    ]
+
+
+def test_the_log_of_the_service_confirms_what_the_failing_step_reports(lab: Lab) -> None:
+    seen = lab.investigate(files_for("contract_drift", "refused", turned_away), "refused")
+    assert seen.diagnosis["leading_mechanism"] == "dependency_throttled_or_down"
+    assert seen.diagnosis["cause_grade"] == "Medium"
+    cited = {i for c in seen.diagnosis["claims"] if c["on_chain"] for i in c["supporting_ids"]}
+    assert cited & {r["evidence_id"] for r in seen.records("service_log")}
+
+
+def library_moved(files: Files) -> None:
+    for name in ("contracts.json", "schema_snapshots.json", "warehouse_jobs.json"):
+        files.pop(name)
+    failed = next(r for r in files["pipeline_runs.json"]["runs"] if r["status"] == "failed")
+    trace = 'Traceback (most recent call last):\n  File "/app/tolls.py", line 9, in run\nAttributeError: tidepool has no attribute open_v1'
+    failed.update({"error": trace, "warehouse_job_id": None})
+    files["deployments.json"]["deployments"].append(
+        {
+            "deploy_id": "lib-31",
+            "target": HARBOR.pipeline,
+            "kind": "dependency",
+            "revision": "img-31",
+            "deployed_at": "2026-12-14T08:50:00Z",
+            "setting": "tidepool",
+            "previous_value": "4.1.0",
+            "new_value": "5.0.0",
+            "summary": "refresh base image",
+        }
+    )
+
+
+def test_a_library_pin_is_a_version_change_and_not_a_setting(lab: Lab) -> None:
+    seen = lab.investigate(files_for("contract_drift", "library", library_moved), "library")
+    change = seen.advice["proposed_change"]
+    assert (change["kind"], change["operation"]) == ("dependency_version", "restore_version")
+    assert change["resource"] == HARBOR.pipeline and "+ tidepool: 4.1.0" in change["diff"]
+    assert seen.package["challenge"]["status"] == "available"
