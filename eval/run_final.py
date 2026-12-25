@@ -2,6 +2,8 @@ import argparse
 import asyncio
 import json
 import os
+import platform
+import resource
 import statistics
 import subprocess
 import time
@@ -13,9 +15,13 @@ from typing import Any
 from eval.challenge.score import examine
 from eval.final.cases import HERE, generate
 from eval.inprocess import ROOT, Runner, prepare_database, settings_for
+from eval.model_mode import model_for
 from tracer.model.client import ModelClient
 
 LIMIT_S = 900
+# The same inputs as in the run by rules: two plain cases, a variant in wording, two with a misleading change nearby,
+# and one with too little evidence.
+PAIRED = ("f01", "f11", "f06", "f18", "b04", "f25")
 
 
 def run_part(suite: str, labels: list[str], work: str, database: str) -> dict[str, dict[str, Any]]:
@@ -43,6 +49,16 @@ def run_with_model(
 ) -> dict[str, dict[str, Any]]:
     runner = Runner(prepare_database("tracer_final_model"), settings_for(suite / "cases", work), model)
     return asyncio.run(run_labels(runner, labels))
+
+
+def run_by_rules(suite: Path, labels: list[str], work: Path, jobs: int) -> dict[str, dict[str, Any]]:
+    parts = [labels[n::jobs] for n in range(jobs) if labels[n::jobs]]
+    with ProcessPoolExecutor(len(parts), mp_context=get_context("spawn")) as pool:
+        waiting = [
+            pool.submit(run_part, str(suite), part, str(work), f"tracer_final_{n}")
+            for n, part in enumerate(parts)
+        ]
+        return {label: r for w in waiting for label, r in w.result().items()}
 
 
 def share(results: list[dict[str, Any]], check: str) -> dict[str, int]:
@@ -83,6 +99,36 @@ def summarise(results: dict[str, dict[str, Any]], keys: dict[str, dict[str, Any]
     }
 
 
+def challenge_of(package: dict[str, Any]) -> dict[str, Any] | None:
+    """How the comparison held up for one proposed change. A case without a proposed change has none."""
+    found = package.get("challenge")
+    if not found or not package["recommendation"].get("proposed_change"):
+        return None
+    roles = {s["role"]: s for s in found["scenarios"]}
+    control, proof = roles.get("control"), roles.get("change_proof")
+    return {
+        "available": found["status"] == "available",
+        "extra_calls": found["source_reads"] + found["model_calls"],
+        "control_unchanged": control["proposal"] == "still_supported" if control else None,
+        "proof_withdraws": proof["proposal"] == "withheld" if proof else None,
+        "ms": found["runtime_ms"],
+    }
+
+
+def challenged(results: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    found = [c for r in results.values() if "package" in r and (c := challenge_of(r["package"]))]
+    return {
+        "proposed_changes": len(found),
+        "available": sum(c["available"] for c in found),
+        "extra_calls": sum(c["extra_calls"] for c in found),
+        **{
+            name: {"held": sum(c[name] is True for c in found), "of": sum(c[name] is not None for c in found)}
+            for name in ("control_unchanged", "proof_withdraws")
+        },
+        "slowest_ms": round(max((c["ms"] for c in found), default=0)),
+    }
+
+
 def usage(results: dict[str, dict[str, Any]]) -> dict[str, Any]:
     declared = [r["package"]["run_declaration"] for r in results.values() if "package" in r]
     totals = ("model_calls", "model_calls_completed", "repairs", "cache_hits", "retries", "denials")
@@ -105,27 +151,39 @@ def commit() -> str:
     return done.stdout.strip() or "unknown"
 
 
+def machine() -> dict[str, Any]:
+    return {
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "processors": os.cpu_count(),
+        "timeout_s": LIMIT_S,
+        "peak_memory_mb": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the frozen final cases once and score them.")
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/final/rules")
+    parser.add_argument("--output", type=Path, help="A new folder, runs/final/rules when left out")
     parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--only", nargs="*", help="Labels to run; every case when left out")
     parser.add_argument("--packages", action="store_true", help="Keep every package beside the scores")
+    parser.add_argument(
+        "--model", action="store_true", help="Run the paired subset with the verified local model"
+    )
     args = parser.parse_args()
+    args.output = args.output or ROOT / "runs/final" / ("model" if args.model else "rules")
     if args.output.exists():
         parser.error(f"{args.output} holds an earlier run, which is never replaced")
     suite = args.output / "suite"
     if generate(suite) != json.loads((HERE / "frozen.json").read_text())["cases"]:
         parser.error("the generated cases differ from the frozen ones")
     keys = {p.stem: json.loads(p.read_text()) for p in sorted((suite / "answers").glob("*.json"))}
-    labels = args.only or list(keys)
-    parts = [labels[n :: args.jobs] for n in range(args.jobs) if labels[n :: args.jobs]]
-    with ProcessPoolExecutor(len(parts), mp_context=get_context("spawn")) as pool:
-        waiting = [
-            pool.submit(run_part, str(suite), part, str(args.output / "work"), f"tracer_final_{n}")
-            for n, part in enumerate(parts)
-        ]
-        ran = {label: r for w in waiting for label, r in w.result().items()}
+    labels = args.only or (list(PAIRED) if args.model else list(keys))
+    client, checked = asyncio.run(model_for("local" if args.model else "rules"))
+    if client is not None:
+        ran = run_with_model(suite, labels, args.output / "work", client)
+    else:
+        ran = run_by_rules(suite, labels, args.output / "work", args.jobs)
     results = {}
     for label in labels:
         r = ran[label]
@@ -135,7 +193,14 @@ def main() -> None:
             results[label]["error"] = r["crashed"]
         elif args.packages:
             (args.output / f"{label}.json").write_text(json.dumps(r["package"], indent=1, default=str))
-    summary = {"commit": commit(), **summarise(results, keys), "usage": usage(ran)}
+    summary = {
+        "commit": commit(),
+        "model": checked,
+        "machine": machine(),
+        **summarise(results, keys),
+        "challenge": challenged(ran),
+        "usage": usage(ran),
+    }
     (args.output / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     (args.output / "cases.json").write_text(json.dumps(results, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
