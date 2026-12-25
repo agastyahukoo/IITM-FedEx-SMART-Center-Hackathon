@@ -37,6 +37,7 @@ TABLE_IN_ERROR = (
     re.compile(rf"(?i)\baccess to {TABLE} is (?:not allowed|prohibited|forbidden|denied)"),
     re.compile(rf"(?i)\bon (?:table|dataset|bucket|resource|project|relation) {TABLE}"),
     re.compile(rf"(?i)\b(?:allowed|permitted|authori[sz]ed) to (?:read|write|query|access) {TABLE}"),
+    re.compile(rf"(?i)\bmay not (?:read|write|query|access) (?:from |to |the )*(?:table |dataset )?{TABLE}"),
 )
 OBJECT = r"['\"`]?([a-z0-9][\w.\-]*[a-z0-9])"
 OBJECT_IN_ERROR = (
@@ -52,7 +53,8 @@ NOT_AN_OBJECT = frozenset(
 PERMISSION = (
     re.compile(r"\baccessDenied\b"),
     re.compile(r"(?i)\blacks? (?:the )?(?:required )?(?:permissions?|roles?/?|access)\b"),
-    re.compile(r"(?i)\bpermission[_ ]denied\b"),
+    re.compile(r"(?i)\bpermission[_ ]?denied(?:error|exception)?\b"),
+    re.compile(r"(?i)\bmay not (?:read|write|query|access|use|call|list|modify|delete)\b"),
     re.compile(r"(?i)\bpermission\s+['\"`]?[a-z][\w.]*['\"`]?\s+(?:denied|is required|missing)"),
     re.compile(r"(?i)\baccess[ _]denied\b"),
     re.compile(r"(?i)\b(?:403|401)\b(?:\s+|:\s*)(?:forbidden|unauthori[sz]ed|client error)"),
@@ -89,7 +91,9 @@ IDENTITY = (
     re.compile(
         r"(?i)\b(?:identity|principal|caller|service account)\s*[:=]?\s*([A-Za-z0-9_.\-@]*[A-Za-z0-9])"
     ),
-    re.compile(r"(?i)\b([A-Za-z0-9_.\-@]*[A-Za-z0-9])\s+(?:lacks|does not have|is not authori[sz]ed)\b"),
+    re.compile(
+        r"(?i)\b([A-Za-z0-9_.\-@]*[A-Za-z0-9])\s+(?:lacks|does not have|is not (?:authori[sz]ed|allowed|permitted)|may not)\b"
+    ),
 )
 NOT_AN_IDENTITY = {
     "identity",
@@ -406,7 +410,9 @@ REJECTED_REQUEST = (
 )
 THROTTLED = (
     re.compile(r"\bThrottlingException\b|(?i:\brate exceeded\b)"),
-    re.compile(r"(?i)\b429\b[:\s-]*(?:client error|too many requests|rate)|\btoo many requests\b"),
+    re.compile(r"(?i)\b429\b[:\s-]*(?:(?:client|server) error|too many requests|rate)|\btoo many requests\b"),
+    re.compile(r"(?i)\b(?:http ?error|status(?:[_ ]code)?|http(?:/\d(?:\.\d)?)?)[=: ]+429\b"),
+    re.compile(r"(?i)\brequest (?:rate|limit|quota) (?:is |was )?(?:above|over|exceed(?:s|ed)|reached)\b"),
     re.compile(r"(?i)\brate[ -]?limit(?:ed|ing)?\b|\bthrottl(?:ed|ing)\b"),
 )
 UNAVAILABLE = (

@@ -9,7 +9,7 @@ from tracer.domain.evidence import Evidence
 from tracer.domain.reasoning import ChangeKind, Operation, ProposedChange
 from tracer.worker.analysis.attribution import elsewhere
 from tracer.worker.analysis.errors import PLACEHOLDER
-from tracer.worker.analysis.facts import FactContext
+from tracer.worker.analysis.facts import FactContext, change_kind
 from tracer.worker.analysis.facts_changes import CodeChange, Hunk, code_change, code_changed, words_in
 from tracer.worker.analysis.rewrite import (
     DIALECT,
@@ -246,6 +246,8 @@ def setting_back(change: Evidence) -> ProposedChange | None:
     setting, before, now = values.get("setting"), values.get("previous_value"), values.get("new_value")
     if not setting or before is None or any(is_masked(str(v)) for v in (setting, before, now)):
         return None
+    if change_kind(values) in {"runtime", "dependency"} and now is not None:
+        return version_back(change)
     repository, path = file_of(change)
     minus = f"- {setting}: {now}\n" if now is not None else ""
     return ProposedChange(
@@ -287,7 +289,10 @@ def binding_back(change: Evidence) -> ProposedChange | None:
 def version_back(change: Evidence) -> ProposedChange | None:
     values = change.values
     name, now, before = values.get("target"), values.get("revision"), values.get("previous_revision")
-    if not name or not now or not before:
+    resource, library = name, values.get("setting")
+    if library:
+        name, now, before = library, values.get("new_value"), values.get("previous_value")
+    if not name or not now or not before or any(is_masked(str(v)) for v in (name, now, before)):
         return None
     repository, path = file_of(change)
     return ProposedChange(
@@ -295,7 +300,8 @@ def version_back(change: Evidence) -> ProposedChange | None:
         operation=Operation.restore_version,
         repository=repository,
         file=path,
-        resource=str(name),
+        resource=str(resource or name),
+        setting=str(library) if library else None,
         diff=f"- {name}: {now}\n+ {name}: {before}",
         basis=f"{before} is the version recorded before change {values.get('deploy_id') or change.evidence_id}",
         evidence_ids=[change.evidence_id],
