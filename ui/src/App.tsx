@@ -538,7 +538,7 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
             : "Rechecked the same evidence. Diagnosis and advice are unchanged."}
         </div>
       )}
-      <Brief pack={p} brief={brief} cites={cites} show={show} openProposal={() => choose("Proposal")} />
+      <Brief pack={p} brief={brief} cites={cites} show={show} recordOpen={!!opened} openProposal={() => choose("Proposal")} />
       <Review key={p.fingerprint} pack={p} canReview={canReview} reload={reload} />
       <nav className="tabs" aria-label="Investigation sections">
         {tabs.map((t) => (

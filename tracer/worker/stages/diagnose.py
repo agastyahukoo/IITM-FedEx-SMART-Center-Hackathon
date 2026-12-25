@@ -970,12 +970,15 @@ def cap_grade(
     ):
         grade.grade = Grade.medium
         grade.reasons.append("the usual value rests on few measurements, so the grade is capped at Medium")
+        grade.missing_checks.append(f"at least {least} earlier measurements of the value that changed")
     if grade.leading is not None and "commit_before_failure" in grade.leading.expected_observations:
         if grade.grade is Grade.high:
             grade.grade = Grade.medium
         grade.reasons.append(
             "a commit is recorded but not which revision ran, so the grade is at most Medium"
         )
+        component = fc.state.locations.get("first_failing_component") or "the failing step"
+        grade.missing_checks.append(f"the run record of {component} with the code revision it used")
     cited = {i for c in claims if c.on_chain for i in c.supporting_ids}
     if any((e := fc.book.items.get(i)) and e.values.get("time_basis") for i in cited):
         if grade.grade is Grade.high:
@@ -983,6 +986,7 @@ def cap_grade(
         grade.reasons.append(
             "two copies of a file show the change but not when it was made, so the grade is at most Medium"
         )
+        grade.missing_checks.append("a record of when the change in that file was made")
     if (
         grade.grade is Grade.high
         and fc.service_failure() is not None

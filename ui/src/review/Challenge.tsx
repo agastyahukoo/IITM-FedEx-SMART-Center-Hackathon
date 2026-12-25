@@ -118,7 +118,17 @@ function Compared({ challenge, scenario: s, cites }: { challenge: Challenge; sce
 }
 
 /** Opens over the page, so nothing hypothetical can be approved, exported or saved from here. */
-export function ChallengeThisFix({ pack, cites }: { pack: Pack; cites: Cites }) {
+export function ChallengeThisFix({
+  pack,
+  cites,
+  recordOpen = false,
+  closeRecord = () => {},
+}: {
+  pack: Pack;
+  cites: Cites;
+  recordOpen?: boolean;
+  closeRecord?: () => void;
+}) {
   const challenge = pack.challenge;
   const [chosen, choose] = useState(0);
   const proposed = pack.recommendation.status === "proposed_not_applied";
@@ -135,7 +145,16 @@ export function ChallengeThisFix({ pack, cites }: { pack: Pack; cites: Cites }) 
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="veil" />
-        <Dialog.Content className="modal bench">
+        <Dialog.Content
+          className="modal bench"
+          onEscapeKeyDown={(event) => {
+            // A record opens above this panel, and Escape has to close that one first.
+            if (!recordOpen) return;
+            event.preventDefault();
+            closeRecord();
+          }}
+          onInteractOutside={(event) => recordOpen && event.preventDefault()}
+        >
           <div className="bench-head">
             <div>
               <Dialog.Title>Challenge this fix</Dialog.Title>

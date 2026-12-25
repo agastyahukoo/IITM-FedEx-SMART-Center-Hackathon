@@ -29,12 +29,14 @@ export function Brief({
   brief,
   cites,
   show,
+  recordOpen = false,
   openProposal,
 }: {
   pack: Pack;
   brief: BriefData;
   cites: Cites;
   show: (id: string) => void;
+  recordOpen?: boolean;
   openProposal: () => void;
 }) {
   const { diagnosis: d, recommendation: r } = pack;
@@ -59,7 +61,7 @@ export function Brief({
           <button onClick={openProposal}>
             {change ? "See the change and its checks" : "See the risks and checks"} <ArrowRight size={14} />
           </button>
-          <ChallengeThisFix pack={pack} cites={cites} />
+          <ChallengeThisFix pack={pack} cites={cites} recordOpen={recordOpen} closeRecord={() => show("")} />
         </div>
       </div>
       <dl className="wide judge">

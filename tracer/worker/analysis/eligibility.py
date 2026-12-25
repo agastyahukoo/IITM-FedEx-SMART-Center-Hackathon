@@ -97,14 +97,14 @@ def cause_premise(case: Case) -> Premise:
         if absent.holds is True and stopped.holds is True:
             return premise(
                 "cause_supported",
-                "Is the cause that this change answers supported by the records?",
+                "Is the cause that this change addresses supported by the records?",
                 True,
                 "the run that was due did not start, and a change that stops it was made after the last run",
                 [*absent.evidence_ids, *stopped.evidence_ids],
             )
     return premise(
         "cause_supported",
-        "Is the cause that this change answers supported by the records?",
+        "Is the cause that this change addresses supported by the records?",
         True if known else None,
         held[0].statement if known else "no mechanism claim stands on the records read",
         [i for c in held for i in c.supporting_ids],
@@ -137,7 +137,7 @@ def rival_premises(case: Case, change: ProposedChange) -> list[Premise]:
                     "no_tied_rival",
                     "Would this change also be right if the tied explanation is the true one?",
                     True if covered else None,
-                    f"it answers {rival.hypothesis_id} as well, which rests on the same record"
+                    f"it settles {rival.hypothesis_id} as well, which rests on the same record"
                     if covered
                     else f"the records support {rival.hypothesis_id} equally: {what}",
                     rival.evidence_for,
@@ -481,7 +481,7 @@ def superseded_premise(case: Case, change: ProposedChange) -> Premise:
             "still_current",
             question,
             False,
-            f"{place} was changed again at {iso(at) if at else 'a later time'}, after the change this advice answers",
+            f"{place} was changed again at {iso(at) if at else 'a later time'}, after the change this advice is based on",
             against=[e.evidence_id for e in later],
             needed=f"The state of {place} now, and whether the later change already corrects the failure",
         )
@@ -763,7 +763,7 @@ def condition_premise(name: str, rec: Recommendation, case: Case) -> Premise | N
         finding or "only a person can settle this before the change is carried out",
         ids if held is not False else [],
         against=ids if held is False else [],
-        needed=asked or f"A record that answers this: {condition.question}",
+        needed=asked or f"A record that settles this: {condition.question}",
         stage=PremiseStage.before_applying if asked else PremiseStage.before_proposing,
     )
 
