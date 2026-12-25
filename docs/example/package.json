@@ -39,7 +39,7 @@
    "text": "the proposed code change for zephyr_stage_orders, in models/orders_stage.sql",
    "approve_label": "Approve recommendation",
    "revision": 1,
-   "fingerprint": "2ce293ed7c94128e67c2debd6d6654f5ab15698c088091d9607902fb149c76e0"
+   "fingerprint": "80f38e4aa8c8a9da82a3ade66ffda42d8a0b770ac0d847840a26980380f5298e"
   },
   "question": null,
   "decided_at": null,
@@ -56,7 +56,7 @@
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "938a7aca08a0b6bfc96046351e8124596b07ff41c12485922c355099556858f4",
     "values": {
      "rule": "task_failed",
@@ -84,22 +84,22 @@
     "origin_key": "run:sched-0900:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E1",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "alert",
     "origin_group": "alert",
-    "retrieval_time": "2026-12-25T15:03:51.771543Z",
+    "retrieval_time": "2026-12-25T16:47:19.900713Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMPEDR4P0W7Y1AE9NY34",
+    "resource_handle": "rh_01MAQ1K3AGBN2DYDVSTRYX7C8Z",
     "observation_time": "2026-12-14T09:03:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMPKRGTQ1HVDFD0SDJM6",
+    "retrieved_by_attempt": "att_01MAQ1K3AM7BR61JPVDN7ZK5JD",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "902b9b237f3538e3e089a9cf5721a6d1f9d5914828bf757953266e2a30ba9739",
     "values": {
      "rule": "dashboard_freshness",
@@ -126,22 +126,22 @@
     "origin_key": "alert:al-1001",
     "redactions": [],
     "evidence_id": "E2",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "alert",
     "origin_group": "alert",
-    "retrieval_time": "2026-12-25T15:03:51.771543Z",
+    "retrieval_time": "2026-12-25T16:47:19.900713Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMPEDR4P0W7Y1AE9NY34",
+    "resource_handle": "rh_01MAQ1K3AGBN2DYDVSTRYX7C8Z",
     "observation_time": "2026-12-14T09:30:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMPKRGTQ1HVDFD0SDJM6",
+    "retrieved_by_attempt": "att_01MAQ1K3AM7BR61JPVDN7ZK5JD",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "bc02402de53497be94c0ed39be6a0ab544091892789e134de6b7013a6b28ae83",
     "values": {
      "name": "zephyr-sales-dashboard",
@@ -161,22 +161,22 @@
     "origin_key": "asset:zephyr-sales-dashboard",
     "redactions": [],
     "evidence_id": "E3",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-25T15:03:51.823800Z",
+    "retrieval_time": "2026-12-25T16:47:19.958050Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMRA8Y71RSQZB2AA66V2",
+    "retrieved_by_attempt": "att_01MAQ1K3CGK8T7NR6EQ1ZNRN0F",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "b1ef526d18240a8b5ffedbcd048275a2f5591fa1345b53aec7e1e680e403229e",
     "values": {
      "asset": "zephyr-sales-dashboard",
@@ -196,22 +196,22 @@
     "origin_key": "freshness:zephyr-sales-dashboard:2026-12-14T08:45:00Z",
     "redactions": [],
     "evidence_id": "E4",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "freshness_sample",
     "origin_group": "freshness_sample",
-    "retrieval_time": "2026-12-25T15:03:51.842335Z",
+    "retrieval_time": "2026-12-25T16:47:19.974580Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": "2026-12-14T08:45:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMRX258Q97KKCN561GRS",
+    "retrieved_by_attempt": "att_01MAQ1K3D0JP8G0C7B2EBK5A0D",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "2df28c8459b568c4d23ecf6435293c6cace4d3163260633ee7053e16bed924cb",
     "values": {
      "asset": "zephyr-sales-dashboard",
@@ -231,22 +231,22 @@
     "origin_key": "freshness:zephyr-sales-dashboard:2026-12-14T09:30:00Z",
     "redactions": [],
     "evidence_id": "E5",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "freshness_sample",
     "origin_group": "freshness_sample",
-    "retrieval_time": "2026-12-25T15:03:51.842335Z",
+    "retrieval_time": "2026-12-25T16:47:19.974580Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": "2026-12-14T09:30:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMRX258Q97KKCN561GRS",
+    "retrieved_by_attempt": "att_01MAQ1K3D0JP8G0C7B2EBK5A0D",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "380871942ea91ff64128bf09f96b75cb95e48c9649e740ef4f5978b5d50c0059",
     "values": {
      "end": "2026-12-14T03:30:00Z",
@@ -264,16 +264,16 @@
     "origin_key": "maintenance:zephyr-sales-dashboard:2026-12-14T03:00:00Z",
     "redactions": [],
     "evidence_id": "E6",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "maintenance_window",
     "origin_group": "maintenance_window",
-    "retrieval_time": "2026-12-25T15:03:51.863109Z",
+    "retrieval_time": "2026-12-25T16:47:19.995673Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": "2026-12-14T03:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMSJZCNGVT3Q28XTEAT4",
+    "retrieved_by_attempt": "att_01MAQ1K3DQB1V1Z49J7Q2T2D0X",
     "excerpt_omitted_reason": null
    },
    {
@@ -282,7 +282,7 @@
      "grace_minutes": "minutes",
      "cadence_minutes": "minutes"
     },
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "90e7351cb0b92e819650ce7e90015a27eef90d45609cc2b3825086a784b3aeb7",
     "values": {
      "kind": "delivery",
@@ -304,22 +304,22 @@
     "origin_key": "policy:pol-delivery-1",
     "redactions": [],
     "evidence_id": "E7",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "delivery_policy",
     "origin_group": "delivery_policy",
-    "retrieval_time": "2026-12-25T15:03:51.863109Z",
+    "retrieval_time": "2026-12-25T16:47:19.995673Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMSJZCNGVT3Q28XTEAT4",
+    "retrieved_by_attempt": "att_01MAQ1K3DQB1V1Z49J7Q2T2D0X",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "f0fe0ca5e8c60b025f3e1253d26794eee932984a251bdaff7420b1430ff9f42d",
     "values": {
      "to": "zephyr-sales-dashboard",
@@ -339,22 +339,22 @@
     "origin_key": "lineage:zephyr_publish_orders:zephyr-sales-dashboard",
     "redactions": [],
     "evidence_id": "E8",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-25T15:03:51.890991Z",
+    "retrieval_time": "2026-12-25T16:47:20.016861Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": "2026-12-14T08:41:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMTD7J2P3B32PS5W06PK",
+    "retrieved_by_attempt": "att_01MAQ1K3ECKRDRBKYCJA8J4YZN",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "8c9099b39867a18021e74e2a712d5effa1691bb4832adcf5db3368d79d4cb69f",
     "values": {
      "type": "dashboard",
@@ -375,22 +375,22 @@
     "origin_key": "consumer:zephyr-sales-dashboard",
     "redactions": [],
     "evidence_id": "E9",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "consumer_schedule",
     "origin_group": "consumer_schedule",
-    "retrieval_time": "2026-12-25T15:03:51.890991Z",
+    "retrieval_time": "2026-12-25T16:47:20.016861Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMR28GXVE33NG92XSTZE",
+    "resource_handle": "rh_01MAQ1K3CAQVBCEYYD84R3JX1D",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMTD7J2P3B32PS5W06PK",
+    "retrieved_by_attempt": "att_01MAQ1K3ECKRDRBKYCJA8J4YZN",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "ba2dea519f87adea8571532a5ac4b65d159ff70975015a91bb3623e5f40780f9",
     "values": {
      "task": "zephyr_publish_orders",
@@ -420,22 +420,22 @@
     "origin_key": "run:sched-0730:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E10",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.918025Z",
+    "retrieval_time": "2026-12-25T16:47:20.035443Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
+    "resource_handle": "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A",
     "observation_time": "2026-12-14T07:40:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
+    "retrieved_by_attempt": "att_01MAQ1K3EZVR1BG0H7Q5Z336WR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "465a7e1c22c36abe330ecebc90873e3c4272b433532c6fac014ab72927399835",
     "values": {
      "task": "zephyr_publish_orders",
@@ -465,22 +465,22 @@
     "origin_key": "run:sched-0800:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E11",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.918025Z",
+    "retrieval_time": "2026-12-25T16:47:20.035443Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
+    "resource_handle": "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A",
     "observation_time": "2026-12-14T08:10:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
+    "retrieved_by_attempt": "att_01MAQ1K3EZVR1BG0H7Q5Z336WR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "5f1c5375ff233ee9ea2376522b826f349541241c85acf5d7e871272c382b9644",
     "values": {
      "task": "zephyr_publish_orders",
@@ -510,22 +510,22 @@
     "origin_key": "run:sched-0830:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E12",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.918025Z",
+    "retrieval_time": "2026-12-25T16:47:20.035443Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
+    "resource_handle": "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A",
     "observation_time": "2026-12-14T08:40:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
+    "retrieved_by_attempt": "att_01MAQ1K3EZVR1BG0H7Q5Z336WR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "48d1dc91cb74fc3c866eb6b16c70832bf1943a3435e2efac62b6c4d8e1954e5c",
     "values": {
      "task": "zephyr_publish_orders",
@@ -557,22 +557,22 @@
     "origin_key": "run:sched-0900:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E13",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.918025Z",
+    "retrieval_time": "2026-12-25T16:47:20.035443Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
+    "resource_handle": "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A",
     "observation_time": "2026-12-14T09:02:05Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMV8NPXJVPKV55N710P8",
+    "retrieved_by_attempt": "att_01MAQ1K3EZVR1BG0H7Q5Z336WR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "83b1760d9938f4826ff6339d523f620490642778fddbf86b232e64e61e7d4a1d",
     "values": {
      "to": "zephyr_publish_orders",
@@ -592,22 +592,22 @@
     "origin_key": "lineage:zephyr_stage_orders:zephyr_publish_orders",
     "redactions": [],
     "evidence_id": "E14",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-25T15:03:51.960439Z",
+    "retrieval_time": "2026-12-25T16:47:20.069879Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
+    "resource_handle": "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A",
     "observation_time": "2026-12-14T08:31:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMWMJDBB657FSDK6XFB9",
+    "retrieved_by_attempt": "att_01MAQ1K3G0AFTH9105T1PHY7WN",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "e135bb1f7bc8e724d3275b7620032a6233635ac0836dcb39f970a586ba50029c",
     "values": {
      "to": "zephyr-finance-extract",
@@ -627,22 +627,22 @@
     "origin_key": "lineage:zephyr_publish_orders:zephyr-finance-extract",
     "redactions": [],
     "evidence_id": "E15",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-25T15:03:51.960439Z",
+    "retrieval_time": "2026-12-25T16:47:20.069879Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY",
+    "resource_handle": "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A",
     "observation_time": "2026-12-14T08:41:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMWMJDBB657FSDK6XFB9",
+    "retrieved_by_attempt": "att_01MAQ1K3G0AFTH9105T1PHY7WN",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "16acbf0f923ac763b987abcf9902a590fc501293d1dfefc0042f570f7ce38cc6",
     "values": {
      "task": "zephyr_stage_orders",
@@ -672,22 +672,22 @@
     "origin_key": "run:backfill-0800:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E16",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.984766Z",
+    "retrieval_time": "2026-12-25T16:47:20.093657Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": "2026-12-14T06:05:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
+    "retrieved_by_attempt": "att_01MAQ1K3GS0G7P8P7Y2C8Y7DZR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "d0136a4c95f8a78f0177bfc7a1de8ffda7217b73bb895488619c2f4927be03a4",
     "values": {
      "task": "zephyr_stage_orders",
@@ -717,22 +717,22 @@
     "origin_key": "run:sched-0730:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E17",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.984766Z",
+    "retrieval_time": "2026-12-25T16:47:20.093657Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": "2026-12-14T07:30:50Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
+    "retrieved_by_attempt": "att_01MAQ1K3GS0G7P8P7Y2C8Y7DZR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "38cc9bbe6347aee1d4eabffbb8dfe8aa253b8350b5275fb86fca4378bcf22812",
     "values": {
      "task": "zephyr_stage_orders",
@@ -762,22 +762,22 @@
     "origin_key": "run:sched-0800:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E18",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.984766Z",
+    "retrieval_time": "2026-12-25T16:47:20.093657Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": "2026-12-14T08:00:50Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
+    "retrieved_by_attempt": "att_01MAQ1K3GS0G7P8P7Y2C8Y7DZR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "ff73121dc5c5e38950a6c396cad33242c7836ccd705c33524cefdcde9548a1e0",
     "values": {
      "task": "zephyr_stage_orders",
@@ -807,22 +807,22 @@
     "origin_key": "run:sched-0830:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E19",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.984766Z",
+    "retrieval_time": "2026-12-25T16:47:20.093657Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": "2026-12-14T08:30:50Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
+    "retrieved_by_attempt": "att_01MAQ1K3GS0G7P8P7Y2C8Y7DZR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "40dd46394465881640a9f6b77b75d1257b2556108fc95185a035fdfe0dc1546b",
     "values": {
      "task": "zephyr_stage_orders",
@@ -853,22 +853,22 @@
     "origin_key": "run:sched-0900:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E20",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "task_run",
     "origin_group": "task_run",
-    "retrieval_time": "2026-12-25T15:03:51.984766Z",
+    "retrieval_time": "2026-12-25T16:47:20.093657Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": "2026-12-14T09:02:05Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMXC9J4SZ20FZ9GHWGVK",
+    "retrieved_by_attempt": "att_01MAQ1K3GS0G7P8P7Y2C8Y7DZR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "ba2506d9c4c7f8fcb6c345636819e34481fb7eb11d11c52410290da8f86486c9",
     "values": {
      "to": "zephyr_stage_orders",
@@ -888,22 +888,22 @@
     "origin_key": "lineage:zephyr_raw_orders:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E21",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-25T15:03:52.040090Z",
+    "retrieval_time": "2026-12-25T16:47:20.142789Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": "2026-12-14T08:31:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMZ390MVDS418WG9REXX",
+    "retrieved_by_attempt": "att_01MAQ1K3JASYGDK91AWSN2QV94",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "79455a25ec47e4f226990f3071866eef84e6ab9d4445b3da831e2839951e1b86",
     "values": {
      "to": "zephyr_raw_orders",
@@ -923,22 +923,22 @@
     "origin_key": "lineage:zephyr-orders-producer:zephyr_raw_orders",
     "redactions": [],
     "evidence_id": "E22",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "lineage_edge",
     "origin_group": "lineage_edge",
-    "retrieval_time": "2026-12-25T15:03:52.058595Z",
+    "retrieval_time": "2026-12-25T16:47:20.163047Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-12-14T08:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNMZPHTD35NNMF62JWBGF",
+    "retrieved_by_attempt": "att_01MAQ1K3JY37C6KBTKW8YRZRAZ",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "e5c795cc2637892aa201b58619321ce0f06430165f847a51489113e738b5f0ca",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -962,22 +962,22 @@
     "origin_key": "manifest:mf-0830",
     "redactions": [],
     "evidence_id": "E23",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "batch_manifest",
     "origin_group": "batch_manifest",
-    "retrieval_time": "2026-12-25T15:03:52.101959Z",
+    "retrieval_time": "2026-12-25T16:47:20.193314Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-12-14T08:31:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN114YB8AP9YJT7JSYYP",
+    "retrieved_by_attempt": "att_01MAQ1K3KYF3XQNGGVJNSDSA25",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "b5bdb188a79d23e740a06bf6d9f0feb039c29624cb229a4bca84c4738536e590",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -1001,22 +1001,22 @@
     "origin_key": "manifest:mf-0900",
     "redactions": [],
     "evidence_id": "E24",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "batch_manifest",
     "origin_group": "batch_manifest",
-    "retrieval_time": "2026-12-25T15:03:52.101959Z",
+    "retrieval_time": "2026-12-25T16:47:20.193314Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-12-14T09:01:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN114YB8AP9YJT7JSYYP",
+    "retrieved_by_attempt": "att_01MAQ1K3KYF3XQNGGVJNSDSA25",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "61d53a851a6dad800f0f32ea788b4b4918edfb4bf22118dc8a1ada80f3d3b80b",
     "values": {
      "kind": "producer",
@@ -1037,22 +1037,22 @@
     "origin_key": "deploy:dep-4411",
     "redactions": [],
     "evidence_id": "E25",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "deployment_event",
     "origin_group": "deployment_event",
-    "retrieval_time": "2026-12-25T15:03:52.182789Z",
+    "retrieval_time": "2026-12-25T16:47:20.248618Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMPEDR4P0W7Y1AE9NY34",
+    "resource_handle": "rh_01MAQ1K3AGBN2DYDVSTRYX7C8Z",
     "observation_time": "2026-12-14T08:56:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN3JRCGA8YY2V5G2H8J9",
+    "retrieved_by_attempt": "att_01MAQ1K3NNT4XEAAXG2VY3F08T",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "6d7fe85ebd763288eb472d79169503b9f65b5a5b104e898255fc5ea2a1b36b1c",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -1079,22 +1079,22 @@
     "origin_key": "contract:ct-orders-213",
     "redactions": [],
     "evidence_id": "E26",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "data_contract",
     "origin_group": "data_contract",
-    "retrieval_time": "2026-12-25T15:03:52.305593Z",
+    "retrieval_time": "2026-12-25T16:47:20.368392Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-11-02T00:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN7CV7HB9J6BEN56G4N8",
+    "retrieved_by_attempt": "att_01MAQ1K3SC5C6ZJZGXJP67V2WC",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "e9ca185be646ba8342aebdc8023e729a84e389dd34e16159ee268875d8769a78",
     "values": {
      "asset": "zephyr_raw_orders",
@@ -1123,22 +1123,22 @@
     "origin_key": "contract:ct-orders-214",
     "redactions": [],
     "evidence_id": "E27",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "data_contract",
     "origin_group": "data_contract",
-    "retrieval_time": "2026-12-25T15:03:52.305593Z",
+    "retrieval_time": "2026-12-25T16:47:20.368392Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-12-14T08:56:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN7CV7HB9J6BEN56G4N8",
+    "retrieved_by_attempt": "att_01MAQ1K3SC5C6ZJZGXJP67V2WC",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "406d714496800edf91ec5102ad9e13684f304054f25acfdba40cf5a34570f027",
     "values": {
      "kind": "producer",
@@ -1159,22 +1159,22 @@
     "origin_key": "deploy:dep-4380",
     "redactions": [],
     "evidence_id": "E28",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "deployment_event",
     "origin_group": "deployment_event",
-    "retrieval_time": "2026-12-25T15:03:52.342307Z",
+    "retrieval_time": "2026-12-25T16:47:20.395827Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
+    "resource_handle": "rh_01MAQ1K3K9J2YXDFYH03MQSM4D",
     "observation_time": "2026-12-12T10:00:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN8JCKXTRQWCZ5DEXBQS",
+    "retrieved_by_attempt": "att_01MAQ1K3T84B41ZQA6G9RECVN8",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "12c1f858d15bc83e02b99d90a79f66640d099641566e069f28003a98e8614331",
     "values": {
      "batch": "09:00",
@@ -1215,22 +1215,22 @@
     "origin_key": "api_attempts:zephyr-orders-producer:0",
     "redactions": [],
     "evidence_id": "E29",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "service_log",
     "origin_group": "service_log",
-    "retrieval_time": "2026-12-25T15:03:52.374185Z",
+    "retrieval_time": "2026-12-25T16:47:20.422155Z",
     "schema_version": "1.0",
     "original_offset": "+01:00",
-    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
+    "resource_handle": "rh_01MAQ1K3K9J2YXDFYH03MQSM4D",
     "observation_time": "2026-12-14T08:58:12Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN9HX18EZQDH2CVYQ718",
+    "retrieved_by_attempt": "att_01MAQ1K3V26KC30J7CFQ2ZEEAR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "25ee49a6231e953f9e13a63cd0c7b07ed53c484d10bd1c5c36119157a667471f",
     "values": {
      "batch": "09:00",
@@ -1271,22 +1271,22 @@
     "origin_key": "api_attempts:zephyr-orders-producer:1",
     "redactions": [],
     "evidence_id": "E30",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "service_log",
     "origin_group": "service_log",
-    "retrieval_time": "2026-12-25T15:03:52.374185Z",
+    "retrieval_time": "2026-12-25T16:47:20.422155Z",
     "schema_version": "1.0",
     "original_offset": "+01:00",
-    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
+    "resource_handle": "rh_01MAQ1K3K9J2YXDFYH03MQSM4D",
     "observation_time": "2026-12-14T08:59:03Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNN9HX18EZQDH2CVYQ718",
+    "retrieved_by_attempt": "att_01MAQ1K3V26KC30J7CFQ2ZEEAR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "c676da0e04946288f5852bc1fd6230ff3b3c00744e9b1ea5063edf5d29c5ee43",
     "values": {
      "task": "zephyr_stage_orders",
@@ -1321,22 +1321,22 @@
     "origin_key": "job:zjob-0900-stage",
     "redactions": [],
     "evidence_id": "E31",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "warehouse_job",
     "origin_group": "warehouse_job",
-    "retrieval_time": "2026-12-25T15:03:52.439826Z",
+    "retrieval_time": "2026-12-25T16:47:20.476200Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMYW1Q9XEDJJP3Q5QBPF",
+    "resource_handle": "rh_01MAQ1K3J533NAZ8PGQ9MXRWXB",
     "observation_time": "2026-12-14T09:02:00Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNBM0184BTXYS2570Y7B",
+    "retrieved_by_attempt": "att_01MAQ1K3WSBX13CWAHFX7VSFAT",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "a96831e5e60ffed7a175a66ec59f7fa70049a56df5f9ea60e44215d786445710",
     "values": {
      "path": "models/orders_stage.sql",
@@ -1381,22 +1381,22 @@
     "origin_key": "repo:zephyr-finance-models:models/orders_stage.sql:rev-zfm-77:1-21",
     "redactions": [],
     "evidence_id": "E32",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "repo_file",
     "origin_group": "repo_file",
-    "retrieval_time": "2026-12-25T15:03:52.610362Z",
+    "retrieval_time": "2026-12-25T16:47:20.558988Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNNC5ZECXG3H2E4VZ3A2S",
+    "resource_handle": "rh_01MAQ1K3X81BTJQ7RY86WTK3FF",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNGY23WB1NYD2YWDDD6Z",
+    "retrieved_by_attempt": "att_01MAQ1K3ZBRXDJ9ZR8049N0AZA",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "fc0e4fb703df435f513b5638996296ed5b2a21c7f037cb275974871238e4ad5e",
     "values": {
      "table": "zephyr_raw_orders",
@@ -1432,22 +1432,22 @@
     "origin_key": "schema:zephyr_raw_orders:2026-12-14T08:30:10Z",
     "redactions": [],
     "evidence_id": "E33",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "schema_snapshot",
     "origin_group": "schema_snapshot",
-    "retrieval_time": "2026-12-25T15:03:52.644334Z",
+    "retrieval_time": "2026-12-25T16:47:20.587225Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-12-14T08:30:10Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNHZTBQ9DZ2XB924GYGC",
+    "retrieved_by_attempt": "att_01MAQ1K4087830B5DSRJCGM1ND",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "1149ab56a723bbb4abd70b54af1f564fa9053d40ec087a260fba92249ab9c9bb",
     "values": {
      "table": "zephyr_raw_orders",
@@ -1483,22 +1483,22 @@
     "origin_key": "schema:zephyr_raw_orders:2026-12-14T09:00:10Z",
     "redactions": [],
     "evidence_id": "E34",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "schema_snapshot",
     "origin_group": "schema_snapshot",
-    "retrieval_time": "2026-12-25T15:03:52.644334Z",
+    "retrieval_time": "2026-12-25T16:47:20.587225Z",
     "schema_version": "1.0",
     "original_offset": "+00:00",
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": "2026-12-14T09:00:10Z",
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNHZTBQ9DZ2XB924GYGC",
+    "retrieved_by_attempt": "att_01MAQ1K4087830B5DSRJCGM1ND",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "ee54f64d76a42e3b7c21f18b03aa62b62e1d8b1ff5b922c25bc8e0d8248e69f5",
     "values": {
      "type": "extract",
@@ -1519,22 +1519,22 @@
     "origin_key": "consumer:zephyr-finance-extract",
     "redactions": [],
     "evidence_id": "E35",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "consumer_schedule",
     "origin_group": "consumer_schedule",
-    "retrieval_time": "2026-12-25T15:03:52.893343Z",
+    "retrieval_time": "2026-12-25T16:47:20.909060Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMX746P33NKNYXM429K5",
+    "resource_handle": "rh_01MAQ1K3GM73VD8V4MTZZBXANW",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNSR2NHVTHT49HV0RFRW",
+    "retrieved_by_attempt": "att_01MAQ1K4A9H703YW20Q5ZK9YBW",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "91c57297b830c850d5d7ba284f7dce5e1cb1b538ff5b29dd55dfa406e52fadca",
     "values": {
      "name": "zephyr-finance-extract",
@@ -1554,22 +1554,22 @@
     "origin_key": "asset:zephyr-finance-extract",
     "redactions": [],
     "evidence_id": "E36",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-25T15:03:52.949411Z",
+    "retrieval_time": "2026-12-25T16:47:20.947323Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMX746P33NKNYXM429K5",
+    "resource_handle": "rh_01MAQ1K3GM73VD8V4MTZZBXANW",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNVGK6EZGTGZZ2M7NSC5",
+    "retrieved_by_attempt": "att_01MAQ1K4BDGCMV6TAMB0T0HVA0",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "110e00125e6bc7162d153111914f809f94a5274c293b50dbee6f36677851e39a",
     "values": {
      "name": "zephyr-orders-producer",
@@ -1589,22 +1589,22 @@
     "origin_key": "asset:zephyr-orders-producer",
     "redactions": [],
     "evidence_id": "E37",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-25T15:03:52.975915Z",
+    "retrieval_time": "2026-12-25T16:47:20.968369Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ",
+    "resource_handle": "rh_01MAQ1K3K9J2YXDFYH03MQSM4D",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNWBG4XQG8JT97CS1SE7",
+    "retrieved_by_attempt": "att_01MAQ1K4C5AZ4FWJA8VNQS76ZR",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "01d15d76c4cf9725c937c037369e0cc3a2952256ea31cc9d77388b86ca48887f",
     "values": {
      "name": "zephyr_raw_orders",
@@ -1624,22 +1624,22 @@
     "origin_key": "asset:zephyr_raw_orders",
     "redactions": [],
     "evidence_id": "E38",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-25T15:03:52.989876Z",
+    "retrieval_time": "2026-12-25T16:47:20.980226Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMZDR4TBAW1XK19HCK3Y",
+    "resource_handle": "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNWSC05HHTC9YRVYSFNV",
+    "retrieved_by_attempt": "att_01MAQ1K4CF59R6F7H3VPC14F8Q",
     "excerpt_omitted_reason": null
    },
    {
     "flags": [],
     "units": {},
-    "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+    "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
     "sha256": "05d91aa62bd5822500e78279395e016eb30fbc921d8d6b6828599a429caa7032",
     "values": {
      "name": "zephyr_stage_orders",
@@ -1659,16 +1659,16 @@
     "origin_key": "asset:zephyr_stage_orders",
     "redactions": [],
     "evidence_id": "E39",
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "source_type": "asset_catalog",
     "origin_group": "asset_catalog",
-    "retrieval_time": "2026-12-25T15:03:53.005585Z",
+    "retrieval_time": "2026-12-25T16:47:20.991437Z",
     "schema_version": "1.0",
     "original_offset": null,
-    "resource_handle": "rh_01MAPVNMQDFEK5ZPM05A2143TB",
+    "resource_handle": "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE",
     "observation_time": null,
     "clock_uncertainty_ms": null,
-    "retrieved_by_attempt": "att_01MAPVNNX8HEBAVMEREJM0CPRG",
+    "retrieved_by_attempt": "att_01MAQ1K4CWKZMP1W85Q55HXN1H",
     "excerpt_omitted_reason": null
    }
   ],
@@ -1696,7 +1696,7 @@
      "policy_id": "pol-delivery-1",
      "observed_at": "2026-12-14T09:30:00Z"
     },
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "derivation_id": "D1",
     "schema_version": "1.0"
    },
@@ -1715,7 +1715,7 @@
     "parameters": {
      "task": "zephyr_stage_orders"
     },
-    "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+    "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
     "derivation_id": "D2",
     "schema_version": "1.0"
    }
@@ -1723,16 +1723,16 @@
   "schema_version": "1.0"
  },
  "identity": {
-  "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+  "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
   "status": "awaiting_review",
   "degraded": false,
   "revision": 1,
   "milestone": 2,
   "reasoning": "rules_only",
-  "created_at": "2026-12-25T15:03:53.625296Z",
+  "created_at": "2026-12-25T16:47:21.514804Z",
   "data_cutoff": "2026-12-14T09:35:00Z",
   "environment": "production",
-  "incident_id": "INC-01MAPVNMN16EMHC92Z8W23QM7A",
+  "incident_id": "INC-01MAQ1K395AMKTDFT9AM3ERTWN",
   "input_source": {
    "mode": "recorded_bundle",
    "files": 0,
@@ -1747,7 +1747,7 @@
   "parent_revision": null,
   "degraded_reasons": [],
   "follow_up_answer": null,
-  "input_fingerprint": "0eccef454b4d3bb59b38dd6d9ce293d2586af9564fa19eb202816392449a6a4b",
+  "input_fingerprint": "e676593ac75c3183d89cdf5b15b7e97280b13e067283779806a573e77545fa7a",
   "follow_up_question": null
  },
  "challenge": {
@@ -1911,6 +1911,7 @@
      "revision_deployed:supported->unknown",
      "lines_match:supported->unknown",
      "output_preserved:supported->unknown",
+     "rehearsed:supported->inapplicable",
      "cause:High->Low"
     ],
     "remaining_ids": [
@@ -1972,6 +1973,16 @@
       "premise_id": "output_preserved",
       "evidence_ids": [],
       "schema_version": "1.0"
+     },
+     {
+      "after": "inapplicable",
+      "before": "supported",
+      "needed": null,
+      "finding": "the tables of the rehearsal cannot be built from the records left",
+      "question": "Does the changed query work on made-up rows in tables like the ones on record?",
+      "premise_id": "rehearsed",
+      "evidence_ids": [],
+      "schema_version": "1.0"
      }
     ]
    },
@@ -2029,7 +2040,7 @@
     "changed_premises": []
    }
   ],
-  "runtime_ms": 245.5,
+  "runtime_ms": 56.4,
   "cause_grade": "High",
   "limitations": [
    "Only records that this investigation had already read were weighed again; nothing was read, run or changed.",
@@ -2041,7 +2052,7 @@
   "source_reads": 0,
   "policy_version": "1.0",
   "schema_version": "1.0",
-  "premises_checked": 13
+  "premises_checked": 14
  },
  "diagnosis": {
   "rival": {
@@ -2060,7 +2071,7 @@
     "E25"
    ],
    "failure_class": "schema_contract",
-   "hypothesis_id": "H31",
+   "hypothesis_id": "H33",
    "closure_reason": "defining observation not seen: A field of the input has a different data type at the failure than at the healthy run. (type changes: none)",
    "schema_version": "1.0",
    "evidence_against": [
@@ -2685,7 +2696,51 @@
    "silent-failure baseline for zephyr_raw_orders: only 1 comparable points, need 7"
   ]
  },
- "fingerprint": "2ce293ed7c94128e67c2debd6d6654f5ab15698c088091d9607902fb149c76e0",
+ "prevention": {
+  "kind": "schema",
+  "rule": "Every column that models/orders_stage.sql reads from zephyr_raw_orders is still there, with the same type and null rule: currency, customer_ref, net_cents, order_id.",
+  "runs": "before each release of zephyr-orders-producer",
+  "quiet": 1,
+  "before": "the failure",
+  "limits": [
+   "It was replayed over the records of this incident only. Tracer has not set it up anywhere."
+  ],
+  "summary": "This check would have caught it at 08:56 UTC, 6 minutes before the failure, and stays quiet on 1 earlier reading.",
+  "readings": [
+   {
+    "time": "2026-12-14T08:30:10Z",
+    "fires": false,
+    "label": "zephyr_raw_orders has every column that the query reads",
+    "evidence_ids": [
+     "E33",
+     "E32"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "time": "2026-12-14T08:56:00Z",
+    "fires": true,
+    "label": "net_cents is gone",
+    "evidence_ids": [
+     "E34",
+     "E32",
+     "E25"
+    ],
+    "schema_version": "1.0"
+   }
+  ],
+  "caught_at": "2026-12-14T08:56:00Z",
+  "evidence_ids": [
+   "E33",
+   "E32",
+   "E34",
+   "E25"
+  ],
+  "false_alarms": 0,
+  "lead_minutes": 6.1,
+  "schema_version": "1.0"
+ },
+ "fingerprint": "80f38e4aa8c8a9da82a3ade66ffda42d8a0b770ac0d847840a26980380f5298e",
  "observation": {
   "alerts": [
    {
@@ -2997,20 +3052,20 @@
    }
   ],
   "handles": {
-   "rh_01MAPVNMPEDR4P0W7Y1AE9NY34": "alert stream",
-   "rh_01MAPVNMQDFEK5ZPM05A2143TB": "zephyr_stage_orders",
-   "rh_01MAPVNMR28GXVE33NG92XSTZE": "zephyr-sales-dashboard",
-   "rh_01MAPVNMTTQNCYEZV3CZ0CFPCY": "zephyr_publish_orders",
-   "rh_01MAPVNMVNH6EAQD6FSQE31Z6Z": "zephyr_orders_pipeline",
-   "rh_01MAPVNMX746P33NKNYXM429K5": "zephyr-finance-extract",
-   "rh_01MAPVNMXSQAENA61D9TC5KSHZ": "zjob-bf-stage",
-   "rh_01MAPVNMY1GKCARTXJWS74ZN4M": "zjob-0730-stage",
-   "rh_01MAPVNMY8WA2N8KW2W9KS3HC4": "zjob-0800-stage",
-   "rh_01MAPVNMYF35EW3MWZWN9MNVRK": "zjob-0830-stage",
-   "rh_01MAPVNMYW1Q9XEDJJP3Q5QBPF": "zjob-0900-stage",
-   "rh_01MAPVNMZDR4TBAW1XK19HCK3Y": "zephyr_raw_orders",
-   "rh_01MAPVNMZZ3Z8Y0B7HY4TR56VZ": "zephyr-orders-producer",
-   "rh_01MAPVNNC5ZECXG3H2E4VZ3A2S": "zephyr-finance-models:models/orders_stage.sql"
+   "rh_01MAQ1K3AGBN2DYDVSTRYX7C8Z": "alert stream",
+   "rh_01MAQ1K3BS3KZ8T7Z0BZ3D4QYE": "zephyr_stage_orders",
+   "rh_01MAQ1K3CAQVBCEYYD84R3JX1D": "zephyr-sales-dashboard",
+   "rh_01MAQ1K3EPMMYRBBXKBNB5JP8A": "zephyr_publish_orders",
+   "rh_01MAQ1K3F924C2VSXW6805SHFN": "zephyr_orders_pipeline",
+   "rh_01MAQ1K3GM73VD8V4MTZZBXANW": "zephyr-finance-extract",
+   "rh_01MAQ1K3H38NFFCR7N4SX44JH4": "zjob-bf-stage",
+   "rh_01MAQ1K3HBETX1ZV6J7NEFWW32": "zjob-0730-stage",
+   "rh_01MAQ1K3HJTHWMFB09QRFXXRPD": "zjob-0800-stage",
+   "rh_01MAQ1K3HS5GVFBC81KCYWE4XS": "zjob-0830-stage",
+   "rh_01MAQ1K3J533NAZ8PGQ9MXRWXB": "zjob-0900-stage",
+   "rh_01MAQ1K3JK7A5AQV7ACVQDR4A4": "zephyr_raw_orders",
+   "rh_01MAQ1K3K9J2YXDFYH03MQSM4D": "zephyr-orders-producer",
+   "rh_01MAQ1K3X81BTJQ7RY86WTK3FF": "zephyr-finance-models:models/orders_stage.sql"
   },
   "timeline": [
    {
@@ -3932,6 +3987,65 @@
    },
    {
     "source": "playbook:infra_config",
+    "status": "weakened",
+    "relation": "none",
+    "component": "zephyr_stage_orders",
+    "mechanism": "input_growth_exhausted_resources",
+    "related_to": null,
+    "description": "The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.",
+    "evidence_for": [],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H28",
+    "closure_reason": "expected observation not seen: The failure reports exhausted memory, disk or compute.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "input_volume_jump",
+     "resource_limit_error"
+    ],
+    "contradicting_observations": [
+     "input_missing_or_incomplete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "metrics.query on input_table"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "weakened",
+    "relation": "none",
+    "component": "zephyr_stage_orders",
+    "mechanism": "input_growth_exceeded_time_limit",
+    "related_to": null,
+    "description": "The input grew far beyond its usual size, and the workload ran past a time limit that had been enough before.",
+    "evidence_for": [],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H29",
+    "closure_reason": "expected observation not seen: The failure reports that the work ran past its time limit.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "input_volume_jump",
+     "time_limit_error"
+    ],
+    "contradicting_observations": [
+     "input_missing_or_incomplete",
+     "provider_incident_overlaps_failure"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "metrics.query on input_table"
+   },
+   {
+    "source": "playbook:infra_config",
     "status": "rejected",
     "relation": "none",
     "component": "zephyr_stage_orders",
@@ -3940,7 +4054,7 @@
     "description": "The workload ran past the time limit set for it.",
     "evidence_for": [],
     "failure_class": "infra_config",
-    "hypothesis_id": "H28",
+    "hypothesis_id": "H30",
     "closure_reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -3969,7 +4083,7 @@
     "description": "The worker running the task was stopped or lost contact before the task finished.",
     "evidence_for": [],
     "failure_class": "infra_config",
-    "hypothesis_id": "H29",
+    "hypothesis_id": "H31",
     "closure_reason": "defining observation not seen: The failure reports that the worker running the task stopped or lost contact. (the error text reports something else)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4007,7 +4121,7 @@
      "E34"
     ],
     "failure_class": "schema_contract",
-    "hypothesis_id": "H30",
+    "hypothesis_id": "H32",
     "closure_reason": "every expected observation holds and no contradicting observation was seen",
     "schema_version": "1.0",
     "evidence_against": [],
@@ -4046,7 +4160,7 @@
      "E25"
     ],
     "failure_class": "schema_contract",
-    "hypothesis_id": "H31",
+    "hypothesis_id": "H33",
     "closure_reason": "defining observation not seen: A field of the input has a different data type at the failure than at the healthy run. (type changes: none)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4081,7 +4195,7 @@
      "E25"
     ],
     "failure_class": "schema_contract",
-    "hypothesis_id": "H32",
+    "hypothesis_id": "H34",
     "closure_reason": "defining observation not seen: A field of the input that was required at the healthy run allows nulls at the failure. (now optional: none)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4108,12 +4222,91 @@
     "status": "rejected",
     "relation": "none",
     "component": "zephyr_stage_orders",
+    "mechanism": "added_field_made_name_ambiguous",
+    "related_to": null,
+    "description": "A second input of the query gained a column whose name the query uses without saying which input it means.",
+    "evidence_for": [
+     "E19",
+     "E20",
+     "E23",
+     "E24",
+     "E25"
+    ],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H35",
+    "closure_reason": "contradicted by observation: A field present in the healthy input is absent from the failing input.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E33",
+     "E34"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "joined_input_gained_same_name",
+     "query_rejected_error",
+     "reader_unchanged_between_runs"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "zephyr_stage_orders",
+    "mechanism": "added_field_passed_into_output",
+    "related_to": null,
+    "description": "The input gained a column, and the reader selects every column, so its output no longer fits the table it writes to.",
+    "evidence_for": [
+     "E23",
+     "E24",
+     "E25",
+     "E32"
+    ],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H36",
+    "closure_reason": "contradicted by observation: A field present in the healthy input is absent from the failing input.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E33",
+     "E34"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "input_gained_field",
+     "reader_takes_every_field",
+     "schema_rejected_error"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "zephyr_stage_orders",
     "mechanism": "arriving_data_does_not_fit_table",
     "related_to": null,
     "description": "The table refused what arrived, because its columns or their types are not the declared ones.",
     "evidence_for": [],
     "failure_class": "schema_contract",
-    "hypothesis_id": "H33",
+    "hypothesis_id": "H37",
     "closure_reason": "contradicted by observation: A field present in the healthy input is absent from the failing input.",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4146,7 +4339,7 @@
      "E32"
     ],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H34",
+    "hypothesis_id": "H38",
     "closure_reason": "contradicted by observation: A field present in the healthy input is absent from the failing input.",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4181,7 +4374,7 @@
      "E34"
     ],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H35",
+    "hypothesis_id": "H39",
     "closure_reason": "contradicted by observation: A field present in the healthy input is absent from the failing input.",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4215,7 +4408,7 @@
     "description": "Duplicate keys already exist in the upstream input, which multiplies rows in a join.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H36",
+    "hypothesis_id": "H40",
     "closure_reason": "the records that would settle it are not among those available to read",
     "schema_version": "1.0",
     "evidence_against": [],
@@ -4241,7 +4434,7 @@
     "description": "The warehouse rejected the query, and a release had changed the query after the last healthy run.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H37",
+    "hypothesis_id": "H41",
     "closure_reason": "contradicted by observation: A field present in the healthy input is absent from the failing input.",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4278,7 +4471,7 @@
      "E20"
     ],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H38",
+    "hypothesis_id": "H42",
     "closure_reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4293,7 +4486,8 @@
     ],
     "contradicting_observations": [
      "code_release_before_failure",
-     "statement_malformed_error"
+     "statement_malformed_error",
+     "joined_input_gained_same_name"
     ],
     "corroborating_observations": [],
     "cheapest_discriminating_check": null
@@ -4308,7 +4502,7 @@
     "description": "The output became abnormal while the input stayed normal, and a release had changed the transformation.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H39",
+    "hypothesis_id": "H43",
     "closure_reason": "defining observation not seen: A code release reached the failing workload after the last healthy run. (both runs used the same code revision)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4336,7 +4530,7 @@
     "description": "The output became abnormal while the input stayed normal, and a commit had changed the transformation; no record says which revision ran.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H40",
+    "hypothesis_id": "H44",
     "closure_reason": "defining observation not seen: A commit changed the code of the failing workload after the last healthy run; which revision ran is not recorded. (no commit to the code of the workload is recorded in the window)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4364,7 +4558,7 @@
     "description": "The statement found more than one row for a key it requires to be unique.",
     "evidence_for": [],
     "failure_class": "sql_transformation",
-    "hypothesis_id": "H41",
+    "hypothesis_id": "H45",
     "closure_reason": "defining observation not seen: The failure reports duplicate rows for a key that must be unique. (the error text reports something else)",
     "schema_version": "1.0",
     "evidence_against": [
@@ -4555,7 +4749,7 @@
    },
    "outcome": "proposed",
    "reasons": [],
-   "playbook": "schema_contract 1.4",
+   "playbook": "schema_contract 1.5",
    "premises": [
     {
      "stage": "before_proposing",
@@ -4724,6 +4918,21 @@
      "conflicting_ids": []
     },
     {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "On made-up rows the recorded failure comes back, and with the change the query returns what it did before.",
+     "question": "Does the changed query work on made-up rows in tables like the ones on record?",
+     "premise_id": "rehearsed",
+     "evidence_ids": [
+      "E32",
+      "E33",
+      "E34"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
      "stage": "before_applying",
      "needed": "Confirm that models/orders_stage.sql still has the state shown here",
      "result": "unknown",
@@ -4829,6 +5038,78 @@
    "schema_version": "1.0"
   },
   "rollback": "If reconciliation fails, withhold the new partition and keep the last verified output marked stale. Restore a compatible reader and producer together before retrying.",
+  "rehearsal": {
+   "steps": [
+    {
+     "ran": true,
+     "rows": 4,
+     "step": "before",
+     "title": "Before the failure",
+     "columns": [
+      "order_id",
+      "customer_ref",
+      "region",
+      "currency",
+      "placed_at",
+      "status",
+      "channel",
+      "discount_code",
+      "tax_minor",
+      "net_cents",
+      "shipping_minor"
+     ],
+     "outcome": "runs and returns 4 rows",
+     "schema_version": "1.0"
+    },
+    {
+     "ran": false,
+     "rows": null,
+     "step": "now",
+     "title": "As it failed",
+     "columns": [],
+     "outcome": "fails on a column that is not there: net_cents",
+     "schema_version": "1.0"
+    },
+    {
+     "ran": true,
+     "rows": 4,
+     "step": "changed",
+     "title": "With the change",
+     "columns": [
+      "order_id",
+      "customer_ref",
+      "region",
+      "currency",
+      "placed_at",
+      "status",
+      "channel",
+      "discount_code",
+      "tax_minor",
+      "net_cents",
+      "shipping_minor"
+     ],
+     "outcome": "runs and returns 4 rows, the same as before",
+     "schema_version": "1.0"
+    }
+   ],
+   "engine": "DuckDB 2.0.1",
+   "status": "confirmed",
+   "summary": "On made-up rows the recorded failure comes back, and with the change the query returns what it did before.",
+   "reproduced": true,
+   "runtime_ms": 355.9,
+   "assumptions": [
+    "The rows are made up. This tests the text of the query, not the real data, its volume or its cost.",
+    "The schema records do not list every column, so these were taken from the query, with their types guessed: region, placed_at, status, channel, discount_code, tax_minor and 2 more.",
+    "The query ran in a local engine that follows most, not all, of the rules of the warehouse."
+   ],
+   "evidence_ids": [
+    "E32",
+    "E33",
+    "E34"
+   ],
+   "recorded_error": "Unrecognized name: net_cents at [16:12]",
+   "schema_version": "1.0"
+  },
   "acceptance": [
    {
     "known": true,
@@ -5108,12 +5389,12 @@
    "thinking": false,
    "temperature": 0.2
   },
-  "elapsed_s": 1.9,
+  "elapsed_s": 1.7,
   "resources": {
-   "worker_cpu_seconds": 1.63,
+   "worker_cpu_seconds": 1.12,
    "worker_peak_memory_mb": 855
   },
-  "cache_hits": 5,
+  "cache_hits": 6,
   "cost_basis": "local compute only; no external service",
   "model_name": "disabled",
   "model_calls": 0,
@@ -5129,7 +5410,7 @@
    "policy.get": 1,
    "contract.get": 1,
    "lineage.list": 6,
-   "metrics.query": 1,
+   "metrics.query": 2,
    "data.profile.get": 1,
    "incidents.search": 1,
    "warehouse.job.get": 1,
@@ -5157,19 +5438,19 @@
    "narrator": "3",
    "diagnostician": "3"
   },
-  "trace_reference": "/api/v1/runs/run_01MAPVNMN16EMHC92Z8W23QM7B/trace",
+  "trace_reference": "/api/v1/runs/run_01MAQ1K395AMKTDFT9AM3ERTWP/trace",
   "external_services": [],
   "playbook_versions": {
    "generic": "1.0",
    "gcp_service": "1.2",
    "data_quality": "1.1",
-   "infra_config": "1.1",
+   "infra_config": "1.2",
    "data_pipeline": "1.2",
    "api_dependency": "1.4",
-   "schema_contract": "1.4",
+   "schema_contract": "1.5",
    "auth_permissions": "1.2",
    "framework_defect": "1.2",
-   "sql_transformation": "1.2"
+   "sql_transformation": "1.3"
   },
   "model_calls_failed": 0,
   "model_calls_completed": 0

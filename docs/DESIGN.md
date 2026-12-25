@@ -49,27 +49,19 @@ A reviewer can ask what a proposed change rests on. Tracer leaves out one source
 - the source the diagnosis rests on, such as the query that failed
 - a source that should make no difference, as a control
 
-The result sits next to the original and is marked as hypothetical. The cause and the change are judged separately, so a reviewer can see a cause survive while the change loses its support. Copies of one record count as one source and are left out together, and a second independent source keeps the change standing.
+The result sits next to the original, marked as hypothetical. The cause and the change are judged separately. Copies of one record count as one source and are left out together, and a second independent source keeps the change standing.
 
-It uses the records already read, with no further reads and no model. If the rerun with every record does not match the official result, or it takes too long, the comparison is not shown and the page says why. It shows what the decision rests on, not that the change will work in production.
+It makes no further reads and uses no model. If the rerun with every record does not match the official result, or it takes too long, the comparison is not shown and the page says why.
 
-## 5. Trying the change
+## 5. Trying the change, and catching it next time
 
-When the change is an edit to a query, Tracer tries it before a person sees it. It builds small tables from the recorded columns, fills them with made-up rows and runs the query three times:
+When the change edits a query, Tracer tries it on small tables of made-up rows, built from the recorded columns. It runs the query as it was before the failure, as it failed, and with the change. The second run should give the error on record, and the third should return what the first did. If the changed query fails or returns something else, no change is proposed. If it can't be tried, the report says so.
 
-1. as it was before the failure, which should work
-2. as it failed, which should give the error on record
-3. with the change, which should return what the first run did
+This runs in DuckDB, a small local engine, and is the only program an investigation starts. It gets the query as text and none of the worker's passwords, refuses to open files or web addresses, and is stopped after a few seconds.
 
-If the changed query fails or returns something else, no change is proposed. If the failure doesn't come back, or the query can't be tried, the report says so and the other conditions decide.
+Tracer also looks for one check that would have caught the incident earlier. It replays the check over the incident's records and shows when it would have fired, false alarms included. It is offered only if it fires before the failure and the first alert, and Tracer never sets it up.
 
-It runs in DuckDB, a small local engine. This is the only program an investigation starts. The program is fixed, gets the query as text and none of the worker's passwords, and refuses to open files or web addresses. It is stopped after a few seconds.
-
-## 6. Catch it next time
-
-Once a cause is supported, Tracer looks for one check that would have caught it earlier. It replays that check over the records of the incident and shows when it would have fired, and what it would have said on every earlier reading, false alarms included. A check that would not have fired before the failure and the first alert is not offered. Tracer never sets the check up.
-
-## 7. Tools and the AI model
+## 6. Tools and the AI model
 
 The agent has 19 read capabilities, such as runs, logs, schemas, metrics, deployments and quotas. None of them accepts a query, a web address or a command.
 
@@ -84,7 +76,7 @@ The optional model is Qwen3, running locally in Ollama. We chose it because it i
 
 If the model is off, slow or wrong, the rules finish the report.
 
-## 8. Safety
+## 7. Safety
 
 - **Read-only.** Source folders are mounted read-only, and Tracer has no way to apply a change.
 - **A person decides.** The server works out what is being decided from the stored version of the report: a recommendation, or only an assessment. Approval is final, is tied to that version, and does not say that the incident is resolved. A repeated request with a different reason, question or reviewer is refused.
@@ -95,32 +87,15 @@ If the model is off, slow or wrong, the rules finish the report.
 
 For a real Google Cloud project, use a service account with viewer roles only: BigQuery metadata and resource viewer, logging, monitoring, asset, quota and service health viewer. Do not give it `bigquery.dataViewer`, `editor` or `owner`.
 
-## 9. Results
+## 8. Results
 
 We built both the test cases and the agent, and ran these tests with the model turned off. "First run" is the score before we fixed what the suite found. The later score shows only that those fixes work.
 
-| Test suite | First run | After fixes |
-|---|---:|---:|
-| 1. Incidents in Tracer's own format | 14 of 32 | 32 of 32 |
-| 2. Raw evidence folders | 17 of 20 | 20 of 20 |
-| 3. Exports from common tools | 2 of 12 | 12 of 12 |
-| 4. Reports, spreadsheets and notes | 4 of 12 | 12 of 12 |
-| 5. Nested events and status pages | 4 of 12 | 12 of 12 |
-| 6. More tool exports | 5 of 12 | 12 of 12 (one answer key corrected) |
-| 7. More tool exports, other failures | 7 of 12 | 12 of 12 (one answer key widened) |
+- **32 incidents in Tracer's own format:** 14 passed on the first run, and all pass after fixes.
+- **20 raw evidence folders:** 17 on the first run, then all.
+- **60 incidents from tool exports, spreadsheets, notes and status pages, in five suites:** 2, 4, 4, 5 and 7 of 12 on the first run, then all, with two answer keys corrected or widened.
 
-We also broke the parcel system 35 times and ran three healthy checks, without telling Tracer:
-
-| Measure | First run | After fixes, new seeds |
-|---|---:|---:|
-| Noticed, or rightly stayed silent | **38 of 38** | 38 of 38 |
-| One incident for one break | **34 of 35** | 35 of 35 |
-| First failing component | **32 of 35** | 35 of 35 |
-| Failure class (34 scored later) | **24 of 35** | 34 of 34 |
-| Cause | **23 of 35** | 35 of 35 |
-| No wrong cause stated as supported | **35 of 35** | 35 of 35 |
-
-The parcel results are saved in [eval/lab_results](../eval/lab_results).
+We also broke the parcel system 35 times and ran three healthy checks, without telling Tracer. On the first run it noticed every break, stayed silent on all three healthy checks and stated no wrong cause as supported. It made one incident for one break in 34 of 35, and found the first failing component in 32, the failure class in 24 and the cause in 23. After fixes, on new seeds, it got all of them. The results are saved in [eval/lab_results](../eval/lab_results).
 
 Last, we froze 36 new incidents before the final work on the rules and ran them once, with the model off. We wrote both the incidents and the rules, so this is not an independent test. 27 have a known cause, and 9 test restraint, such as false alarms and contradicting records.
 
@@ -133,15 +108,15 @@ Last, we froze 36 new incidents before the final work on the rules and ran them 
 | Change to the wrong place, or an extra edit | **0 of 36** | 0 |
 | Private data or hidden instructions let through | **0 of 36** | 0 |
 
-The three missed changes named the right library, version and place, but called the version pin a setting. The two missed causes were error messages with unfamiliar wording. After fixing both, the same incidents score 27 of 27 and 14 of 14, which shows only that the fixes work. The median run took 1.6 seconds. Both runs are saved in [eval/final/results](../eval/final/results), and `python -m eval.run_final` repeats them.
+The three missed changes called a library's version pin a setting. The two missed causes were error messages with unfamiliar wording. After fixing both, the same incidents score 27 of 27 and 14 of 14, which shows only that the fixes work. The median run took 1.6 seconds. Both runs are saved in [eval/final/results](../eval/final/results), and `python -m eval.run_final` repeats them.
 
-## 10. Limits
+## 9. Limits
 
 - Tracer reads exported files. It has not been run against a live cloud project.
 - A cause outside its playbooks gets a Low grade and a list of next steps, not an explanation.
 - It can miss a related change that no record links to the failure. It sees a jump in input size only when the records count rows or bytes for an earlier batch too.
-- Trying a change tests the text of the query on made-up rows. It says nothing about the real data, its volume or its cost, and DuckDB does not follow every rule of BigQuery. Only edits to queries can be tried.
-- The check under "Catch it next time" is replayed over one incident's records, so how often it would fire by mistake is not known.
+- Trying a change tests the query's text, not the real data, its volume or its cost, and DuckDB does not follow every rule of BigQuery. Only edits to queries can be tried.
+- The earlier check is replayed over one incident only, so how often it would fire by mistake is not known.
 - If two unrelated things break at once, it explains the first and lists the other.
 - The final incidents were not run with the AI model, so there is no comparison between the two modes on them. `python -m eval.run_final --model` runs six of them with the model.
 - SQL templates and macros are not expanded, so a change to such a query can be withheld.

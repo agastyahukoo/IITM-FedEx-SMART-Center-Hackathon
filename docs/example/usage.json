@@ -1,14 +1,14 @@
 {
- "run_id": "run_01MAPVNMN16EMHC92Z8W23QM7B",
+ "run_id": "run_01MAQ1K395AMKTDFT9AM3ERTWP",
  "denials": 0,
  "repairs": 0,
  "retries": 0,
- "elapsed_s": 1.9,
+ "elapsed_s": 1.7,
  "resources": {
-  "worker_cpu_seconds": 1.63,
+  "worker_cpu_seconds": 1.12,
   "worker_peak_memory_mb": 855
  },
- "cache_hits": 5,
+ "cache_hits": 6,
  "model_name": "disabled",
  "model_calls": 0,
  "input_tokens": 0,
@@ -24,7 +24,7 @@
   "policy.get": 1,
   "contract.get": 1,
   "lineage.list": 6,
-  "metrics.query": 1,
+  "metrics.query": 2,
   "data.profile.get": 1,
   "incidents.search": 1,
   "warehouse.job.get": 1,
