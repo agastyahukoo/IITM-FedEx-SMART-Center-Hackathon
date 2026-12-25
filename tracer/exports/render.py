@@ -142,7 +142,7 @@ def safety_lines(decision: dict[str, Any] | None) -> list[str]:
     ]
     return lines + [
         f"- {'Blocks the proposal' if p['stage'] == 'before_proposing' else 'Settle before applying'}: {p['question']}"
-        f" {p['finding']}{cited([*p['evidence_ids'], *p['conflicting_ids']])}"
+        f" {p['finding']}.{cited([*p['evidence_ids'], *p['conflicting_ids']])}"
         + (f" Needed: {p['needed']}" if p.get("needed") else "")
         for p in left
     ]

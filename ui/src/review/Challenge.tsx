@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { FlaskConical, Undo2 } from "lucide-react";
 import type { Challenge, Pack, Scenario } from "../api";
-import { DIAGNOSIS, PROPOSAL, ROLES, heldConditions, readable, settled } from "./text";
+import { DIAGNOSIS, PROPOSAL, ROLES, asSentence, heldConditions, readable, settled } from "./text";
 
 type Cites = (ids: string[]) => ReactNode;
 
@@ -78,7 +78,7 @@ function Compared({ challenge, scenario: s, cites }: { challenge: Challenge; sce
                 {p.before} → {p.after}
               </span>
               <p>
-                {readable(p.finding)} {cites(p.evidence_ids)}
+                {asSentence(p.finding)} {cites(p.evidence_ids)}
               </p>
             </div>
           ))}

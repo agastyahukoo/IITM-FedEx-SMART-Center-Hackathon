@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Challenge, Scenario } from "../api";
-import { heldConditions, readable, settled } from "./text";
+import { asSentence, heldConditions, readable, settled } from "./text";
 
 const premise = (premise_id: string, after: string, needed: string | null) => ({
   premise_id,
@@ -34,6 +34,10 @@ describe("times inside a sentence", () => {
     expect(readable("ended at 2026-12-14T09:02:05Z, then 2026-12-14T09:03:00+00:00.")).toBe(
       "ended at 2026-12-14 09:02 UTC, then 2026-12-14 09:03 UTC.",
     );
+  });
+  it("open a finding as a sentence without changing a name", () => {
+    expect(asSentence("no later change is on record")).toBe("No later change is on record.");
+    expect(asSentence("net_cents was removed.")).toBe("net_cents was removed.");
   });
   it("leave other offsets alone", () => {
     expect(readable("2026-12-14T09:02:05+05:30")).toBe("2026-12-14T09:02:05+05:30");

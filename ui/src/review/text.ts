@@ -5,6 +5,13 @@ export const pretty = (s: string) => s.replaceAll("_", " ");
 /** Times inside sentences are kept as recorded and only shortened for reading. */
 export const readable = (s: string) => s.replace(/(\d{4}-\d\d-\d\d)T(\d\d:\d\d)(?::\d\d(?:\.\d+)?)?(?:Z|\+00:00)/g, "$1 $2 UTC");
 
+/** A finding as a sentence of its own. Names keep their case. */
+export const asSentence = (s: string) => {
+  const text = readable(s).trim();
+  const first = /^[a-z]+(?=[\s,.]|$)/.test(text) ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+  return /[.!?”]$/.test(first) ? first : first + ".";
+};
+
 export const ROLES: Record<Scenario["role"], string> = {
   change_proof: "The change rests on it",
   diagnosis_proof: "The diagnosis rests on it",

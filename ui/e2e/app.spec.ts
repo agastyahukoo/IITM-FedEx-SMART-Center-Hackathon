@@ -561,7 +561,7 @@ describe("incident review", () => {
     await page.getByRole("heading", { name: /^Evidence E/ }).waitFor();
     assert.equal((await dialogs()).length, 2, "the record opens above the comparison");
     await page.keyboard.press("Escape");
-    await page.waitForFunction(() => !document.querySelector(".drawer"));
+    for (let tries = 0; tries < 20 && (await dialogs()).length > 1; tries += 1) await page.waitForTimeout(50);
     assert.deepEqual(await dialogs(), ["Challenge this fix"], "Escape closes the record only");
     await page.setViewportSize({ width: 390, height: 844 });
     assert.ok((await sideways()) <= 0, "the comparison scrolls sideways on a narrow screen");

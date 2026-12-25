@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import type { Pack, Premise } from "../api";
 import { Diff } from "./Diff";
-import { pretty, readable } from "./text";
+import { asSentence, pretty, readable } from "./text";
 
 type Cites = (ids: string[]) => ReactNode;
 type Advice = Pack["recommendation"];
 
+const STATUS: Record<string, string> = {
+  proposed_not_applied: "Proposed, not applied",
+  withheld_pending_evidence: "Withheld until more evidence is read",
+  none: "No action proposed",
+};
 const NOW = { hurt: "Hurt by the incident", at_risk: "At risk", healthy: "Healthy now", unknown: "Not known" };
 
 function Points({ title, items }: { title: string; items: string[] | undefined }) {
@@ -33,7 +38,7 @@ function Conditions({ decision, cites }: { decision: NonNullable<Advice["decisio
         {p.result === "supported" ? "Holds" : p.stage === "before_proposing" ? "Blocks the proposal" : "Settle before applying"}
       </span>
       <div>
-        {readable(p.finding)} {p.result !== "supported" && p.needed && <>Needed: {p.needed} </>}
+        {asSentence(p.finding)} {p.result !== "supported" && p.needed && <>Needed: {asSentence(p.needed)} </>}
         {cites([...p.evidence_ids, ...p.conflicting_ids])}
       </div>
     </div>
@@ -135,9 +140,9 @@ export function Proposal({ pack, cites }: { pack: Pack; cites: Cites }) {
   return (
     <>
       <h2>
-        {pretty(r.status)} {r.advice_grade && <small>Advice confidence · {r.advice_grade}</small>}
+        {STATUS[r.status] ?? pretty(r.status)} {r.advice_grade && <small>Advice confidence · {r.advice_grade}</small>}
       </h2>
-      {r.withheld_reason && <p className="warn">{readable(r.withheld_reason)}</p>}
+      {r.withheld_reason && <p className="warn">{asSentence(r.withheld_reason)}</p>}
       <p>
         {readable(r.description)} {cites(r.evidence_ids)}
       </p>
