@@ -99,10 +99,21 @@ class ChangeKind(StrEnum):
     dependency_version = "dependency_version"
 
 
+class Operation(StrEnum):
+    rename_field = "rename_field"
+    cast_field = "cast_field"
+    guard_division = "guard_division"
+    restore_lines = "restore_lines"
+    restore_setting = "restore_setting"
+    restore_binding = "restore_binding"
+    restore_version = "restore_version"
+
+
 class ProposedChange(TracerModel):
     """The change itself, for a person to review and apply. Tracer has no way to apply it."""
 
     kind: ChangeKind
+    operation: Operation | None = None
     label: Literal["PROPOSED, NOT APPLIED"] = "PROPOSED, NOT APPLIED"
     repository: str | None = None
     file: str | None = None
@@ -119,6 +130,58 @@ class AffectedComponent(TracerModel):
     name: str
     effect: str
     evidence_ids: list[str] = Field(default_factory=list)
+
+
+class PremiseResult(StrEnum):
+    supported = "supported"
+    contradicted = "contradicted"
+    unknown = "unknown"
+    inapplicable = "inapplicable"
+
+
+class PremiseStage(StrEnum):
+    """Whether the records must settle a premise before advice is given, or a person before it is carried out."""
+
+    before_proposing = "before_proposing"
+    before_applying = "before_applying"
+
+
+class Premise(TracerModel):
+    premise_id: str
+    question: str
+    result: PremiseResult
+    stage: PremiseStage = PremiseStage.before_proposing
+    finding: str = ""
+    evidence_ids: list[str] = Field(default_factory=list)
+    conflicting_ids: list[str] = Field(default_factory=list)
+    needed: str | None = None
+
+    @property
+    def blocks(self) -> bool:
+        if self.result is PremiseResult.contradicted:
+            return True
+        return self.stage is PremiseStage.before_proposing and self.result is PremiseResult.unknown
+
+
+class ChangeScope(TracerModel):
+    kind: ChangeKind
+    repository: str | None = None
+    file: str | None = None
+    revision: str | None = None
+    lines: list[int] = Field(default_factory=list)
+    resource: str | None = None
+    setting: str | None = None
+
+
+class ProposalDecision(TracerModel):
+    """Whether the evidence lets this advice be given, and the premises that decided it."""
+
+    policy_version: str
+    playbook: str
+    outcome: Literal["proposed", "withheld"]
+    premises: list[Premise] = Field(default_factory=list)
+    reasons: list[str] = Field(default_factory=list)
+    scope: ChangeScope | None = None
 
 
 class Recommendation(TracerModel):
@@ -141,3 +204,4 @@ class Recommendation(TracerModel):
     evidence_ids: list[str] = Field(default_factory=list)
     phase_note: str | None = None
     withheld_reason: str | None = None
+    decision: ProposalDecision | None = None

@@ -94,13 +94,11 @@ async def call_structured[T: BaseModel](
                     "prompt_sha256": prompt.sha256,
                     "attempt": attempt + 1,
                     "wait_s": round(wait, 1),
-                    "reason": str(error)[:200],
+                    "reason": type(error).__name__,
                     "tokens": "not reported for a failed call",
                 },
             )
-            trace.emit(
-                "degraded", question=question, detail={"reason": f"inference unavailable: {error}"[:200]}
-            )
+            trace.emit("degraded", question=question, detail={"reason": "inference unavailable"})
             if isinstance(error, ModelTimeout):
                 return StructuredResult(None, str(error), "timed_out")
             return StructuredResult(None, "inference unavailable", "unavailable")

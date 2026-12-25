@@ -77,11 +77,12 @@ def check_citations(claim: Claim, vc: ValidationContext) -> str:
     for ident in claim.supporting_ids:
         if problem := derivation_problem(vc.book, ident):
             return f"{FAIL}: {problem}"
-    texts = [t for i in cited if (t := record_text(vc.book, i)) is not None]
+    backing = [i for i in claim.supporting_ids if i not in claim.conflicting_ids]
+    texts = [t for i in backing if (t := record_text(vc.book, i)) is not None]
     haystack = " ".join(texts)
     for snippet in claim.quoted:
         if normalise(snippet) not in haystack:
-            return f"{FAIL}: quoted text not found in cited records: {snippet[:60]!r}"
+            return f"{FAIL}: a quoted text is in none of the records cited for the claim"
     for value in claim.values:
         if normalise(str(value)) not in haystack:
             return f"{FAIL}: value {value!r} not found in cited records"

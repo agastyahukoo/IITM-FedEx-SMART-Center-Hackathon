@@ -7,6 +7,7 @@ from tracer.domain.base import Grade, Verdict
 from tracer.domain.evidence import Evidence
 from tracer.domain.package import AiRole, ImpactItem, LoopEntry, RoleDecision
 from tracer.domain.reasoning import Claim, ClaimKind, Hypothesis, HypothesisStatus
+from tracer.gateway.catalog import ASSET_TYPES
 from tracer.model.prompts import trusted
 from tracer.model.schemas import DiagnosticianOutput
 from tracer.model.structured import call_structured, model_fallback
@@ -409,6 +410,18 @@ class ClaimBuilder:
         return next(iter(revisions)) if len(revisions) == 1 else None
 
 
+async def read_owners(ctx: RunContext, state: WorkflowState, root: str) -> None:
+    roles = fact_context(ctx, state).roles
+    named = [ctx.book.handle_by_name(root), roles.get("input_table"), roles.get("producer")]
+    handles = {h.handle: h for h in named if h is not None and h.resource_type in ASSET_TYPES}
+    await ctx.read_many(
+        [
+            {"capability": "asset.get", "handle": h, "question": f"Who owns {h.display_name}?"}
+            for h in handles.values()
+        ]
+    )
+
+
 async def trace_downstream(ctx: RunContext, state: WorkflowState, root: str) -> None:
     seen: set[str] = set()
     for _ in range(3):
@@ -697,6 +710,17 @@ RELATIONS = frozenset(
 )
 
 
+def known_relation(claim: Claim) -> str:
+    return claim.relation if claim.relation in RELATIONS else "other"
+
+
+def told_checks(claim: Claim) -> dict[str, str]:
+    """Which checks a refused claim failed. The words of a model claim are not repeated."""
+    if claim.origin != "model":
+        return claim.validator_results
+    return {name: result.partition(":")[0] for name, result in claim.validator_results.items()}
+
+
 def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list[Claim]) -> None:
     role = next((r for r in state.ai_roles if r.role == "diagnostician" and r.status == "used"), None)
     if role is None:
@@ -704,7 +728,7 @@ def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list
     role.accepted = sum(c.origin == "model" for c in kept)
     role.rejected = sum(c.origin == "model" for c in rejected)
     role.details["rejected_claims"] = [
-        {"relation": c.relation, "checks": c.validator_results} for c in rejected if c.origin == "model"
+        {"relation": known_relation(c), "checks": told_checks(c)} for c in rejected if c.origin == "model"
     ][:6]
     if role.accepted == 0 and role.rejected:
         role.status = "rejected"
@@ -715,7 +739,7 @@ def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list
         rejected=[
             {
                 "claim": c.claim_id,
-                "relation": c.relation if c.relation in RELATIONS else "other",
+                "relation": known_relation(c),
                 "cites": ", ".join(i for i in c.supporting_ids if SYSTEM_ID.fullmatch(i)),
                 "reason": ", ".join(k for k, v in c.validator_results.items() if v.startswith("fail")),
             }
@@ -899,6 +923,7 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
         builder = ClaimBuilder(ctx, state, fc, leading)
         builder.build_chain()
         await trace_downstream(ctx, state, root)
+        await read_owners(ctx, state, root)
         fc = fact_context(ctx, state)
         evaluate_all(fc)
         state.impact = classify_impact(ctx, state, root)
@@ -925,8 +950,8 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
                 "claim_rejected",
                 detail={
                     "claim_id": claim.claim_id,
-                    "relation": claim.relation,
-                    "checks": claim.validator_results,
+                    "relation": known_relation(claim),
+                    "checks": told_checks(claim),
                 },
             )
         claims = kept

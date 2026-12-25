@@ -7,6 +7,7 @@ from sqlalchemy import Engine, text
 from tracer.common.timeutil import utcnow
 from tracer.db.queue import LeaseLost
 from tracer.domain.trace import TRACE_EVENT_TYPES
+from tracer.worker.privacy import screen
 
 
 @dataclass
@@ -19,7 +20,8 @@ class TraceWriter:
     def emit(self, event_type: str, **fields: Any) -> int:
         if event_type not in TRACE_EVENT_TYPES:
             raise ValueError(f"unknown trace event type {event_type}")
-        payload = {k: v for k, v in fields.items() if v is not None}
+        said = json.loads(json.dumps({k: v for k, v in fields.items() if v is not None}, default=str))
+        payload = screen(said, [])
         with self.engine.begin() as connection:
             seq = connection.execute(
                 text(
@@ -41,7 +43,7 @@ class TraceWriter:
                     "ts": utcnow(),
                     "s": self.stage,
                     "y": event_type,
-                    "p": json.dumps(payload, default=str),
+                    "p": json.dumps(payload),
                 },
             )
         return int(seq)

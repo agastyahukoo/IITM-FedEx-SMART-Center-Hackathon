@@ -72,7 +72,7 @@ def advice_conflicts(
         problems.append(f"proposes {proposal.response_type}, not the verified response type")
     targets = target_names(rec)
     if targets and not any(t in proposal.target.lower() or proposal.target.lower() in t for t in targets):
-        problems.append(f"names target {proposal.target[:80]!r}, not the verified target")
+        problems.append("names a target that is not the verified target")
     if proposal.before_after and proposal.before_after.strip() != (rec.before_after or "").strip():
         problems.append("changes the verified before and after text")
     lowered_draft = draft.lower()
@@ -81,9 +81,8 @@ def advice_conflicts(
             problems.append(f"names {name}, which the verified advice does not concern")
     invented = sorted(identifiers(added) - allowed - {c.lower() for c in components})
     if invented:
-        problems.append(
-            f"names {', '.join(invented[:4])}, which no cited evidence or verified field contains"
-        )
+        count = f"{len(invented)} identifiers" if len(invented) > 1 else "an identifier"
+        problems.append(f"names {count} that no cited evidence or verified field contains")
     missing = sorted(identifiers(rec.description) - identifiers(proposal.description))
     if missing:
         problems.append(f"drops {', '.join(missing[:4])} from the verified action")

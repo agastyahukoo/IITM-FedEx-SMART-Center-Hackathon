@@ -449,7 +449,7 @@ async def consult_planner(
     capabilities = {c.capability for c in ranked}
     accepted: list[str] = []
     refused: list[dict[str, str]] = []
-    for planned in plan.hypotheses[:2]:
+    for position, planned in enumerate(plan.hypotheses[:2], 1):
         facts = [*planned.expected_observations, *planned.contradicting_observations]
         problem = (
             "no expected observation"
@@ -467,11 +467,12 @@ async def consult_planner(
             else None
         )
         if problem:
-            refused.append({"description": planned.description[:120], "reason": problem})
+            proposal = f"model proposal {position}"
+            refused.append({"proposal": proposal, "reason": problem})
             ctx.trace.emit(
                 "hypothesis_updated",
                 outcome="refused",
-                detail={"rejected_planner_proposal": planned.description[:80], "reason": problem},
+                detail={"rejected_planner_proposal": proposal, "reason": problem},
             )
             continue
         number = len(state.hypotheses) + 1

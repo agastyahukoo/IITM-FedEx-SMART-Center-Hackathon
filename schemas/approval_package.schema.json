@@ -191,6 +191,91 @@
       "title": "ChangeKind",
       "type": "string"
     },
+    "ChangeScope": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "kind": {
+          "$ref": "#/$defs/ChangeKind"
+        },
+        "lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "setting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setting"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ChangeScope",
+      "type": "object"
+    },
     "Claim": {
       "additionalProperties": false,
       "properties": {
@@ -1903,6 +1988,101 @@
       "title": "Observation",
       "type": "object"
     },
+    "Operation": {
+      "enum": [
+        "rename_field",
+        "cast_field",
+        "guard_division",
+        "restore_lines",
+        "restore_setting",
+        "restore_binding",
+        "restore_version"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "Premise": {
+      "additionalProperties": false,
+      "properties": {
+        "conflicting_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicting Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "finding": {
+          "default": "",
+          "title": "Finding",
+          "type": "string"
+        },
+        "needed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Needed"
+        },
+        "premise_id": {
+          "title": "Premise Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/PremiseResult"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/PremiseStage",
+          "default": "before_proposing"
+        }
+      },
+      "required": [
+        "premise_id",
+        "question",
+        "result"
+      ],
+      "title": "Premise",
+      "type": "object"
+    },
+    "PremiseResult": {
+      "enum": [
+        "supported",
+        "contradicted",
+        "unknown",
+        "inapplicable"
+      ],
+      "title": "PremiseResult",
+      "type": "string"
+    },
+    "PremiseStage": {
+      "description": "Whether the records must settle a premise before advice is given, or a person before it is carried out.",
+      "enum": [
+        "before_proposing",
+        "before_applying"
+      ],
+      "title": "PremiseStage",
+      "type": "string"
+    },
     "PropagationStep": {
       "additionalProperties": false,
       "properties": {
@@ -1950,6 +2130,65 @@
         "what"
       ],
       "title": "PropagationStep",
+      "type": "object"
+    },
+    "ProposalDecision": {
+      "additionalProperties": false,
+      "description": "Whether the evidence lets this advice be given, and the premises that decided it.",
+      "properties": {
+        "outcome": {
+          "enum": [
+            "proposed",
+            "withheld"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "playbook": {
+          "title": "Playbook",
+          "type": "string"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "premises": {
+          "items": {
+            "$ref": "#/$defs/Premise"
+          },
+          "title": "Premises",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChangeScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "policy_version",
+        "playbook",
+        "outcome"
+      ],
+      "title": "ProposalDecision",
       "type": "object"
     },
     "ProposedChange": {
@@ -2003,6 +2242,17 @@
           ],
           "default": null,
           "title": "Line"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Operation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "repository": {
           "anyOf": [
@@ -2106,6 +2356,17 @@
           ],
           "default": null,
           "title": "Before After"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProposalDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "description": {
           "default": "",

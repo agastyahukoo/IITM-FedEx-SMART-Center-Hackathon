@@ -8,7 +8,8 @@ from tests.repair_kit import HARBOR, Files, Lab, files_for
 from tracer.gateway.adapters.base import RawRecord
 from tracer.gateway.sanitise.aliases import MemoryAliasStore
 from tracer.gateway.sanitise.pipeline import PLACEHOLDER, Sanitised, Sanitiser
-from tracer.worker.stages.prepare import WITHHELD, screen
+from tracer.gateway.sanitise.text import WITHHELD
+from tracer.worker.privacy import screen
 
 
 def clean(fields: dict[str, Any], text_fields: list[str] | None = None) -> Sanitised:

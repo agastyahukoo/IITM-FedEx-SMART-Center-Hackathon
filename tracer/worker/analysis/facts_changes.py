@@ -4,6 +4,8 @@ from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from typing import Any
 
+from sqlglot.tokens import Tokenizer
+
 from tracer.common.timeutil import parse_ts
 from tracer.domain.evidence import Evidence
 from tracer.worker.analysis import attribution
@@ -18,7 +20,9 @@ from tracer.worker.analysis.facts import (
     upstream_of,
 )
 from tracer.worker.analysis.match import match_config
+from tracer.worker.analysis.rewrite import SQL
 
+SQL_WORDS = frozenset(w.lower() for key in Tokenizer.KEYWORDS for w in re.findall(r"[A-Za-z_]\w*", key))
 LOOKBACK = timedelta(days=7)
 SETTLED = 3
 GOVERNING = {"config", "infrastructure", "runtime", "dependency"}
@@ -132,6 +136,19 @@ def previous_revision(fc: FactContext) -> str | None:
 
 
 @dataclass(frozen=True)
+class Hunk:
+    """One edit of a release: lines of the earlier file, and the lines of the new file that took their place."""
+
+    was: tuple[int, int]
+    now: tuple[int, int]
+
+    @property
+    def span(self) -> tuple[int, int]:
+        low, high = self.now
+        return (low + 1, high) if high > low else (low, low + 1)
+
+
+@dataclass(frozen=True)
 class CodeChange:
     failing: Evidence
     earlier: Evidence
@@ -139,22 +156,56 @@ class CodeChange:
     after: list[str]
     first_line: int
 
+    def hunks(self) -> list[Hunk]:
+        matcher = SequenceMatcher(None, self.before, self.after, autojunk=False)
+        return [Hunk((i1, i2), (j1, j2)) for op, i1, i2, j1, j2 in matcher.get_opcodes() if op != "equal"]
+
+    def text(self, hunk: Hunk) -> set[str]:
+        lines = [*self.before[slice(*hunk.was)], *self.after[slice(*hunk.now)]]
+        return {" ".join(line.split()) for line in lines if line.strip()}
+
+    def new_or_gone(self) -> set[str]:
+        """Names that only one of the two versions of the file holds, without the words of SQL itself."""
+        was, now = ("\n".join(lines) for lines in (self.before, self.after))
+        sql = str(self.failing.values.get("path") or "").lower().endswith(SQL)
+        calls = {m.lower() for m in re.findall(r"([A-Za-z_]\w*)\s*\(", f"{was}\n{now}")} if sql else set()
+        return (words_in(was) ^ words_in(now)) - calls - (SQL_WORDS if sql else set())
+
+    def together(self, a: Hunk, b: Hunk) -> bool:
+        """A moved line, or a name that the release introduced or dropped and both use, ties two edits."""
+        if self.text(a) & self.text(b):
+            return True
+        shared = words_in("\n".join(self.text(a))) & words_in("\n".join(self.text(b)))
+        return bool(shared & self.new_or_gone())
+
+    def edit_around(self, chosen: list[Hunk]) -> list[Hunk]:
+        every, kept = self.hunks(), list(chosen)
+        while more := [h for h in every if h not in kept and any(self.together(h, k) for k in kept)]:
+            kept += more
+        return sorted(kept, key=lambda h: h.now)
+
+    def undone(self, chosen: list[Hunk]) -> list[str]:
+        lines = list(self.after)
+        for hunk in sorted(chosen, key=lambda h: h.now, reverse=True):
+            lines[slice(*hunk.now)] = self.before[slice(*hunk.was)]
+        return lines
+
     def touches(self, line: int | None) -> bool:
-        return line is None or any(a <= line <= b for a, b in self.spans())
+        return line is not None and any(a <= line <= b for a, b in self.spans())
 
     def spans(self) -> list[tuple[int, int]]:
-        spans = []
-        matcher = SequenceMatcher(None, self.before, self.after, autojunk=False)
-        for op, _, _, j1, j2 in matcher.get_opcodes():
-            if op != "equal":
-                low, high = (j1, j2 - 1) if j2 > j1 else (j1 - 1, j1)
-                spans.append((self.first_line + low, self.first_line + high))
-        return spans
+        return [hunk.span for hunk in self.hunks()]
 
 
 def lines_of(code: Evidence) -> tuple[list[str], int]:
     numbered = sorted((int(k), str(v)) for k, v in code.values.get("lines", {}).items())
     return [text for _, text in numbered], numbered[0][0] if numbered else 1
+
+
+def whole(code: Evidence) -> bool:
+    numbers = sorted(int(k) for k in code.values.get("lines", {}))
+    total = code.values.get("line_count")
+    return numbers == list(range(1, len(numbers) + 1)) and (total is None or len(numbers) >= int(total))
 
 
 def code_change(fc: FactContext) -> CodeChange | None:
@@ -170,8 +221,14 @@ def code_change(fc: FactContext) -> CodeChange | None:
         if new.resource_handle == old.resource_handle
         and same_revision(new.revision, ran_as)
         and same_revision(old.revision, before)
-        and lines_of(new)[1] == 1 == lines_of(old)[1]
+        and whole(new)
+        and whole(old)
     ]
+    reader = fc.roles.get("reader_file")
+    edited = [p for p in pairs if lines_of(p[0]) != lines_of(p[1])]
+    if len({p[0].resource_handle for p in edited}) > 1:
+        pairs = [p for p in edited if reader is not None and p[0].resource_handle == reader.handle]
+    pairs = edited if len(edited) == 1 else pairs
     if not pairs:
         return None
     new, old = max(pairs, key=lambda p: len(p[0].values.get("lines", {})))
@@ -195,19 +252,24 @@ def failing_line_changed_in_release(fc: FactContext) -> FactResult:
     named = (error.get("line") if isinstance(error, dict) else None) or fc.reading().line
     line = int(named) if named else None
     spans = change.spans()
-    if not change.touches(line):
+    path = change.failing.values.get("path")
+    if line is None:
+        told = {n.lower() for n in fc.reading().names}
+        hit = next((a for a, b in spans if told & words_in("\n".join(change.after[a - 1 : b]))), None)
+        if hit is None:
+            return FactResult(None, ids, "the failure names no line, so no edit of the release is tied to it")
+        line = hit
+    elif not change.touches(line):
         before = [b for _, b in spans if line and "query" in fc.reading().symptoms and 0 < line - b <= 2]
         if not before:
             return FactResult(False, ids, f"the release did not change line {line}")
         line = max(before)
-    where = f"line {line}" if line else f"line {spans[0][0]}"
-    path = change.failing.values.get("path")
     return FactResult(
         True,
         ids,
-        f"{where} differs between the two revisions",
-        {"line": line or spans[0][0], "path": path},
-        f"Revision {change.failing.revision} changed {path} at {where}.",
+        f"line {line} differs between the two revisions",
+        {"line": line, "path": path},
+        f"Revision {change.failing.revision} changed {path} at line {line}.",
     )
 
 
@@ -470,6 +532,14 @@ def changed_setting_governs_error(fc: FactContext) -> FactResult:
         return FactResult(None, note=why)
     reason = reasons[-1]
     return FactResult(True, reported, reason, says=f"The error matches the changed setting: {reason}.")
+
+
+def in_effect(fc: FactContext, change: Evidence) -> bool:
+    new, old = change.values.get("new_value"), change.values.get("previous_value")
+    text = fc.error_text().lower()
+    if new is None or len(str(new)) < 2 or new == old:
+        return False
+    return bool(re.search(rf"(?<![\w.]){re.escape(str(new).lower())}(?!\w|\.\d)", text))
 
 
 def initiating_detail(values: dict[str, Any]) -> str:

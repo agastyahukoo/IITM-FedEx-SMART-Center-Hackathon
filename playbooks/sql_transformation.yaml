@@ -1,5 +1,5 @@
 id: sql_transformation
-version: "1.1"
+version: "1.2"
 name: SQL or transformation
 description: Executed SQL, warehouse job error, joins, filters and key cardinality are examined, with row counts before and after the suspect step. Tests whether a stable query broke against a changed contract, or whether duplicate keys already exist upstream.
 failure_class: sql_transformation
@@ -76,6 +76,6 @@ allowed_capabilities: [warehouse.job.get, warehouse.schema.get, data.profile.get
 fallback_checks:
   - {capability: warehouse.job.get, role: failing_job}
 proposal:
-  allowed_response_types: [code_change, escalation, collect_evidence]
+  allowed_response_types: [code_change, data_reconciliation, escalation, collect_evidence]
   required_fields: [scope, target, validation, rollback]
   safety_conditions: [validate_totals_and_uniqueness_on_known_batches]

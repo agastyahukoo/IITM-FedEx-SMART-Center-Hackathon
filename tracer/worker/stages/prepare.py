@@ -1,5 +1,4 @@
 import json
-import re
 from datetime import datetime
 from typing import Any, Literal
 
@@ -27,19 +26,23 @@ from tracer.domain.package import (
     SeverityFactor,
     SeverityResult,
 )
-from tracer.domain.reasoning import Claim, ClaimStatus, Hypothesis
-from tracer.gateway.sanitise.credentials import mask_credentials, secret_fields
-from tracer.gateway.sanitise.pii import mask_pattern_pii
-from tracer.gateway.sanitise.pipeline import TOKEN, looks_secret
-from tracer.gateway.sanitise.text import PLACEHOLDER, WITHHELD
+from tracer.domain.reasoning import (
+    Claim,
+    ClaimStatus,
+    Hypothesis,
+    ProposalDecision,
+    RecommendationStatus,
+)
 from tracer.model.client import DisabledModelClient, ModelInfo, ModelUnavailable
 from tracer.worker.analysis.revisions import follow_up_answer, what_changed
 from tracer.worker.book import reads_of
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.narrative import narrate, rule_narrative, settled
+from tracer.worker.privacy import screen, withheld_in
 from tracer.worker.relations import dependencies_of, knowledge_of, settled_severity
 from tracer.worker.resources import machine, used
+from tracer.worker.stages.safeguards import withhold
 from tracer.worker.state import WorkflowState
 
 EXCLUDED_FROM_FINGERPRINT = {"review", "fingerprint"}
@@ -191,46 +194,6 @@ def edges_of(state: WorkflowState) -> list[Edge]:
     return edges
 
 
-IDENTIFIER = re.compile(
-    r"[a-z]+(?:_[a-z]+)+|(?:INC|run|bdl|att|rh)[-_][0-9A-Za-z]+|[0-9a-f]{32,64}|/api/v1/runs/run_[0-9A-Z]+/trace"
-    r"|[a-z0-9_.\-]+(?:/[a-z0-9_.\-]+)+"
-)
-
-
-def unsafe(value: str) -> bool:
-    if (
-        mask_credentials(value, lambda v: "[SECRET-0]")[1]
-        or mask_pattern_pii(value, lambda k, v: f"[{k}-0]")[1]
-    ):
-        return True
-    tokens = TOKEN.findall(PLACEHOLDER.sub("", value))
-    return any(not IDENTIFIER.fullmatch(t) and looks_secret(t) for t in tokens)
-
-
-def screen(value: Any, found: list[str], path: str = "") -> Any:
-    if isinstance(value, str):
-        if unsafe(value):
-            found.append(path)
-            return WITHHELD
-        return value
-    if isinstance(value, dict):
-        hidden = {k for k in secret_fields(value) if not masked(value[k])}
-        checked = {}
-        for k, v in value.items():
-            inner = f"{path}.{k}" if path else k
-            if k in hidden:
-                found.append(inner)
-            checked[k] = WITHHELD if k in hidden else screen(v, found, inner)
-        return checked
-    if isinstance(value, list):
-        return [screen(v, found, path) for v in value]
-    return value
-
-
-def masked(value: Any) -> bool:
-    return isinstance(value, str) and (value == WITHHELD or PLACEHOLDER.fullmatch(value) is not None)
-
-
 ANSWERED = frozenset({"ok", "empty", "unsupported", "partial"})
 
 
@@ -246,7 +209,16 @@ def check_citations(package: ApprovalPackage) -> None:
     )
     claims = {c.claim_id for c in package.diagnosis.claims}
     cited.update(i for line in package.diagnosis.narrative for i in line.cites if i not in claims)
+    linked = {link.claim_id for link in package.diagnosis.causal_links} | {package.diagnosis.root_cause}
+    if unknown := linked - claims - {None}:
+        raise PackageRejected(f"the causal chain names unknown claims {sorted(map(str, unknown))}")
     cited.update(package.recommendation.evidence_ids)
+    if change := package.recommendation.proposed_change:
+        if not change.evidence_ids:
+            raise PackageRejected("the proposed change cites no record")
+        cited.update(change.evidence_ids)
+    if decision := package.recommendation.decision:
+        cited.update(i for p in decision.premises for i in [*p.evidence_ids, *p.conflicting_ids])
     cited.update(package.observation.trigger_evidence_ids)
     cited.update(package.observation.severity.evidence_ids)
     for section in (
@@ -270,6 +242,23 @@ def check_citations(package: ApprovalPackage) -> None:
         cited.update(derivation.inputs)
     if cited - known:
         raise PackageRejected(f"claims cite unknown records {sorted(cited - known)}")
+
+
+def readable_advice(package: ApprovalPackage) -> ApprovalPackage:
+    """Advice whose change lost a word to the privacy screen can no longer be checked, so it is taken back."""
+    rec = package.recommendation
+    parts = [rec.proposed_change.model_dump() if rec.proposed_change else None, rec.before_after, rec.target]
+    if rec.status is not RecommendationStatus.proposed_not_applied or not withheld_in(
+        [*parts, rec.description, rec.rollback]
+    ):
+        return package
+    reason = "part of the advice was withheld at the final privacy screen, so nobody could check it"
+    decision = rec.decision or ProposalDecision(policy_version="none", playbook="none", outcome="withheld")
+    component = package.observation.locations.first_failing_component or "the component"
+    held = withhold(
+        rec, component, decision.model_copy(update={"reasons": [reason], "scope": None, "premises": []})
+    )
+    return package.model_copy(update={"recommendation": held})
 
 
 def fingerprint_of(package: dict[str, Any]) -> str:
@@ -564,7 +553,7 @@ async def prepare(
         dumped["identity"]["degraded_reasons"].append(
             f"{len(found)} value(s) withheld at the final privacy screen in: {fields}"[:400]
         )
-        package = ApprovalPackage.model_validate(dumped)
+        package = readable_advice(ApprovalPackage.model_validate(dumped))
         dumped = json.loads(package.model_dump_json())
     check_citations(package)
     package.fingerprint = fingerprint_of(dumped)

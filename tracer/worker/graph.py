@@ -10,6 +10,7 @@ from tracer.db.queue import LeaseLost
 from tracer.domain.base import Verdict
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
+from tracer.worker.privacy import fault
 from tracer.worker.stages.diagnose import diagnose
 from tracer.worker.stages.investigate import investigate
 from tracer.worker.stages.observe import observe
@@ -59,7 +60,7 @@ def build_graph(ctx: RunContext, deps: Deps, commit: Commit) -> Any:
             except Exception as error:
                 if before is None:
                     raise
-                log.exception("stage failed", stage=name, run_id=before.run_id)
+                log.error("stage failed", stage=name, run_id=before.run_id, **fault(error))
                 state = without_stage(before, name, error)
             state.handles = list(ctx.book.handles.values())
             commit(name, state)

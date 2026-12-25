@@ -7,8 +7,9 @@ from tracer.domain.reasoning import ResponseType
 from tracer.worker.analysis.equivalence import changed_meaning
 from tracer.worker.analysis.errors import exhausted
 from tracer.worker.analysis.facts import FactContext
-from tracer.worker.analysis.facts_changes import Candidate, candidate_changes, code_changed
+from tracer.worker.analysis.facts_changes import Candidate, candidate_changes, code_changed, in_effect
 from tracer.worker.analysis.patch import (
+    Restored,
     cast_field,
     guard_division,
     is_masked,
@@ -58,14 +59,6 @@ def candidate(fc: FactContext) -> Candidate | None:
     return found[-1] if found else None
 
 
-def in_effect(fc: FactContext, change: Evidence) -> bool:
-    new, old = change.values.get("new_value"), change.values.get("previous_value")
-    text = fc.error_text().lower()
-    if new is None or len(str(new)) < 2 or new == old:
-        return False
-    return bool(re.search(rf"(?<![\w.]){re.escape(str(new).lower())}(?!\w|\.\d)", text))
-
-
 def describe(change: Evidence) -> str:
     values = change.values
     if values.get("setting"):
@@ -112,10 +105,10 @@ def with_candidate(fc: FactContext, component: str, opening: str, otherwise: Spe
     seen = ", and the error reports that new value" if used else ""
     return Specifics(
         f"{opening} {describe(change)}{seen}. It is a candidate and not a confirmed cause, because {found.doubt}. "
-        f"If the failing run was the first to need more than it allows, {undo}."
+        f"If the failing run was the first to need more than it allows, its owner can decide whether to {undo}."
         if used
         else f"{opening} {describe(change)}. It is a candidate and not a confirmed cause, because {found.doubt}. "
-        f"If the failing run was the first to use it, {undo}.",
+        f"If the failing run was the first to use it, its owner can decide whether to {undo}.",
         validation=[
             "Proposed check: compare the input size and the value in effect for the last healthy run and for the failing run"
             if used
@@ -444,43 +437,78 @@ def release(fc: FactContext, component: str) -> Specifics:
     detail = code_changed(fc).detail
     committed = fc.other("commit_before_failure").holds is True
     revision, before = detail.get("revision"), detail.get("previous_revision")
-    code, change = restore_release(fc, fc.patch_limit)
+    restored = restore_release(fc, fc.patch_limit)
+    code, change = restored.code, restored.change
     files = [str(f) for f in detail.get("files") or []]
     path = (code.failing.values.get("path") if code else None) or (files[0] if files else None)
     if not before and code is not None:
         before = code.earlier.revision
-    if change is not None:
-        lead = f"Put back the lines of {path} that revision {revision} changed; revision {before} was the last to succeed."
-    elif before:
-        where = f"{path} in {component}" if path else component
-        lead = f"Return {where} to revision {before}, the last that succeeded; revision {revision} {'changed' if committed else 'reached'} it before the failure."
-    else:
+    if change is None and before:
+        return release_review(fc, component, restored, str(revision), str(before), path, committed)
+    if change is None:
         return Specifics(
             f"Revision {revision} reached {component} before the failure, but no record names the revision before it.",
             missing="the revision that ran before the release",
         )
-    failed = (
-        f"{component} then failed with {sentence(quoted(fc))}"
-        if fc.quote()
-        else f"The output of {component} was abnormal afterwards while its input was normal."
-    )
+    kept = "; its other edits stay" if restored.left else ""
+    lead = f"Put back the lines of {path} that revision {revision} changed{' at the failure' if kept else ''}{kept}; revision {before} was the last to succeed."
     ran = [
         f"Confirm that {component} ran revision {revision} in the affected batch: only the commit is recorded"
     ]
     return Specifics(
-        f"{lead} {failed}",
+        f"{lead} {after_release(fc, component)}",
         [
             *(ran if committed else []),
             f"Confirm with the author of revision {revision} what it was meant to do, so that part can be kept",
         ],
-        ["Undoing the release also removes any other correction it carried."],
+        ["Undoing these lines also removes any correction they carried."],
         [
             f"Proposed check: confirm {component} succeeds for the affected batch with the earlier lines",
             "Proposed check: compare row counts and totals with the previous healthy batch",
         ],
         f"Deploy revision {revision} again if the batch still fails with the earlier lines.",
-        response=ResponseType.code_change if change else ResponseType.escalation,
+        response=ResponseType.code_change,
         change=change,
+    )
+
+
+def after_release(fc: FactContext, component: str) -> str:
+    if fc.quote():
+        return f"{component} then failed with {sentence(quoted(fc))}"
+    return f"The output of {component} was abnormal afterwards while its input was normal."
+
+
+def release_review(
+    fc: FactContext,
+    component: str,
+    restored: Restored,
+    revision: str,
+    before: str,
+    path: str | None,
+    committed: bool,
+) -> Specifics:
+    """No single edit is tied to the failure, so the people who know the release decide what to undo."""
+    code = restored.code
+    where = f"{path} in {component}" if path else component
+    lines = [f"{a}" if a == b else f"{a} to {b}" for a, b in code.spans()[:6]] if code else []
+    seen = f" Its edits are at line{'s' if len(lines) > 1 else ''} {', '.join(lines)}." if lines else ""
+    reached = "changed" if committed else "reached"
+    return Specifics(
+        f"Ask the author of revision {revision} which of its edits to {where} led to this, and whether to return to"
+        f" revision {before}, the last that succeeded. Revision {revision} {reached} it before the failure, and"
+        f" {restored.problem}.{seen} {after_release(fc, component)}",
+        [
+            f"Confirm that {component} ran revision {revision} in the affected batch"
+            + (": only the commit is recorded" if committed else ""),
+            f"Read both revisions of {path or 'the changed files'} side by side",
+        ],
+        ["Returning the whole release also removes every other correction it carried."],
+        [
+            f"Proposed check: confirm {component} succeeds for the affected batch with the edit the author names",
+            "Proposed check: compare row counts and totals with the previous healthy batch",
+        ],
+        f"Keep revision {revision} if the author finds that none of its edits is the cause.",
+        response=ResponseType.escalation,
     )
 
 

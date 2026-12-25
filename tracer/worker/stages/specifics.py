@@ -129,7 +129,7 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
         if gaps == ["effect"]:
             binding = f"{values.get('permission')}{on} for {values.get('identity')}"
             return Specifics(
-                f"Access to {where}{operation} was denied when {component} ran{actor}. Change {change_ref(candidate)} removed {binding} and fits the denial in identity, resource and permission. It is not confirmed, because {reasons[0]}; a permission change can take minutes to reach a running service. If the audit log shows it took effect between the two runs, restore that one binding.",
+                f"Access to {where}{operation} was denied when {component} ran{actor}. Change {change_ref(candidate)} removed {binding} and fits the denial in identity, resource and permission. It is not confirmed, because {reasons[0]}; a permission change can take minutes to reach a running service. If the audit log shows that it took effect between the two runs, that one binding is the change to review.",
                 [f"Confirm with the owner that change {change_ref(candidate)} was not intended"],
                 ["A broader role or scope would widen access beyond what the failure shows."],
                 [f"Proposed check: read {n}" for n in needed],

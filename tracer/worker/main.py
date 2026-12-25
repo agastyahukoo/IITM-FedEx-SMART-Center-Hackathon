@@ -28,6 +28,7 @@ from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.gateway_client import GatewayClient, HttpGatewayClient
 from tracer.worker.graph import GraphState, build_graph
+from tracer.worker.privacy import fault
 from tracer.worker.profiles import ModelRouter
 from tracer.worker.state import WorkflowState
 from tracer.worker.trace import TraceWriter
@@ -139,8 +140,8 @@ async def process(
     except LeaseLost:
         log.warning("lease lost, abandoning run", run_id=run.run_id)
         return
-    except Exception:
-        log.exception("run failed", run_id=run.run_id)
+    except Exception as error:
+        log.error("run failed", run_id=run.run_id, **fault(error))
         finish(engine, run, "failed")
         return
     finally:
