@@ -1,5 +1,5 @@
 {
- "commit": "49226d4-dirty",
+ "commit": "46322f6",
  "model": {
   "mode": "rules_only",
   "verification": "not requested"
@@ -9,7 +9,7 @@
   "python": "3.13.18",
   "processors": 4,
   "timeout_s": 900,
-  "peak_memory_mb": 859
+  "peak_memory_mb": 860
  },
  "cases": 36,
  "crashed": [],
@@ -149,8 +149,8 @@
  },
  "confidently_wrong": [],
  "seconds": {
-  "median": 2.0,
-  "p95": 2.88,
+  "median": 1.77,
+  "p95": 2.96,
   "samples": 36
  },
  "challenge": {
@@ -165,7 +165,7 @@
    "held": 17,
    "of": 17
   },
-  "slowest_ms": 518
+  "slowest_ms": 491
  },
  "usage": {
   "model_calls": 0,
