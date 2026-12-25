@@ -53,7 +53,23 @@ The result sits next to the original and is marked as hypothetical. The cause an
 
 It uses the records already read, with no further reads and no model. If the rerun with every record does not match the official result, or it takes too long, the comparison is not shown and the page says why. It shows what the decision rests on, not that the change will work in production.
 
-## 5. Tools and the AI model
+## 5. Trying the change
+
+When the change is an edit to a query, Tracer tries it before a person sees it. It builds small tables from the recorded columns, fills them with made-up rows and runs the query three times:
+
+1. as it was before the failure, which should work
+2. as it failed, which should give the error on record
+3. with the change, which should return what the first run did
+
+If the changed query fails or returns something else, no change is proposed. If the failure doesn't come back, or the query can't be tried, the report says so and the other conditions decide.
+
+It runs in DuckDB, a small local engine. This is the only program an investigation starts. The program is fixed, gets the query as text and none of the worker's passwords, and refuses to open files or web addresses. It is stopped after a few seconds.
+
+## 6. Catch it next time
+
+Once a cause is supported, Tracer looks for one check that would have caught it earlier. It replays that check over the records of the incident and shows when it would have fired, and what it would have said on every earlier reading, false alarms included. A check that would not have fired before the failure and the first alert is not offered. Tracer never sets the check up.
+
+## 7. Tools and the AI model
 
 The agent has 19 read capabilities, such as runs, logs, schemas, metrics, deployments and quotas. None of them accepts a query, a web address or a command.
 
@@ -68,7 +84,7 @@ The optional model is Qwen3, running locally in Ollama. We chose it because it i
 
 If the model is off, slow or wrong, the rules finish the report.
 
-## 6. Safety
+## 8. Safety
 
 - **Read-only.** Source folders are mounted read-only, and Tracer has no way to apply a change.
 - **A person decides.** The server works out what is being decided from the stored version of the report: a recommendation, or only an assessment. Approval is final, is tied to that version, and does not say that the incident is resolved. A repeated request with a different reason, question or reviewer is refused.
@@ -79,7 +95,7 @@ If the model is off, slow or wrong, the rules finish the report.
 
 For a real Google Cloud project, use a service account with viewer roles only: BigQuery metadata and resource viewer, logging, monitoring, asset, quota and service health viewer. Do not give it `bigquery.dataViewer`, `editor` or `owner`.
 
-## 7. Results
+## 9. Results
 
 We built both the test cases and the agent, and ran these tests with the model turned off. "First run" is the score before we fixed what the suite found. The later score shows only that those fixes work.
 
@@ -119,11 +135,13 @@ Last, we froze 36 new incidents before the final work on the rules and ran them 
 
 The three missed changes named the right library, version and place, but called the version pin a setting. The two missed causes were error messages with unfamiliar wording. After fixing both, the same incidents score 27 of 27 and 14 of 14, which shows only that the fixes work. The median run took 1.6 seconds. Both runs are saved in [eval/final/results](../eval/final/results), and `python -m eval.run_final` repeats them.
 
-## 8. Limits
+## 10. Limits
 
 - Tracer reads exported files. It has not been run against a live cloud project.
 - A cause outside its playbooks gets a Low grade and a list of next steps, not an explanation.
-- It can miss a cause such as a sudden jump in input volume, or a related change that no record links to the failure.
+- It can miss a related change that no record links to the failure. It sees a jump in input size only when the records count rows or bytes for an earlier batch too.
+- Trying a change tests the text of the query on made-up rows. It says nothing about the real data, its volume or its cost, and DuckDB does not follow every rule of BigQuery. Only edits to queries can be tried.
+- The check under "Catch it next time" is replayed over one incident's records, so how often it would fire by mistake is not known.
 - If two unrelated things break at once, it explains the first and lists the other.
 - The final incidents were not run with the AI model, so there is no comparison between the two modes on them. `python -m eval.run_final --model` runs six of them with the model.
 - SQL templates and macros are not expanded, so a change to such a query can be withheld.

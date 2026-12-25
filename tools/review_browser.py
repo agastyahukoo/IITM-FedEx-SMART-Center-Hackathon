@@ -73,6 +73,12 @@ def main() -> None:
         click("Close evidence")
         for tab in ("Proposal", "Timeline", "Impact", "Hypotheses", "Run", "Evidence"):
             click(tab)
+            if tab == "Proposal":
+                tried = pack["recommendation"]["rehearsal"]
+                assert tried["status"] == "confirmed", tried
+                p.get_by_role("region", name="Rehearsal of the change").wait_for()
+                p.get_by_role("region", name="Catch it next time").wait_for()
+                shot("proposal")
         p.locator(".record").first.click()
         shot("evidence")
         click("Close evidence")

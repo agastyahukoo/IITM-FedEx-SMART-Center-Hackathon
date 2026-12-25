@@ -18,6 +18,12 @@ The first screen of an incident names the component that failed, who it hurts, w
 
 **Challenge this fix** shows what a proposed change rests on. Leave out one source that Tracer read, and it works the decision out again from the records that are left, next to the original. It reads nothing new, uses no model and cannot be approved or saved. If a change can't be weighed this way, the page says why.
 
+**Rehearsal**, on the Proposal tab, shows what happened when Tracer tried an edited query on made-up rows: before the failure, as it failed, and with the change. It tests the text of the query, not your real data.
+
+**Catch it next time** names one check that would have caught the incident earlier, and when it would have fired. Tracer doesn't set it up for you.
+
+**Copy handover** copies a short summary in plain text for a chat or a ticket.
+
 Then choose one:
 
 - **Approve recommendation** records that you agree with a proposed change. When no change is proposed, the button is **Accept assessment**. Nothing is applied for you, and neither one says that the incident is resolved.
@@ -76,10 +82,11 @@ The manifest needs `schema` (always `tracer-bundle/1`), `scenario_id`, `environm
 
 The exact fields are in [the mapping file](../config/source_mappings/tracer-bundle_1.toml). To support a format of your own, copy that file and name your fields in it.
 
-Three tips for better answers:
+Four tips for better answers:
 
 - Include at least one successful run from before the failure, so Tracer has something to compare with.
 - Include lineage. Without it, Tracer checks only the thing that raised the alert.
+- Give `row_count` or `byte_count` for each batch in `batch_manifests.json`, so Tracer can see a jump in size.
 - For a renamed field, describe the type, unit, scale and null rule of both the old and new fields in `contracts.json`. Tracer suggests the rename only when all four match.
 
 ## What you get back
@@ -111,6 +118,8 @@ Where to find each part in `package.json`:
 | What should change? | `recommendation.description`, `recommendation.target`, `recommendation.proposed_change` |
 | What could go wrong? | `recommendation.risks`, `recommendation.prerequisites`, `recommendation.affected_components` |
 | How do I check or undo it? | `recommendation.validation`, `recommendation.stop_conditions`, `recommendation.rollback` |
+| Was the change tried? | `recommendation.rehearsal` |
+| What would have caught it earlier? | `prevention` |
 | Was it approved? | `review.decision_state` |
 
 IDs that start with `E` are evidence, `D` calculations, `C` claims and `H` possible causes.
@@ -185,6 +194,7 @@ make test
 | Database access | SQLAlchemy, Alembic | MIT |
 | Database driver | psycopg (unmodified) | LGPL-3.0 |
 | Reading SQL and lineage | sqlglot, NetworkX | MIT, BSD-3-Clause |
+| Trying a changed query | DuckDB | MIT |
 | Finding personal data | Presidio, spaCy, en_core_web_lg | MIT |
 | Finding secrets | detect-secrets | Apache-2.0 |
 | Review page | React, Radix UI, Vite, Lucide | MIT, ISC |

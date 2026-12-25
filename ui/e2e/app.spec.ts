@@ -494,7 +494,13 @@ describe("incident review", () => {
     const golden = JSON.parse(readFileSync(join(here, "golden-package.json"), "utf8")) as {
       identity: { incident_id: string };
       evidence: { records: { evidence_id: string; source_type: string }[] };
-      recommendation: { prerequisites: string[]; stop_conditions: string[]; affected_components: { name: string }[] };
+      recommendation: {
+        prerequisites: string[];
+        stop_conditions: string[];
+        affected_components: { name: string }[];
+        rehearsal: { summary: string; assumptions: string[] };
+      };
+      prevention: { summary: string };
     };
     const advice = golden.recommendation;
     assert.ok(advice.stop_conditions.length > 1 && advice.affected_components.length > 1);
