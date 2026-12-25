@@ -507,10 +507,19 @@ describe("incident review", () => {
     assert.ok(chips.length > 3 && chips.every((c) => !["alert", "freshness_sample"].includes(shown.get(c) ?? "") && !c.startsWith("D")), chips.join());
     assert.ok(chips.some((c) => shown.get(c) === "schema_snapshot"), chips.join());
     await page.getByRole("button", { name: "See the change and its checks" }).click();
-    for (const title of ["Look at before acting", "Look at after acting", "Hurt by the incident", "Would receive the change", "Risks", "Validation plan · not executed", "Stop conditions", "Rollback"])
+    for (const title of ["Look at before acting", "Look at after acting", "Hurt by the incident", "Would receive the change", "Risks", "Validation plan · not executed", "Stop conditions", "Rollback", "Catch it next time"])
       await page.getByRole("heading", { name: title }).waitFor();
     for (const line of [...advice.stop_conditions, ...advice.prerequisites]) await page.getByText(line).first().waitFor();
     for (const one of advice.affected_components) await page.getByText(one.name).first().waitFor();
+    const tried = page.getByRole("region", { name: "Rehearsal of the change" });
+    await tried.getByText(advice.rehearsal.summary).waitFor();
+    assert.equal(await tried.locator("ol > li").count(), 3);
+    assert.equal(await tried.locator("li.stopped").count(), 1);
+    await tried.getByText("What this does and does not show").click();
+    for (const line of advice.rehearsal.assumptions) await tried.getByText(line).waitFor();
+    const check = page.getByRole("region", { name: "Catch it next time" });
+    await check.getByText(golden.prevention.summary).waitFor();
+    assert.equal(await check.locator("li.fires").count(), 1);
     await checkContrast();
     await shot("proposal");
   });

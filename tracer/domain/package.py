@@ -7,7 +7,7 @@ from tracer.domain.base import Grade, Severity, TracerModel, Verdict
 from tracer.domain.challenge import Challenge
 from tracer.domain.evidence import Derivation, Evidence
 from tracer.domain.graph import Edge
-from tracer.domain.reasoning import Claim, Hypothesis, Recommendation
+from tracer.domain.reasoning import Claim, Guard, Hypothesis, Recommendation
 
 
 class NarrativeLine(TracerModel):
@@ -355,6 +355,7 @@ class ApprovalPackage(TracerModel):
     evidence: EvidenceSection
     recommendation: Recommendation
     challenge: Challenge | None = None
+    prevention: Guard | None = None
     review: ReviewSection = Field(default_factory=ReviewSection)
     ai_contribution: AiContribution = Field(default_factory=AiContribution)
     run_declaration: RunDeclaration

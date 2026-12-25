@@ -281,6 +281,7 @@ export interface Pack {
     brief?: Brief | null;
   };
   challenge?: Challenge | null;
+  prevention?: Prevention | null;
 }
 
 export interface Rehearsal {
@@ -293,6 +294,21 @@ export interface Rehearsal {
   evidence_ids: string[];
   engine: string | null;
   runtime_ms: number;
+}
+
+export interface Prevention {
+  kind: string;
+  rule: string;
+  runs: string;
+  summary: string;
+  caught_at: string;
+  lead_minutes: number;
+  before: string;
+  quiet: number;
+  false_alarms: number;
+  readings: { time: string; label: string; fires: boolean; evidence_ids: string[] }[];
+  limits: string[];
+  evidence_ids: string[];
 }
 
 export interface BriefPoint {

@@ -576,6 +576,7 @@ async def prepare(
         evidence=EvidenceSection(records=records, derivations=derivations),
         recommendation=state.recommendation,
         challenge=assessment,
+        prevention=state.prevention,
         run_declaration=RunDeclaration(
             model_name=info.name,
             model_digest=info.digest,

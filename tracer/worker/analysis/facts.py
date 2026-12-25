@@ -8,6 +8,7 @@ import sqlglot
 from sqlglot import exp
 
 from tracer.common.levels import ERROR_LEVELS
+from tracer.common.settings import AnomalyConfig
 from tracer.common.timeutil import iso, parse_ts
 from tracer.domain.base import Verdict
 from tracer.domain.cases import HandleView
@@ -133,6 +134,7 @@ class FactContext:
     roles: dict[str, HandleView]
     results: dict[str, FactResult] = field(default_factory=dict)
     patch_limit: int = 10
+    anomaly: AnomalyConfig | None = None
     chosen_calls: BatchCalls | None = None
     read_errors: tuple[object, list[tuple[Evidence, str]]] | None = None
     found_run: tuple[object, Evidence | None] | None = None

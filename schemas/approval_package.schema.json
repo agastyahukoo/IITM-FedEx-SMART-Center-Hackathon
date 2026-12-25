@@ -1658,6 +1658,135 @@
       "title": "GroupedAlert",
       "type": "object"
     },
+    "Guard": {
+      "additionalProperties": false,
+      "description": "A check that would have caught the incident before anyone was alerted, replayed over the records.",
+      "properties": {
+        "before": {
+          "title": "Before",
+          "type": "string"
+        },
+        "caught_at": {
+          "format": "date-time",
+          "title": "Caught At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "false_alarms": {
+          "default": 0,
+          "title": "False Alarms",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "schema",
+            "metric",
+            "quota",
+            "access",
+            "completeness",
+            "trial",
+            "query"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lead_minutes": {
+          "title": "Lead Minutes",
+          "type": "number"
+        },
+        "limits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "quiet": {
+          "title": "Quiet",
+          "type": "integer"
+        },
+        "readings": {
+          "items": {
+            "$ref": "#/$defs/GuardReading"
+          },
+          "title": "Readings",
+          "type": "array"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "runs": {
+          "title": "Runs",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rule",
+        "runs",
+        "summary",
+        "caught_at",
+        "lead_minutes",
+        "before",
+        "quiet",
+        "readings"
+      ],
+      "title": "Guard",
+      "type": "object"
+    },
+    "GuardReading": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "fires": {
+          "title": "Fires",
+          "type": "boolean"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "time": {
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "label",
+        "fires"
+      ],
+      "title": "GuardReading",
+      "type": "object"
+    },
     "Hypothesis": {
       "additionalProperties": false,
       "properties": {
@@ -4243,6 +4372,17 @@
     },
     "observation": {
       "$ref": "#/$defs/Observation"
+    },
+    "prevention": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Guard"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "recommendation": {
       "$ref": "#/$defs/Recommendation"

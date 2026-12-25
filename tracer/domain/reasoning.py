@@ -233,6 +233,30 @@ class Rehearsal(TracerModel):
     runtime_ms: float = 0
 
 
+class GuardReading(TracerModel):
+    time: datetime
+    label: str
+    fires: bool
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class Guard(TracerModel):
+    """A check that would have caught the incident before anyone was alerted, replayed over the records."""
+
+    kind: Literal["schema", "metric", "quota", "access", "completeness", "trial", "query"]
+    rule: str
+    runs: str
+    summary: str
+    caught_at: datetime
+    lead_minutes: float
+    before: str
+    quiet: int
+    false_alarms: int = 0
+    readings: list[GuardReading]
+    limits: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class ProposalDecision(TracerModel):
     """Whether the evidence lets this advice be given, and the premises that decided it."""
 

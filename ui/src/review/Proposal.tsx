@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Pack, Premise } from "../api";
 import { Diff } from "./Diff";
+import { Prevention } from "./Prevention";
 import { Rehearsal } from "./Rehearsal";
 import { asSentence, pretty, readable } from "./text";
 
@@ -177,6 +178,7 @@ export function Proposal({ pack, cites }: { pack: Pack; cites: Cites }) {
       <h3>Rollback</h3>
       <p>{r.rollback || "No change proposed."}</p>
       <Exposure advice={r} impact={pack.investigation.impact} cites={cites} />
+      {pack.prevention && <Prevention found={pack.prevention} cites={cites} />}
     </>
   );
 }

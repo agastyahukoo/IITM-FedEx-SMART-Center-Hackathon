@@ -25,6 +25,7 @@ import { useHashRoute } from "./shell/useHashRoute";
 import { Wizard } from "./onboarding/Wizard";
 import { Report, Watching } from "./inbox/Report";
 import { Brief, briefFor } from "./review/Brief";
+import { handover } from "./review/handover";
 import { Proposal } from "./review/Proposal";
 import { readable } from "./review/text";
 import { Known, Neighbours, Severity, StepList, Steps, Travelled } from "./review/Views";
@@ -37,6 +38,7 @@ import {
   Check,
   ChevronRight,
   CircleDashed,
+  ClipboardCopy,
   Clock3,
   FileJson,
   FileText,
@@ -419,6 +421,28 @@ function Review({ pack, reload, canReview }: { pack: Pack; reload: (notice?: str
     </div>
   );
 }
+function CopyHandover({ text }: { text: () => string }) {
+  const [said, say] = useState("");
+  useEffect(() => {
+    if (!said) return;
+    const timer = window.setTimeout(() => say(""), 2500);
+    return () => window.clearTimeout(timer);
+  }, [said]);
+  const copy = () => {
+    // The clipboard is missing when the page is served over plain HTTP from another machine.
+    const done = navigator.clipboard?.writeText(text()) ?? Promise.reject(new Error("no clipboard"));
+    done.then(
+      () => say("Copied"),
+      () => say("Copy not allowed here"),
+    );
+  };
+  return (
+    <button onClick={copy}>
+      <ClipboardCopy size={15} />
+      <span aria-live="polite">{said || "Copy handover"}</span>
+    </button>
+  );
+}
 function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boolean; reload: (notice?: string) => void }) {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Findings");
   const choose = (next: (typeof tabs)[number]) => {
@@ -480,6 +504,7 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
           </p>
         </div>
         <div className="actions">
+          <CopyHandover text={() => handover(p, brief, window.location.href)} />
           <a href={base} download={id.incident_id + ".json"}>
             <FileJson size={15} />
             JSON

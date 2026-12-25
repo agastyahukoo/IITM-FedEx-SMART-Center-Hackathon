@@ -31,7 +31,8 @@ describe("the first screen of an older revision", () => {
   const older = JSON.parse(JSON.stringify(golden)) as Pack;
   delete older.review.brief;
   delete older.challenge;
-  for (const name of ["exposure", "acceptance", "decision"] as const) delete older.recommendation[name];
+  delete older.prevention;
+  for (const name of ["exposure", "acceptance", "decision", "rehearsal"] as const) delete older.recommendation[name];
 
   it("is built from the parts it has", () => {
     const brief = briefFor(older);

@@ -40,6 +40,7 @@ TRACE_EVENT_TYPES = (
     "loop_return",
     "budget_limit",
     "change_rehearsed",
+    "check_replayed",
     "challenge_assessed",
     "degraded",
     "conclusion",

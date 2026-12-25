@@ -3,10 +3,12 @@ import json
 import re
 from typing import Any
 
+from tracer.common.logging import get_logger
 from tracer.domain.base import Grade, Verdict
 from tracer.domain.package import AiRole, RoleDecision
 from tracer.domain.reasoning import (
     ChangeKind,
+    Guard,
     Recommendation,
     RecommendationStatus,
     ResponseType,
@@ -17,12 +19,14 @@ from tracer.model.structured import call_structured, model_fallback
 from tracer.worker.analysis.advice import advice_conflicts, draft_text
 from tracer.worker.analysis.eligibility import Case, decide
 from tracer.worker.analysis.facts import FactContext, FactResult, evaluate_all
+from tracer.worker.analysis.guard import guard
 from tracer.worker.analysis.patch import changed_lines, plan_rename, with_file
 from tracer.worker.analysis.rehearse import rehearse
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.grading import grade_advice, in_short
 from tracer.worker.grounding import same_meaning, unsupported
+from tracer.worker.privacy import fault
 from tracer.worker.restate import denies, names_of
 from tracer.worker.roles import reader_line, role_values
 from tracer.worker.stages.investigate import fact_context
@@ -43,6 +47,7 @@ from tracer.worker.stages.specifics import (
 from tracer.worker.stages.specifics_cause import BY_MECHANISM, application, limit_advice, owner, reader_place
 from tracer.worker.state import WorkflowState
 
+log = get_logger("worker.recommend")
 PHASE_NOTE = "Remediation is outside the first-evaluation scope."
 CHECK_VERB = re.compile(
     r"(?i)(?:(?:after|before|once|when|on|in)\b[^,.;]{0,80}, )?"
@@ -566,6 +571,26 @@ async def rehearsal_of(ctx: RunContext, rec: Recommendation, fc: FactContext) ->
     return rec.model_copy(update={"rehearsal": tried})
 
 
+def guard_of(ctx: RunContext, state: WorkflowState, fc: FactContext) -> Guard | None:
+    """An addition to the advice, so a fault here costs only the check and never the advice."""
+    fc.anomaly = ctx.settings.anomaly
+    tried = state.recommendation.rehearsal if state.recommendation else None
+    try:
+        found = guard(fc, state.cause.get("mechanism"), Grade(state.cause.get("grade", "Low")), tried)
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        log.error("guard failed", run_id=state.run_id, **fault(error))
+        return None
+    if found is not None:
+        ctx.trace.emit(
+            "check_replayed",
+            question="Which check would have caught this earlier?",
+            outcome=found.kind,
+            evidence_ids=found.evidence_ids,
+            detail={"summary": found.summary, "rule": found.rule},
+        )
+    return found
+
+
 async def recommend(ctx: RunContext, state: WorkflowState, deps: Deps) -> WorkflowState:
     ctx.trace.stage = "recommend"
     ctx.trace.emit("stage_started", question="What should the reviewer do next?")
@@ -615,6 +640,7 @@ async def recommend(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workfl
         rec = settle(rec, case, documented_unit(fc), state, max_lines)
         grade = grade_advice(Grade(state.cause.get("grade", "Low")), target_ok, semantics_ok, proposed)
         state.recommendation = rec.model_copy(update={"advice_grade": grade.value})
+        state.prevention = guard_of(ctx, state, fc)
     ctx.trace.emit(
         "stage_completed",
         detail={

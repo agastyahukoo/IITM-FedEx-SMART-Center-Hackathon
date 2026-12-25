@@ -6,7 +6,7 @@ from pydantic import Field
 from tracer.domain.base import TracerModel, Verdict
 from tracer.domain.cases import HandleView
 from tracer.domain.package import AiRole, ImpactItem, LoopEntry, TimelineEntry
-from tracer.domain.reasoning import Claim, Hypothesis, Recommendation
+from tracer.domain.reasoning import Claim, Guard, Hypothesis, Recommendation
 
 
 class WorkflowState(TracerModel):
@@ -58,6 +58,7 @@ class WorkflowState(TracerModel):
     cause: dict[str, Any] = Field(default_factory=dict)
     history_hints: list[dict[str, Any]] = Field(default_factory=list)
     recommendation: Recommendation | None = None
+    prevention: Guard | None = None
     degraded: bool = False
     ai_roles: list[AiRole] = Field(default_factory=list)
     degraded_reasons: list[str] = Field(default_factory=list)

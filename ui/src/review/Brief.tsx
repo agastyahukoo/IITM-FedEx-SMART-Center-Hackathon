@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { ArrowRight, FileSearch, FlaskConical } from "lucide-react";
+import { ArrowRight, FileSearch, FlaskConical, ShieldCheck } from "lucide-react";
 import type { Brief as BriefData, Pack } from "../api";
 import { behindCause } from "./cause";
 import { ChallengeThisFix } from "./Challenge";
+import { sooner } from "./sooner";
 import { pretty, readable } from "./text";
 
 type Cites = (ids: string[]) => ReactNode;
@@ -85,11 +86,16 @@ export function Brief({
           </dd>
         </div>
       </dl>
-      {(brief.decisive || past) && (
+      {(brief.decisive || past || pack.prevention) && (
         <div className="wide foot">
           {brief.decisive && (
             <button className="quiet" onClick={() => show(brief.decisive?.evidence_id ?? "")}>
               <FileSearch size={15} /> Open the deciding record: {brief.decisive.text.toLowerCase()} {brief.decisive.evidence_id}
+            </button>
+          )}
+          {pack.prevention && (
+            <button className="quiet" onClick={openProposal}>
+              <ShieldCheck size={15} /> {sooner(pack.prevention)}
             </button>
           )}
           {past && (

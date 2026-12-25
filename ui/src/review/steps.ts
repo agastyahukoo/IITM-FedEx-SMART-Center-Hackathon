@@ -75,6 +75,8 @@ export function describe(event: TraceEvent): Step {
       );
     case "change_rehearsed":
       return step("Rehearse the change", words(detail.summary) || pretty(words(p.outcome)));
+    case "check_replayed":
+      return step("Replay an earlier check", words(detail.summary));
     case "challenge_assessed":
       return p.outcome === "available"
         ? step("Challenge the change", `Weighed again without ${ids.length} of the records already read`)

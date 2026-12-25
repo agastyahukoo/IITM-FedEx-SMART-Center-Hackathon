@@ -102,6 +102,23 @@ def rehearsal_lines(tried: dict[str, Any] | None) -> list[str]:
     ]
 
 
+def prevention_lines(found: dict[str, Any] | None) -> list[str]:
+    if not found:
+        return []
+    return [
+        "",
+        "## Catch it next time",
+        found["summary"],
+        f"- Check: {found['rule']}",
+        f"- When: {found['runs']}",
+        *[
+            f"- {r['time'].replace('T', ' ').removesuffix('Z')} UTC, {'fires' if r['fires'] else 'quiet'}: {r['label']}{cited(r['evidence_ids'])}"
+            for r in found["readings"][-6:]
+        ],
+        *[f"- {x}" for x in found["limits"]],
+    ]
+
+
 def exposure_lines(exposed: dict[str, Any] | None) -> list[str]:
     if not exposed:
         return []
@@ -330,6 +347,7 @@ def render_markdown(package: dict[str, Any]) -> str:
             title = section.replace("_", " ").capitalize()
             lines += ["", f"## {title}", *[f"- {item}" for item in r[section]]]
     lines += ["", "## Rollback", r["rollback"] or "No change proposed."]
+    lines += prevention_lines(package.get("prevention"))
     lines += challenge_lines(package.get("challenge"))
     lines += separate_lines(o)
     ai = package.get("ai_contribution") or {}

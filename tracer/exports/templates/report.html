@@ -72,6 +72,9 @@ figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;pa
 {% for name,items in [('Prerequisites',r.prerequisites),('Assumptions',r.assumptions),('Risks',r.risks),('Validation plan, not executed',r.validation),('Stop conditions',r.stop_conditions)] %}
 {% if items %}<h3>{{name}}</h3><ul>{% for item in items %}<li>{{item}}</li>{% endfor %}</ul>{% endif %}
 {% endfor %}<p>Rollback · {{r.rollback or 'No change proposed'}}</p></details>
+{% set g = p.prevention %}{% if g %}<details open><summary>Catch it next time</summary><p>{{ g.summary }}</p><p><strong>Check.</strong> {{ g.rule }}</p><p><strong>When.</strong> {{ g.runs[0]|upper }}{{ g.runs[1:] }}</p>
+<table><tr><th>Time (UTC)</th><th>What it would have seen</th><th>Result</th><th>Evidence</th></tr>{% for x in g.readings[-6:] %}<tr><td>{{ x.time|replace('T',' ')|replace('Z','') }}</td><td>{{ x.label }}</td><td>{{ 'Fires' if x.fires else 'Quiet' }}</td><td>{{ refs(x.evidence_ids) }}</td></tr>{% endfor %}</table>
+<ul>{% for x in g.limits %}<li>{{ x }}</li>{% endfor %}</ul></details>{% endif %}
 {% if p.challenge %}<details><summary>Challenge this fix · hypothetical, not a result</summary>
 {% if p.challenge.status == 'available' %}<p>Each case leaves out one source that was read and decides again. Nothing was read, run or changed. The decision above is the only official one.</p>
 <table><tr><th>Left out</th><th>Diagnosis</th><th>Proposal</th><th>Why</th><th>Still supported by</th></tr>

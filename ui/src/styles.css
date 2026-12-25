@@ -647,6 +647,54 @@ button:disabled {
 .rehearsal .stopped svg {
   color: var(--amber-800);
 }
+.prevention {
+  margin-top: 26px;
+  padding-top: 6px;
+  border-top: 1px solid #292929;
+}
+.prevention dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 28px;
+  margin: 12px 0;
+}
+.prevention dt {
+  color: #a8a8a8;
+}
+.prevention dd {
+  margin: 2px 0 0;
+}
+.desk .prevention ol {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.desk .prevention li {
+  display: grid;
+  grid-template-columns: 92px 52px minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid #4a4a4a;
+}
+.prevention li time {
+  color: #a8a8a8;
+  font-variant-numeric: tabular-nums;
+}
+.prevention li strong {
+  font-weight: 500;
+}
+.desk .prevention .fires {
+  border-left-color: var(--amber-800);
+  background: #1a160f;
+}
+.prevention .fires strong {
+  color: var(--amber-800);
+}
+.prevention .hint {
+  margin-top: 6px;
+  color: #a8a8a8;
+}
 .tried {
   display: flex;
   gap: 9px;
@@ -960,6 +1008,12 @@ pre {
   }
   .versus {
     grid-template-columns: 1fr;
+  }
+  .desk .prevention li {
+    grid-template-columns: auto 1fr;
+  }
+  .prevention li > span {
+    grid-column: 1 / -1;
   }
   .pad,
   .overview > :is(div, dl),
