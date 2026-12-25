@@ -60,7 +60,7 @@ mechanisms:
       - {capability: warehouse.schema.get, role: input_table}
   - id: added_field_passed_into_output
     description: The input gained a column, and the reader selects every column, so its output no longer fits the table it writes to.
-    expected_observations: [input_gained_field, reader_takes_every_field, schema_rejected_error]
+    expected_observations: [schema_rejected_error, input_gained_field, reader_takes_every_field]
     trigger_observations: [producer_change_before_failure]
     contradicting_observations: [schema_field_removed]
     confirming_checks:

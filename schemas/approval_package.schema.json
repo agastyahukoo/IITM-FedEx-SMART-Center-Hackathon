@@ -3362,11 +3362,6 @@
           "title": "Reproduced",
           "type": "boolean"
         },
-        "runtime_ms": {
-          "default": 0,
-          "title": "Runtime Ms",
-          "type": "number"
-        },
         "schema_version": {
           "default": "1.0",
           "title": "Schema Version",

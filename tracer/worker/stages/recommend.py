@@ -1,6 +1,7 @@
 import asyncio
 import json
 import re
+import time
 from typing import Any
 
 from tracer.common.logging import get_logger
@@ -557,6 +558,7 @@ async def rehearsal_of(ctx: RunContext, rec: Recommendation, fc: FactContext) ->
     """Try a query change on made-up rows. The result becomes one more condition of the proposal."""
     if rec.proposed_change is None or ctx.budget.remaining_s() < LEAST_LEFT_S:
         return rec
+    started = time.monotonic()
     tried = await asyncio.to_thread(rehearse, fc, rec.proposed_change)
     if tried is None:
         return rec
@@ -564,7 +566,7 @@ async def rehearsal_of(ctx: RunContext, rec: Recommendation, fc: FactContext) ->
         "change_rehearsed",
         question="Does the changed query work on made-up rows?",
         outcome=tried.status,
-        duration_ms=round(tried.runtime_ms),
+        duration_ms=round((time.monotonic() - started) * 1000),
         evidence_ids=tried.evidence_ids,
         detail={"summary": tried.summary, "steps": [f"{s.title}: {s.outcome}" for s in tried.steps]},
     )

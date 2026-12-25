@@ -51,7 +51,7 @@ export function Rehearsal({ tried, cites }: { tried: Tried; cites: (ids: string[
           </ul>
           {tried.engine && (
             <p>
-              Run by {tried.engine} in {Math.round(tried.runtime_ms)} ms, apart from every system under investigation.
+              Run by {tried.engine}, apart from every system under investigation.
             </p>
           )}
         </details>

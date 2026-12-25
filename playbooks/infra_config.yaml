@@ -28,7 +28,7 @@ mechanisms:
       - {capability: runs.list, role: failing_component}
   - id: input_growth_exhausted_resources
     description: The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.
-    expected_observations: [input_volume_jump, resource_limit_error]
+    expected_observations: [resource_limit_error, input_volume_jump]
     contradicting_observations: [input_missing_or_incomplete]
     confirming_checks:
       - {capability: metrics.query, role: input_table}
@@ -38,7 +38,7 @@ mechanisms:
       - {capability: metrics.query, role: input_table}
   - id: input_growth_exceeded_time_limit
     description: The input grew far beyond its usual size, and the workload ran past a time limit that had been enough before.
-    expected_observations: [input_volume_jump, time_limit_error]
+    expected_observations: [time_limit_error, input_volume_jump]
     contradicting_observations: [input_missing_or_incomplete, provider_incident_overlaps_failure]
     confirming_checks:
       - {capability: metrics.query, role: input_table}

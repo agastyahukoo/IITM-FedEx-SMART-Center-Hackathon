@@ -43,11 +43,7 @@ Each of the nine failure types has a playbook, with 53 mechanisms in all. A mech
 
 ## 4. Challenge this fix
 
-A reviewer can ask what a proposed change rests on. Tracer leaves out one source and runs the same decision again on the records that are left:
-
-- the source the change rests on, such as the data contract
-- the source the diagnosis rests on, such as the query that failed
-- a source that should make no difference, as a control
+A reviewer can ask what a proposed change rests on. Tracer leaves out one source and runs the same decision again on the records that are left. The source can be one the change rests on, such as the data contract, one the diagnosis rests on, such as the query that failed, or, as a control, one that should make no difference.
 
 The result sits next to the original, marked as hypothetical. The cause and the change are judged separately. Copies of one record count as one source and are left out together, and a second independent source keeps the change standing.
 
@@ -80,7 +76,7 @@ If the model is off, slow or wrong, the rules finish the report.
 
 - **Read-only.** Source folders are mounted read-only, and Tracer has no way to apply a change.
 - **A person decides.** The server works out what is being decided from the stored version of the report: a recommendation, or only an assessment. Approval is final, is tied to that version, and does not say that the incident is resolved. A repeated request with a different reason, question or reviewer is refused.
-- **A change has a reach.** The report lists who the incident hurt and, separately, who would receive the change, including healthy steps that share the same setting. Expected values in its checks come from records. Where no record states one, the check says so.
+- **A change has a reach.** The report lists who the incident hurt and, separately, who would receive the change, including healthy steps that share the same setting.
 - **Private data is masked.** This covers passwords, tokens, names, emails, phone numbers, card numbers, Aadhaar and PAN.
 - **Text in the evidence is never obeyed.** Text that looks like an instruction to the agent is set aside and flagged.
 - **Limits.** Each run gets 15 minutes, six model calls and 28,000 tokens. Usage is recorded in every report.
@@ -89,13 +85,22 @@ For a real Google Cloud project, use a service account with viewer roles only: B
 
 ## 8. Results
 
-We built both the test cases and the agent, and ran these tests with the model turned off. "First run" is the score before we fixed what the suite found. The later score shows only that those fixes work.
+We built both the agent and the test cases, which are all made up, and ran these tests with the model turned off. "First run" is the score before we fixed what the suite found. The later score shows only that those fixes work.
 
-- **32 incidents in Tracer's own format:** 14 passed on the first run, and all pass after fixes.
-- **20 raw evidence folders:** 17 on the first run, then all.
-- **60 incidents from tool exports, spreadsheets, notes and status pages, in five suites:** 2, 4, 4, 5 and 7 of 12 on the first run, then all, with two answer keys corrected or widened.
+On the first run, 14 of 32 incidents in Tracer's own format passed, 17 of 20 raw evidence folders, and 2, 4, 4, 5 and 7 of 12 in five suites of tool exports, spreadsheets, notes and status pages. After fixes all pass, with two answer keys corrected or widened.
 
-We also broke the parcel system 35 times and ran three healthy checks, without telling Tracer. On the first run it noticed every break, stayed silent on all three healthy checks and stated no wrong cause as supported. It made one incident for one break in 34 of 35, and found the first failing component in 32, the failure class in 24 and the cause in 23. After fixes, on new seeds, it got all of them. The results are saved in [eval/lab_results](../eval/lab_results).
+We also broke the parcel system 35 times and ran three healthy checks, without telling Tracer:
+
+| Measure | First run | After fixes, new seeds |
+|---|---:|---:|
+| Noticed, or rightly stayed silent | **38 of 38** | 38 of 38 |
+| One incident for one break | **34 of 35** | 35 of 35 |
+| First failing component | **32 of 35** | 35 of 35 |
+| Failure class (34 scored later) | **24 of 35** | 34 of 34 |
+| Cause | **23 of 35** | 35 of 35 |
+| No wrong cause stated as supported | **35 of 35** | 35 of 35 |
+
+The parcel results are saved in [eval/lab_results](../eval/lab_results).
 
 Last, we froze 36 new incidents before the final work on the rules and ran them once, with the model off. We wrote both the incidents and the rules, so this is not an independent test. 27 have a known cause, and 9 test restraint, such as false alarms and contradicting records.
 
@@ -118,8 +123,7 @@ The three missed changes called a library's version pin a setting. The two misse
 - Trying a change tests the query's text, not the real data, its volume or its cost, and DuckDB does not follow every rule of BigQuery. Only edits to queries can be tried.
 - The earlier check is replayed over one incident only, so how often it would fire by mistake is not known.
 - If two unrelated things break at once, it explains the first and lists the other.
-- The final incidents were not run with the AI model, so there is no comparison between the two modes on them. `python -m eval.run_final --model` runs six of them with the model.
+- The final incidents were not run with the AI model. `python -m eval.run_final --model` runs six of them with it.
 - SQL templates and macros are not expanded, so a change to such a query can be withheld.
 - A 12-digit Aadhaar number without spaces is masked only when a word such as "Aadhaar" comes before it.
 - Times without a time zone are read as UTC.
-- All test incidents are made up.

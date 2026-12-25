@@ -232,7 +232,6 @@ class Rehearsal(TracerModel):
     assumptions: list[str] = Field(default_factory=list)
     evidence_ids: list[str] = Field(default_factory=list)
     engine: str | None = None
-    runtime_ms: float = 0
 
 
 class GuardReading(TracerModel):

@@ -5,7 +5,6 @@ the changed query work with the same output. The tables hold no real data and th
 """
 
 import re
-import time
 from collections import Counter
 from importlib.metadata import version
 from typing import Any
@@ -143,18 +142,15 @@ def rehearse(fc: FactContext, change: ProposedChange) -> Rehearsal | None:
     """None when the change is not to a query. A rehearsal that cannot be made says why and decides nothing."""
     if subject_of(fc, change) is None:
         return None
-    started = time.monotonic()
     try:
-        found = rehearsed(fc, change)
+        return rehearsed(fc, change)
     except Unready as reason:
-        found = Rehearsal(status="unavailable", summary=f"The change could not be rehearsed: {reason}.")
+        return Rehearsal(status="unavailable", summary=f"The change could not be rehearsed: {reason}.")
     except (RecursionError, ValueError, KeyError, TypeError, AttributeError):
-        found = Rehearsal(
+        return Rehearsal(
             status="unavailable",
             summary="The change could not be rehearsed: the query is of a form it cannot build.",
         )
-    found.runtime_ms = round((time.monotonic() - started) * 1000, 1)
-    return found
 
 
 def rehearsed(fc: FactContext, change: ProposedChange) -> Rehearsal:

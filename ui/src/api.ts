@@ -293,7 +293,6 @@ export interface Rehearsal {
   assumptions: string[];
   evidence_ids: string[];
   engine: string | null;
-  runtime_ms: number;
 }
 
 export interface Prevention {
