@@ -18,6 +18,7 @@ from tracer.worker.analysis.facts import (
     SECOND_HAND_FACTS,
     FactContext,
     FactResult,
+    change_kind,
     evaluate_all,
     in_force_since,
     undated_snapshots,
@@ -84,6 +85,7 @@ SAYS_MORE = {
 LIES_IN_CODE = {"schema_contract", "sql_transformation", "framework_defect"}
 MODEL_EVIDENCE = 18
 IMPACT_TYPES = {"dashboard", "extract"}
+MOST_USERS = 6
 
 
 def describe_change(values: dict[str, Any]) -> str:
@@ -418,6 +420,44 @@ async def read_owners(ctx: RunContext, state: WorkflowState, root: str) -> None:
         [
             {"capability": "asset.get", "handle": h, "question": f"Who owns {h.display_name}?"}
             for h in handles.values()
+        ]
+    )
+
+
+async def read_users(ctx: RunContext, state: WorkflowState, root: str) -> None:
+    """Steps that share a changed setting or version with the failing one, and what reads their output.
+
+    They are healthy as a rule, so nothing in the incident leads to them, but undoing the change reaches them too.
+    """
+    pipeline = fact_context(ctx, state).roles.get("failing_pipeline")
+    if pipeline is None or pipeline.display_name == root:
+        return
+    shared = [
+        e
+        for e in ctx.book.of_type("deployment_event")
+        if e.values.get("target") == pipeline.display_name and change_kind(e.values) != "code"
+    ]
+    if not shared:
+        return
+    asked = {"capability": "runs.list", "handle": pipeline}
+    await ctx.read_many([{**asked, "question": f"Which steps run in {pipeline.display_name}?"}])
+    steps = {str(r.values.get("task")) for r in ctx.book.where("task_run", pipeline=pipeline.display_name)}
+    known = {str(e["from"]) for e in state.edges}
+    handles = [h for n in sorted(steps - known - {root}) if (h := ctx.book.handle_by_name(n))]
+    await ctx.read_many(
+        [
+            {"capability": "lineage.list", "handle": h, "question": f"What consumes {h.display_name}?"}
+            for h in handles[:MOST_USERS]
+        ]
+    )
+    merge_lineage(ctx.book, state)
+    readers = {str(e["to"]) for e in state.edges if str(e["from"]) in steps - {root}}
+    consumers = [h for n in sorted(readers) if (h := ctx.book.handle_by_name(n))]
+    await ctx.read_many(
+        [
+            {"capability": "asset.get", "handle": h, "question": f"How critical is {h.display_name}?"}
+            for h in consumers[:MOST_USERS]
+            if h.resource_type in IMPACT_TYPES
         ]
     )
 
@@ -975,6 +1015,7 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
         builder.build_chain()
         await trace_downstream(ctx, state, root)
         await read_owners(ctx, state, root)
+        await read_users(ctx, state, root)
         fc = fact_context(ctx, state)
         evaluate_all(fc)
         state.impact = classify_impact(ctx, state, root)

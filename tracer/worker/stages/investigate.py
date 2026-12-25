@@ -338,7 +338,7 @@ def match_history(ctx: RunContext, state: WorkflowState, fc: FactContext) -> Non
                 str(row[2].get("root_cause") or ""),
                 row[2].get("failure_class"),
                 iso(row[1]),
-                "approved review in this system",
+                "earlier review here; whether the repair worked is not recorded",
                 None,
                 (str(row[2].get("asset") or ""), str(row[2].get("component") or "")),
             )

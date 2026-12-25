@@ -15,7 +15,7 @@ from tracer.ingest.convert import convert
 EXPECTED = {name: json.loads((root / "expected.json").read_text())["cases"] for name, root in SUITES.items()}
 RAW = {
     "f_api": ("infra_config", "429 Client Error", "max_parallel_requests on fx_rates_fetch back to 2"),
-    "f_code": ("framework_defect", "KeyError", "Return code/enrich.py"),
+    "f_code": ("framework_defect", "KeyError", "whether to return to revision 91ab3c4"),
     "f_dq": ("data_quality", "null rate of email", "reconciled with its source"),
     "f_iam": ("auth_permissions", "roles/bigquery.dataEditor", "Restore the binding"),
     "f_oom": ("infra_config", "spark.executor.memory", "back to 8g"),

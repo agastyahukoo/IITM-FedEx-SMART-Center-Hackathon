@@ -157,8 +157,9 @@ VARIANTS: dict[str, tuple[str, Edit, dict[str, Any]]] = {
     ),
     "pv_regrant_after": (
         "matching_role",
+        # The binding is back since the failure, so restoring it again would correct nothing.
         deployments([regrant("2026-12-18T06:30:00Z")]),
-        {"restoration": "proposed"},
+        {"restoration": "withheld"},
     ),
     "pv_dataset_scope": (
         "matching_role",

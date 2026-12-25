@@ -7,19 +7,28 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{padding:.65re
 section,details,article{border:1px solid #292929;background:#121212;padding:1rem 1.2rem;margin:.8rem 0;border-radius:.7rem}
 section:target{border-color:#eee}summary{cursor:pointer}.warn{color:#edc188}
 pre,code{white-space:pre-wrap;font:13px/1.6 monospace;color:#cecfd1}pre{padding:1rem;background:#080808;border-radius:8px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}dt{color:#bbb;font-size:.85rem}dd{margin:.15rem 0}
 .one h2{color:#bbb;font-size:.95rem;margin:1.1rem 0 .3rem}.one p{margin:.3rem 0}.lead{font-size:1.05rem}
 figure{margin:.7rem 0;border:1px solid #333;border-radius:8px;overflow:hidden}figcaption{padding:.45rem .8rem;background:#1a1a1a;font-size:.85rem}figcaption strong{color:#edc188}
 figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;padding:0 .8rem}.add{color:#a8dfb5;background:#11211a}.del{color:#f2b1ab;background:#251515}
 @media print{body,section,article,details,code,pre,a,.warn{color:black;background:white}details>*{display:block}}
 </style></head><body>
-{% set r = p.recommendation %}
+{% set r = p.recommendation %}{% set b = p.review.brief %}
+{% macro refs(ids) %}{% for e in ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}{% endmacro %}
 <small>TRACER / {{ p.identity.incident_id }} / Revision {{ p.identity.revision }}</small>
 <h1>{{ p.observation.locations.alerting_asset or 'Unresolved alert' }}</h1>
 <p>{{p.observation.verdict}} · {{p.observation.severity.level}} · {{p.diagnosis.failure_class}} · {{p.diagnosis.cause_grade}} confidence · {{p.review.decision_state}}</p>
 {% if p.identity.follow_up_question %}<p>Follow-up of revision {{ p.identity.parent_revision }}: {{ p.identity.follow_up_question }}</p>{% endif %}
 {% if p.identity.follow_up_answer %}<p>{{ p.identity.follow_up_answer }}</p>{% endif %}
+{% if p.identity.follow_up_basis %}<p>{{ p.identity.follow_up_basis }}</p>{% endif %}
 {% set changes = p.identity|change_lines %}{% if changes %}<div class="warn">{% for line in changes %}<p>{{ line }}</p>{% endfor %}</div>{% endif %}
 <article class="one">
+<p class="lead"><strong>{{ p.review.outcome }}</strong> · decision on {{ p.review.subject.text }}{% if p.review.resolution %} · {{ p.review.resolution }}{% endif %}</p>
+<dl><div><dt>Consequence</dt><dd>{{ b.consequence.text }} {{ refs(b.consequence.evidence_ids) }}</dd></div>
+<div><dt>Cause confidence</dt><dd>{{ b.cause_confidence }}</dd></div><div><dt>Advice confidence</dt><dd>{{ b.advice_confidence or ('Not assessed' if b.proposed else 'Nothing proposed') }}</dd></div>
+<div><dt>Strongest objection</dt><dd>{{ b.objection.text }} {{ refs(b.objection.evidence_ids) }}</dd></div>
+{% if b.blocker %}<div><dt>First safety blocker</dt><dd>{{ b.blocker.text }} {{ refs(b.blocker.evidence_ids) }}</dd></div>{% endif %}
+{% if b.decisive %}<div><dt>Open first</dt><dd><a href="#{{ b.decisive.evidence_id }}">{{ b.decisive.evidence_id }} · {{ b.decisive.text }}</a>, {{ b.decisive.why }}</dd></div>{% endif %}</dl>
 <h2>What broke</h2>
 <p><strong>{{p.observation.locations.first_failing_component or 'Unconfirmed component'}}</strong>{% if p.observation.locations.first_failing_time %} failed first, at {{ p.observation.locations.first_failing_time|replace('T',' ')|replace('Z','') }} UTC{% endif %}. {{p.observation.verdict_reason}}</p>
 <p>Impact · {{ p.investigation.impact|selectattr('status','equalto','confirmed_affected')|list|length }} affected, {{ p.investigation.impact|selectattr('status','equalto','at_risk')|list|length }} at risk · Severity {{p.observation.severity.level}}, {{p.observation.severity.rule}}</p>
@@ -27,9 +36,9 @@ figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;pa
 <p class="lead">{{p.diagnosis.root_cause_statement}}</p>
 <h2>What should change <span class="warn">· {{r.status|replace('_',' ')|capitalize}} · No change applied</span></h2>
 <p class="lead">{{r.description}} {% for e in r.evidence_ids %}<a href="#{{e}}">{{e}}</a> {% endfor %}</p>
+{% if r.withheld_reason %}<p class="warn">Withheld because {{r.withheld_reason}}</p>{% endif %}
 {% if r.proposed_change %}{% set c = r.proposed_change %}<figure><figcaption><strong>{{ c.label }}</strong> {{ [c.repository, c.file, ('line ' ~ c.line) if c.line else none, c.resource if not c.file else none]|select|join(' · ') }}</figcaption><pre>{% for line in c.diff.split('\n') %}<span class="{{ 'add' if line.startswith('+') else 'del' if line.startswith('-') else 'same' }}">{{ line }}</span>
 {% endfor %}</pre></figure>{% elif r.before_after %}<pre>{{r.before_after}}</pre>{% endif %}
-{% if r.withheld_reason %}<p class="warn">Withheld because {{r.withheld_reason}}</p>{% endif %}
 <h2>How sure</h2>
 <p><strong>{{p.diagnosis.cause_grade}} confidence.</strong> {{ p.diagnosis.grade_reasons[:2]|join(' · ') }}</p>
 {% if p.diagnosis.missing_checks or p.diagnosis.open_questions %}<p>Still open · {{ (p.diagnosis.missing_checks + p.diagnosis.open_questions)[0] }}</p>{% endif %}
@@ -51,15 +60,30 @@ figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;pa
 <details><summary>Recommendation, risks and rollback</summary>
 <p>Target · {{r.target}} · Confidence {{r.advice_grade or "unassessed"}}</p>
 {% if r.affected_components %}<h3>Affected components</h3><ul>{% for c in r.affected_components %}<li><strong>{{ c.name }}</strong> · {{ c.effect }} {% for e in c.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</li>{% endfor %}</ul>{% endif %}
+{% set x = r.exposure %}{% if x %}<h3>Who the proposed change would reach</h3><p>It starts at {{ x.starts_at|join(', ') }}. This includes consumers that the incident did not hurt.</p>
+<table><tr><th>Asset</th><th>Criticality</th><th>Now</th><th>Evidence</th></tr>{% for a in x.assets %}<tr><td>{{ a.name }} ({{ a.asset_type }})</td><td>{{ a.criticality }}</td><td>{{ STANDS[a.state] }}; {{ a.effect }}</td><td>{{ refs(a.evidence_ids) }}</td></tr>{% endfor %}</table>
+{% if x.truncated %}<p>{{ x.reached - x.assets|length }} more are not listed.</p>{% endif %}{% for u in x.unknown %}<p class="warn">Not known: {{ u }}</p>{% endfor %}{% endif %}
+{% for stage, title in [('before','Look at before acting'),('after','Look at after acting')] %}{% set checks = (r.acceptance or [])|selectattr('stage','equalto',stage)|list %}{% if checks %}<h3>{{ title }}</h3><table><tr><th>Question</th><th>Expected</th><th>Otherwise</th><th>Evidence</th></tr>
+{% for c in checks %}<tr><td>{{ c.question }}</td><td>{{ c.expected }}</td><td>{{ c.if_not }}</td><td>{{ refs(c.evidence_ids) }}</td></tr>{% endfor %}</table>{% endif %}{% endfor %}
+{% if r.decision and r.decision.premises %}<h3>Conditions for this advice</h3><p>Policy · {{ r.decision.playbook }}</p><table><tr><th>Question</th><th>Result</th><th>Finding</th><th>Evidence</th></tr>
+{% for q in r.decision.premises|sort(attribute='result', reverse=true) %}<tr><td>{{ q.question }}</td><td>{{ q.result }}{% if q.result != 'supported' %}, {{ 'blocks the proposal' if q.stage == 'before_proposing' else 'settle before applying' }}{% endif %}</td><td>{{ q.finding }}{% if q.needed and q.result != 'supported' %} Needed: {{ q.needed }}{% endif %}</td><td>{{ refs(q.evidence_ids + q.conflicting_ids) }}</td></tr>{% endfor %}</table>{% endif %}
 {% for name,items in [('Prerequisites',r.prerequisites),('Assumptions',r.assumptions),('Risks',r.risks),('Validation plan, not executed',r.validation),('Stop conditions',r.stop_conditions)] %}
 {% if items %}<h3>{{name}}</h3><ul>{% for item in items %}<li>{{item}}</li>{% endfor %}</ul>{% endif %}
 {% endfor %}<p>Rollback · {{r.rollback or 'No change proposed'}}</p></details>
+{% if p.challenge %}<details><summary>Challenge this fix · hypothetical, not a result</summary>
+{% if p.challenge.status == 'available' %}<p>Each case leaves out one source that was read and decides again. Nothing was read, run or changed. The decision above is the only official one.</p>
+<table><tr><th>Left out</th><th>Diagnosis</th><th>Proposal</th><th>Why</th><th>Still supported by</th></tr>
+<tr><td>Nothing (official)</td><td>{{ p.challenge.cause_grade }} confidence</td><td>{{ 'proposed' if b.proposed else 'withheld' }}</td><td></td><td></td></tr>
+{% for s in p.challenge.scenarios %}<tr><td>{{ s.excluded.label }} {{ refs(s.excluded.evidence_ids) }}</td><td>{{ CONCLUDED[s.diagnosis] }}, {{ s.cause_grade }} confidence</td><td>{{ WOULD[s.proposal] }}</td><td>{{ s.explanation }}</td><td>{{ refs(s.remaining_ids) }}</td></tr>{% endfor %}</table>
+<ul>{% for x in p.challenge.limitations %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="warn">Not available: {{ p.challenge.reason }}</p>{% endif %}</details>{% endif %}
+{% if p.observation.separate_issues %}<details open><summary>Alerts kept apart</summary><ul>{% for s in p.observation.separate_issues %}<li>{{ s.text }} {{ refs(s.evidence_ids) }}</li>{% endfor %}</ul></details>{% endif %}
 <details><summary>AI contribution</summary>
 <p>{{ p.ai_contribution.statement }} Reasoning: {{ (p.identity.reasoning or 'rules_only')|replace('_',' ') }}.</p>
 <table><tr><th>Role</th><th>Status</th><th>What it did</th><th>Effect</th></tr>
 {% for a in p.ai_contribution.roles %}<tr><td>{{ a.role }}</td><td>{{ a.status|replace('_',' ') }}</td><td>{{ a.summary }}</td><td>{{ a.decision.effect if a.decision else '' }}{% if a.decision and a.decision.result_ids %} ({{ a.decision.result_ids|join(', ') }}){% endif %}</td></tr>{% endfor %}</table></details>
 <details><summary>Review and provenance</summary>
 <pre>{{p.review|tojson(indent=2)}}</pre>
+<p>Records of this run · <a href="/api/v1/incidents/{{ p.identity.incident_id }}/packages/{{ p.identity.revision }}">package</a> · <a href="/api/v1/runs/{{ p.identity.run_id }}/trace">trace</a> · <a href="/api/v1/runs/{{ p.identity.run_id }}/usage">usage</a></p>
 <p>Review status: <strong>{{ p.review.decision_state }}</strong>{% if p.review.reviewer_reference %} by {{ p.review.reviewer_reference }} at {{ p.review.decided_at }}{% endif %} · fingerprint <code>{{ p.fingerprint }}</code> · data cutoff {{ p.identity.data_cutoff }}</p>
 {% if p.identity.degraded %}<p class="warn">Degraded run: {{ p.identity.degraded_reasons | join("; ") }}</p>{% endif %}
 </details><details open><summary>Observation and diagnosis</summary>

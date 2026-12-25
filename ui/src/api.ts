@@ -26,6 +26,7 @@ export interface IncidentRow {
   deadline: string | null;
   stage: string | null;
   review_status: string;
+  review_subject?: "recommendation" | "assessment" | null;
   current_revision: number | null;
 }
 
@@ -90,6 +91,9 @@ export interface Hypothesis {
   evidence_for: string[];
   evidence_against: string[];
   closure_reason: string | null;
+  relation?: string;
+  related_to?: string | null;
+  separating_check?: string | null;
 }
 
 export interface Impact {
@@ -113,6 +117,7 @@ export interface Pack {
     reasoning?: "rules_only" | "model";
     follow_up_question?: string | null;
     follow_up_answer?: string | null;
+    follow_up_basis?: string | null;
     parent_revision?: number | null;
     input_source?: { mode: string; snapshot: string | null; collected_at: string | null; files: number; digest: string | null };
   };
@@ -133,6 +138,8 @@ export interface Pack {
       first_failing_time: string | null;
     };
     alerts: { rule: string; grouping_reason: string; fired_at: string; evidence_ids: string[] }[];
+    other_alerts?: { rule: string; grouping_reason: string; fired_at: string; evidence_ids: string[] }[];
+    separate_issues?: { text: string; evidence_ids: string[] }[];
     trigger_evidence_ids: string[];
     lateness: { due_at?: string; minutes_past_deadline?: number; derivation_id?: string };
   };
@@ -165,7 +172,13 @@ export interface Pack {
       summary: string;
       accepted: number;
       rejected: number;
-      decision?: { checks: string[]; result_ids: string[]; reason: string | null; effect: string };
+      decision?: {
+        checks: string[];
+        result_ids: string[];
+        reason: string | null;
+        effect: string;
+        suggestions?: { key: string; check: string; capability: string; resource: string; outcome: string; reason: string }[];
+      };
     }[];
   };
   knowledge?: {
@@ -213,6 +226,31 @@ export interface Pack {
     prerequisites: string[];
     affected_components?: { name: string; effect: string; evidence_ids: string[] }[];
     stop_conditions?: string[];
+    decision?: { outcome: string; playbook: string; reasons: string[]; premises: Premise[] } | null;
+    acceptance?: {
+      stage: "before" | "after";
+      question: string;
+      expected: string;
+      known: boolean;
+      if_not: string;
+      evidence_ids: string[];
+    }[];
+    exposure?: {
+      target: string;
+      starts_at: string[];
+      assets: {
+        name: string;
+        asset_type: string;
+        criticality: string;
+        distance: number;
+        state: "hurt" | "at_risk" | "healthy" | "unknown";
+        effect: string;
+        evidence_ids: string[];
+      }[];
+      reached: number;
+      truncated: boolean;
+      unknown: string[];
+    } | null;
     assumptions: string[];
     withheld_reason: string | null;
     evidence_ids: string[];
@@ -233,9 +271,80 @@ export interface Pack {
     reviewer_reference?: string;
     decided_at?: string;
     decision_state: string;
-    reason?: string;
-    question?: string;
+    reason?: string | null;
+    question?: string | null;
+    follow_up_run_id?: string | null;
+    subject?: { kind: "recommendation" | "assessment"; text: string; approve_label: string } | null;
+    outcome?: string;
+    resolution?: string | null;
+    brief?: Brief | null;
   };
+  challenge?: Challenge | null;
+}
+
+export interface BriefPoint {
+  text: string;
+  evidence_ids: string[];
+}
+
+export interface Brief {
+  component: string;
+  consequence: BriefPoint;
+  cause: string;
+  response: string;
+  proposed: boolean;
+  cause_confidence: string;
+  advice_confidence: string | null;
+  objection: BriefPoint;
+  blocker: BriefPoint | null;
+  decisive: { evidence_id: string; text: string; why: string } | null;
+}
+
+export interface Premise {
+  premise_id: string;
+  stage: "before_proposing" | "before_applying";
+  question: string;
+  result: string;
+  finding: string;
+  needed: string | null;
+  evidence_ids: string[];
+  conflicting_ids: string[];
+}
+
+export interface Scenario {
+  scenario_id: string;
+  role: "change_proof" | "diagnosis_proof" | "control";
+  excluded: { label: string; origins: string[]; evidence_ids: string[]; derivation_ids: string[] };
+  diagnosis: "cause_supported" | "cause_needs_evidence" | "outside_scope";
+  cause_grade: string;
+  proposal: "still_supported" | "withheld" | "cannot_assess";
+  changed_premises: {
+    premise_id: string;
+    question: string;
+    before: string;
+    after: string;
+    finding: string;
+    needed: string | null;
+    evidence_ids: string[];
+  }[];
+  remaining_ids: string[];
+  lost_statements: string[];
+  kept_statements: string[];
+  request: string | null;
+  explanation: string;
+}
+
+export interface Challenge {
+  status: "available" | "unavailable";
+  reason: string | null;
+  policy_version: string;
+  cause_grade: string;
+  premises_checked: number;
+  scenarios: Scenario[];
+  limitations: string[];
+  runtime_ms: number;
+  source_reads: number;
+  model_calls: number;
 }
 
 export interface Dependency {

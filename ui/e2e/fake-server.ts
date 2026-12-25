@@ -6,6 +6,13 @@ import { fileURLToPath } from "node:url";
 
 const GOLDEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "golden-package.json"), "utf8")) as {
   identity: { incident_id: string };
+  fingerprint: string;
+  review: Record<string, unknown> & { subject: { kind: string } };
+};
+const OUTCOMES: Record<string, [string, string]> = {
+  approve: ["approved", "Recommendation approved"],
+  reject: ["rejected", "Recommendation rejected"],
+  request_more: ["more_requested", "More evidence requested"],
 };
 
 const step = (seq: number, type: string, payload: Record<string, unknown>) => ({ seq, ts: `2026-12-14T09:30:0${seq}Z`, stage: "investigate", type, payload });
@@ -18,6 +25,7 @@ const STEPS = [
 
 interface Options {
   locked: boolean;
+  takenByOther: boolean;
   offline: boolean;
   failVerification: boolean;
   failDownload: boolean;
@@ -90,6 +98,8 @@ export interface FakeServer {
 
 export function startFakeServer(port: number, distDir: string): Promise<FakeServer> {
   let options: Options;
+  let decided: Record<string, unknown> | null = null;
+  let writes = 0;
   let setup: { step: number; model_name: string | null; completed: boolean };
   let installed: Map<string, string>;
   let active: { name: string; digest: string; tokens_per_second: number; verified_at: string } | null;
@@ -103,8 +113,10 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
   let passwords: Record<string, string>;
 
   const reset = (next: Partial<Options> = {}) => {
-    options = { locked: false, offline: false, failVerification: false, failDownload: false, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, installed: [], verified: [], completed: false, active: null, ...next };
+    options = { locked: false, takenByOther: false, offline: false, failVerification: false, failDownload: false, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, installed: [], verified: [], completed: false, active: null, ...next };
     setup = { step: 1, model_name: null, completed: options.completed };
+    decided = null;
+    writes = 0;
     installed = new Map(options.installed.map((name) => [name, digestOf(name)]));
     active = options.active
       ? { name: options.active, digest: digestOf(options.active), tokens_per_second: 41.7, verified_at: "2026-12-01T10:00:00Z" }
@@ -290,9 +302,31 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       return json(response, 200, { incident_id: "INC-1", environment: "demo", status: "investigating", asset: null, severity: null, signal_count: 0, first_observed: null, deadline: null, stage: null, review_status: "none", current_revision: null, latest_event_seq: 0, active_run_id: "run-1", revisions: [] });
     }
     if (path === "/incidents/" + GOLDEN.identity.incident_id) {
-      return json(response, 200, { incident_id: GOLDEN.identity.incident_id, environment: "production", status: "awaiting_review", asset: "zephyr-sales-dashboard", severity: "S2", signal_count: 2, first_observed: null, deadline: null, stage: null, review_status: "awaiting_review", current_revision: 1, latest_event_seq: 0, active_run_id: null, revisions: [1] });
+      return json(response, 200, { incident_id: GOLDEN.identity.incident_id, environment: "production", status: decided ? "reviewed" : "awaiting_review", asset: "zephyr-sales-dashboard", severity: "S2", signal_count: 2, first_observed: null, deadline: null, stage: null, review_status: "awaiting_review", current_revision: 1, latest_event_seq: 0, active_run_id: null, revisions: [1] });
     }
-    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1`) return json(response, 200, GOLDEN);
+    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1`) {
+      return json(response, 200, { ...GOLDEN, review: { ...GOLDEN.review, ...decided } });
+    }
+    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1/review` && method === "POST") {
+      const sent = await body(request);
+      const [state, outcome] = OUTCOMES[String(sent["decision"])] ?? ["", ""];
+      writes += 1;
+      if (request.headers["x-csrf-token"] !== ACCOUNTS[user].token) return json(response, 403, { detail: "csrf token missing or wrong" });
+      if (options.takenByOther || decided || sent["fingerprint"] !== GOLDEN.fingerprint || !state) {
+        decided ??= { decision_state: "rejected", outcome: "Recommendation rejected", reviewer_reference: "sam", decided_at: "2026-12-14T09:50:00Z", reason: "decided first" };
+        return json(response, 409, { detail: "stale" });
+      }
+      decided = {
+        decision_state: state,
+        outcome,
+        resolution: state === "approved" ? "Approval records a decision. It does not confirm that the incident is resolved." : null,
+        reviewer_reference: user,
+        decided_at: "2026-12-14T09:50:00Z",
+        reason: sent["reason"] ?? null,
+        question: sent["question"] ?? null,
+      };
+      return json(response, 200, { decision: sent["decision"], outcome, replayed: false });
+    }
     if (path === "/projects") {
       return json(response, 200, [{ project: "parcel-hub", monitored: true, checked_at: "2026-12-14T09:30:00Z", note: "2 abnormal signals" }]);
     }
@@ -427,7 +461,7 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       expired = true;
       return json(response, 200, { ok: true });
     }
-    if (url.pathname === "/__state") return json(response, 200, { installed: [...installed.keys()], active: active?.name ?? null, setup, reviewers });
+    if (url.pathname === "/__state") return json(response, 200, { installed: [...installed.keys()], active: active?.name ?? null, setup, reviewers, writes, decided });
     if (url.pathname.startsWith("/api/v1/")) return api(request, response, url.pathname.slice("/api/v1".length));
     const file = normalize(join(distDir, url.pathname === "/" ? "index.html" : url.pathname));
     if (!file.startsWith(distDir)) return json(response, 403, { detail: "forbidden" });

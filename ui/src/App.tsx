@@ -10,7 +10,6 @@ import {
   type IncidentRow,
   type Pack,
   type Project,
-  type ProposedChange,
   EXPIRED_EVENT,
   type Session,
   type TraceEvent,
@@ -25,7 +24,9 @@ import { Login } from "./shell/Login";
 import { useHashRoute } from "./shell/useHashRoute";
 import { Wizard } from "./onboarding/Wizard";
 import { Report, Watching } from "./inbox/Report";
-import { behindCause } from "./review/cause";
+import { Brief, briefFor } from "./review/Brief";
+import { Proposal } from "./review/Proposal";
+import { readable } from "./review/text";
 import { Known, Neighbours, Severity, StepList, Steps, Travelled } from "./review/Views";
 
 import * as Dialog from "@radix-ui/react-dialog";
@@ -63,9 +64,13 @@ const ranked = <T extends { status: string }>(hypotheses: T[]) =>
   [...hypotheses].sort((a, b) => STANDING.indexOf(a.status) - STANDING.indexOf(b.status));
 const sentence = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/\.$/, "");
 const time = (s?: string | null) => (s ? new Date(s).toISOString().slice(0, 16).replace("T", " ") : "—");
-const decisionName = (v: string) =>
-  ({ pending: "Awaiting review", approve: "Approved", reject: "Rejected", request_more: "Follow-up" })[v] ??
-  pretty(v);
+const decisionName = (v: string, subject?: string | null) =>
+  ({
+    pending: "Awaiting review",
+    approve: subject === "assessment" ? "Assessment accepted" : subject ? "Recommendation approved" : "Approved",
+    reject: "Rejected",
+    request_more: "More evidence requested",
+  })[v] ?? pretty(v);
 const LISTED = /^(evidence|gaps|questions)_/;
 
 function Lines({ items }: { items: string[] }) {
@@ -76,26 +81,6 @@ function Lines({ items }: { items: string[] }) {
       ))}
     </ul>
   ) : null;
-}
-function Diff({ change }: { change: ProposedChange }) {
-  const place = [change.repository, change.file, change.line ? "line " + change.line : null, change.file ? null : change.resource]
-    .filter(Boolean)
-    .join(" · ");
-  return (
-    <figure className="diff" aria-label="Proposed change, not applied">
-      <figcaption>
-        <strong>{change.label}</strong>
-        <span>{place}</span>
-      </figcaption>
-      <pre>
-        {change.diff.split("\n").map((line, n) => (
-          <span key={n} className={line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : undefined}>
-            {line + "\n"}
-          </span>
-        ))}
-      </pre>
-    </figure>
-  );
 }
 function Inbox({ session, open }: { session: Session; open: (id: string) => void }) {
   const [rows, setRows] = useState<IncidentRow[]>([]);
@@ -263,7 +248,7 @@ function Inbox({ session, open }: { session: Session; open: (id: string) => void
                     <span>{r.signal_count}</span>
                     <time>{time(r.first_observed)}</time>
                     <span className={r.review_status === "pending" ? "amber" : ""}>
-                      {decisionName(r.review_status === "none" ? r.status : r.review_status)}
+                      {decisionName(r.review_status === "none" ? r.status : r.review_status, r.review_subject)}
                     </span>
                     <ChevronRight size={15} />
                   </button>
@@ -320,7 +305,7 @@ function Progress({ runId }: { runId: string }) {
     </section>
   );
 }
-function Review({ pack, reload, canReview }: { pack: Pack; reload: () => void; canReview: boolean }) {
+function Review({ pack, reload, canReview }: { pack: Pack; reload: (notice?: string) => void; canReview: boolean }) {
   const [action, setAction] = useState<"approve" | "reject" | "request_more" | null>(null);
   const [note, setNote] = useState(""),
     [busy, setBusy] = useState(false),
@@ -331,14 +316,21 @@ function Review({ pack, reload, canReview }: { pack: Pack; reload: () => void; c
     return (
       <div className="review saved">
         <Check size={16} />
-        <strong>{pretty(r.decision_state)}</strong> {r.reviewer_reference} · {time(r.decided_at)} UTC · No
-        change applied. {r.reason || r.question}
+        <strong>{r.outcome ?? pretty(r.decision_state)}</strong> {r.reviewer_reference} · {time(r.decided_at)} UTC ·
+        No change applied. {r.resolution} {r.reason || r.question}
       </div>
     );
   if (!canReview) return <div className="review">Read only. A reviewer must record the decision.</div>;
-  const approve =
-    pack.recommendation.status === "proposed_not_applied" ? "Approve recommendation" : "Approve assessment";
-  const labels = { approve, reject: "Reject", request_more: "Request more investigation" };
+  const proposed = pack.recommendation.status === "proposed_not_applied";
+  const approve = r.subject?.approve_label ?? (proposed ? "Approve recommendation" : "Accept assessment");
+  const labels = { approve, reject: "Reject", request_more: "Request more evidence" };
+  const effect = {
+    approve: proposed
+      ? "Records that you approve this recommendation. Tracer applies nothing, and the incident is not marked as resolved."
+      : "Records that you accept this assessment. No change is proposed, and the incident is not marked as resolved.",
+    reject: "Records that you reject it, with your reason. This revision is then closed.",
+    request_more: "Starts a new revision that looks for an answer to your question. This revision stays as it is.",
+  };
   async function confirm() {
     if (busy || !action) return;
     setBusy(true);
@@ -356,7 +348,7 @@ function Review({ pack, reload, canReview }: { pack: Pack; reload: () => void; c
       reload();
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) {
-        reload();
+        reload("Your decision was not recorded: this revision was decided or replaced in the meantime. This is its latest state.");
         return;
       }
       const refused = e instanceof ApiError && e.status === 422 ? (e.body as { detail?: unknown } | null)?.detail : null;
@@ -399,10 +391,9 @@ function Review({ pack, reload, canReview }: { pack: Pack; reload: () => void; c
           <Dialog.Content className="modal">
             <Dialog.Title>{action && labels[action]}</Dialog.Title>
             <Dialog.Description>
-              Revision {pack.identity.revision} · {pack.observation.locations.alerting_asset}. This decision
-              records your review only. No change will be applied.
+              Revision {pack.identity.revision}, {r.subject?.text ?? pack.observation.locations.alerting_asset}.{" "}
+              {action && effect[action]}
             </Dialog.Description>
-            <p>{pack.recommendation.withheld_reason || pack.recommendation.description}</p>
             <label>
               {action === "request_more"
                 ? "What should be investigated?"
@@ -428,7 +419,7 @@ function Review({ pack, reload, canReview }: { pack: Pack; reload: () => void; c
     </div>
   );
 }
-function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boolean; reload: () => void }) {
+function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boolean; reload: (notice?: string) => void }) {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Findings");
   const choose = (next: (typeof tabs)[number]) => {
     setTab(next);
@@ -442,7 +433,6 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
     observation: o,
     investigation: i,
     diagnosis: d,
-    recommendation: r,
     run_declaration: u,
   } = p;
   const base = `/api/v1/incidents/${id.incident_id}/packages/${id.revision}`;
@@ -469,17 +459,13 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
         : hypothesis
           ? "Hypothesis"
           : "Reference";
-  const proposed = r.status === "proposed_not_applied";
-  const target =
-    typeof r.target === "string"
-      ? r.target
-      : Object.entries(r.target)
-          .map(([k, v]) => (k === "file" ? v : k + " " + v))
-          .join(" · ");
+  const brief = briefFor(p);
+  const failed = o.locations.first_failing_component && o.locations.first_failing_time && time(o.locations.first_failing_time);
   const count = (status: string) => i.impact.filter((a) => a.status === status).length;
   const coverage = i.coverage_gaps.length;
   const flags = p.evidence.records.filter((e) => e.flags.length);
   const past = i.history_hints ?? [];
+  const suggested = (p.ai_contribution?.roles ?? []).flatMap((a) => a.decision?.suggestions ?? []);
   return (
     <>
       <div className="heading">
@@ -487,7 +473,11 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
           <div className="kicker">
             {id.environment === "unknown" ? "environment not stated" : id.environment} / {pretty(d.failure_class)}
           </div>
-          <h1>{o.locations.alerting_asset || o.trigger || "Unresolved signal"}</h1>
+          <h1>{brief.component}</h1>
+          <p className="consequence">
+            {failed && `Failed first, at ${failed} UTC. `}
+            {readable(brief.consequence.text)} {cites(brief.consequence.evidence_ids)}
+          </p>
         </div>
         <div className="actions">
           <a href={base} download={id.incident_id + ".json"}>
@@ -504,7 +494,7 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
       <div className="ribbon">
         <span className={"sev " + o.severity.level}>{o.severity.level}</span>
         <span>{pretty(o.verdict)}</span>
-        <span>{d.cause_grade} confidence</span>
+        <span>{sentence(readable(o.verdict_reason.replace(/ \([DE]\d+\)$/, "")))}</span>
         <span title={id.input_source?.digest ? "sha256 " + id.input_source.digest : undefined}>
           {id.input_source?.mode === "live_collection"
             ? `Collected live · ${id.input_source.files} files · ${time(id.input_source.collected_at)} UTC`
@@ -536,6 +526,7 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
         </p>
       )}
       {id.follow_up_answer && <p>{id.follow_up_answer}</p>}
+      {id.follow_up_basis && <p className="hint">{readable(id.follow_up_basis)}</p>}
       {id.what_changed && (
         <div className="warn">
           {Object.keys(id.what_changed).length
@@ -547,52 +538,7 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
             : "Rechecked the same evidence. Diagnosis and advice are unchanged."}
         </div>
       )}
-      <section className="overview panel" aria-label="Summary of the incident">
-        <div className="wide">
-          <h2>What broke</h2>
-          <p className="fact">
-            <strong>{o.locations.first_failing_component || "Unconfirmed component"}</strong>
-            {o.locations.first_failing_time && ` failed first, at ${time(o.locations.first_failing_time)} UTC. `}
-            {!o.locations.first_failing_time && ". "}
-            {sentence(o.verdict_reason.replace(/ \([DE]\d+\)$/, ""))}.{" "}
-            {cites(o.lateness.derivation_id ? [o.lateness.derivation_id] : o.trigger_evidence_ids)}
-          </p>
-        </div>
-        <div className="why">
-          <h2>Root cause</h2>
-          <p className="lead">{d.root_cause_statement}</p>
-          <p>{cites(behindCause(d).slice(0, 8))}</p>
-        </div>
-        <div className="change">
-          <h2>
-            {proposed ? "Proposed change" : r.withheld_reason ? "Change withheld" : "Assessment"}{" "}
-            <span className="tag">Not applied</span>
-          </h2>
-          <p className="lead">{r.description || r.phase_note}</p>
-          {r.proposed_change ? <Diff change={r.proposed_change} /> : target !== "unknown" && <code>{target}</code>}
-          <p>{r.withheld_reason || r.prerequisites[0] || r.risks[0]}</p>
-          <button className="quiet" onClick={() => choose("Proposal")}>
-            Review risks and checks <ArrowRight size={14} />
-          </button>
-        </div>
-        <div className="sure">
-          <h2>How sure is this?</h2>
-          <p className="fact">
-            <strong>{d.cause_grade} confidence.</strong> {sentence(d.grade_reasons.slice(0, 4).join("; "))}.
-          </p>
-          {(d.missing_checks[0] ?? d.open_questions[0]) && (
-            <p>
-              <strong>Still open:</strong> {d.missing_checks[0] ?? d.open_questions[0]}
-            </p>
-          )}
-          {past.length > 0 && (
-            <p>
-              <strong>Similar past incident:</strong> {past[0]?.incident_id}, {past[0]?.summary}{" "}
-              {past[0]?.evidence_id && cites([past[0].evidence_id])}
-            </p>
-          )}
-        </div>
-      </section>
+      <Brief pack={p} brief={brief} cites={cites} show={show} openProposal={() => choose("Proposal")} />
       <Review key={p.fingerprint} pack={p} canReview={canReview} reload={reload} />
       <nav className="tabs" aria-label="Investigation sections">
         {tabs.map((t) => (
@@ -649,61 +595,22 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
             <h3>Signal grouping</h3>
             {o.alerts.map((a, n) => (
               <p key={n}>
-                {pretty(a.rule)} · {a.grouping_reason} {cites(a.evidence_ids)}
+                {pretty(a.rule)} · {readable(a.grouping_reason)} {cites(a.evidence_ids)}
               </p>
             ))}
-          </>
-        )}
-        {tab === "Proposal" && (
-          <>
-            <h2>
-              {pretty(r.status)} {r.advice_grade && <small>Advice confidence · {r.advice_grade}</small>}
-            </h2>
-            {r.withheld_reason && <p className="warn">{r.withheld_reason}</p>}
-            <p>
-              {r.description} {cites(r.evidence_ids)}
-            </p>
-            {r.owner && <p>Owner · {r.owner}</p>}
-            {r.proposed_change ? (
+            {(o.separate_issues ?? []).length > 0 && (
               <>
-                <Diff change={r.proposed_change} />
-                <p>
-                  Basis · {r.proposed_change.basis} {cites(r.proposed_change.evidence_ids)}
-                </p>
-              </>
-            ) : (
-              proposed && r.before_after && <pre>{r.before_after}</pre>
-            )}
-            {(r.affected_components ?? []).length > 0 && (
-              <>
-                <h3>Affected components</h3>
-                {(r.affected_components ?? []).map((c) => (
-                  <p key={c.name}>
-                    <strong>{c.name}</strong> · {c.effect} {cites(c.evidence_ids)}
+                <h3>Kept apart from this incident</h3>
+                {(o.separate_issues ?? []).map((s, n) => (
+                  <p key={n}>
+                    {readable(s.text)} {cites(s.evidence_ids)}
                   </p>
                 ))}
               </>
             )}
-            {r.prerequisites.length + r.assumptions.length > 0 && (
-              <>
-                <h3>Prerequisites and assumptions</h3>
-                <Lines items={[...r.prerequisites, ...r.assumptions]} />
-              </>
-            )}
-            <h3>Risks</h3>
-            {r.risks.length ? <Lines items={r.risks} /> : "No risk assessment supplied."}
-            <h3>Validation plan · not executed</h3>
-            <Lines items={r.validation} />
-            {(r.stop_conditions ?? []).length > 0 && (
-              <>
-                <h3>Stop conditions</h3>
-                <Lines items={r.stop_conditions ?? []} />
-              </>
-            )}
-            <h3>Rollback</h3>
-            {r.rollback || "No change proposed."}
           </>
         )}
+        {tab === "Proposal" && <Proposal pack={p} cites={cites} />}
         {tab === "Timeline" && (
           <>
             <h2>Events · UTC</h2>
@@ -759,6 +666,17 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
                   <span className="tag">{h.status}</span> {h.description || pretty(h.mechanism)}
                 </summary>
                 <p>{h.closure_reason || "Unresolved"}</p>
+                {h.related_to && h.relation !== "none" && (
+                  <p>
+                    {h.relation === "refined"
+                      ? "Tells the same story in more or less detail as"
+                      : h.relation === "competes"
+                        ? "Competes with"
+                        : "Would be a separate cause beside"}{" "}
+                    {cites([h.related_to])}
+                    {h.separating_check && ` · This would separate them: ${h.separating_check}`}
+                  </p>
+                )}
                 <p>
                   For {cites(h.evidence_for)} Against {cites(h.evidence_against)}
                 </p>
@@ -839,6 +757,21 @@ function Decision({ pack: p, canReview, reload }: { pack: Pack; canReview: boole
                     ))}
                   </tbody>
                 </table>
+              </>
+            )}
+            {suggested.length > 0 && (
+              <>
+                <h3>Checks that the model suggested</h3>
+                {suggested.map((s) => (
+                  <div className="line" key={s.key}>
+                    <strong>{s.check}</strong>
+                    <span>{pretty(s.outcome)}</span>
+                    <div>
+                      {s.capability} on {s.resource}
+                      {s.reason && ` · ${s.reason}`}
+                    </div>
+                  </div>
+                ))}
               </>
             )}
             <h3>Coverage and stop reason</h3>
@@ -931,6 +864,7 @@ function IncidentView({ incidentId, reviewer }: { incidentId: string; reviewer: 
   const [revision, setRevision] = useState<number | null>(null),
     [version, refresh] = useState(0),
     [error, setError] = useState(false);
+  const [notice, setNotice] = useState("");
   useEffect(() => {
     let live = true,
       timer: number,
@@ -963,7 +897,8 @@ function IncidentView({ incidentId, reviewer }: { incidentId: string; reviewer: 
       clearTimeout(timer);
     };
   }, [incidentId, revision, version]);
-  const reload = () => {
+  const reload = (said = "") => {
+    setNotice(said);
     setPack(null);
     setDetail(null);
     setRevision(null);
@@ -999,6 +934,11 @@ function IncidentView({ incidentId, reviewer }: { incidentId: string; reviewer: 
       {error && (
         <p role="alert" className="warn">
           Cannot refresh this incident. Retrying…
+        </p>
+      )}
+      {notice && (
+        <p role="alert" className="warn">
+          {notice}
         </p>
       )}
       {!detail && !error && <Spinner label="Loading incident" />}

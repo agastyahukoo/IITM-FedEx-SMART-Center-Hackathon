@@ -91,6 +91,17 @@ def cause_premise(case: Case) -> Premise:
     causes = [c for c in case.claims if c.relation == "caused" and c.on_chain]
     held = [c for c in causes if c.status is not ClaimStatus.rejected]
     known = bool(held) and case.grade is not Grade.low
+    if not causes and case.grade is not Grade.low and case.fc.failure() is None:
+        # A run that never started leaves no failure record to tie a claim to. The two records below take its place.
+        absent, stopped = case.fc.other("expected_run_absent"), case.fc.other("run_stopped_by_change")
+        if absent.holds is True and stopped.holds is True:
+            return premise(
+                "cause_supported",
+                "Is the cause that this change answers supported by the records?",
+                True,
+                "the run that was due did not start, and a change that stops it was made after the last run",
+                [*absent.evidence_ids, *stopped.evidence_ids],
+            )
     return premise(
         "cause_supported",
         "Is the cause that this change answers supported by the records?",
@@ -120,14 +131,14 @@ def rival_premises(case: Case, change: ProposedChange) -> list[Premise]:
                 )
             )
         elif rival.relation == "competes":
-            answers = bool(set(change.evidence_ids) & set(rival.evidence_for))
+            covered = bool(set(change.evidence_ids) & set(rival.evidence_for))
             found.append(
                 premise(
                     "no_tied_rival",
                     "Would this change also be right if the tied explanation is the true one?",
-                    True if answers else None,
+                    True if covered else None,
                     f"it answers {rival.hypothesis_id} as well, which rests on the same record"
-                    if answers
+                    if covered
                     else f"the records support {rival.hypothesis_id} equally: {what}",
                     rival.evidence_for,
                     needed=rival.separating_check

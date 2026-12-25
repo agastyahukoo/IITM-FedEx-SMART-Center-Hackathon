@@ -347,6 +347,8 @@ async def refine(
                     "scope",
                     "proposed_change",
                     "affected_components",
+                    "exposure",
+                    "acceptance",
                     "stop_conditions",
                 },
             ),
@@ -532,7 +534,7 @@ def settle(
     """Give advice only when every premise the records must settle is settled; otherwise say what is missing."""
     decision = decide(rec, case)
     if decision.outcome == "proposed":
-        rec = complete(rec, state, unit, decision)
+        rec = complete(rec, case.fc, unit, decision)
         problems = [*lacking(rec), *validate_recommendation(rec, most)]
         if not problems:
             return rec.model_copy(update={"decision": decision})

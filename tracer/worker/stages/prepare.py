@@ -38,7 +38,7 @@ from tracer.domain.reasoning import (
     RecommendationStatus,
 )
 from tracer.model.client import DisabledModelClient, ModelInfo, ModelUnavailable
-from tracer.worker.analysis.revisions import follow_up_answer, what_changed
+from tracer.worker.analysis.revisions import follow_up_answer, follow_up_basis, what_changed
 from tracer.worker.book import reads_of
 from tracer.worker.challenge import challenge, unavailable
 from tracer.worker.context import RunContext
@@ -243,6 +243,8 @@ def check_citations(package: ApprovalPackage) -> None:
     cited.update(package.observation.severity.evidence_ids)
     for section in (
         package.recommendation.affected_components,
+        package.recommendation.exposure.assets if package.recommendation.exposure else [],
+        package.recommendation.acceptance,
         package.investigation.impact,
         package.investigation.edges,
         package.investigation.timeline,
@@ -620,6 +622,7 @@ async def prepare(
         }
         changed = what_changed(reviewed, current, reads)
         package.identity.what_changed = changed
+        package.identity.follow_up_basis = follow_up_basis(reviewed, current)
         package.identity.follow_up_answer = follow_up_answer(
             state.follow_up_question or "", reviewed, current, changed
         )

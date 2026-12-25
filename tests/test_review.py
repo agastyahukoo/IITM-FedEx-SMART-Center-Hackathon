@@ -82,7 +82,12 @@ async def test_review_requires_csrf_role_and_a_matching_fingerprint(
 
 
 async def test_decision_is_recorded_once_and_replays_by_idempotency_key(
-    tmp_path: Path, client: TestClient, migrator_engine: Engine, gateway_db: Engine, worker_db: Engine
+    tmp_path: Path,
+    client: TestClient,
+    api_db: Engine,
+    migrator_engine: Engine,
+    gateway_db: Engine,
+    worker_db: Engine,
 ) -> None:
     content = await published(tmp_path, migrator_engine, gateway_db, worker_db)
     incident = content["identity"]["incident_id"]
@@ -90,11 +95,23 @@ async def test_decision_is_recorded_once_and_replays_by_idempotency_key(
     csrf = login(client)
     first = client.post(url, json=body(content, "key-approve-1"), headers=csrf)
     assert first.status_code == 200 and first.json()["replayed"] is False
-    assert client.post(url, json=body(content, "key-approve-1"), headers=csrf).json()["replayed"] is True
+    assert first.json()["subject"]["kind"] == "recommendation"
+    assert first.json()["outcome"] == "Recommendation approved"
+    again = client.post(url, json=body(content, "key-approve-1", reason="   "), headers=csrf)
+    assert again.json()["replayed"] is True and again.json()["outcome"] == first.json()["outcome"]
+    for changed in ({"reason": "another reason"}, {"fingerprint": "0" * 64}):
+        reused = client.post(url, json={**body(content, "key-approve-1"), **changed}, headers=csrf)
+        assert reused.status_code == 409, changed
+    ensure_reviewer(api_db, "sam", "battery staple", "reviewer")
+    other = login(client, "sam", "battery staple")
+    assert client.post(url, json=body(content, "key-approve-1"), headers=other).status_code == 409
+    csrf = login(client)
     assert (
         client.post(url, json=body(content, "key-approve-2", "reject", reason="no"), headers=csrf).status_code
         == 409
     )
+    listed = client.get("/api/v1/incidents").json()[0]
+    assert (listed["review_status"], listed["review_subject"]) == ("approve", "recommendation")
     package = client.get(f"/api/v1/incidents/{incident}/packages/1").json()
     assert (
         package["review"]["decision_state"] == "approved"
@@ -155,8 +172,9 @@ async def test_request_more_queues_a_linked_run_with_a_bounded_question(
     content = await published(tmp_path, migrator_engine, gateway_db, worker_db)
     incident, run = content["identity"]["incident_id"], content["identity"]["run_id"]
     csrf = login(client)
+    url = f"/api/v1/incidents/{incident}/packages/1/review"
     response = client.post(
-        f"/api/v1/incidents/{incident}/packages/1/review",
+        url,
         json=body(
             content,
             "key-more-001",
@@ -166,6 +184,8 @@ async def test_request_more_queues_a_linked_run_with_a_bounded_question(
         headers=csrf,
     )
     follow_up = response.json()["follow_up_run_id"]
+    other_question = body(content, "key-more-001", "request_more", question="Which version was deployed?")
+    assert client.post(url, json=other_question, headers=csrf).status_code == 409
     with migrator_engine.connect() as connection:
         row = connection.execute(
             text("select parent_run_id, status, follow_up_question from runs where run_id = :r"),

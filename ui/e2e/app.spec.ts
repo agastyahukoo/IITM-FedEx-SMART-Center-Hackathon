@@ -14,6 +14,12 @@ const QWEN4 = "qwen3:4b-q4_K_M";
 const LLAMA = "llama3.1:8b-instruct-q4_K_M";
 const shots = process.env["SHOTS"] ? join(here, "..", "..", "runs", "screens") : null;
 
+const GOLDEN = JSON.parse(readFileSync(join(here, "golden-package.json"), "utf8")) as {
+  identity: { incident_id: string };
+  review: { subject: { text: string }; brief: { component: string; objection: { text: string }; decisive: { evidence_id: string } } };
+  challenge: { scenarios: { role: string; explanation: string; proposal: "withheld" | "still_supported" | "cannot_assess" }[] };
+};
+
 let fake: FakeServer;
 let browser: Browser;
 let context: BrowserContext;
@@ -23,8 +29,17 @@ async function reset(options: Record<string, unknown> = {}): Promise<void> {
   await fetch(`${BASE}/__reset`, { method: "POST", body: JSON.stringify(options) });
 }
 
-async function state(): Promise<{ installed: string[]; active: string | null; reviewers: string[]; setup: { step: number; completed: boolean } }> {
-  return (await fetch(`${BASE}/__state`)).json() as Promise<{ installed: string[]; active: string | null; reviewers: string[]; setup: { step: number; completed: boolean } }>;
+interface State {
+  installed: string[];
+  active: string | null;
+  reviewers: string[];
+  setup: { step: number; completed: boolean };
+  writes: number;
+  decided: { decision_state: string; question: string | null; reason: string | null } | null;
+}
+
+async function state(): Promise<State> {
+  return (await fetch(`${BASE}/__state`)).json() as Promise<State>;
 }
 
 async function shot(name: string): Promise<void> {
@@ -68,6 +83,14 @@ async function signIn(user: string, password: string): Promise<void> {
   await page.getByLabel("Username").fill(user);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
+}
+
+const sideways = (): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+async function openGolden(user: string, password: string): Promise<void> {
+  await page.goto(`${BASE}/#/incidents/${GOLDEN.identity.incident_id}`);
+  await signIn(user, password);
+  await page.getByRole("region", { name: "Summary of the incident" }).waitFor();
 }
 
 async function open(viewport = { width: 1366, height: 768 }): Promise<void> {
@@ -268,7 +291,6 @@ describe("first-run onboarding", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.type("admin-pass");
     await page.keyboard.press("Enter");
-    const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     await page.getByText("Step 1 of 4 · Hardware").waitFor();
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Check this computer");
@@ -479,12 +501,110 @@ describe("incident review", () => {
     const shown = new Map(golden.evidence.records.map((r) => [r.evidence_id, r.source_type]));
     assert.ok(chips.length > 3 && chips.every((c) => !["alert", "freshness_sample"].includes(shown.get(c) ?? "") && !c.startsWith("D")), chips.join());
     assert.ok(chips.some((c) => shown.get(c) === "schema_snapshot"), chips.join());
-    await page.getByRole("button", { name: "Review risks and checks" }).click();
-    for (const title of ["Affected components", "Risks", "Validation plan · not executed", "Stop conditions", "Rollback"])
+    await page.getByRole("button", { name: "See the change and its checks" }).click();
+    for (const title of ["Look at before acting", "Look at after acting", "Hurt by the incident", "Would receive the change", "Risks", "Validation plan · not executed", "Stop conditions", "Rollback"])
       await page.getByRole("heading", { name: title }).waitFor();
     for (const line of [...advice.stop_conditions, ...advice.prerequisites]) await page.getByText(line).first().waitFor();
     for (const one of advice.affected_components) await page.getByText(one.name).first().waitFor();
     await checkContrast();
+    await shot("proposal");
+  });
+
+  it("leads with the component, the consequence and one link to the deciding record", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const { brief } = GOLDEN.review;
+    await page.getByRole("heading", { level: 1, name: brief.component }).waitFor();
+    const summary = page.getByRole("region", { name: "Summary of the incident" });
+    for (const label of ["Cause confidence", "Advice confidence", "Strongest objection", "Settle first"]) await summary.getByText(label, { exact: true }).waitFor();
+    await summary.getByText(brief.objection.text).waitFor();
+    assert.equal(await summary.locator("figure").count(), 0, "the diff belongs below the decision");
+    await checkContrast();
+    await shot("decision");
+    await summary.getByRole("button", { name: /Open the deciding record/ }).click();
+    await page.getByRole("dialog").getByRole("heading", { name: `Evidence ${brief.decisive.evidence_id}` }).waitFor();
+    await page.keyboard.press("Escape");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok((await sideways()) <= 0, "the decision scrolls sideways on a narrow screen");
+    await shot("decision");
+  });
+
+  it("challenges the fix from the keyboard and leaves the official decision alone", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const before = await page.getByRole("region", { name: "Summary of the incident" }).innerText();
+    const opener = page.getByRole("button", { name: "Challenge this fix" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    const bench = page.getByRole("dialog", { name: "Challenge this fix" });
+    const official = bench.getByRole("region", { name: "Original decision, official" });
+    const hypothetical = bench.getByRole("region", { name: "Without this source, hypothetical" });
+    await official.waitFor();
+    const officialText = await official.innerText();
+    await bench.getByRole("radio").first().focus();
+    for (const scenario of GOLDEN.challenge.scenarios) {
+      await bench.getByRole("status").filter({ hasText: scenario.explanation.slice(0, 60) }).waitFor();
+      await hypothetical.getByText({ withheld: "Change withheld", still_supported: "Change still proposed", cannot_assess: "Change could not be assessed" }[scenario.proposal]).waitFor();
+      assert.equal(await official.innerText(), officialText, "the original side moved");
+      await checkContrast();
+      await shot(`challenge-${scenario.role}`);
+      await page.keyboard.press("ArrowDown");
+    }
+    for (const forbidden of [/approve/i, /reject/i, /request/i, /report/i, /json/i]) assert.equal(await bench.getByRole("button", { name: forbidden }).count(), 0);
+    await bench.getByText(/0 source reads and 0 model calls/).waitFor();
+    await bench.getByRole("button", { name: /^Evidence E/ }).first().click();
+    await page.getByRole("heading", { name: /^Evidence E/ }).waitFor();
+    await page.keyboard.press("Escape");
+    await bench.waitFor();
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok((await sideways()) <= 0, "the comparison scrolls sideways on a narrow screen");
+    await shot("challenge");
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await bench.getByRole("button", { name: "Return to original" }).click();
+    await bench.waitFor({ state: "hidden" });
+    assert.equal(await page.getByRole("region", { name: "Summary of the incident" }).innerText(), before);
+    assert.equal(await opener.evaluate((node) => node === document.activeElement), true, "focus returns to the button");
+    const seen = await state();
+    assert.equal(seen.writes, 0);
+    assert.equal(seen.decided, null);
+  });
+
+  for (const [button, note, outcome, saved] of [
+    ["Approve recommendation", "", "Recommendation approved", "approved"],
+    ["Reject", "The owner has already reverted it", "Recommendation rejected", "rejected"],
+    ["Request more evidence", "Which revision ran in the failing batch?", "More evidence requested", "more_requested"],
+  ] as const) {
+    it(`records “${button}” once and says what it means`, async () => {
+      await reset(seeded);
+      await openGolden("rita", "rita-pass");
+      await page.getByRole("button", { name: button, exact: true }).click();
+      const dialog = page.getByRole("dialog");
+      await dialog.getByText(GOLDEN.review.subject.text).waitFor();
+      const confirm = dialog.getByRole("button", { name: "Confirm decision" });
+      if (note) {
+        assert.equal(await confirm.isDisabled(), true);
+        await dialog.getByRole("textbox").fill(note);
+      }
+      await checkContrast();
+      await shot(`review-${saved}`);
+      await confirm.click();
+      await page.getByText(outcome).first().waitFor();
+      if (saved === "approved") await page.getByText("does not confirm that the incident is resolved").waitFor();
+      assert.equal(await page.getByRole("button", { name: button, exact: true }).count(), 0, "a decision is final");
+      const seen = await state();
+      assert.equal(seen.writes, 1);
+      assert.equal(seen.decided?.decision_state, saved);
+    });
+  }
+
+  it("explains a decision that someone else made first", async () => {
+    await reset({ ...seeded, takenByOther: true });
+    await openGolden("rita", "rita-pass");
+    await page.getByRole("button", { name: "Approve recommendation" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Confirm decision" }).click();
+    await page.getByRole("alert").filter({ hasText: "Your decision was not recorded" }).waitFor();
+    await page.getByText("Recommendation rejected").first().waitFor();
+    await shot("review-taken");
   });
 });
 

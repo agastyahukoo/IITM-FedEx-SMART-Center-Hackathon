@@ -135,6 +135,38 @@ class AffectedComponent(TracerModel):
     evidence_ids: list[str] = Field(default_factory=list)
 
 
+class ExposedAsset(TracerModel):
+    name: str
+    asset_type: str
+    criticality: str = "unknown"
+    distance: int = 0
+    state: Literal["hurt", "at_risk", "healthy", "unknown"]
+    effect: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class ChangeExposure(TracerModel):
+    """Who the proposed change would reach, hurt by the incident or not."""
+
+    target: str
+    starts_at: list[str]
+    assets: list[ExposedAsset]
+    reached: int
+    truncated: bool = False
+    unknown: list[str] = Field(default_factory=list)
+
+
+class AcceptanceCheck(TracerModel):
+    """One thing to look at before or after acting, with the value or range that the records support."""
+
+    stage: Literal["before", "after"]
+    question: str
+    expected: str
+    known: bool = True
+    if_not: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class PremiseResult(StrEnum):
     supported = "supported"
     contradicted = "contradicted"
@@ -202,6 +234,8 @@ class Recommendation(TracerModel):
     owner: str | None = None
     prerequisites: list[str] = Field(default_factory=list)
     affected_components: list[AffectedComponent] = Field(default_factory=list)
+    exposure: ChangeExposure | None = None
+    acceptance: list[AcceptanceCheck] = Field(default_factory=list)
     stop_conditions: list[str] = Field(default_factory=list)
     advice_grade: str | None = None
     evidence_ids: list[str] = Field(default_factory=list)

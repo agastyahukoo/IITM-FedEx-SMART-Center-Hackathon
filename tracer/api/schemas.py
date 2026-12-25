@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -71,6 +71,7 @@ class IncidentRow(BaseModel):
     stage: str | None = None
     failure_class: str | None = None
     review_status: str = "none"
+    review_subject: Literal["recommendation", "assessment"] | None = None
     current_revision: int | None = None
 
 

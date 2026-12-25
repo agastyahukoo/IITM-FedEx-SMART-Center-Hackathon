@@ -92,6 +92,7 @@ class Identity(TracerModel):
     milestone: int = 2
     what_changed: dict[str, list[str]] | None = None
     follow_up_answer: str | None = None
+    follow_up_basis: str | None = None
     input_source: InputSource = Field(default_factory=lambda: InputSource())
 
 
@@ -270,8 +271,44 @@ class EvidenceSection(TracerModel):
     derivations: list[Derivation]
 
 
+class DecisionSubject(TracerModel):
+    kind: Literal["recommendation", "assessment"]
+    text: str
+    approve_label: str
+    revision: int
+    fingerprint: str
+
+
+class BriefPoint(TracerModel):
+    text: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class DecisiveRecord(TracerModel):
+    evidence_id: str
+    text: str
+    why: str
+
+
+class DecisionBrief(TracerModel):
+    component: str
+    consequence: BriefPoint
+    cause: str
+    response: str
+    proposed: bool
+    cause_confidence: str
+    advice_confidence: str | None = None
+    objection: BriefPoint
+    blocker: BriefPoint | None = None
+    decisive: DecisiveRecord | None = None
+
+
 class ReviewSection(TracerModel):
     review_required: Literal[True] = True
+    subject: DecisionSubject | None = None
+    outcome: str = "Awaiting review"
+    brief: DecisionBrief | None = None
+    resolution: str | None = None
     reviewed_fingerprint: str | None = None
     decision_state: str = "awaiting_review"
     reviewer_reference: str | None = None

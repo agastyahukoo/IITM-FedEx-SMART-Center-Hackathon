@@ -7,6 +7,9 @@ from tracer.domain.reasoning import (
     RecommendationStatus,
     ResponseType,
 )
+from tracer.worker.analysis.acceptance import acceptance
+from tracer.worker.analysis.exposure import exposure
+from tracer.worker.analysis.facts import FactContext
 from tracer.worker.state import WorkflowState
 
 REACH = {
@@ -145,6 +148,8 @@ def withhold(rec: Recommendation, component: str, decision: ProposalDecision) ->
             "before_after": None,
             "proposed_change": None,
             "affected_components": [],
+            "exposure": None,
+            "acceptance": [],
             "stop_conditions": [],
             "assumptions": [],
             "prerequisites": needed,
@@ -160,15 +165,20 @@ def withhold(rec: Recommendation, component: str, decision: ProposalDecision) ->
 
 
 def complete(
-    rec: Recommendation, state: WorkflowState, unit: str | None, decision: ProposalDecision
+    rec: Recommendation, fc: FactContext, unit: str | None, decision: ProposalDecision
 ) -> Recommendation:
     if rec.status is not RecommendationStatus.proposed_not_applied:
         return rec
+    state = fc.state
     component = str(state.locations.get("first_failing_component") or state.alerting_asset or "the component")
     steps = rec.prerequisites or first_steps(rec, component)
     return rec.model_copy(
         update={
             "affected_components": affected_components(state, component),
+            "exposure": exposure(fc.book, state, rec.proposed_change, component)
+            if rec.proposed_change
+            else None,
+            "acceptance": acceptance(fc, rec, component),
             "prerequisites": [*steps, *to_confirm(decision, steps)],
             "stop_conditions": [*rec.stop_conditions, *stop_conditions(rec, component, unit)],
         }

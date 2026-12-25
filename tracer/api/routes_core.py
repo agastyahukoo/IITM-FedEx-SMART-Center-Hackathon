@@ -139,7 +139,9 @@ def report_problem(report: ReportIn, engine: Engines, settings: Config, principa
 INCIDENT_SQL = (
     "select i.incident_id, i.environment, i.status, i.created_at, i.summary, i.current_revision,"
     " (select count(*) from incident_signals s where s.incident_id = i.incident_id) as signals,"
-    " (select decision from review_events e where e.incident_id = i.incident_id and e.revision = i.current_revision limit 1) as review"
+    " (select decision from review_events e where e.incident_id = i.incident_id and e.revision = i.current_revision limit 1) as review,"
+    " (select content->'recommendation'->>'status' = 'proposed_not_applied' from packages p"
+    " where p.incident_id = i.incident_id and p.revision = i.current_revision) as proposed"
     " from incidents i"
 )
 
@@ -159,6 +161,7 @@ def incident_row(row: Any) -> IncidentRow:
         stage=summary.get("stage"),
         failure_class=summary.get("failure_class"),
         review_status=row[7] or ("pending" if row[2] == "awaiting_review" else "none"),
+        review_subject=None if row[8] is None else "recommendation" if row[8] else "assessment",
         current_revision=row[5],
     )
 

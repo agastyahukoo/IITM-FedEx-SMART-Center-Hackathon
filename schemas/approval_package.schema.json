@@ -1,5 +1,56 @@
 {
   "$defs": {
+    "AcceptanceCheck": {
+      "additionalProperties": false,
+      "description": "One thing to look at before or after acting, with the value or range that the records support.",
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "if_not": {
+          "title": "If Not",
+          "type": "string"
+        },
+        "known": {
+          "default": true,
+          "title": "Known",
+          "type": "boolean"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "before",
+            "after"
+          ],
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "question",
+        "expected",
+        "if_not"
+      ],
+      "title": "AcceptanceCheck",
+      "type": "object"
+    },
     "AffectedComponent": {
       "additionalProperties": false,
       "properties": {
@@ -125,6 +176,32 @@
         "summary"
       ],
       "title": "AiRole",
+      "type": "object"
+    },
+    "BriefPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "BriefPoint",
       "type": "object"
     },
     "CausalLink": {
@@ -314,6 +391,59 @@
         "status"
       ],
       "title": "Challenge",
+      "type": "object"
+    },
+    "ChangeExposure": {
+      "additionalProperties": false,
+      "description": "Who the proposed change would reach, hurt by the incident or not.",
+      "properties": {
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/ExposedAsset"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "reached": {
+          "title": "Reached",
+          "type": "integer"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "starts_at": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Starts At",
+          "type": "array"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "unknown": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown",
+          "type": "array"
+        }
+      },
+      "required": [
+        "target",
+        "starts_at",
+        "assets",
+        "reached"
+      ],
+      "title": "ChangeExposure",
       "type": "object"
     },
     "ChangeKind": {
@@ -595,6 +725,159 @@
       ],
       "title": "ClaimStatus",
       "type": "string"
+    },
+    "DecisionBrief": {
+      "additionalProperties": false,
+      "properties": {
+        "advice_confidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Advice Confidence"
+        },
+        "blocker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BriefPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "cause_confidence": {
+          "title": "Cause Confidence",
+          "type": "string"
+        },
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "consequence": {
+          "$ref": "#/$defs/BriefPoint"
+        },
+        "decisive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisiveRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objection": {
+          "$ref": "#/$defs/BriefPoint"
+        },
+        "proposed": {
+          "title": "Proposed",
+          "type": "boolean"
+        },
+        "response": {
+          "title": "Response",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "consequence",
+        "cause",
+        "response",
+        "proposed",
+        "cause_confidence",
+        "objection"
+      ],
+      "title": "DecisionBrief",
+      "type": "object"
+    },
+    "DecisionSubject": {
+      "additionalProperties": false,
+      "properties": {
+        "approve_label": {
+          "title": "Approve Label",
+          "type": "string"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recommendation",
+            "assessment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "approve_label",
+        "revision",
+        "fingerprint"
+      ],
+      "title": "DecisionSubject",
+      "type": "object"
+    },
+    "DecisiveRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "text",
+        "why"
+      ],
+      "title": "DecisiveRecord",
+      "type": "object"
     },
     "Dependencies": {
       "additionalProperties": false,
@@ -1262,6 +1545,63 @@
       "title": "ExcludedSource",
       "type": "object"
     },
+    "ExposedAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_type": {
+          "title": "Asset Type",
+          "type": "string"
+        },
+        "criticality": {
+          "default": "unknown",
+          "title": "Criticality",
+          "type": "string"
+        },
+        "distance": {
+          "default": 0,
+          "title": "Distance",
+          "type": "integer"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "hurt",
+            "at_risk",
+            "healthy",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "asset_type",
+        "state",
+        "effect"
+      ],
+      "title": "ExposedAsset",
+      "type": "object"
+    },
     "Grade": {
       "enum": [
         "High",
@@ -1530,6 +1870,18 @@
           ],
           "default": null,
           "title": "Follow Up Answer"
+        },
+        "follow_up_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Follow Up Basis"
         },
         "follow_up_question": {
           "anyOf": [
@@ -2602,6 +2954,13 @@
     "Recommendation": {
       "additionalProperties": false,
       "properties": {
+        "acceptance": {
+          "items": {
+            "$ref": "#/$defs/AcceptanceCheck"
+          },
+          "title": "Acceptance",
+          "type": "array"
+        },
         "advice_grade": {
           "anyOf": [
             {
@@ -2662,6 +3021,17 @@
           },
           "title": "Evidence Ids",
           "type": "array"
+        },
+        "exposure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChangeExposure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "owner": {
           "anyOf": [
@@ -2821,6 +3191,17 @@
     "ReviewSection": {
       "additionalProperties": false,
       "properties": {
+        "brief": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionBrief"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "decided_at": {
           "anyOf": [
             {
@@ -2851,6 +3232,11 @@
           "default": null,
           "title": "Follow Up Run Id"
         },
+        "outcome": {
+          "default": "Awaiting review",
+          "title": "Outcome",
+          "type": "string"
+        },
         "question": {
           "anyOf": [
             {
@@ -2874,6 +3260,18 @@
           ],
           "default": null,
           "title": "Reason"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution"
         },
         "review_required": {
           "const": true,
@@ -2909,6 +3307,17 @@
           "default": "1.0",
           "title": "Schema Version",
           "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionSubject"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "title": "ReviewSection",

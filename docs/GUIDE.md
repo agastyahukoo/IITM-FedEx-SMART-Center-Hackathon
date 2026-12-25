@@ -14,13 +14,15 @@ Start with the [README](../README.md) to get the app running. Come here when you
 
 ## Using the review page
 
-The first screen of an incident says what broke, why, what should change and how sure Tracer is. The tabs show the details behind it, including the evidence, the other causes it considered and every step it took.
+The first screen of an incident names the component that failed, who it hurts, why it failed and what Tracer proposes. Below that it shows how sure Tracer is of the cause and, separately, of the advice, the strongest objection, what to settle first, and one link to the record that decides it. The tabs hold the details, including the checks to make before and after acting and who the change itself would reach.
 
-At the bottom, choose one:
+**Challenge this fix** shows what a proposed change rests on. Leave out one source that Tracer read, and it works the decision out again from the records that are left, next to the original. It reads nothing new, uses no model and cannot be approved or saved. If a change can't be weighed this way, the page says why.
 
-- **Approve** records that you agree. Nothing is applied for you.
+Then choose one:
+
+- **Approve recommendation** records that you agree with a proposed change. When no change is proposed, the button is **Accept assessment**. Nothing is applied for you, and neither one says that the incident is resolved.
 - **Reject** needs a reason.
-- **Request more investigation** needs a question, and starts a follow-up run.
+- **Request more evidence** needs a question, and starts a follow-up run. The new revision says whether it read the same evidence again or received new evidence, and what changed. The earlier revision stays as it was.
 
 If the report changes while you are deciding, Tracer refuses the decision and reloads the page.
 

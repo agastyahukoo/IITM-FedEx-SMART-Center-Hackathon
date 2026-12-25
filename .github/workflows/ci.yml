@@ -15,17 +15,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run python -m tracer.playbooks playbooks
       - run: uv run pytest -q
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: cd ui && npm ci && npm run licences && npm run typecheck && npm run build && npm test
-      - run: cd ui && npx playwright install --with-deps chromium && npm run e2e
+      - run: cd ui && npx playwright install --with-deps chromium && SHOTS=1 npm run e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: runs/screens
       - run: sudo apt-get install -y pandoc && cd ui && npm run design-pages
   compose:
     runs-on: ubuntu-latest
@@ -48,6 +57,20 @@ jobs:
       - run: $COMPOSE config --quiet
       - run: $COMPOSE up --build --detach --wait --wait-timeout 300 postgres gateway worker api proxy
       - run: uv run python -m eval.smoke --bundle golden_documented --output runs/smoke
+      - name: Review walkthrough in a browser
+        env:
+          TRACER_TEST_USER: ci-reviewer
+          TRACER_TEST_PASSWORD: ci-${{ github.run_id }}-reviewer
+          TRACER_SHOTS: runs/walkthrough
+        run: |
+          uv run --with playwright==1.63.0 playwright install --with-deps chromium
+          uv run --with playwright==1.63.0 python tools/review_browser.py
+          git diff --exit-code -- eval/cases
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough
+          path: runs/walkthrough
       - name: Network isolation inside the running containers
         run: |
           plan=$(uv run python eval/net_probe.py --plan compose.yaml postgres,gateway,worker,api,proxy)

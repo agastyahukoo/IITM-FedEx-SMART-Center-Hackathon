@@ -123,6 +123,25 @@ COMMON = frozenset(
 PREFERRED = ("data_contract", "schema_snapshot", "deployment", "batch_manifest", "warehouse_job", "task_run")
 
 
+def follow_up_basis(reviewed: Package, current: Package) -> str:
+    """Whether the new revision looked again at the same frozen evidence or received new evidence."""
+    old, new = (p["identity"] for p in (reviewed, current))
+    before = {r["sha256"] for r in reviewed["evidence"]["records"]}
+    added = [r for r in current["evidence"]["records"] if r["sha256"] not in before]
+    more = (
+        f"{len(added)} further record{'' if len(added) == 1 else 's'} of it" if added else "no further record"
+    )
+    sources = [(i.get("input_source") or {}).get("digest") for i in (old, new)]
+    parent = f"revision {old['revision']}"
+    if sources[0] != sources[1]:
+        when = (new.get("input_source") or {}).get("collected_at") or "after that review"
+        return f"New evidence was received since {parent} (collected {when}); {len(added)} records differ."
+    return (
+        f"The same evidence as in {parent} was read again, up to the same cutoff ({new['data_cutoff']});"
+        f" {more} was read. Nothing newer was collected."
+    )
+
+
 def shown(value: Any) -> str:
     return "none" if value in (None, "") else str(value).lower() if isinstance(value, bool) else str(value)
 
