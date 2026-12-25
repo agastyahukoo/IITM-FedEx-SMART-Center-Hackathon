@@ -85,6 +85,23 @@ STANDS = {
 }
 
 
+def rehearsal_lines(tried: dict[str, Any] | None) -> list[str]:
+    if not tried:
+        return []
+    said = tried.get("recorded_error")
+    return [
+        "",
+        "## Rehearsal of the change",
+        f"{tried['summary']}{cited(tried['evidence_ids'])}",
+        *[
+            f"- {s['title']}: {s['outcome']}"
+            + (f". On record: {said}" if s["step"] == "now" and not s["ran"] and said else "")
+            for s in tried["steps"]
+        ],
+        *[f"- {a}" for a in tried["assumptions"]],
+    ]
+
+
 def exposure_lines(exposed: dict[str, Any] | None) -> list[str]:
     if not exposed:
         return []
@@ -302,6 +319,7 @@ def render_markdown(package: dict[str, Any]) -> str:
     lines += ["", "## Recommendation", review_line(package["review"]), f"Target: {r['target']}"]
     if r.get("before_after") and not r.get("proposed_change"):
         lines += [r["before_after"]]
+    lines += rehearsal_lines(r.get("rehearsal"))
     lines += safety_lines(r.get("decision"))
     if touched := r.get("affected_components"):
         lines += ["", "## Affected components", *[f"- {c['name']}: {c['effect']}" for c in touched]]

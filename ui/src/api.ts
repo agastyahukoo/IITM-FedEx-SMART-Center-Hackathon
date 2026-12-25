@@ -235,6 +235,7 @@ export interface Pack {
       if_not: string;
       evidence_ids: string[];
     }[];
+    rehearsal?: Rehearsal | null;
     exposure?: {
       target: string;
       starts_at: string[];
@@ -280,6 +281,18 @@ export interface Pack {
     brief?: Brief | null;
   };
   challenge?: Challenge | null;
+}
+
+export interface Rehearsal {
+  status: "confirmed" | "runs" | "fails" | "differs" | "not_reproduced" | "unavailable";
+  summary: string;
+  reproduced: boolean;
+  recorded_error: string | null;
+  steps: { step: "before" | "now" | "changed"; title: string; ran: boolean; outcome: string; columns: string[]; rows: number | null }[];
+  assumptions: string[];
+  evidence_ids: string[];
+  engine: string | null;
+  runtime_ms: number;
 }
 
 export interface BriefPoint {

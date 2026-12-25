@@ -39,6 +39,7 @@ figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;pa
 {% if r.withheld_reason %}<p class="warn">Withheld because {{r.withheld_reason}}</p>{% endif %}
 {% if r.proposed_change %}{% set c = r.proposed_change %}<figure><figcaption><strong>{{ c.label }}</strong> {{ [c.repository, c.file, ('line ' ~ c.line) if c.line else none, c.resource if not c.file else none]|select|join(' · ') }}</figcaption><pre>{% for line in c.diff.split('\n') %}<span class="{{ 'add' if line.startswith('+') else 'del' if line.startswith('-') else 'same' }}">{{ line }}</span>
 {% endfor %}</pre></figure>{% elif r.before_after %}<pre>{{r.before_after}}</pre>{% endif %}
+{% if r.rehearsal %}<p><strong>Rehearsal.</strong> {{ r.rehearsal.summary }}</p>{% if r.rehearsal.steps %}<table><tr>{% for s in r.rehearsal.steps %}<th>{{ s.title }}</th>{% endfor %}</tr><tr>{% for s in r.rehearsal.steps %}<td>{{ s.outcome }}{% if s.step == 'now' and not s.ran and r.rehearsal.recorded_error %}<br><small>On record: {{ r.rehearsal.recorded_error }}</small>{% endif %}</td>{% endfor %}</tr></table>{% endif %}{% endif %}
 <h2>How sure</h2>
 <p><strong>{{p.diagnosis.cause_grade}} confidence.</strong> {{ p.diagnosis.grade_reasons[:2]|join(' · ') }}</p>
 {% if p.diagnosis.missing_checks or p.diagnosis.open_questions %}<p>Still open · {{ (p.diagnosis.missing_checks + p.diagnosis.open_questions)[0] }}</p>{% endif %}
@@ -59,6 +60,7 @@ figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;pa
 </details>{% endif %}
 <details><summary>Recommendation, risks and rollback</summary>
 <p>Target · {{r.target}} · Confidence {{r.advice_grade or "unassessed"}}</p>
+{% if r.rehearsal and r.rehearsal.assumptions %}<h3>What the rehearsal does and does not show</h3><ul>{% for a in r.rehearsal.assumptions %}<li>{{ a }}</li>{% endfor %}</ul><p>Built from {{ refs(r.rehearsal.evidence_ids) }}</p>{% endif %}
 {% if r.affected_components %}<h3>Affected components</h3><ul>{% for c in r.affected_components %}<li><strong>{{ c.name }}</strong> · {{ c.effect }} {% for e in c.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}</li>{% endfor %}</ul>{% endif %}
 {% set x = r.exposure %}{% if x %}<h3>Who the proposed change would reach</h3><p>It starts at {{ x.starts_at|join(', ') }}. This includes consumers that the incident did not hurt.</p>
 <table><tr><th>Asset</th><th>Criticality</th><th>Now</th><th>Evidence</th></tr>{% for a in x.assets %}<tr><td>{{ a.name }} ({{ a.asset_type }})</td><td>{{ a.criticality }}</td><td>{{ STANDS[a.state] }}; {{ a.effect }}</td><td>{{ refs(a.evidence_ids) }}</td></tr>{% endfor %}</table>

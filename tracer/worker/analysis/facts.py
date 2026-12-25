@@ -135,6 +135,7 @@ class FactContext:
     patch_limit: int = 10
     chosen_calls: BatchCalls | None = None
     read_errors: tuple[object, list[tuple[Evidence, str]]] | None = None
+    found_run: tuple[object, Evidence | None] | None = None
 
     def target_batch(self) -> datetime | None:
         return self.state.target_batch
@@ -144,7 +145,11 @@ class FactContext:
         batch = self.state.target_batch
         if not name or batch is None:
             return None
-        return failing_record(self.book, str(name), batch, self.state.locations.get("disputed_failure"))
+        disputed = self.state.locations.get("disputed_failure")
+        known = (len(self.book.items), name, batch, disputed)
+        if self.found_run is None or self.found_run[0] != known:
+            self.found_run = known, failing_record(self.book, str(name), batch, disputed)
+        return self.found_run[1]
 
     def service_failure(self) -> Evidence | None:
         name, at = (self.state.locations.get(k) for k in ("first_failing_component", "first_failing_time"))

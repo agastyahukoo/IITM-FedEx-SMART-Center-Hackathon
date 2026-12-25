@@ -36,6 +36,12 @@ POLICY_VERSION = "1.0"
 BROAD_ROLE = re.compile(r"(?i)^(?:roles/)?(?:editor|[\w.]*(?:admin|owner))$|[*]")
 PUBLIC_MEMBER = re.compile(r"(?i)\b(?:allusers|allauthenticatedusers)\b")
 RENAMED = "field_changed_at_source_reader_unchanged"
+REHEARSED = {
+    "confirmed": PremiseResult.supported,
+    "runs": PremiseResult.supported,
+    "fails": PremiseResult.contradicted,
+    "differs": PremiseResult.contradicted,
+}
 REPLAYS = {ResponseType.wait_and_recheck, ResponseType.config_change, ResponseType.code_change}
 
 
@@ -778,6 +784,25 @@ FIELDS: dict[str, Callable[[Recommendation], object]] = {
 REQUIRED_FIELDS = frozenset(FIELDS)
 
 
+def rehearsal_premise(rec: Recommendation, case: Case) -> Premise | None:
+    """The rehearsal was made once, on the full records. Without one of the records it used, it says nothing."""
+    tried = rec.rehearsal
+    if tried is None:
+        return None
+    whole = all(i in case.fc.book.items for i in tried.evidence_ids)
+    result = REHEARSED.get(tried.status, PremiseResult.inapplicable) if whole else PremiseResult.inapplicable
+    against = result is PremiseResult.contradicted
+    return premise(
+        "rehearsed",
+        "Does the changed query work on made-up rows in tables like the ones on record?",
+        result,
+        tried.summary if whole else "the tables of the rehearsal cannot be built from the records left",
+        [] if against or not whole else tried.evidence_ids,
+        against=tried.evidence_ids if against else [],
+        needed="An edit that runs on the tables as they are now and keeps the output of the query",
+    )
+
+
 def policy_premises(rec: Recommendation, case: Case) -> list[Premise]:
     policy = case.playbook.proposal
     kind = rec.response_type.value if rec.response_type else "none"
@@ -831,6 +856,8 @@ def change_premises(rec: Recommendation, case: Case) -> list[Premise]:
         ]
         if change.operation is Operation.rename_field:
             found += [*meaning_premises(case), rename_premise(case, change)]
+        if (tried := rehearsal_premise(rec, case)) is not None:
+            found.append(tried)
     else:
         found += [value_premise(case, change), link_premise(case, change), resource_premise(case, change)]
     return [*found, superseded_premise(case, change)]

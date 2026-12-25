@@ -1,3 +1,4 @@
+import asyncio
 import json
 import re
 from typing import Any
@@ -17,6 +18,7 @@ from tracer.worker.analysis.advice import advice_conflicts, draft_text
 from tracer.worker.analysis.eligibility import Case, decide
 from tracer.worker.analysis.facts import FactContext, FactResult, evaluate_all
 from tracer.worker.analysis.patch import changed_lines, plan_rename, with_file
+from tracer.worker.analysis.rehearse import rehearse
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.grading import grade_advice, in_short
@@ -73,6 +75,7 @@ SPECIFICS = {
     "api_dependency": dependency_specifics,
 }
 MAX_TEXT = 900
+LEAST_LEFT_S = 15
 
 
 def specifics_for(fc: FactContext, failure_class: str, mechanism: str | None, component: str) -> Specifics:
@@ -545,6 +548,24 @@ def settle(
     return withhold(rec, case.component, decision)
 
 
+async def rehearsal_of(ctx: RunContext, rec: Recommendation, fc: FactContext) -> Recommendation:
+    """Try a query change on made-up rows. The result becomes one more condition of the proposal."""
+    if rec.proposed_change is None or ctx.budget.remaining_s() < LEAST_LEFT_S:
+        return rec
+    tried = await asyncio.to_thread(rehearse, fc, rec.proposed_change)
+    if tried is None:
+        return rec
+    ctx.trace.emit(
+        "change_rehearsed",
+        question="Does the changed query work on made-up rows?",
+        outcome=tried.status,
+        duration_ms=round(tried.runtime_ms),
+        evidence_ids=tried.evidence_ids,
+        detail={"summary": tried.summary, "steps": [f"{s.title}: {s.outcome}" for s in tried.steps]},
+    )
+    return rec.model_copy(update={"rehearsal": tried})
+
+
 async def recommend(ctx: RunContext, state: WorkflowState, deps: Deps) -> WorkflowState:
     ctx.trace.stage = "recommend"
     ctx.trace.emit("stage_started", question="What should the reviewer do next?")
@@ -589,6 +610,7 @@ async def recommend(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workfl
         case = deciding_case(state, fc, deps)
         allowed = decide(rec, case).outcome == "proposed"
         if allowed and rec.status is RecommendationStatus.proposed_not_applied:
+            rec = await rehearsal_of(ctx, rec, fc)
             rec, proposed = await refine(ctx, state, deps, rec, max_lines)
         rec = settle(rec, case, documented_unit(fc), state, max_lines)
         grade = grade_advice(Grade(state.cause.get("grade", "Low")), target_ok, semantics_ok, proposed)

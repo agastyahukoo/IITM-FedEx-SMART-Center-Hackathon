@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Pack, Premise } from "../api";
 import { Diff } from "./Diff";
+import { Rehearsal } from "./Rehearsal";
 import { asSentence, pretty, readable } from "./text";
 
 type Cites = (ids: string[]) => ReactNode;
@@ -157,6 +158,7 @@ export function Proposal({ pack, cites }: { pack: Pack; cites: Cites }) {
       ) : (
         proposed && r.before_after && <pre>{r.before_after}</pre>
       )}
+      {r.rehearsal && <Rehearsal tried={r.rehearsal} cites={cites} />}
       {r.decision && <Conditions decision={r.decision} cites={cites} />}
       <Checks advice={r} cites={cites} />
       <Points title="Prerequisites and assumptions" items={[...r.prerequisites, ...r.assumptions]} />

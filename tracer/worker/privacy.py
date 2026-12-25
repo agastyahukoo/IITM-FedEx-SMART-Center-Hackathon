@@ -2,6 +2,7 @@
 
 import re
 import traceback
+from functools import lru_cache
 from typing import Any
 
 from tracer.gateway.sanitise.credentials import mask_credentials, secret_fields
@@ -15,6 +16,7 @@ IDENTIFIER = re.compile(
 )
 
 
+@lru_cache(maxsize=8192)
 def unsafe(value: str) -> bool:
     if (
         mask_credentials(value, lambda v: "[SECRET-0]")[1]

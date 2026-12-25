@@ -61,6 +61,12 @@ def by_content(record: Evidence) -> tuple[str, int]:
     return content(record), number_of(record)
 
 
+def in_order(records: Iterable[Evidence], key: Callable[[Evidence], Any]) -> list[Evidence]:
+    """Most groups hold one record, and working out its content only to sort it alone is the costly part."""
+    found = list(records)
+    return found if len(found) < 2 else sorted(found, key=key)
+
+
 @dataclass(frozen=True)
 class Attempt:
     state: str
@@ -98,9 +104,9 @@ class Attempt:
 
 
 def ranked(records: list[Evidence]) -> list[Evidence]:
-    return sorted(
+    return in_order(
         records,
-        key=lambda r: (not r.values.get("error"), -len(str(r.values.get("error") or "")), *by_content(r)),
+        lambda r: (not r.values.get("error"), -len(str(r.values.get("error") or "")), *by_content(r)),
     )
 
 
@@ -130,7 +136,7 @@ def tells(record: Evidence) -> bool:
 
 
 def settle(records: list[Evidence]) -> Attempt:
-    everything = tuple(sorted(records, key=by_content))
+    everything = tuple(in_order(records, by_content))
     ended = [r for r in records if tells(r)]
     if not ended:
         open_ones = [r for r in records if state_of(r) == "pending"] or records
@@ -147,7 +153,7 @@ def settle(records: list[Evidence]) -> Attempt:
 def separate(records: list[Evidence]) -> list[list[Evidence]]:
     groups: list[list[Evidence]] = []
     until: datetime | None = None
-    for record in sorted(records, key=lambda r: (r.event_time or EARLIEST, *by_content(r))):
+    for record in in_order(records, lambda r: (r.event_time or EARLIEST, *by_content(r))):
         start, end = record.event_time, moment(record, "ended_at")
         if groups and (start is None or until is None or start <= until):
             groups[-1].append(record)

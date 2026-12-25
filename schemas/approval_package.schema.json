@@ -3075,6 +3075,17 @@
           ],
           "default": null
         },
+        "rehearsal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rehearsal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "response_type": {
           "anyOf": [
             {
@@ -3172,6 +3183,153 @@
       ],
       "title": "RecommendationStatus",
       "type": "string"
+    },
+    "Rehearsal": {
+      "additionalProperties": false,
+      "description": "What the failing query and the changed one do on made-up rows, in tables built from the recorded columns.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "recorded_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded Error"
+        },
+        "reproduced": {
+          "default": false,
+          "title": "Reproduced",
+          "type": "boolean"
+        },
+        "runtime_ms": {
+          "default": 0,
+          "title": "Runtime Ms",
+          "type": "number"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "runs",
+            "fails",
+            "differs",
+            "not_reproduced",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/RehearsalStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "summary"
+      ],
+      "title": "Rehearsal",
+      "type": "object"
+    },
+    "RehearsalStep": {
+      "additionalProperties": false,
+      "description": "One query on one set of made-up tables.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "ran": {
+          "title": "Ran",
+          "type": "boolean"
+        },
+        "rows": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rows"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "step": {
+          "enum": [
+            "before",
+            "now",
+            "changed"
+          ],
+          "title": "Step",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "title",
+        "ran",
+        "outcome"
+      ],
+      "title": "RehearsalStep",
+      "type": "object"
     },
     "ResponseType": {
       "enum": [

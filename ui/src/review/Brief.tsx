@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowRight, FileSearch } from "lucide-react";
+import { ArrowRight, FileSearch, FlaskConical } from "lucide-react";
 import type { Brief as BriefData, Pack } from "../api";
 import { behindCause } from "./cause";
 import { ChallengeThisFix } from "./Challenge";
@@ -57,6 +57,11 @@ export function Brief({
         </h2>
         <p className="lead">{readable(brief.response)}</p>
         {place && <code>{place}</code>}
+        {change && r.rehearsal?.steps.length ? (
+          <p className="tried">
+            <FlaskConical size={15} aria-hidden="true" /> {readable(r.rehearsal.summary)}
+          </p>
+        ) : null}
         <div className="actions">
           <button onClick={openProposal}>
             {change ? "See the change and its checks" : "See the risks and checks"} <ArrowRight size={14} />

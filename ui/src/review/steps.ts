@@ -73,6 +73,8 @@ export function describe(event: TraceEvent): Step {
         "Conclude",
         `${pretty(words(p.outcome))}. ${words(detail.root_cause)} Confidence ${words(detail.confidence)}, severity ${words(detail.severity)}.`,
       );
+    case "change_rehearsed":
+      return step("Rehearse the change", words(detail.summary) || pretty(words(p.outcome)));
     case "challenge_assessed":
       return p.outcome === "available"
         ? step("Challenge the change", `Weighed again without ${ids.length} of the records already read`)

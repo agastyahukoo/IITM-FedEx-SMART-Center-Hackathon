@@ -1,5 +1,6 @@
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 IDENT = r"[`'\"\[]{0,2}([A-Za-z_][A-Za-z0-9_$]*(?:\.[A-Za-z_][A-Za-z0-9_$]*)*)[`'\"\]]{0,2}"
 TABLE = r"[`'\"\[]?([A-Za-z_][A-Za-z0-9_$\-]*(?::[A-Za-z0-9_\-]+)?(?:\.[A-Za-z_][A-Za-z0-9_$\-]*)*)[`'\"\]]?"
@@ -600,6 +601,7 @@ NOT_A_NAME = frozenset(
 )
 
 
+@lru_cache(maxsize=2048)
 def read_error(text: str) -> ErrorReading:
     if not text.strip():
         return ErrorReading()

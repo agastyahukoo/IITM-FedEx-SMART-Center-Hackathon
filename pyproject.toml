@@ -28,6 +28,7 @@ dependencies = [
   "jinja2",
   "python-multipart",
   "en-core-web-lg",
+  "duckdb>=2.0.1",
 ]
 
 [dependency-groups]

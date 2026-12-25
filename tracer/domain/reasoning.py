@@ -208,6 +208,31 @@ class ChangeScope(TracerModel):
     setting: str | None = None
 
 
+class RehearsalStep(TracerModel):
+    """One query on one set of made-up tables."""
+
+    step: Literal["before", "now", "changed"]
+    title: str
+    ran: bool
+    outcome: str
+    columns: list[str] = Field(default_factory=list)
+    rows: int | None = None
+
+
+class Rehearsal(TracerModel):
+    """What the failing query and the changed one do on made-up rows, in tables built from the recorded columns."""
+
+    status: Literal["confirmed", "runs", "fails", "differs", "not_reproduced", "unavailable"]
+    summary: str
+    reproduced: bool = False
+    recorded_error: str | None = None
+    steps: list[RehearsalStep] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    engine: str | None = None
+    runtime_ms: float = 0
+
+
 class ProposalDecision(TracerModel):
     """Whether the evidence lets this advice be given, and the premises that decided it."""
 
@@ -234,6 +259,7 @@ class Recommendation(TracerModel):
     owner: str | None = None
     prerequisites: list[str] = Field(default_factory=list)
     affected_components: list[AffectedComponent] = Field(default_factory=list)
+    rehearsal: Rehearsal | None = None
     exposure: ChangeExposure | None = None
     acceptance: list[AcceptanceCheck] = Field(default_factory=list)
     stop_conditions: list[str] = Field(default_factory=list)
