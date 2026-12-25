@@ -1768,6 +1768,7 @@ def output_anomaly_with_normal_input(fc: FactContext) -> FactResult:
 
 
 from tracer.worker.analysis import attribution, equivalence, facts_changes
+from tracer.worker.analysis import facts_inputs as facts_inputs
 from tracer.worker.analysis import facts_symptoms as facts_symptoms
 
 

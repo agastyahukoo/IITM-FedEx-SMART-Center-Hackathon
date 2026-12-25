@@ -59,8 +59,15 @@ def pick_leading(
     return max(candidates, key=lambda h: strength(h, known), default=None)
 
 
+# A larger input would explain why a resource ran out. It does not dispute that it ran out.
+STEP_BACK = {"input_volume_jump"}
+
+
 def competes(other: Hypothesis, leading: Hypothesis) -> bool:
     if other.hypothesis_id == leading.hypothesis_id:
+        return False
+    held, asked = (set(h.expected_observations) - LOCATION_FACTS for h in (leading, other))
+    if held < asked and asked - held <= STEP_BACK and other.status is not HypothesisStatus.supported:
         return False
     contained = {
         *leading.expected_observations,

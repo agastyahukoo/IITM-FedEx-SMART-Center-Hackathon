@@ -19,6 +19,8 @@ from tracer.worker.analysis.rewrite import (
     Unsafe,
     cast_column,
     guard_divisor,
+    leave_out_columns,
+    qualify_column,
     rename_column,
     without_templates,
 )
@@ -168,6 +170,31 @@ def guard_division(fc: FactContext, line: int, max_changed: int) -> ProposedChan
     basis = "a zero divisor then gives a null instead of an error"
     guard = Operation.guard_division
     return plan(fc, line, lambda source: guard_divisor(source, line), guard, basis, max_changed).change
+
+
+def qualify_name(fc: FactContext, line: int, name: str, table: str, max_changed: int) -> Plan:
+    return plan(
+        fc,
+        line,
+        lambda source: qualify_column(source, line, table, name, recorded_columns(fc)),
+        Operation.qualify_name,
+        f"{name} came from {table} before another input gained a column of the same name",
+        max_changed,
+        "joined_input_gained_same_name",
+    )
+
+
+def leave_out_field(fc: FactContext, line: int, names: list[str], max_changed: int) -> Plan:
+    table = fc.input_name() or ""
+    return plan(
+        fc,
+        line,
+        lambda source: leave_out_columns(source, line, table, names),
+        Operation.leave_out_field,
+        f"the output had no {' or '.join(names)} before {table} gained it",
+        max_changed,
+        "input_gained_field",
+    )
 
 
 @dataclass(frozen=True)

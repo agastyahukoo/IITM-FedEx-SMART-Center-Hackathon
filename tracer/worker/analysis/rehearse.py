@@ -4,26 +4,20 @@ Three runs answer three questions: did the query work before, does it fail now i
 the changed query work with the same output. The tables hold no real data and the runs touch no investigated system.
 """
 
-import json
-import os
 import re
-import subprocess
-import sys
 import time
 from collections import Counter
 from importlib.metadata import version
-from pathlib import Path
 from typing import Any
 
 from tracer.domain.evidence import Evidence
 from tracer.domain.reasoning import ChangeKind, Operation, ProposedChange, Rehearsal, RehearsalStep
-from tracer.rehearsal import engine
 from tracer.rehearsal.plan import Alike, Unparsed, Unready, family, read_statement, world
+from tracer.rehearsal.run import execute
 from tracer.worker.analysis.facts import FactContext, removed_fields, schema_pair
 from tracer.worker.analysis.facts_changes import code_change, whole
 from tracer.worker.analysis.rewrite import SQL
 
-SECONDS = 4
 TITLES = {
     "before": "Before the failure",
     "now": "As it failed",
@@ -37,8 +31,8 @@ KINDS = {
     "type": "types that do not fit",
     "conversion": "a value that cannot be converted",
     "syntax": "invalid SQL",
+    "width": "an output with more or fewer columns than before",
 }
-KEEP = ("SYSTEMROOT", "LD_LIBRARY_PATH")
 
 
 def applied(lines: list[str], diff: str) -> list[str]:
@@ -101,6 +95,8 @@ def matches(step: dict[str, Any], fc: FactContext) -> bool:
         return str(step.get("name") or "").lower() in named
     if kind == "type":
         return "type" in reading.symptoms
+    if kind == "width":
+        return "shape" in reading.symptoms
     if kind == "syntax":
         return "malformed" in reading.symptoms
     if kind == "division":
@@ -123,24 +119,6 @@ def said_of(answer: dict[str, Any]) -> str:
     kind = KINDS.get(str(answer.get("kind")))
     name = f": {answer['name']}" if answer.get("name") else ""
     return f"fails on {kind}{name}" if kind else "cannot run here"
-
-
-def execute(worlds: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Run in a process that has no access to the worker's environment, and so to no address or password."""
-    environment = {k: os.environ[k] for k in KEEP if k in os.environ}
-    try:
-        done = subprocess.run(
-            [sys.executable, "-I", str(Path(engine.__file__))],
-            input=json.dumps({"worlds": worlds, "seconds": SECONDS}),
-            capture_output=True,
-            text=True,
-            env=environment,
-            timeout=SECONDS * 2,
-            check=True,
-        )
-        return list(json.loads(done.stdout))
-    except (subprocess.SubprocessError, OSError, ValueError) as error:
-        raise Unready("the runs did not finish in the time set aside for them") from error
 
 
 def same_output(before: dict[str, Any], after: dict[str, Any], more_rows: bool) -> bool | None:
@@ -211,24 +189,26 @@ def rehearsed(fc: FactContext, change: ProposedChange) -> Rehearsal:
     moved = healthy != failing
     by_zero = re.search(r"(?i)divi(?:sion|de) by zero", fc.error_text()) is not None
     compared = moved or earlier is not None or by_zero
-    gone = {n.lower() for n in fc.reading().names} | {n.lower() for n in removed_fields(fc)[0]}
+    gone: dict[str, str | None] = {n.lower(): None for n in fc.reading().names}
+    gone |= {n.lower(): table for n in removed_fields(fc)[0]}
 
     order = ("before", "now", "changed") if compared else ("now", "changed")
     prepared: dict[str, dict[str, Any]] = {}
-    answers: dict[str, dict[str, Any]] = {}
+    outcomes: dict[str, dict[str, Any]] = {}
     guesses: dict[str, str] = {}
     assumed: list[str] = []
     recorded: set[bool] = set()
     line = change.line
     for step in order:
         tables = healthy if step == "before" else failing
-        missing = gone - {c.lower() for t in tables.values() for c in t} if step != "before" else set()
+        listed = {c.lower() for c in tables.get(table or "", {})}
+        missing = {n: t for n, t in gone.items() if step != "before" and n not in listed}
         zero = by_zero and (step != "before" or earlier is not None)
         try:
             statement = read_statement(texts[step], line)
             prepared[step], built = world(statement, tables, missing, alike, zero, guesses, step != "changed")
         except Unparsed as error:
-            answers[step] = {"ok": False, "kind": "syntax", "message": str(error)}
+            outcomes[step] = {"ok": False, "kind": "syntax", "message": str(error)}
             continue
         assumed += [a for a in built.assumed if a not in assumed]
         recorded |= {t.recorded for t in built.tables.values()}
@@ -244,16 +224,22 @@ def rehearsed(fc: FactContext, change: ProposedChange) -> Rehearsal:
     ran = dict(zip(prepared, execute(list(prepared.values())) if prepared else [], strict=True))
     as_written = [ran.pop(f"{step} as written", {}).get("kind") for step in ("now", "changed")]
     rejected = any(a.get("kind") == "syntax" for a in ran.values())
-    answers |= ran
+    outcomes |= ran
     if as_written[0] == "syntax" != as_written[1]:
         # The reader of the text is more lenient than a warehouse, and puts clauses in order by itself.
-        answers["now"] = {"ok": False, "kind": "syntax"}
-    if rejected or any(a.get("kind") in {"unsupported", "limit", "other"} for a in answers.values()):
+        outcomes["now"] = {"ok": False, "kind": "syntax"}
+    if rejected or any(a.get("kind") in {"unsupported", "limit", "other"} for a in outcomes.values()):
         raise Unready("the query uses something that the local engine does not have")
 
-    if all(a.get("kind") == "syntax" for a in answers.values()):
+    widths = {step: len(a["columns"]) for step, a in outcomes.items() if a["ok"]}
+    if "shape" in fc.reading().symptoms and widths.get("now", 0) != widths.get(
+        "before", widths.get("now", 0)
+    ):
+        # The engine has no table to insert into, so the number of columns stands in for its refusal.
+        outcomes["now"] = {"ok": False, "kind": "width"}
+    if all(a.get("kind") == "syntax" for a in outcomes.values()):
         raise Unready("the text that was read is not a complete query, with or without the change")
-    now, changed, before = answers["now"], answers["changed"], answers.get("before")
+    now, changed, before = outcomes["now"], outcomes["changed"], outcomes.get("before")
     if before is not None and not before["ok"] and not changed["ok"]:
         raise Unready("the query runs in no version on tables built from the records")
     reproduced = not now["ok"] and matches(now, fc)
@@ -274,12 +260,12 @@ def rehearsed(fc: FactContext, change: ProposedChange) -> Rehearsal:
             RehearsalStep(
                 step=step,
                 title=TITLES[step],
-                ran=answers[step]["ok"],
-                outcome=f"{said_of(answers[step])}, the same as before"
-                if step == "changed" and kept and rows_of(answers[step])
-                else said_of(answers[step]),
-                columns=[c[0] for c in answers[step].get("columns", [])][:40],
-                rows=len(answers[step]["rows"]) if answers[step]["ok"] else None,
+                ran=outcomes[step]["ok"],
+                outcome=f"{said_of(outcomes[step])}, the same as before"
+                if step == "changed" and kept and rows_of(outcomes[step])
+                else said_of(outcomes[step]),
+                columns=[c[0] for c in outcomes[step].get("columns", [])][:40],
+                rows=len(outcomes[step]["rows"]) if outcomes[step]["ok"] else None,
             )
             for step in order
         ],

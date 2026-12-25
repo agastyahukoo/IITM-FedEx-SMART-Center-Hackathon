@@ -1,5 +1,5 @@
 id: schema_contract
-version: "1.4"
+version: "1.5"
 name: Schema or data contract
 description: Observed source versions, field names, types, units and nullability are compared with what the deployed reader expects. Tests whether a field was renamed or removed at the source while the reader still uses the old shape.
 failure_class: schema_contract
@@ -43,6 +43,29 @@ mechanisms:
     contradicting_observations: []
     confirming_checks:
       - {capability: warehouse.schema.get, role: input_table}
+      - {capability: deploy.get, role: producer}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+  - id: added_field_made_name_ambiguous
+    description: A second input of the query gained a column whose name the query uses without saying which input it means.
+    expected_observations: [joined_input_gained_same_name, query_rejected_error, reader_unchanged_between_runs]
+    trigger_observations: [producer_change_before_failure]
+    contradicting_observations: [schema_field_removed]
+    confirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: warehouse.job.get, role: failing_job}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}", parameters: {line: "{failure_line}"}}
+      - {capability: deploy.get, role: producer}
+    disconfirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+  - id: added_field_passed_into_output
+    description: The input gained a column, and the reader selects every column, so its output no longer fits the table it writes to.
+    expected_observations: [input_gained_field, reader_takes_every_field, schema_rejected_error]
+    trigger_observations: [producer_change_before_failure]
+    contradicting_observations: [schema_field_removed]
+    confirming_checks:
+      - {capability: warehouse.schema.get, role: input_table}
+      - {capability: repo.file_at_revision, role: reader_file, known_revision: "{reader_revision}", parameters: {line: "{failure_line}"}}
       - {capability: deploy.get, role: producer}
     disconfirming_checks:
       - {capability: warehouse.schema.get, role: input_table}

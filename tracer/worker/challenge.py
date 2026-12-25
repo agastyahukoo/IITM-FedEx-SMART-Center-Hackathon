@@ -48,6 +48,8 @@ KNOWN = {
     Operation.restore_binding: "an access grant restored",
     Operation.cast_field: "a type cast in one place",
     Operation.guard_division: "a guard against division by zero",
+    Operation.qualify_name: "a name tied to one input",
+    Operation.leave_out_field: "a new column left out",
 }
 TIME_LIMIT_S = 5.0
 LABELS = {"identity", "contract_id", "deploy_id", "event_id", "manifest_id", "policy_id"}

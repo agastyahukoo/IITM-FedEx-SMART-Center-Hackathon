@@ -1,5 +1,5 @@
 id: infra_config
-version: "1.1"
+version: "1.2"
 name: Infrastructure or configuration
 description: Effective values and deployment times across healthy and failing instances, resource limits and restarts are compared. Tests whether a change reached the affected workload, or whether failures began earlier.
 failure_class: infra_config
@@ -26,6 +26,26 @@ mechanisms:
       - {capability: runs.list, role: failing_component}
     disconfirming_checks:
       - {capability: runs.list, role: failing_component}
+  - id: input_growth_exhausted_resources
+    description: The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.
+    expected_observations: [input_volume_jump, resource_limit_error]
+    contradicting_observations: [input_missing_or_incomplete]
+    confirming_checks:
+      - {capability: metrics.query, role: input_table}
+      - {capability: data.profile.get, role: input_table}
+      - {capability: runs.list, role: failing_component}
+    disconfirming_checks:
+      - {capability: metrics.query, role: input_table}
+  - id: input_growth_exceeded_time_limit
+    description: The input grew far beyond its usual size, and the workload ran past a time limit that had been enough before.
+    expected_observations: [input_volume_jump, time_limit_error]
+    contradicting_observations: [input_missing_or_incomplete, provider_incident_overlaps_failure]
+    confirming_checks:
+      - {capability: metrics.query, role: input_table}
+      - {capability: data.profile.get, role: input_table}
+      - {capability: runs.list, role: failing_component}
+    disconfirming_checks:
+      - {capability: metrics.query, role: input_table}
   - id: time_limit_reached
     description: The workload ran past the time limit set for it.
     expected_observations: [time_limit_error]

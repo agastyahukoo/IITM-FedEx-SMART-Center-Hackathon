@@ -4,6 +4,7 @@ A check is offered only when the same records show that it fires before the firs
 with what was known at that time, and earlier normal readings count how often it would have raised a false alarm.
 """
 
+import statistics
 from collections.abc import Callable
 from datetime import datetime
 
@@ -23,6 +24,7 @@ from tracer.worker.analysis.facts import (
     snapshots_for,
 )
 from tracer.worker.analysis.facts_changes import code_change, code_changed, words_in
+from tracer.worker.analysis.facts_inputs import LEAST_GROWTH, number, volumes
 from tracer.worker.analysis.runs import attempts, batch_of, moment
 
 MOST = 40
@@ -102,6 +104,66 @@ def schema_check(fc: FactContext) -> Found | None:
         "schema",
         f"Every column that {code.values.get('path')} reads from {table} is still there, with the same type and null rule: {columns}.",
         where,
+        found,
+    )
+
+
+def gained_check(fc: FactContext) -> Found | None:
+    """A new column is harmless to most readers, so this looks only for the two ways it breaks this one."""
+    same, passed = fc.other("joined_input_gained_same_name"), fc.other("input_gained_field")
+    code = fc.reader_code()
+    if code is None or not (same.holds is True or passed.holds is True):
+        return None
+    table = str(same.detail.get("added_to")) if same.holds is True else str(fc.input_name())
+    fields = (
+        {str(same.detail["field"]).lower()}
+        if same.holds is True
+        else {str(f).lower() for f in passed.detail["fields"]}
+    )
+    path, found = code.values.get("path"), []
+    for snapshot in fc.book.of_type("schema_snapshot"):
+        if fc.book.name_of(snapshot) != table:
+            continue
+        held = {str(c.get("name")).lower() for c in snapshot.values.get("columns") or []} & fields
+        label = (
+            f"{table} has gained {', '.join(sorted(held))}"
+            if held
+            else f"{table} has only the columns {path} was written for"
+        )
+        found.append(
+            reading(snapshot.event_time, label, bool(held), [snapshot.evidence_id, code.evidence_id])
+        )
+    rule = (
+        f"{table} gains no column whose name {path} uses without saying which input it means."
+        if same.holds is True
+        else f"{table} gains no column while {path} selects every column of it."
+    )
+    return "schema", rule, f"each time the schema of {table} changes", found
+
+
+def size_check(fc: FactContext) -> Found | None:
+    jump = fc.other("input_volume_jump")
+    if jump.holds is not True or fc.anomaly is None:
+        return None
+    table, metric = str(jump.detail["table"]), str(jump.detail["metric"])
+    normal: list[float] = []
+    found = []
+    for at, value, record in sorted(volumes(fc, table).get(metric, []), key=lambda s: s[0]):
+        fires = detect(
+            normal, value, 1.0, reported=True
+        ).flagged and value >= LEAST_GROWTH * statistics.median(normal)
+        if not fires:
+            normal.append(value)
+        if fires or len(normal) > SHORTEST:
+            found.append(
+                reading(at, f"{metric.replace('_', ' ')} {number(value)}", fires, [record.evidence_id])
+            )
+    usual = number(statistics.median(normal)) if normal else "its usual size"
+    component = fc.state.locations.get("first_failing_component")
+    return (
+        "metric",
+        f"The {metric.replace('_', ' ')} of {table} is less than {LEAST_GROWTH:g} times its usual {usual}.",
+        f"before {component} starts on a batch",
         found,
     )
 
@@ -347,6 +409,10 @@ BY_MECHANISM: dict[str, tuple[Check, ...]] = {
     "field_changed_at_source_reader_unchanged": SCHEMA,
     "field_type_changed_at_source": SCHEMA,
     "required_field_became_optional": SCHEMA,
+    "added_field_made_name_ambiguous": (gained_check,),
+    "added_field_passed_into_output": (gained_check,),
+    "input_growth_exhausted_resources": (size_check,),
+    "input_growth_exceeded_time_limit": (size_check,),
     "arriving_data_does_not_fit_table": SCHEMA,
     "abnormal_source_data": (metric_check, completeness_check),
     "batch_loaded_more_than_once": (metric_check,),

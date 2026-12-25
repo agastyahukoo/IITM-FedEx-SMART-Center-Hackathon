@@ -162,11 +162,15 @@ class World:
         self,
         statement: Statement,
         schemas: Mapping[str, Mapping[str, str]],
-        gone: set[str],
+        gone: Mapping[str, str | None],
         guesses: dict[str, str] | None = None,
         may_assume: bool = True,
     ):
-        self.tree, self.holes, self.gone = statement.tree, statement.holes, {g.lower() for g in gone}
+        self.tree, self.holes, self.gone = (
+            statement.tree,
+            statement.holes,
+            {g.lower(): t for g, t in gone.items()},
+        )
         self.guesses = guesses if guesses is not None else {}
         self.may_assume = may_assume
         self.scopes = {id(s.expression): s for s in traverse_scope(self.tree)}
@@ -234,12 +238,17 @@ class World:
                 column.replace(exp.Literal.string(PARAMETER))
                 continue
             scope = self.scope_of(column)
-            if scope is None or name in self.gone:
+            if scope is None:
                 continue
             open_ = self.unlisted(scope, column, name)
             if open_ is None:
                 continue
             tables = list({id(t): t for t in open_}.values())
+            if name in self.gone:
+                lost = self.gone[name]
+                tables = [t for t in tables if lost and not same_table(t.parts, lost) and not t.recorded]
+                if not tables or column.table == "" and len(open_) > 1:
+                    continue  # the failure is that this name is missing, so it must stay missing
             if len(tables) > 1:
                 tables = [t for t in tables if not t.recorded] or tables
             if not self.may_assume and name not in self.guesses and any(t.recorded for t in tables):
@@ -416,7 +425,7 @@ class Alike:
 def world(
     statement: Statement,
     schemas: Mapping[str, Mapping[str, str]],
-    gone: set[str],
+    gone: Mapping[str, str | None],
     alike: Alike,
     zero: bool,
     guesses: dict[str, str],

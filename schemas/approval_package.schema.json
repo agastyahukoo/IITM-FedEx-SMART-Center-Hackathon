@@ -2701,6 +2701,8 @@
         "rename_field",
         "cast_field",
         "guard_division",
+        "qualify_name",
+        "leave_out_field",
         "restore_lines",
         "restore_setting",
         "restore_binding",

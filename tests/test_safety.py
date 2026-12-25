@@ -68,6 +68,24 @@ def test_worker_and_model_code_has_no_execution_or_network_primitives() -> None:
     assert not offenders
 
 
+def test_an_investigation_starts_one_fixed_process() -> None:
+    starts = re.compile(r"\bsubprocess\b|\bos\.(?:system|popen|exec\w*|spawn\w*)\b|create_subprocess|\bpty\b")
+    found = {
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "tracer").rglob("*.py")
+        if starts.search(path.read_text())
+    }
+    assert found == {
+        "tracer/rehearsal/run.py",
+        "tracer/manager/probe.py",
+    }  # the second reads the graphics card
+    source = (ROOT / "tracer/rehearsal/run.py").read_text()
+    assert '[sys.executable, "-I", str(Path(engine.__file__))]' in source and "shell" not in source
+    engine = (ROOT / "tracer/rehearsal/engine.py").read_text()
+    assert '"enable_external_access": False' in engine and '"lock_configuration": True' in engine
+    assert "tracer" not in re.sub(r'""".*?"""', "", engine, flags=re.S)
+
+
 def test_gateway_catalogue_is_read_only_and_closed() -> None:
     assert all(
         name.split(".")[-1] in {"get", "list", "query", "search", "compare", "file_at_revision"}

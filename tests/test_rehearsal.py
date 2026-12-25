@@ -6,9 +6,11 @@ import pytest
 
 from eval.generator.scenarios import Scenario, build
 from tests.repair_kit import HARBOR, Lab
+from tracer.rehearsal import run
 from tracer.rehearsal.plan import Alike, Unparsed, Unready, read_statement, world
+from tracer.rehearsal.run import execute
 from tracer.worker.analysis import rehearse
-from tracer.worker.analysis.rehearse import applied, execute, same_output
+from tracer.worker.analysis.rehearse import applied, same_output
 
 BEFORE = {
     "raw.tolls": {"id": "INT64", "lane": "STRING", "pence": "INT64", "pounds": "NUMERIC", "day": "DATE"}
@@ -24,7 +26,7 @@ def tried(
     alike: Alike = RENAMED,
     zero: bool = False,
 ) -> dict[str, Any]:  # type: ignore[assignment]
-    prepared, _ = world(read_statement(query, None), tables, set(gone), alike, zero, {})
+    prepared, _ = world(read_statement(query, None), tables, {g: None for g in gone}, alike, zero, {})
     return execute([prepared])[0]
 
 
@@ -149,7 +151,7 @@ def test_the_engine_reaches_nothing(query: str, monkeypatch: pytest.MonkeyPatch)
 
 
 def test_a_query_that_never_ends_is_stopped(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(rehearse, "SECONDS", 1)
+    monkeypatch.setattr(run, "SECONDS", 1)
     endless = "select count(*) from range(10000000000) a, range(100000) b"
     try:
         [found] = execute([{"tables": [], "query": endless}])

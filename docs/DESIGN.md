@@ -27,7 +27,7 @@ LangGraph runs these stages in order:
 
 ## 3. How it finds a cause
 
-Each of the nine failure types has a playbook, with 49 mechanisms in all. A mechanism is one specific way to fail. It lists what must be seen, what would rule it out and what to read next. Each of the 70 observations is a small function that answers yes, no or unknown, and points to its evidence.
+Each of the nine failure types has a playbook, with 53 mechanisms in all. A mechanism is one specific way to fail. It lists what must be seen, what would rule it out and what to read next. Each of the 74 observations is a small function that answers yes, no or unknown, and points to its evidence.
 
 - If nothing matches, Tracer says that no cause is established, quotes the error and lists what to check next.
 - Two events being close in time is never enough to call one the cause.

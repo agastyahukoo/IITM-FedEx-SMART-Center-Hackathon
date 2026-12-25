@@ -362,6 +362,8 @@ SHAPE = (
         r"(?i)\b(?:column count|number of columns) .{0,60}\b(?:does not|not) match\b|\btoo many columns\b"
     ),
     re.compile(r"(?i)\breferences column position \d+, but line contains only\b"),
+    re.compile(r"(?i)\b(?:wrong|different|unequal|mismatched) (?:column count|number of columns)\b"),
+    re.compile(r"(?i)\binsert has (?:more|fewer) (?:expressions|target columns)\b"),
     re.compile(r"(?i)\bparquet column '\S+' has type \w+ which does not match\b"),
 )
 NULL = (

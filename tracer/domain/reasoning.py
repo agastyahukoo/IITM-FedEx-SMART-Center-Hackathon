@@ -106,6 +106,8 @@ class Operation(StrEnum):
     rename_field = "rename_field"
     cast_field = "cast_field"
     guard_division = "guard_division"
+    qualify_name = "qualify_name"
+    leave_out_field = "leave_out_field"
     restore_lines = "restore_lines"
     restore_setting = "restore_setting"
     restore_binding = "restore_binding"

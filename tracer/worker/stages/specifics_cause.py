@@ -8,11 +8,14 @@ from tracer.worker.analysis.equivalence import changed_meaning
 from tracer.worker.analysis.errors import exhausted
 from tracer.worker.analysis.facts import FactContext
 from tracer.worker.analysis.facts_changes import Candidate, candidate_changes, code_changed, in_effect
+from tracer.worker.analysis.facts_inputs import number
 from tracer.worker.analysis.patch import (
     Restored,
     cast_field,
     guard_division,
     is_masked,
+    leave_out_field,
+    qualify_name,
     restore_release,
     setting_back,
     version_back,
@@ -433,6 +436,91 @@ def changed_type(fc: FactContext, component: str) -> Specifics:
     )
 
 
+def ambiguous_name(fc: FactContext, component: str) -> Specifics:
+    found = fc.other("joined_input_gained_same_name").detail
+    name, old, new = (str(found.get(k) or "the column") for k in ("field", "held_by", "added_to"))
+    line = role_values(fc).get("failure_line")
+    made = qualify_name(fc, int(line), name, old, fc.patch_limit) if line else None
+    if made is None or made.change is None or made.rewrite is None:
+        reason = made.problem if made else "the failure names no line of the query"
+        return Specifics(
+            f"Say in the query of {component} that {name} comes from {old}, as it did before {new} gained a column of that name.",
+            missing=f"no edit of this query can be shown to keep its output: {reason}",
+        )
+    return Specifics(
+        f"Read {name} from {old} by name in {reader_place(fc)}, as the query did before {new} gained a column of that name; {made.rewrite.output}.",
+        [f"Confirm with {owner(fc, component)} that {component} still means the {name} of {old}"],
+        [f"Other queries that join {new} can stop on {name} in the same way."],
+        [
+            f"Proposed check: compare the total of {name} with the previous healthy batch",
+            f"Proposed check: search the other readers of {new} for {name} without the name of its input",
+        ],
+        f"Return the query to its present form if {new} drops {name} again.",
+        response=ResponseType.code_change,
+        change=made.change,
+    )
+
+
+def passed_on_field(fc: FactContext, component: str) -> Specifics:
+    fields = [str(f) for f in fc.other("input_gained_field").detail.get("fields") or []]
+    line = fc.other("reader_takes_every_field").detail.get("line")
+    table, listed = fc.input_name() or "the input", ", ".join(fields)
+    made = leave_out_field(fc, int(line), fields, fc.patch_limit) if line and fields else None
+    asked = owner(fc, component)
+    if made is None or made.change is None:
+        return Specifics(
+            f"{component} passes every column of {table} on, and {table} now has {listed}. Ask {asked} whether the output takes {listed} too or the query leaves it out.",
+            [f"The decision whether the output of {component} takes {listed}"],
+            [f"Adding {listed} to the output changes what every consumer receives."],
+            [f"Proposed check: confirm that the output of {component} has the columns its consumers expect"],
+            "Return the query or the output table to its present form if a consumer stops.",
+            response=ResponseType.escalation,
+        )
+    return Specifics(
+        f"Leave {listed} out in {made.change.file} line {made.change.line}, so that {component} writes the columns it wrote before {table} gained it. If the output is to hold {listed}, its table has to change first.",
+        [f"Confirm with {asked} that the output is to stay without {listed} for now"],
+        [f"Consumers that expect {listed} do not receive it until the output table has it."],
+        [
+            f"Proposed check: confirm that the output of {component} has the same columns as the previous healthy batch"
+        ],
+        f"Remove the exception when the output table has {listed}.",
+        response=ResponseType.code_change,
+        change=made.change,
+    )
+
+
+def input_growth(fc: FactContext, component: str) -> Specifics:
+    found = fc.other("input_volume_jump").detail
+    table, times = found.get("table"), found.get("times")
+    seen, usual = number(float(found.get("observed") or 0)), number(float(found.get("usual") or 0))
+    what = str(found.get("metric") or "size").replace("_", " ")
+    timed = fc.other("time_limit_error").holds is True
+    short = "time" if timed else exhausted(fc.error_text())
+    made = fc.other("config_change_before_failure")
+    also = next((e for i in made.evidence_ids if made.holds is True and (e := fc.book.items.get(i))), None)
+    changed = (
+        f" {describe(also)} as well, so settle first whether the earlier value would have been enough."
+        if also
+        else ""
+    )
+    return Specifics(
+        f"Ask {owner(fc, str(table))} whether the {what} of {seen} is right, against a usual {usual}. If it is, run the batch of {component} in parts or with about {times} times the {short} it has now. If it is not, correct the batch first and leave the limit alone.{changed}",
+        [
+            f"The owner of {table} says whether the larger batch is expected, and whether the next ones will be as large"
+        ],
+        [
+            f"A higher limit costs more on every run, and hides the growth of {table} until it reaches the new one.",
+            "If the extra rows are duplicates, a run that succeeds publishes them.",
+        ],
+        [
+            f"Proposed check: compare the {what} of {table} with its source, and count its keys and its duplicate keys",
+            f"Proposed check: confirm that a run of {component} on part of the batch stays within its limit",
+        ],
+        "Return the limit to its present value after the batch, unless the larger size is there to stay.",
+        response=ResponseType.infrastructure_correction,
+    )
+
+
 def release(fc: FactContext, component: str) -> Specifics:
     detail = code_changed(fc).detail
     committed = fc.other("commit_before_failure").holds is True
@@ -711,6 +799,10 @@ BY_MECHANISM: dict[str, Callable[[FactContext, str], Specifics]] = {
     "required_value_missing": missing_value,
     "required_field_became_optional": missing_value,
     "field_type_changed_at_source": changed_type,
+    "added_field_made_name_ambiguous": ambiguous_name,
+    "added_field_passed_into_output": passed_on_field,
+    "input_growth_exhausted_resources": input_growth,
+    "input_growth_exceeded_time_limit": input_growth,
     "query_change_introduced_failure": release,
     "query_change_altered_output": release,
     "commit_altered_output": release,

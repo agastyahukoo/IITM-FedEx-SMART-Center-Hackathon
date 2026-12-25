@@ -2,7 +2,7 @@ schema = "tracer-bundle/1"
 
 [shapes]
 time = ["fired_at", "start", "end", "sampled_at", "started_at", "ended_at", "batch", "sealed_at", "created_at", "captured_at", "deployed_at", "effective", "observed_at", "ts", "last_run_at", "next_due", "closed_at", "latest_published_at", "latest_published_batch", "logical_date"]
-number = ["cadence_minutes", "grace_minutes", "value", "attempt", "partitions_expected", "partitions_arrived", "duplicate_keys", "latency_ms", "percentile", "usage", "limit", "record_revision"]
+number = ["cadence_minutes", "grace_minutes", "value", "attempt", "partitions_expected", "partitions_arrived", "row_count", "byte_count", "duplicate_keys", "latency_ms", "percentile", "usage", "limit", "record_revision"]
 text = ["alert_id", "source_event_id", "rule", "severity", "environment", "message", "policy_id", "asset", "timezone", "anchor", "name", "type", "criticality", "owner", "metric", "column", "run_id", "pipeline", "task", "region", "code_revision", "identity", "service_account", "manifest_id", "producer_revision", "job_id", "state", "destination_table", "table", "deploy_id", "target", "kind", "repo", "revision", "previous_revision", "setting", "permission", "change", "summary", "contract_id", "migration_note", "from", "to", "service", "request_id", "operation", "event_id", "incident_id", "failure_class", "schedule", "last_run_status", "warehouse_job_id", "partition_type", "time_basis", "origin_ref", "record_id", "supersedes", "trace_id", "retry_of"]
 list = ["columns", "referenced_tables", "files", "upstream_failed", "fields"]
 object = ["query_file", "code_file"]
@@ -129,7 +129,7 @@ match = ["asset"]
 event_time = "sealed_at"
 revision = "producer_revision"
 origin_key = "manifest:{manifest_id}"
-allow = ["manifest_id", "asset", "batch", "sealed_at", "partitions_expected", "partitions_arrived", "count_check", "producer_revision", "run_id", "duplicate_keys", "record_id", "supersedes", "record_revision", "authoritative"]
+allow = ["manifest_id", "asset", "batch", "sealed_at", "partitions_expected", "partitions_arrived", "row_count", "byte_count", "count_check", "producer_revision", "run_id", "duplicate_keys", "record_id", "supersedes", "record_revision", "authoritative"]
 
 [[sources]]
 name = "warehouse_jobs"

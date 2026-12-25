@@ -60,6 +60,10 @@ MECHANISM_FACTS = (
     "dependency_rejected_request",
     "schema_field_type_changed",
     "schema_field_became_optional",
+    "input_volume_jump",
+    "joined_input_gained_same_name",
+    "input_gained_field",
+    "reader_takes_every_field",
     "output_anomaly_with_normal_input",
     "failure_references_removed_field",
     "failure_names_field_absent_from_input",
@@ -76,6 +80,7 @@ MECHANISM_FACTS = (
     "upstream_finished_after_start",
     "publish_skipped_by_upstream_failure",
 )
+REPORTED = {*SYMPTOM_FACTS, "resource_limit_error"}
 MAX_RETURNS = 2
 
 SAYS_MORE = {
@@ -314,7 +319,8 @@ class ClaimBuilder:
         if mechanism_fact:
             result = self.result(mechanism_fact)
             if result is not None and result.holds is True and result.evidence_ids:
-                said = [i for f in messages if (r := self.result(f)) for i in r.evidence_ids]
+                told = [*messages, *(f for f in expected if f in REPORTED and f not in messages)]
+                said = [i for f in told if (r := self.result(f)) and r.holds is True for i in r.evidence_ids]
                 cited = list(dict.fromkeys([*result.evidence_ids, *said]))
                 self.add(
                     "caused",

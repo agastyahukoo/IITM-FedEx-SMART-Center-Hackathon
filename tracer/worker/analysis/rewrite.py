@@ -396,6 +396,98 @@ def rename_column(
     return Rewrite(after.split("\n"), before, result, output, tuple(sorted(lines)))
 
 
+def qualify_column(
+    source: Source,
+    line: int,
+    table: str,
+    name: str,
+    columns_of: Mapping[str, set[str]] | None = None,
+) -> Rewrite:
+    """Say which input a name comes from, when a second input has gained the same name."""
+    plain, stands_for, span, tree = open_source(source, line)
+    reader = Reader(tree, table, name, columns_of or {}, stands_for)
+    expected, text = parse(plain, span), source.text
+    twins = {span_of(i)[0]: i for i in expected.find_all(exp.Identifier) if "start" in i.meta}
+    edits: list[Edit] = []
+    lines: set[int] = set()
+    shown: tuple[str, str] | None = None
+    for column in tree.find_all(exp.Column):
+        select = column.find_ancestor(exp.Select, exp.SetOperation)
+        if not same(column.name, name) or column.table or not isinstance(select, exp.Select):
+            continue
+        scope = reader.scopes.get(id(select))
+        if scope is None or reader.is_output_name(column, select):
+            continue
+        owners = [a for a, (_, s) in scope.selected_sources.items() if reader.provides(s) == "input"]
+        if len(owners) != 1:
+            raise Unsafe(f"the query reads {table} {len(owners) or 'no'} times where it uses {name}")
+        start, end = span_of(column.this)
+        prefix = quote(owners[0], exp.to_identifier(owners[0]))
+        edits.append(Edit(start, end, f"{prefix}.{text[start:end]}"))
+        number = source.first + text.count("\n", 0, start)
+        lines.add(number)
+        twin = twins[start].find_ancestor(exp.Column)
+        if twin is None:
+            raise Unsafe("the place of a name in the query could not be found")
+        twin.set("table", exp.to_identifier(owners[0], quoted=prefix.startswith("`")))
+        if number == line and shown is None:
+            shown = text[start:end], edits[-1].text
+    if shown is None:
+        raise Unsafe(f"line {line} does not use {name} without saying which input it comes from")
+    after, _ = checked(source, plain, span, tree, edits, expected)
+    kept = f"the output name {name} stays"
+    return Rewrite(after.split("\n"), *shown, kept, tuple(sorted(lines)))
+
+
+def leave_out_columns(source: Source, line: int, table: str, names: list[str]) -> Rewrite:
+    """Keep a query that selects every column to the columns it had before its input gained some."""
+    plain, stands_for, span, tree = open_source(source, line)
+    text, reader = source.text, Reader(tree, table, names[0], {}, stands_for)
+    stars = [
+        p
+        for select in tree.find_all(exp.Select)
+        for p in select.expressions
+        if isinstance(p.this if isinstance(p, exp.Column) else p, exp.Star)
+    ]
+    if len(stars) != 1:
+        raise Unsafe(f"the query selects every column in {len(stars)} places")
+    [star], select = stars, stars[0].find_ancestor(exp.Select)
+    scope = reader.scopes.get(id(select))
+    if isinstance(star, exp.Column) or scope is None or star.args.get("except_") or star.args.get("replace"):
+        raise Unsafe("the star of the query already leaves out or replaces columns, or belongs to one input")
+    if [reader.provides(s) for _, s in scope.selected_sources.values()] != ["input"]:
+        raise Unsafe(f"the star of the query does not take its columns from {table} alone")
+    tokens = sqlglot.tokenize(plain, read=DIALECT)
+    selects = [
+        n for n, t in enumerate(tokens) if t.token_type is TokenType.SELECT and span[0] <= t.start < span[1]
+    ]
+    begins = [
+        tokens[n].start
+        for s in selects
+        for n in (s + 1, s + 2)
+        if n < len(tokens)
+        and tokens[n].token_type is TokenType.STAR
+        and (n == s + 1 or tokens[s + 1].token_type is TokenType.DISTINCT)
+    ]
+    if len(begins) != 1:
+        raise Unsafe("the place of the star in the query could not be found")
+    begin = begins[0]
+    listed = ", ".join(quote(n, exp.to_identifier(n)) for n in names)
+    after = f"{text[: begin + 1]} EXCEPT ({listed}){text[begin + 1 :]}"
+    again = parse(
+        f"{plain[: begin + 1]} EXCEPT ({listed}){plain[begin + 1 :]}", (span[0], span[1] + len(listed) + 10)
+    )
+    expected = parse(plain, span)
+    twin = next(s for s in expected.find_all(exp.Star))
+    twin.set("except_", [exp.to_identifier(n) for n in names])
+    if again.sql(DIALECT, comments=False) != expected.sql(DIALECT, comments=False):
+        raise Unsafe("the edit would change another expression of the query")
+    number = source.first + text.count("\n", 0, begin)
+    return Rewrite(
+        after.split("\n"), "*", f"* EXCEPT ({listed})", "the output columns stay as they were", (number,)
+    )
+
+
 def cast_column(source: Source, line: int, name: str, to: str) -> Rewrite:
     plain, _, span, tree = open_source(source, line)
     text = source.text
