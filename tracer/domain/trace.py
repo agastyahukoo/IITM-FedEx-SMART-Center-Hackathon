@@ -39,6 +39,7 @@ TRACE_EVENT_TYPES = (
     "claim_removed",
     "loop_return",
     "budget_limit",
+    "challenge_assessed",
     "degraded",
     "conclusion",
     "package_published",

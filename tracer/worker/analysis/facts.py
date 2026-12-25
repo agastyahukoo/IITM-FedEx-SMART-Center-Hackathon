@@ -134,6 +134,7 @@ class FactContext:
     results: dict[str, FactResult] = field(default_factory=dict)
     patch_limit: int = 10
     chosen_calls: BatchCalls | None = None
+    read_errors: tuple[object, list[tuple[Evidence, str]]] | None = None
 
     def target_batch(self) -> datetime | None:
         return self.state.target_batch
@@ -214,6 +215,16 @@ class FactContext:
         return self.book.items.get(ident) if ident else None
 
     def error_sources(self) -> list[tuple[Evidence, str]]:
+        known = (
+            len(self.book.items),
+            self.state.locations.get("first_failing_component"),
+            self.target_batch(),
+        )
+        if self.read_errors is None or self.read_errors[0] != known:
+            self.read_errors = known, self.find_errors()
+        return self.read_errors[1]
+
+    def find_errors(self) -> list[tuple[Evidence, str]]:
         run = self.failing_run()
         found = [(run, str(run.values["error"]))] if run and run.values.get("error") else []
         for job in self.failing_jobs():

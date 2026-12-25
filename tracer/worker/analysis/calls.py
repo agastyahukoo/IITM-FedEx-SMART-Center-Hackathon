@@ -2,6 +2,7 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time, timedelta, timezone, tzinfo
+from functools import lru_cache
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -116,6 +117,7 @@ def healed_by(failed: Call, calls: list[Call], good: Callable[[Call], bool]) -> 
     return None
 
 
+@lru_cache(maxsize=256)
 def zone(text: str | None) -> tzinfo | None:
     if not text:
         return None

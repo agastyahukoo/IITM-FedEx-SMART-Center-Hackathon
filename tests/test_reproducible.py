@@ -17,6 +17,8 @@ CLOCKS = {
     "started_at",
     "finished_at",
     "resources",
+    "runtime_ms",
+    "duration_ms",
 }
 
 

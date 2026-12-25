@@ -257,6 +257,14 @@ def revision_premise(case: Case, change: ProposedChange) -> Premise:
             f"the error names {', '.join(told)}, which only this revision contains",
             [*files, *(e.evidence_id for e, _ in fc.error_sources())],
         )
+    if ran:
+        return premise(
+            "revision_deployed",
+            question,
+            None,
+            f"the run names revision {change.revision}, but {change.file} was not read at that revision",
+            needed=f"{change.file} at revision {change.revision}",
+        )
     return premise("revision_deployed", question, None, "no record says which revision ran", needed=needed)
 
 
@@ -347,13 +355,18 @@ def meaning_premises(case: Case) -> list[Premise]:
         i for i in found.ids if (e := fc.book.items.get(i)) and e.source_type == "data_contract"
     ] or found.ids
     named = found.new is not None
+    naming = [
+        i
+        for i in contracts
+        if named and found.new in {str(f["name"]) for f in equivalence.fields_of(fc.book.items[i])}
+    ]
     premises = [
         premise(
             "replacement_documented",
             f"Does a contract in force name what replaced {found.old or 'the removed field'}?",
             True if named else None,
             f"{found.new} is documented as the replacement of {found.old}" if named else found.problem,
-            contracts,
+            naming or contracts,
             needed=f"The contract of {table} in force for the failing batch that names the replacement",
         )
     ]
@@ -739,7 +752,7 @@ def condition_premise(name: str, rec: Recommendation, case: Case) -> Premise | N
         finding or "only a person can settle this before the change is carried out",
         ids if held is not False else [],
         against=ids if held is False else [],
-        needed=asked or f"A record that settles it: {condition.question[:1].lower()}{condition.question[1:]}",
+        needed=asked or f"A record that answers this: {condition.question}",
         stage=PremiseStage.before_applying if asked else PremiseStage.before_proposing,
     )
 

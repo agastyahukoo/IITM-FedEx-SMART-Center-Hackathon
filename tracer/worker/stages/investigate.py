@@ -14,11 +14,12 @@ from tracer.model.prompts import trusted
 from tracer.model.schemas import PlannerOutput, ProposedCheck
 from tracer.model.structured import call_structured, model_fallback
 from tracer.playbooks.schema import Check
-from tracer.worker.analysis.comparison import TaskRun, select_comparison
+from tracer.worker.analysis.comparison import Comparison, TaskRun, select_comparison
 from tracer.worker.analysis.facts import FACTS, FactContext, outage
 from tracer.worker.analysis.history import PastIncident, rank
 from tracer.worker.analysis.runs import attempts_for, failed_records, histories
 from tracer.worker.analysis.timeline import Moment, build_timeline, eligible_initiating_changes
+from tracer.worker.book import EvidenceBook
 from tracer.worker.checks import CandidateCheck, gather_candidates, rank_checks, resolve_check
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
@@ -57,26 +58,31 @@ def task_run_of(evidence: Any) -> TaskRun:
     )
 
 
-def select_comparable_run(ctx: RunContext, state: WorkflowState) -> None:
+def compare_runs(book: EvidenceBook, state: WorkflowState) -> Comparison | None:
     failing_name = state.locations.get("first_failing_component")
     if not failing_name or state.target_batch is None:
-        return
-    runs = [e for e in ctx.book.of_type("task_run") if e.values.get("task") == failing_name]
-    tried = attempts_for(ctx.book, failing_name, state.target_batch, backfill=True)
+        return None
+    runs = [e for e in book.of_type("task_run") if e.values.get("task") == failing_name]
+    tried = attempts_for(book, failing_name, state.target_batch, backfill=True)
     failing = failed_records(tried)
-    if not failing and (disputed := ctx.book.items.get(state.locations.get("disputed_failure") or "")):
+    if not failing and (disputed := book.items.get(state.locations.get("disputed_failure") or "")):
         failing = [disputed]
     if not failing:
-        return
-
+        return None
     settled = [a.record for h in histories(runs).values() for a in h if a.state != "conflict"]
-    result = select_comparison(task_run_of(failing[-1]), [task_run_of(r) for r in settled])
+    return select_comparison(task_run_of(failing[-1]), [task_run_of(r) for r in settled])
+
+
+def select_comparable_run(ctx: RunContext, state: WorkflowState) -> None:
+    result = compare_runs(ctx.book, state)
+    if result is None:
+        return
     inputs = [result.failing.evidence_id] + ([result.healthy.evidence_id] if result.healthy else [])
     derivation = ctx.derive(
         "comparable_run",
         inputs,
         "latest earlier success with identical environment, region, partition type and backfill flag",
-        {"task": failing_name},
+        {"task": state.locations["first_failing_component"]},
         {
             "healthy": result.healthy.evidence_id if result.healthy else None,
             "differences": result.differences,

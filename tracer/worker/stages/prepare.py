@@ -5,9 +5,11 @@ from typing import Any, Literal
 from sqlalchemy import text
 
 from tracer.common.canonical import canonical_hash
+from tracer.common.logging import get_logger
 from tracer.common.timeutil import parse_ts, utcnow
 from tracer.domain.base import Grade, Severity, Verdict
 from tracer.domain.cases import BudgetState
+from tracer.domain.challenge import Challenge
 from tracer.domain.evidence import Evidence
 from tracer.domain.graph import Edge
 from tracer.domain.package import (
@@ -38,15 +40,18 @@ from tracer.domain.reasoning import (
 from tracer.model.client import DisabledModelClient, ModelInfo, ModelUnavailable
 from tracer.worker.analysis.revisions import follow_up_answer, what_changed
 from tracer.worker.book import reads_of
+from tracer.worker.challenge import challenge, unavailable
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.narrative import narrate, rule_narrative, settled
-from tracer.worker.privacy import screen, withheld_in
+from tracer.worker.privacy import fault, screen, withheld_in
 from tracer.worker.relations import dependencies_of, knowledge_of, settled_severity
 from tracer.worker.resources import machine, used
 from tracer.worker.stages.safeguards import withhold
 from tracer.worker.state import WorkflowState
 
+LEAST_LEFT_S = 15.0
+log = get_logger("worker.prepare")
 EXCLUDED_FROM_FINGERPRINT = {"review", "fingerprint"}
 
 
@@ -227,6 +232,13 @@ def check_citations(package: ApprovalPackage) -> None:
         cited.update(change.evidence_ids)
     if decision := package.recommendation.decision:
         cited.update(i for p in decision.premises for i in [*p.evidence_ids, *p.conflicting_ids])
+    for scenario in package.challenge.scenarios if package.challenge else []:
+        cited.update([*scenario.excluded.evidence_ids, *scenario.excluded.derivation_ids])
+        cited.update(
+            [*scenario.remaining_ids, *(i for p in scenario.changed_premises for i in p.evidence_ids)]
+        )
+        if set(scenario.remaining_ids) & set(scenario.excluded.evidence_ids):
+            raise PackageRejected(f"scenario {scenario.scenario_id} rests on a record that it leaves out")
     cited.update(package.observation.trigger_evidence_ids)
     cited.update(package.observation.severity.evidence_ids)
     for section in (
@@ -266,7 +278,7 @@ def readable_advice(package: ApprovalPackage) -> ApprovalPackage:
     held = withhold(
         rec, component, decision.model_copy(update={"reasons": [reason], "scope": None, "premises": []})
     )
-    return package.model_copy(update={"recommendation": held})
+    return package.model_copy(update={"recommendation": held, "challenge": unavailable(reason)})
 
 
 def fingerprint_of(package: dict[str, Any]) -> str:
@@ -392,6 +404,47 @@ def conclusion_of(package: ApprovalPackage) -> dict[str, Any]:
     }
 
 
+def challenged(ctx: RunContext, state: WorkflowState, deps: Deps) -> Challenge:
+    """Work out what the change depends on. A fault here costs the comparison, never the package."""
+    budget = ctx.budget.state
+    spent = budget.source_attempts_used, budget.model_calls_used
+    try:
+        if ctx.budget.remaining_s() < LEAST_LEFT_S:
+            found = unavailable("the run had no time left for the comparison")
+        else:
+            settings = ctx.settings
+            found = challenge(
+                state, ctx.book, deps.registry, settings.patch.max_changed_lines, settings.anomaly.min_points
+            )
+    except Exception as error:
+        log.error("challenge failed", run_id=state.run_id, **fault(error))
+        found = unavailable("the comparison could not be completed")
+    found.source_reads = budget.source_attempts_used - spent[0]
+    found.model_calls = budget.model_calls_used - spent[1]
+    ctx.trace.emit(
+        "challenge_assessed",
+        question="Which sources does the change depend on?",
+        outcome=found.status,
+        duration_ms=round(found.runtime_ms),
+        evidence_ids=[i for s in found.scenarios for i in s.excluded.evidence_ids],
+        detail={
+            "reason": found.reason,
+            "scenarios": [
+                {
+                    "id": s.scenario_id,
+                    "excluded": s.excluded.evidence_ids,
+                    "diagnosis": s.diagnosis,
+                    "proposal": s.proposal,
+                    "reason_codes": s.reason_codes,
+                    "remaining": s.remaining_ids,
+                }
+                for s in found.scenarios
+            ],
+        },
+    )
+    return found
+
+
 def coverage_notes(ctx: RunContext) -> list[str]:
     notes = [n for s in ctx.source_outcomes if s["note"] for n in str(s["note"]).split("; ")]
     return list(dict.fromkeys(n for n in notes if n.startswith(("import: ", "fields outside the allowlist"))))
@@ -479,6 +532,7 @@ async def prepare(
 
     if state.follow_up_question and revision > 1:
         parent_revision = revision - 1
+    assessment = challenged(ctx, state, deps)
     package = ApprovalPackage(
         identity=Identity(
             incident_id=state.incident_id,
@@ -519,6 +573,7 @@ async def prepare(
         ai_contribution=contribution_of(state, not isinstance(deps.model, DisabledModelClient), info.name),
         evidence=EvidenceSection(records=records, derivations=derivations),
         recommendation=state.recommendation,
+        challenge=assessment,
         run_declaration=RunDeclaration(
             model_name=info.name,
             model_digest=info.digest,

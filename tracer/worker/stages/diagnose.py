@@ -35,7 +35,7 @@ from tracer.worker.analysis.traversal import build_graph, downstream
 from tracer.worker.book import EvidenceBook
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
-from tracer.worker.grading import grade_cause, pick_leading
+from tracer.worker.grading import CauseGrade, grade_cause, pick_leading
 from tracer.worker.grounding import unsupported
 from tracer.worker.relations import severity_factors
 from tracer.worker.restate import FLAGGED, SYSTEM_ID, denies, names_of, recorded, sentences
@@ -154,9 +154,9 @@ def unique(ids: list[str]) -> list[str]:
 
 class ClaimBuilder:
     def __init__(
-        self, ctx: RunContext, state: WorkflowState, fc: FactContext, leading: Hypothesis | None
+        self, book: EvidenceBook, state: WorkflowState, fc: FactContext, leading: Hypothesis | None
     ) -> None:
-        self.ctx, self.state, self.fc, self.leading = ctx, state, fc, leading
+        self.book, self.state, self.fc, self.leading = book, state, fc, leading
         self.claims: list[Claim] = []
         run = fc.failing_run()
         self.failure_time: datetime | None = run.event_time if run else None
@@ -189,9 +189,9 @@ class ClaimBuilder:
         elif relation == "initiated":
             deployment = next(
                 (
-                    self.ctx.book.items[i]
+                    self.book.items[i]
                     for i in supporting
-                    if i in self.ctx.book.items and self.ctx.book.items[i].source_type == "deployment_event"
+                    if i in self.book.items and self.book.items[i].source_type == "deployment_event"
                 ),
                 None,
             )
@@ -220,7 +220,7 @@ class ClaimBuilder:
             statement=statement,
             **fields,
         )
-        if claim.origin == "model" and (known := recorded(claim, self.ctx.book)[0]):
+        if claim.origin == "model" and (known := recorded(claim, self.book)[0]):
             claim = claim.model_copy(update={"statement": known, "kind": ClaimKind.observed})
         self.claims.append(claim)
         return claim
@@ -243,7 +243,7 @@ class ClaimBuilder:
 
     def build_chain(self) -> list[Claim]:
         state, fc = self.state, self.fc
-        lateness = [d.derivation_id for d in self.ctx.book.derivations.values() if d.kind == "lateness"]
+        lateness = [d.derivation_id for d in self.book.derivations.values() if d.kind == "lateness"]
         if lateness and state.lateness.get("late"):
             self.add(
                 "observed",
@@ -256,10 +256,10 @@ class ClaimBuilder:
         failing = fc.failing_run()
         component = state.locations.get("first_failing_component")
         if failing is not None and component:
-            tried = attempts_for(self.ctx.book, component, state.target_batch)
+            tried = attempts_for(self.book, component, state.target_batch)
             against, backing = disputing(tried, failing), []
             if against:
-                backing = [e for a in tried if a.state == "conflict" for e in corroborating(self.ctx.book, a)]
+                backing = [e for a in tried if a.state == "conflict" for e in corroborating(self.book, a)]
             self.add(
                 "failed",
                 component,
@@ -329,7 +329,7 @@ class ClaimBuilder:
         for fact_id in expected:
             result = self.result(fact_id)
             if result is not None and result.holds is True and self.is_change(fact_id, result):
-                records = [e for i in result.evidence_ids if (e := self.ctx.book.items.get(i))]
+                records = [e for i in result.evidence_ids if (e := self.book.items.get(i))]
                 changes = [e for e in records if e.source_type == "deployment_event"] or records
                 times = [e.event_time for e in changes if e.event_time]
                 self.add(
@@ -345,7 +345,7 @@ class ClaimBuilder:
                 )
                 if result.detail.get("clock_disagreement"):
                     claim = self.claims[-1]
-                    batch = self.ctx.book.items[result.detail["ordered_by"]]
+                    batch = self.book.items[result.detail["ordered_by"]]
                     self.claims[-1] = claim.model_copy(
                         update={
                             "cause_time": batch.event_time,
@@ -361,7 +361,7 @@ class ClaimBuilder:
         if failed:
             return f"failure of {component}"
         if self.state.signal_kind == "stalled_run":
-            handle = self.ctx.book.handle_by_name(component) if component else None
+            handle = self.book.handle_by_name(component) if component else None
             waits = handle is not None and handle.resource_type == "table"
             return f"missing run of {self.state.alerting_asset if waits else component}"
         if self.fc.service_failure() is not None:
@@ -370,7 +370,7 @@ class ClaimBuilder:
 
     def is_change(self, fact_id: str, result: FactResult) -> bool:
         return fact_id in CHANGE_FACTS and any(
-            (e := self.ctx.book.items.get(i)) is not None and e.source_type == "deployment_event"
+            (e := self.book.items.get(i)) is not None and e.source_type == "deployment_event"
             for i in result.evidence_ids
         )
 
@@ -385,7 +385,7 @@ class ClaimBuilder:
         records = [
             e
             for i in result.evidence_ids
-            if i not in own and (e := self.ctx.book.items.get(i)) and not self.measures_batch(e)
+            if i not in own and (e := self.book.items.get(i)) and not self.measures_batch(e)
         ]
         times = [
             (in_force_since(self.fc, e)[0] or e.event_time)
@@ -405,7 +405,7 @@ class ClaimBuilder:
         revisions = {
             e.revision
             for i in ids
-            if (e := self.ctx.book.items.get(i)) and e.source_type == "repo_file" and e.revision
+            if (e := self.book.items.get(i)) and e.source_type == "repo_file" and e.revision
         }
         return next(iter(revisions)) if len(revisions) == 1 else None
 
@@ -917,6 +917,49 @@ def note_limits(state: WorkflowState, fc: FactContext) -> None:
         )
 
 
+def cap_grade(
+    grade: CauseGrade, state: WorkflowState, fc: FactContext, claims: list[Claim], least: int
+) -> None:
+    """Lower a grade for what the records leave open about the signal, the change or the path between them."""
+    if not state.signal_verified and grade.grade is Grade.high:
+        grade.grade = Grade.medium
+        grade.reasons.append("the alert itself could not be verified, so the grade is capped at Medium")
+    if grade.grade is Grade.high and any(
+        d.kind == "metric_anomaly" and d.result.get("flagged") and d.result.get("points", least) < least
+        for d in fc.book.derivations.values()
+    ):
+        grade.grade = Grade.medium
+        grade.reasons.append("the usual value rests on few measurements, so the grade is capped at Medium")
+    if grade.leading is not None and "commit_before_failure" in grade.leading.expected_observations:
+        if grade.grade is Grade.high:
+            grade.grade = Grade.medium
+        grade.reasons.append(
+            "a commit is recorded but not which revision ran, so the grade is at most Medium"
+        )
+    cited = {i for c in claims if c.on_chain for i in c.supporting_ids}
+    if any((e := fc.book.items.get(i)) and e.values.get("time_basis") for i in cited):
+        if grade.grade is Grade.high:
+            grade.grade = Grade.medium
+        grade.reasons.append(
+            "two copies of a file show the change but not when it was made, so the grade is at most Medium"
+        )
+    if (
+        grade.grade is Grade.high
+        and fc.service_failure() is not None
+        and not any(c.relation == "initiated" and c.on_chain for c in claims)
+    ):
+        grade.grade = Grade.medium
+        grade.reasons.append(
+            "the service's own log proves the symptom, and no record shows what led to it, so the grade is at most Medium"
+        )
+    if state.locations.get("lineage_unverified") and grade.grade is Grade.high:
+        grade.grade = Grade.medium
+    if state.locations.get("lineage_unverified"):
+        grade.reasons.append(
+            "no recorded lineage connects the failing component to the alerting asset, so the grade is at most Medium"
+        )
+
+
 async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> WorkflowState:
     ctx.trace.stage = "diagnose"
     ctx.trace.emit("stage_started", question="What is the cause, and what does it affect?")
@@ -928,7 +971,7 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
     proposed: GradeProposal | None = None
     claims: list[Claim] = []
     if state.diagnosable() and root:
-        builder = ClaimBuilder(ctx, state, fc, leading)
+        builder = ClaimBuilder(ctx.book, state, fc, leading)
         builder.build_chain()
         await trace_downstream(ctx, state, root)
         await read_owners(ctx, state, root)
@@ -981,46 +1024,13 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
             )
     if grade.leading is None and root and state.diagnosable() and (gap := state_behind(fc, root)):
         grade.missing_checks.insert(1, gap)
-    if not state.signal_verified and grade.grade is Grade.high:
-        grade.grade = Grade.medium
-        grade.reasons.append("the alert itself could not be verified, so the grade is capped at Medium")
     least = ctx.settings.anomaly.min_points
-    if grade.grade is Grade.high and any(
-        d.kind == "metric_anomaly" and d.result.get("flagged") and d.result.get("points", least) < least
-        for d in ctx.book.derivations.values()
-    ):
-        grade.grade = Grade.medium
-        grade.reasons.append("the usual value rests on few measurements, so the grade is capped at Medium")
-    if grade.leading is not None and "commit_before_failure" in grade.leading.expected_observations:
-        if grade.grade is Grade.high:
-            grade.grade = Grade.medium
-        grade.reasons.append(
-            "a commit is recorded but not which revision ran, so the grade is at most Medium"
-        )
-    cited = {i for c in state.claims if c.on_chain for i in c.supporting_ids}
-    if any((e := ctx.book.items.get(i)) and e.values.get("time_basis") for i in cited):
-        if grade.grade is Grade.high:
-            grade.grade = Grade.medium
-        grade.reasons.append(
-            "two copies of a file show the change but not when it was made, so the grade is at most Medium"
-        )
-    if (
-        grade.grade is Grade.high
-        and fc.service_failure() is not None
-        and not any(c.relation == "initiated" and c.on_chain for c in state.claims)
-    ):
-        grade.grade = Grade.medium
-        grade.reasons.append(
-            "the service's own log proves the symptom, and no record shows what led to it, so the grade is at most Medium"
-        )
-    if state.locations.get("lineage_unverified") and grade.grade is Grade.high:
-        grade.grade = Grade.medium
-    if state.locations.get("lineage_unverified"):
-        grade.reasons.append(
-            "no recorded lineage connects the failing component to the alerting asset, so the grade is at most Medium"
-        )
+    cap_grade(grade, state, fc, claims, least)
+    by_rules = grade_cause(state.hypotheses, claims, fc.results, ctx.book, located=located)
+    cap_grade(by_rules, state, fc, claims, least)
     state.cause = {
         "grade": grade.grade.value,
+        "rule_grade": by_rules.grade.value,
         "reasons": grade.reasons,
         "hypothesis_id": grade.leading.hypothesis_id if grade.leading else None,
         "mechanism": grade.leading.mechanism if grade.leading else None,
