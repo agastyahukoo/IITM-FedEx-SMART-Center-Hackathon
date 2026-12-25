@@ -81,6 +81,8 @@ MECHANISM_FACTS = (
     "publish_skipped_by_upstream_failure",
 )
 REPORTED = {*SYMPTOM_FACTS, "resource_limit_error"}
+# What the input brought says more than the error it led to, so the cause is told from it.
+INPUT_FACTS = {"input_volume_jump", "input_gained_field", "joined_input_gained_same_name"}
 MAX_RETURNS = 2
 
 SAYS_MORE = {
@@ -138,7 +140,7 @@ def trigger_gap(
             reason = result.note or "no record shows it"
             claim = FACTS[fact_id].description.rstrip(".")
             return f"Not established that {claim[0].lower()}{claim[1:]}: {reason}."
-    if leading.expected_observations[0] in SYMPTOM_FACTS and not set(CHANGE_FACTS) & set(
+    if leading.expected_observations[0] in SYMPTOM_FACTS and not {*CHANGE_FACTS, *INPUT_FACTS} & set(
         leading.expected_observations
     ):
         return "What led to it is not established: no recorded change to this workload in the window explains it."
@@ -292,7 +294,8 @@ class ClaimBuilder:
                 *messages,
                 *self.leading.trigger_observations,
             ]
-        mechanism_fact = next((f for f in expected if f in MECHANISM_FACTS), None)
+        telling = [f for f in expected if f in MECHANISM_FACTS]
+        mechanism_fact = next((f for f in telling if f in INPUT_FACTS), telling[0] if telling else None)
         for fact_id in expected:
             result = self.result(fact_id)
             if (
@@ -703,7 +706,11 @@ def suspected_text(
         return None
     initiated = next((c.statement for c in claims if c.relation == "initiated"), None)
     found = next(
-        (r.says for f in leading.expected_observations if (r := fc.results.get(f)) and r.holds and r.says),
+        (
+            r.says
+            for f in sorted(leading.expected_observations, key=lambda f: f not in INPUT_FACTS)
+            if (r := fc.results.get(f)) and r.holds and r.says
+        ),
         None,
     )
 
