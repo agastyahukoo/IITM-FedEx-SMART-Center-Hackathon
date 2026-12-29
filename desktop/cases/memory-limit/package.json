@@ -1,0 +1,5000 @@
+{
+ "review": {
+  "brief": null,
+  "reason": null,
+  "outcome": "Awaiting review",
+  "subject": null,
+  "question": null,
+  "decided_at": null,
+  "resolution": null,
+  "decision_state": "awaiting_review",
+  "schema_version": "1.0",
+  "review_required": true,
+  "follow_up_run_id": null,
+  "reviewer_reference": null,
+  "reviewed_fingerprint": null
+ },
+ "evidence": {
+  "records": [
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "24fef201d3fd6dd43c8b6de18b0e21e9507623ece4a6ba4a0b61f2f3075cff17",
+    "values": {
+     "rule": "task_failed",
+     "message": "task basalt_shape_readings failed for batch 09:00",
+     "project": "basalt-prod",
+     "alert_id": "al-1002",
+     "fired_at": "2026-12-14T09:03:00Z",
+     "resource": {
+      "name": "basalt_shape_readings",
+      "type": "task"
+     },
+     "threshold": null,
+     "origin_ref": "run:sched-0900:basalt_shape_readings",
+     "environment": "production",
+     "source_event_id": "evt-if_positive-2",
+     "reporting_interval": "PT1M"
+    },
+    "excerpt": "alert_id: al-1002; source_event_id: evt-if_positive-2; fired_at: 2026-12-14T09:03:00Z; rule: task_failed; threshold: None; reporting_interval: PT1M; resource: {'name': 'basalt_shape_readings', 'type': 'task'}; environment: production; message: task basalt_shape_readings failed for batch 09:00; origin_ref: run:sched-0900:basalt_shape_readings; project: basalt-prod",
+    "locator": {
+     "file": "alerts.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "alert.get",
+    "event_time": "2026-12-14T09:03:00Z",
+    "origin_key": "run:sched-0900:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E1",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "alert",
+    "origin_group": "alert",
+    "retrieval_time": "2026-12-29T09:12:13.410606Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MTMRR8JNY4F61CDP6T0",
+    "observation_time": "2026-12-14T09:03:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MTQCNBSZNVPP4RQEN95",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "e9a494fe3e58b215d4a5e9a124351ee08666d1926394242275d0206f40f668a4",
+    "values": {
+     "rule": "dashboard_freshness",
+     "message": "basalt-fleet-board has not refreshed since the 08:30 batch",
+     "project": "basalt-prod",
+     "alert_id": "al-1001",
+     "fired_at": "2026-12-14T09:30:00Z",
+     "resource": {
+      "name": "basalt-fleet-board",
+      "type": "dashboard"
+     },
+     "threshold": "data age above 45 minutes",
+     "environment": "production",
+     "source_event_id": "evt-if_positive-1",
+     "reporting_interval": "PT30M"
+    },
+    "excerpt": "alert_id: al-1001; source_event_id: evt-if_positive-1; fired_at: 2026-12-14T09:30:00Z; rule: dashboard_freshness; threshold: data age above 45 minutes; reporting_interval: PT30M; resource: {'name': 'basalt-fleet-board', 'type': 'dashboard'}; environment: production; message: basalt-fleet-board has not refreshed since the 08:30 batch; project: basalt-prod",
+    "locator": {
+     "file": "alerts.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "alert.get",
+    "event_time": "2026-12-14T09:30:00Z",
+    "origin_key": "alert:al-1001",
+    "redactions": [],
+    "evidence_id": "E2",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "alert",
+    "origin_group": "alert",
+    "retrieval_time": "2026-12-29T09:12:13.410606Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MTMRR8JNY4F61CDP6T0",
+    "observation_time": "2026-12-14T09:30:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MTQCNBSZNVPP4RQEN95",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "8f83bc8a9e120d9cedeea092f532eecff55f40bb45099c733dc4c7f7521bcb9e",
+    "values": {
+     "name": "basalt-fleet-board",
+     "type": "dashboard",
+     "owner": "team-fleet-ops",
+     "policy_id": "pol-delivery-1",
+     "criticality": "critical"
+    },
+    "excerpt": "name: basalt-fleet-board; type: dashboard; criticality: critical; owner: team-fleet-ops; policy_id: pol-delivery-1",
+    "locator": {
+     "file": "catalog.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:basalt-fleet-board",
+    "redactions": [],
+    "evidence_id": "E3",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-29T09:12:13.467859Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MWQ96ZHK8WW344CY0S6",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "5d33a6643d4f61c13b6e1def9a19f08312da1377b5697226fbe41d44faaa24e4",
+    "values": {
+     "asset": "basalt-fleet-board",
+     "state": "fresh",
+     "sampled_at": "2026-12-14T08:45:00Z",
+     "latest_published_at": "2026-12-14T08:41:00Z",
+     "latest_published_batch": "2026-12-14T08:30:00Z"
+    },
+    "excerpt": "asset: basalt-fleet-board; sampled_at: 2026-12-14T08:45:00Z; latest_published_batch: 2026-12-14T08:30:00Z; latest_published_at: 2026-12-14T08:41:00Z; state: fresh",
+    "locator": {
+     "file": "freshness.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "metrics.query",
+    "event_time": "2026-12-14T08:45:00Z",
+    "origin_key": "freshness:basalt-fleet-board:2026-12-14T08:45:00Z",
+    "redactions": [],
+    "evidence_id": "E4",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "freshness_sample",
+    "origin_group": "freshness_sample",
+    "retrieval_time": "2026-12-29T09:12:13.491246Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": "2026-12-14T08:45:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MXGSCD6NZA0GNFSFDT5",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "a15d5022ece80dc0fbed48a698fc3bb19e729250febc6014c46200ff1de99626",
+    "values": {
+     "asset": "basalt-fleet-board",
+     "state": "stale",
+     "sampled_at": "2026-12-14T09:30:00Z",
+     "latest_published_at": "2026-12-14T08:41:00Z",
+     "latest_published_batch": "2026-12-14T08:30:00Z"
+    },
+    "excerpt": "asset: basalt-fleet-board; sampled_at: 2026-12-14T09:30:00Z; latest_published_batch: 2026-12-14T08:30:00Z; latest_published_at: 2026-12-14T08:41:00Z; state: stale",
+    "locator": {
+     "file": "freshness.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "metrics.query",
+    "event_time": "2026-12-14T09:30:00Z",
+    "origin_key": "freshness:basalt-fleet-board:2026-12-14T09:30:00Z",
+    "redactions": [],
+    "evidence_id": "E5",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "freshness_sample",
+    "origin_group": "freshness_sample",
+    "retrieval_time": "2026-12-29T09:12:13.491246Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": "2026-12-14T09:30:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MXGSCD6NZA0GNFSFDT5",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "2312c03f009f321cd0396350b0721735a882b86ebccf556e8b53f2e21e77267b",
+    "values": {
+     "end": "2026-12-14T03:30:00Z",
+     "asset": "basalt-fleet-board",
+     "start": "2026-12-14T03:00:00Z"
+    },
+    "excerpt": "asset: basalt-fleet-board; start: 2026-12-14T03:00:00Z; end: 2026-12-14T03:30:00Z",
+    "locator": {
+     "file": "policy.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "policy.get",
+    "event_time": "2026-12-14T03:00:00Z",
+    "origin_key": "maintenance:basalt-fleet-board:2026-12-14T03:00:00Z",
+    "redactions": [],
+    "evidence_id": "E6",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "maintenance_window",
+    "origin_group": "maintenance_window",
+    "retrieval_time": "2026-12-29T09:12:13.509713Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": "2026-12-14T03:00:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MY11D18G8Y7VYK1T1MQ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {
+     "grace_minutes": "minutes",
+     "cadence_minutes": "minutes"
+    },
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "153eec871bc67d0fc00f2504978c6b0ed6edeb49b25066e5fd7f03b2cce77ac0",
+    "values": {
+     "kind": "delivery",
+     "asset": "basalt-fleet-board",
+     "anchor": "00:00",
+     "timezone": "UTC",
+     "policy_id": "pol-delivery-1",
+     "grace_minutes": 15,
+     "cadence_minutes": 30
+    },
+    "excerpt": "policy_id: pol-delivery-1; asset: basalt-fleet-board; kind: delivery; cadence_minutes: 30; grace_minutes: 15; timezone: UTC; anchor: 00:00",
+    "locator": {
+     "file": "policy.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "policy.get",
+    "event_time": null,
+    "origin_key": "policy:pol-delivery-1",
+    "redactions": [],
+    "evidence_id": "E7",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "delivery_policy",
+    "origin_group": "delivery_policy",
+    "retrieval_time": "2026-12-29T09:12:13.509713Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MY11D18G8Y7VYK1T1MQ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "906a2c8e60df4f4e68fa193c1b2794073bc99b205157d566e1094aa32d70bd5e",
+    "values": {
+     "to": "basalt-fleet-board",
+     "from": "basalt_push_readings",
+     "kind": "data",
+     "verified": true,
+     "observed_at": "2026-12-14T08:41:00Z"
+    },
+    "excerpt": "from: basalt_push_readings; to: basalt-fleet-board; kind: data; verified: True; observed_at: 2026-12-14T08:41:00Z",
+    "locator": {
+     "file": "lineage.json",
+     "index": 3,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": "2026-12-14T08:41:00Z",
+    "origin_key": "lineage:basalt_push_readings:basalt-fleet-board",
+    "redactions": [],
+    "evidence_id": "E8",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "lineage_edge",
+    "origin_group": "lineage_edge",
+    "retrieval_time": "2026-12-29T09:12:13.539643Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": "2026-12-14T08:41:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MYXQF6J8HR7RXJBYYYB",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "092f8247f42dc72452fc0af0785db5d58296381078f582983bd9de1a88176eeb",
+    "values": {
+     "type": "dashboard",
+     "asset": "basalt-fleet-board",
+     "next_due": "2026-12-14T10:00:00Z",
+     "schedule": "every 30 minutes",
+     "last_run_at": "2026-12-14T08:41:00Z",
+     "last_run_status": "stale"
+    },
+    "excerpt": "asset: basalt-fleet-board; type: dashboard; schedule: every 30 minutes; next_due: 2026-12-14T10:00:00Z; last_run_status: stale; last_run_at: 2026-12-14T08:41:00Z",
+    "locator": {
+     "file": "consumers.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": null,
+    "origin_key": "consumer:basalt-fleet-board",
+    "redactions": [],
+    "evidence_id": "E9",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "consumer_schedule",
+    "origin_group": "consumer_schedule",
+    "retrieval_time": "2026-12-29T09:12:13.539643Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4MW25N8NRX33JWFBZ6TS",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MYXQF6J8HR7RXJBYYYB",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "874b773db608dde099c4e181faa57595699496c838ce577dc3b0decf63563a02",
+    "values": {
+     "task": "basalt_push_readings",
+     "batch": "2026-12-14T07:30:00Z",
+     "region": "eu",
+     "run_id": "sched-0730",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T07:40:00Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T07:30:55Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": null
+    },
+    "excerpt": "run_id: sched-0730; pipeline: basalt_readings_chain; batch: 2026-12-14T07:30:00Z; task: basalt_push_readings; status: success; attempt: 1; started_at: 2026-12-14T07:30:55Z; ended_at: 2026-12-14T07:40:00Z; warehouse_job_id: None; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T07:30:55Z",
+    "origin_key": "run:sched-0730:basalt_push_readings",
+    "redactions": [],
+    "evidence_id": "E10",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.574896Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MZAW3FTM1Q65RSJ9J23",
+    "observation_time": "2026-12-14T07:40:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MZV5KDJDG3HDRY49ZNY",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "d0e478ec7107aa1635ba490d9363b6e71c0624270f4aa7bb55c831bfd6c98f34",
+    "values": {
+     "task": "basalt_push_readings",
+     "batch": "2026-12-14T08:00:00Z",
+     "region": "eu",
+     "run_id": "sched-0800",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T08:10:00Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T08:00:55Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": null
+    },
+    "excerpt": "run_id: sched-0800; pipeline: basalt_readings_chain; batch: 2026-12-14T08:00:00Z; task: basalt_push_readings; status: success; attempt: 1; started_at: 2026-12-14T08:00:55Z; ended_at: 2026-12-14T08:10:00Z; warehouse_job_id: None; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 3,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T08:00:55Z",
+    "origin_key": "run:sched-0800:basalt_push_readings",
+    "redactions": [],
+    "evidence_id": "E11",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.574896Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MZAW3FTM1Q65RSJ9J23",
+    "observation_time": "2026-12-14T08:10:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MZV5KDJDG3HDRY49ZNY",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "261842fe158f06d89bc0af169480f9e4b79068dca023467709d96fefcaa7440c",
+    "values": {
+     "task": "basalt_push_readings",
+     "batch": "2026-12-14T08:30:00Z",
+     "region": "eu",
+     "run_id": "sched-0830",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T08:40:00Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T08:30:55Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": null
+    },
+    "excerpt": "run_id: sched-0830; pipeline: basalt_readings_chain; batch: 2026-12-14T08:30:00Z; task: basalt_push_readings; status: success; attempt: 1; started_at: 2026-12-14T08:30:55Z; ended_at: 2026-12-14T08:40:00Z; warehouse_job_id: None; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 5,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T08:30:55Z",
+    "origin_key": "run:sched-0830:basalt_push_readings",
+    "redactions": [],
+    "evidence_id": "E12",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.574896Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MZAW3FTM1Q65RSJ9J23",
+    "observation_time": "2026-12-14T08:40:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MZV5KDJDG3HDRY49ZNY",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "6c195e653fc464e64412528d34079681d3b1c227a9d8f5703827e6aeadf4c11f",
+    "values": {
+     "task": "basalt_push_readings",
+     "batch": "2026-12-14T09:00:00Z",
+     "region": "eu",
+     "run_id": "sched-0900",
+     "status": "skipped",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T09:02:05Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T09:02:05Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [
+      "basalt_shape_readings"
+     ],
+     "warehouse_job_id": null
+    },
+    "excerpt": "run_id: sched-0900; pipeline: basalt_readings_chain; batch: 2026-12-14T09:00:00Z; task: basalt_push_readings; status: skipped; attempt: 1; started_at: 2026-12-14T09:02:05Z; ended_at: 2026-12-14T09:02:05Z; warehouse_job_id: None; upstream_failed: ['basalt_shape_readings']; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 8,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T09:02:05Z",
+    "origin_key": "run:sched-0900:basalt_push_readings",
+    "redactions": [],
+    "evidence_id": "E13",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.574896Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MZAW3FTM1Q65RSJ9J23",
+    "observation_time": "2026-12-14T09:02:05Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4MZV5KDJDG3HDRY49ZNY",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "d6c16f993f0aadf61c0733cd953d1f1a6ef6dfcff2ca5a5ad0b2fd695da4ac4d",
+    "values": {
+     "to": "basalt_push_readings",
+     "from": "basalt_shape_readings",
+     "kind": "control",
+     "verified": true,
+     "observed_at": "2026-12-14T08:31:00Z"
+    },
+    "excerpt": "from: basalt_shape_readings; to: basalt_push_readings; kind: control; verified: True; observed_at: 2026-12-14T08:31:00Z",
+    "locator": {
+     "file": "lineage.json",
+     "index": 2,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": "2026-12-14T08:31:00Z",
+    "origin_key": "lineage:basalt_shape_readings:basalt_push_readings",
+    "redactions": [],
+    "evidence_id": "E14",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "lineage_edge",
+    "origin_group": "lineage_edge",
+    "retrieval_time": "2026-12-29T09:12:13.628226Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MZAW3FTM1Q65RSJ9J23",
+    "observation_time": "2026-12-14T08:31:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N1MNNQ7WYWP2GGQHY37",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "1d376fa43d8d5343e68ea323e687a911c5094d163a6b7e9b56f125afa885456d",
+    "values": {
+     "to": "basalt-telemetry-dump",
+     "from": "basalt_push_readings",
+     "kind": "data",
+     "verified": true,
+     "observed_at": "2026-12-14T08:41:00Z"
+    },
+    "excerpt": "from: basalt_push_readings; to: basalt-telemetry-dump; kind: data; verified: True; observed_at: 2026-12-14T08:41:00Z",
+    "locator": {
+     "file": "lineage.json",
+     "index": 4,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": "2026-12-14T08:41:00Z",
+    "origin_key": "lineage:basalt_push_readings:basalt-telemetry-dump",
+    "redactions": [],
+    "evidence_id": "E15",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "lineage_edge",
+    "origin_group": "lineage_edge",
+    "retrieval_time": "2026-12-29T09:12:13.628226Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MZAW3FTM1Q65RSJ9J23",
+    "observation_time": "2026-12-14T08:41:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N1MNNQ7WYWP2GGQHY37",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "ed9a7d7d5afe71e3fd2b80860596f32b492ef20935e4354420f874433a9dd2a2",
+    "values": {
+     "task": "basalt_shape_readings",
+     "batch": "2026-12-14T08:00:00Z",
+     "region": "eu",
+     "run_id": "backfill-0800",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": true,
+     "ended_at": "2026-12-14T06:05:00Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T06:00:00Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": "bjob-bf-stage"
+    },
+    "excerpt": "run_id: backfill-0800; pipeline: basalt_readings_chain; batch: 2026-12-14T08:00:00Z; task: basalt_shape_readings; status: success; attempt: 1; started_at: 2026-12-14T06:00:00Z; ended_at: 2026-12-14T06:05:00Z; warehouse_job_id: bjob-bf-stage; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: True; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 6,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T06:00:00Z",
+    "origin_key": "run:backfill-0800:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E16",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.663278Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": "2026-12-14T06:05:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N2TQK9R1P88RPS4NDDZ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "ab82f87aaf2c3bf7b183b62c0bb182b1cf7d419c53cdff38c9cc7b9e9de93f9c",
+    "values": {
+     "task": "basalt_shape_readings",
+     "batch": "2026-12-14T07:30:00Z",
+     "region": "eu",
+     "run_id": "sched-0730",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T07:30:50Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T07:30:20Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": "bjob-0730-stage"
+    },
+    "excerpt": "run_id: sched-0730; pipeline: basalt_readings_chain; batch: 2026-12-14T07:30:00Z; task: basalt_shape_readings; status: success; attempt: 1; started_at: 2026-12-14T07:30:20Z; ended_at: 2026-12-14T07:30:50Z; warehouse_job_id: bjob-0730-stage; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T07:30:20Z",
+    "origin_key": "run:sched-0730:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E17",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.663278Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": "2026-12-14T07:30:50Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N2TQK9R1P88RPS4NDDZ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "764091093ed12918f352b6ac3e42f93f120b15e1c48d8570f8ac02b21b75ccbd",
+    "values": {
+     "task": "basalt_shape_readings",
+     "batch": "2026-12-14T08:00:00Z",
+     "region": "eu",
+     "run_id": "sched-0800",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T08:00:50Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T08:00:20Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": "bjob-0800-stage"
+    },
+    "excerpt": "run_id: sched-0800; pipeline: basalt_readings_chain; batch: 2026-12-14T08:00:00Z; task: basalt_shape_readings; status: success; attempt: 1; started_at: 2026-12-14T08:00:20Z; ended_at: 2026-12-14T08:00:50Z; warehouse_job_id: bjob-0800-stage; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 2,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T08:00:20Z",
+    "origin_key": "run:sched-0800:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E18",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.663278Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": "2026-12-14T08:00:50Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N2TQK9R1P88RPS4NDDZ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "c8163a97a3dec0eaab85c3e2180b6cd473a60491039521d436f520ac80fd217a",
+    "values": {
+     "task": "basalt_shape_readings",
+     "batch": "2026-12-14T08:30:00Z",
+     "region": "eu",
+     "run_id": "sched-0830",
+     "status": "success",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T08:30:50Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T08:30:20Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": "bjob-0830-stage"
+    },
+    "excerpt": "run_id: sched-0830; pipeline: basalt_readings_chain; batch: 2026-12-14T08:30:00Z; task: basalt_shape_readings; status: success; attempt: 1; started_at: 2026-12-14T08:30:20Z; ended_at: 2026-12-14T08:30:50Z; warehouse_job_id: bjob-0830-stage; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 4,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T08:30:20Z",
+    "origin_key": "run:sched-0830:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E19",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.663278Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": "2026-12-14T08:30:50Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N2TQK9R1P88RPS4NDDZ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "54791609e2d2d408455d8d0c7468cacc8d31a13d164ed54ad31af9610ca074c5",
+    "values": {
+     "task": "basalt_shape_readings",
+     "batch": "2026-12-14T09:00:00Z",
+     "error": "Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch",
+     "region": "eu",
+     "run_id": "sched-0900",
+     "status": "failed",
+     "attempt": 1,
+     "project": "basalt-prod",
+     "backfill": false,
+     "ended_at": "2026-12-14T09:02:05Z",
+     "pipeline": "basalt_readings_chain",
+     "started_at": "2026-12-14T09:00:20Z",
+     "environment": "production",
+     "code_revision": "rev-bam-8",
+     "partition_type": "half_hour",
+     "upstream_failed": [],
+     "warehouse_job_id": "bjob-0900-stage"
+    },
+    "excerpt": "run_id: sched-0900; pipeline: basalt_readings_chain; batch: 2026-12-14T09:00:00Z; task: basalt_shape_readings; status: failed; attempt: 1; started_at: 2026-12-14T09:00:20Z; ended_at: 2026-12-14T09:02:05Z; warehouse_job_id: bjob-0900-stage; upstream_failed: []; environment: production; region: eu; partition_type: half_hour; backfill: False; code_revision: rev-bam-8; error: Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch; project: basalt-prod",
+    "locator": {
+     "file": "pipeline_runs.json",
+     "index": 7,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "project"
+     ]
+    },
+    "revision": "rev-bam-8",
+    "capability": "runs.list",
+    "event_time": "2026-12-14T09:00:20Z",
+    "origin_key": "run:sched-0900:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E20",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "task_run",
+    "origin_group": "task_run",
+    "retrieval_time": "2026-12-29T09:12:13.663278Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": "2026-12-14T09:02:05Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N2TQK9R1P88RPS4NDDZ",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "a1c57ccf1f50cdb8b5dd692877c3a76439e3676716acc0a235141d7a2bfdd57d",
+    "values": {
+     "to": "basalt_shape_readings",
+     "from": "basalt_sensor_feed",
+     "kind": "data",
+     "verified": true,
+     "observed_at": "2026-12-14T08:31:00Z"
+    },
+    "excerpt": "from: basalt_sensor_feed; to: basalt_shape_readings; kind: data; verified: True; observed_at: 2026-12-14T08:31:00Z",
+    "locator": {
+     "file": "lineage.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": "2026-12-14T08:31:00Z",
+    "origin_key": "lineage:basalt_sensor_feed:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E21",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "lineage_edge",
+    "origin_group": "lineage_edge",
+    "retrieval_time": "2026-12-29T09:12:13.747906Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": "2026-12-14T08:31:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N5AYZBAFABBVCA8Q77Q",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "5c4fa456f30e4255a21a3c5d288f2ee91f5d3251272953e760ddfc0b9f26dbbb",
+    "values": {
+     "to": "basalt_sensor_feed",
+     "from": "basalt-sensor-hub",
+     "kind": "data",
+     "verified": true,
+     "observed_at": "2026-12-14T08:00:00Z"
+    },
+    "excerpt": "from: basalt-sensor-hub; to: basalt_sensor_feed; kind: data; verified: True; observed_at: 2026-12-14T08:00:00Z",
+    "locator": {
+     "file": "lineage.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": "2026-12-14T08:00:00Z",
+    "origin_key": "lineage:basalt-sensor-hub:basalt_sensor_feed",
+    "redactions": [],
+    "evidence_id": "E22",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "lineage_edge",
+    "origin_group": "lineage_edge",
+    "retrieval_time": "2026-12-29T09:12:13.770136Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4N5S4RX4V6065D2WJNGA",
+    "observation_time": "2026-12-14T08:00:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N66H05N57NSHX9PT34G",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "58289d58798994fe9123731af053e7691b85235ed41e4f365bcd77b8dfe35018",
+    "values": {
+     "asset": "basalt_sensor_feed",
+     "batch": "2026-12-14T08:30:00Z",
+     "run_id": "sched-0830",
+     "sealed_at": "2026-12-14T08:31:00Z",
+     "count_check": "passed",
+     "manifest_id": "mf-0830",
+     "producer_revision": "v12.0.3",
+     "partitions_arrived": 12,
+     "partitions_expected": 12
+    },
+    "excerpt": "manifest_id: mf-0830; asset: basalt_sensor_feed; batch: 2026-12-14T08:30:00Z; sealed_at: 2026-12-14T08:31:00Z; partitions_expected: 12; partitions_arrived: 12; count_check: passed; producer_revision: v12.0.3; run_id: sched-0830",
+    "locator": {
+     "file": "batch_manifests.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": "v12.0.3",
+    "capability": "data.profile.get",
+    "event_time": "2026-12-14T08:31:00Z",
+    "origin_key": "manifest:mf-0830",
+    "redactions": [],
+    "evidence_id": "E23",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "batch_manifest",
+    "origin_group": "batch_manifest",
+    "retrieval_time": "2026-12-29T09:12:13.809805Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4N5S4RX4V6065D2WJNGA",
+    "observation_time": "2026-12-14T08:31:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N7EJP0C4NK4VE14BKFS",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "7669d7821149c147033f9ef4a21c5696c0c8a62734d6ae12c23826c56d45dd18",
+    "values": {
+     "asset": "basalt_sensor_feed",
+     "batch": "2026-12-14T09:00:00Z",
+     "run_id": "sched-0900",
+     "sealed_at": "2026-12-14T09:01:00Z",
+     "count_check": "passed",
+     "manifest_id": "mf-0900",
+     "producer_revision": "v12.1.0",
+     "partitions_arrived": 12,
+     "partitions_expected": 12
+    },
+    "excerpt": "manifest_id: mf-0900; asset: basalt_sensor_feed; batch: 2026-12-14T09:00:00Z; sealed_at: 2026-12-14T09:01:00Z; partitions_expected: 12; partitions_arrived: 12; count_check: passed; producer_revision: v12.1.0; run_id: sched-0900",
+    "locator": {
+     "file": "batch_manifests.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": "v12.1.0",
+    "capability": "data.profile.get",
+    "event_time": "2026-12-14T09:01:00Z",
+    "origin_key": "manifest:mf-0900",
+    "redactions": [],
+    "evidence_id": "E24",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "batch_manifest",
+    "origin_group": "batch_manifest",
+    "retrieval_time": "2026-12-29T09:12:13.809805Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4N5S4RX4V6065D2WJNGA",
+    "observation_time": "2026-12-14T09:01:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N7EJP0C4NK4VE14BKFS",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "d5d77d31244008f3075c4bd8ccc8b216f52799fa012742ca3792c199643b03ac",
+    "values": {
+     "kind": "config",
+     "target": "basalt_readings_chain",
+     "setting": "worker_memory_limit",
+     "summary": "worker sizing change",
+     "revision": "cfg-13",
+     "deploy_id": "dep-4510",
+     "new_value": "2Gi",
+     "deployed_at": "2026-12-14T08:50:00Z",
+     "previous_value": "8Gi",
+     "previous_revision": "cfg-12"
+    },
+    "excerpt": "deploy_id: dep-4510; target: basalt_readings_chain; kind: config; revision: cfg-13; previous_revision: cfg-12; deployed_at: 2026-12-14T08:50:00Z; summary: worker sizing change; setting: worker_memory_limit; previous_value: 8Gi; new_value: 2Gi",
+    "locator": {
+     "file": "deployments.json",
+     "index": 2,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": "cfg-13",
+    "capability": "deploy.get",
+    "event_time": "2026-12-14T08:50:00Z",
+    "origin_key": "deploy:dep-4510",
+    "redactions": [],
+    "evidence_id": "E25",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "deployment_event",
+    "origin_group": "deployment_event",
+    "retrieval_time": "2026-12-29T09:12:13.870120Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4MTMRR8JNY4F61CDP6T0",
+    "observation_time": "2026-12-14T08:50:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4N97T56N4T7YJ4S6YBZP",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "0bb05438dcd8f2a4082a6d2a47f8217235b8c459cdc27813a5fd41a765d587d7",
+    "values": {
+     "kind": "producer",
+     "target": "basalt-sensor-hub",
+     "summary": "routine release",
+     "revision": "v12.0.3",
+     "deploy_id": "dep-4380",
+     "deployed_at": "2026-12-12T10:00:00Z"
+    },
+    "excerpt": "deploy_id: dep-4380; target: basalt-sensor-hub; kind: producer; revision: v12.0.3; deployed_at: 2026-12-12T10:00:00Z; summary: routine release",
+    "locator": {
+     "file": "deployments.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": "v12.0.3",
+    "capability": "deploy.get",
+    "event_time": "2026-12-12T10:00:00Z",
+    "origin_key": "deploy:dep-4380",
+    "redactions": [],
+    "evidence_id": "E26",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "deployment_event",
+    "origin_group": "deployment_event",
+    "retrieval_time": "2026-12-29T09:12:14.058817Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4N6GERR4PNCCH0HMKK1M",
+    "observation_time": "2026-12-12T10:00:00Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NF7Q5YDX9V9F5YZB32H",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "b13b116759774ca0f33d3d84594e16a271531cd2719ab6dbb839bfe197ede6d1",
+    "values": {
+     "batch": "09:00",
+     "count": 1,
+     "status": 429,
+     "samples": [
+      {
+       "time": "2026-12-14T08:58:12+00:00",
+       "batch": "09:00",
+       "attempt": 1,
+       "request_id": "rq-1"
+      }
+     ],
+     "service": "basalt-sensor-hub",
+     "attempts": [
+      1
+     ],
+     "examples": [
+      "rate limited, retry after 1s"
+     ],
+     "severity": null,
+     "template": "rate limited, retry after 1s",
+     "last_time": "2026-12-14T09:58:12+01:00",
+     "first_time": "2026-12-14T09:58:12+01:00",
+     "samples_complete": true
+    },
+    "excerpt": "service: basalt-sensor-hub; status: 429; severity: None; batch: 09:00; template: rate limited, retry after 1s; count: 1; first_time: 2026-12-14T09:58:12+01:00; last_time: 2026-12-14T09:58:12+01:00; examples: ['rate limited, retry after 1s']; attempts: [1]; samples: [{'time': '2026-12-14T08:58:12+00:00', 'batch': '09:00', 'attempt': 1, 'request_id': 'rq-1'}]; samples_complete: True",
+    "locator": {
+     "file": "api_attempts.jsonl",
+     "index": 0,
+     "indices": [
+      0
+     ]
+    },
+    "revision": null,
+    "capability": "logs.query",
+    "event_time": "2026-12-14T08:58:12Z",
+    "origin_key": "api_attempts:basalt-sensor-hub:0",
+    "redactions": [],
+    "evidence_id": "E27",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "service_log",
+    "origin_group": "service_log",
+    "retrieval_time": "2026-12-29T09:12:14.083602Z",
+    "schema_version": "1.0",
+    "original_offset": "+01:00",
+    "resource_handle": "rh_01MB0H4N6GERR4PNCCH0HMKK1M",
+    "observation_time": "2026-12-14T08:58:12Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NG0BHBY5KMHXBB0Z6M3",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "44519b56797a390f8b7c66be4d2ed83ec4fc38a1f2f6d7c2c943e079894d6ee3",
+    "values": {
+     "batch": "09:00",
+     "count": 1,
+     "status": 200,
+     "samples": [
+      {
+       "time": "2026-12-14T08:59:03+00:00",
+       "batch": "09:00",
+       "attempt": 2,
+       "request_id": "rq-1"
+      }
+     ],
+     "service": "basalt-sensor-hub",
+     "attempts": [
+      2
+     ],
+     "examples": [
+      "ok"
+     ],
+     "severity": null,
+     "template": "ok",
+     "last_time": "2026-12-14T09:59:03+01:00",
+     "first_time": "2026-12-14T09:59:03+01:00",
+     "samples_complete": true
+    },
+    "excerpt": "service: basalt-sensor-hub; status: 200; severity: None; batch: 09:00; template: ok; count: 1; first_time: 2026-12-14T09:59:03+01:00; last_time: 2026-12-14T09:59:03+01:00; examples: ['ok']; attempts: [2]; samples: [{'time': '2026-12-14T08:59:03+00:00', 'batch': '09:00', 'attempt': 2, 'request_id': 'rq-1'}]; samples_complete: True",
+    "locator": {
+     "file": "api_attempts.jsonl",
+     "index": 1,
+     "indices": [
+      1
+     ]
+    },
+    "revision": null,
+    "capability": "logs.query",
+    "event_time": "2026-12-14T08:59:03Z",
+    "origin_key": "api_attempts:basalt-sensor-hub:1",
+    "redactions": [],
+    "evidence_id": "E28",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "service_log",
+    "origin_group": "service_log",
+    "retrieval_time": "2026-12-29T09:12:14.083602Z",
+    "schema_version": "1.0",
+    "original_offset": "+01:00",
+    "resource_handle": "rh_01MB0H4N6GERR4PNCCH0HMKK1M",
+    "observation_time": "2026-12-14T08:59:03Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NG0BHBY5KMHXBB0Z6M3",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "83213a5596f599817104b08fbf35479edd067be81abf37a692ebd9e76234ceb2",
+    "values": {
+     "table": "basalt_sensor_feed",
+     "columns": [
+      {
+       "name": "order_id",
+       "type": "STRING"
+      },
+      {
+       "name": "customer_ref",
+       "type": "STRING"
+      },
+      {
+       "name": "temp_mc",
+       "type": "INT64"
+      },
+      {
+       "name": "currency",
+       "type": "STRING"
+      }
+     ],
+     "version": "v12.0.3",
+     "captured_at": "2026-12-14T08:30:10Z"
+    },
+    "excerpt": "table: basalt_sensor_feed; captured_at: 2026-12-14T08:30:10Z; version: v12.0.3; columns: [{'name': 'order_id', 'type': 'STRING'}, {'name': 'customer_ref', 'type': 'STRING'}, {'name': 'temp_mc', 'type': 'INT64'}, {'name': 'currency', 'type': 'STRING'}]",
+    "locator": {
+     "file": "schema_snapshots.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": "v12.0.3",
+    "capability": "warehouse.schema.get",
+    "event_time": "2026-12-14T08:30:10Z",
+    "origin_key": "schema:basalt_sensor_feed:2026-12-14T08:30:10Z",
+    "redactions": [],
+    "evidence_id": "E29",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "schema_snapshot",
+    "origin_group": "schema_snapshot",
+    "retrieval_time": "2026-12-29T09:12:14.342990Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4N5S4RX4V6065D2WJNGA",
+    "observation_time": "2026-12-14T08:30:10Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NR3SQHDBF4GC2VNCZGV",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "a186bc3f735f13c48e12e3a3a6cdaa3600d89788b228219ecb27e949cd91509f",
+    "values": {
+     "table": "basalt_sensor_feed",
+     "columns": [
+      {
+       "name": "order_id",
+       "type": "STRING"
+      },
+      {
+       "name": "customer_ref",
+       "type": "STRING"
+      },
+      {
+       "name": "temp_mc",
+       "type": "INT64"
+      },
+      {
+       "name": "currency",
+       "type": "STRING"
+      }
+     ],
+     "version": "v12.0.3",
+     "captured_at": "2026-12-14T09:00:10Z"
+    },
+    "excerpt": "table: basalt_sensor_feed; captured_at: 2026-12-14T09:00:10Z; version: v12.0.3; columns: [{'name': 'order_id', 'type': 'STRING'}, {'name': 'customer_ref', 'type': 'STRING'}, {'name': 'temp_mc', 'type': 'INT64'}, {'name': 'currency', 'type': 'STRING'}]",
+    "locator": {
+     "file": "schema_snapshots.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": "v12.0.3",
+    "capability": "warehouse.schema.get",
+    "event_time": "2026-12-14T09:00:10Z",
+    "origin_key": "schema:basalt_sensor_feed:2026-12-14T09:00:10Z",
+    "redactions": [],
+    "evidence_id": "E30",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "schema_snapshot",
+    "origin_group": "schema_snapshot",
+    "retrieval_time": "2026-12-29T09:12:14.342990Z",
+    "schema_version": "1.0",
+    "original_offset": "+00:00",
+    "resource_handle": "rh_01MB0H4N5S4RX4V6065D2WJNGA",
+    "observation_time": "2026-12-14T09:00:10Z",
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NR3SQHDBF4GC2VNCZGV",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "68a0d46caddfbecb99f8863cccd8b3ae6aebcb1fef001b22ce84edc4349fed6b",
+    "values": {
+     "type": "extract",
+     "asset": "basalt-telemetry-dump",
+     "next_due": "2026-12-14T10:00:00Z",
+     "schedule": "daily 10:00 UTC",
+     "last_run_at": "2026-12-13T10:01:00Z",
+     "last_run_status": "success"
+    },
+    "excerpt": "asset: basalt-telemetry-dump; type: extract; schedule: daily 10:00 UTC; next_due: 2026-12-14T10:00:00Z; last_run_status: success; last_run_at: 2026-12-13T10:01:00Z",
+    "locator": {
+     "file": "consumers.json",
+     "index": 0,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "lineage.list",
+    "event_time": null,
+    "origin_key": "consumer:basalt-telemetry-dump",
+    "redactions": [],
+    "evidence_id": "E31",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "consumer_schedule",
+    "origin_group": "consumer_schedule",
+    "retrieval_time": "2026-12-29T09:12:14.473827Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4N2K114Z30FNMBC9TM24",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NW0V59GG42RVJQ9WSD6",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "5a12a03ca5c4ec0e9e201c18daf0c8424b4f6b2b481f93690be5e61abd231f6a",
+    "values": {
+     "name": "basalt-telemetry-dump",
+     "type": "extract",
+     "owner": "team-telemetry-archive",
+     "policy_id": "pol-delivery-2",
+     "criticality": "critical"
+    },
+    "excerpt": "name: basalt-telemetry-dump; type: extract; criticality: critical; owner: team-telemetry-archive; policy_id: pol-delivery-2",
+    "locator": {
+     "file": "catalog.json",
+     "index": 1,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:basalt-telemetry-dump",
+    "redactions": [],
+    "evidence_id": "E32",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-29T09:12:14.552697Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4N2K114Z30FNMBC9TM24",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NYGM0ASTXWZH0W22HW0",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "19a8576f5b942b82f12ab2877dfc410d7eb2255452cf6433be9274528678749d",
+    "values": {
+     "name": "basalt-sensor-hub",
+     "type": "service",
+     "owner": "team-orders",
+     "policy_id": null,
+     "criticality": "standard"
+    },
+    "excerpt": "name: basalt-sensor-hub; type: service; criticality: standard; owner: team-orders; policy_id: None",
+    "locator": {
+     "file": "catalog.json",
+     "index": 5,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:basalt-sensor-hub",
+    "redactions": [],
+    "evidence_id": "E33",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-29T09:12:14.585799Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4N6GERR4PNCCH0HMKK1M",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4NZN5GYJ8ABS6WBHNEMB",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "6a13dd5ddb7c9482b375dd2e831bf2b20ee6e55cc083c3a6d992cea457120a66",
+    "values": {
+     "name": "basalt_sensor_feed",
+     "type": "table",
+     "owner": "team-orders",
+     "policy_id": null,
+     "criticality": "standard"
+    },
+    "excerpt": "name: basalt_sensor_feed; type: table; criticality: standard; owner: team-orders; policy_id: None",
+    "locator": {
+     "file": "catalog.json",
+     "index": 4,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:basalt_sensor_feed",
+    "redactions": [],
+    "evidence_id": "E34",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-29T09:12:14.607299Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4N5S4RX4V6065D2WJNGA",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4P0CQ6TME2RMKDF2X9KB",
+    "excerpt_omitted_reason": null
+   },
+   {
+    "flags": [],
+    "units": {},
+    "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+    "sha256": "b0e2ef5fe5f30b1824775c16b1185e05a3fdfc6b3706441c7817880f456b77e0",
+    "values": {
+     "name": "basalt_shape_readings",
+     "type": "task",
+     "owner": "team-data-platform",
+     "policy_id": null,
+     "criticality": "standard"
+    },
+    "excerpt": "name: basalt_shape_readings; type: task; criticality: standard; owner: team-data-platform; policy_id: None",
+    "locator": {
+     "file": "catalog.json",
+     "index": 2,
+     "scope": {
+      "project": "basalt-prod",
+      "environment": "production"
+     },
+     "inherited_scope": [
+      "environment",
+      "project"
+     ]
+    },
+    "revision": null,
+    "capability": "asset.get",
+    "event_time": null,
+    "origin_key": "asset:basalt_shape_readings",
+    "redactions": [],
+    "evidence_id": "E35",
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "source_type": "asset_catalog",
+    "origin_group": "asset_catalog",
+    "retrieval_time": "2026-12-29T09:12:14.622630Z",
+    "schema_version": "1.0",
+    "original_offset": null,
+    "resource_handle": "rh_01MB0H4MVK14TH3HRY2A4BXV0G",
+    "observation_time": null,
+    "clock_uncertainty_ms": null,
+    "retrieved_by_attempt": "att_01MB0H4P0SRC7EKT2EQP1CEGEP",
+    "excerpt_omitted_reason": null
+   }
+  ],
+  "derivations": [
+   {
+    "kind": "lateness",
+    "inputs": [
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "method": "expected batch from cadence, anchor and grace; compared with last published batch",
+    "result": {
+     "late": true,
+     "due_at": "2026-12-14T09:15:00Z",
+     "observed_at": "2026-12-14T09:30:00Z",
+     "batches_behind": 1,
+     "expected_batch": "2026-12-14T09:00:00Z",
+     "data_age_minutes": 60,
+     "last_published_batch": "2026-12-14T08:30:00Z",
+     "minutes_past_deadline": 15,
+     "excused_by_maintenance": false
+    },
+    "parameters": {
+     "policy_id": "pol-delivery-1",
+     "observed_at": "2026-12-14T09:30:00Z"
+    },
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "derivation_id": "D1",
+    "schema_version": "1.0"
+   },
+   {
+    "kind": "comparable_run",
+    "inputs": [
+     "E19",
+     "E20"
+    ],
+    "method": "latest earlier success with matching project, environment, region, partition type and backfill flag",
+    "result": {
+     "note": "comparable success found",
+     "healthy": "E19",
+     "differences": []
+    },
+    "parameters": {
+     "task": "basalt_shape_readings"
+    },
+    "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+    "derivation_id": "D2",
+    "schema_version": "1.0"
+   }
+  ],
+  "schema_version": "1.0"
+ },
+ "identity": {
+  "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+  "status": "awaiting_review",
+  "degraded": false,
+  "revision": 1,
+  "milestone": 2,
+  "reasoning": "rules_only",
+  "created_at": "2026-12-29T09:12:14.817657Z",
+  "data_cutoff": "2026-12-14T09:35:00Z",
+  "environment": "production",
+  "incident_id": "INC-01MB0H4MSYPTBFQ4YQ35EFAMVX",
+  "input_source": {
+   "mode": "recorded_bundle",
+   "files": 0,
+   "digest": null,
+   "sources": [],
+   "snapshot": null,
+   "collected_at": null,
+   "schema_version": "1.0"
+  },
+  "what_changed": null,
+  "schema_version": "1.0",
+  "follow_up_basis": null,
+  "parent_revision": null,
+  "degraded_reasons": [],
+  "follow_up_answer": null,
+  "input_fingerprint": "ab847336b3e7699844d8f97db3310ff3b23233fa8f88563a08bc28a53495a9c3",
+  "follow_up_question": null
+ },
+ "challenge": {
+  "change": "a setting put back to its earlier value",
+  "reason": null,
+  "status": "available",
+  "version": "1.0",
+  "component": "basalt_shape_readings",
+  "mechanism": "configuration_regression",
+  "scenarios": [
+   {
+    "role": "change_proof",
+    "request": "The records that establish why basalt_shape_readings failed",
+    "excluded": {
+     "label": "change record worker_memory_limit on basalt_readings_chain",
+     "origins": [
+      "deploy:dep-4510"
+     ],
+     "evidence_ids": [
+      "E25"
+     ],
+     "derivation_ids": [],
+     "schema_version": "1.0"
+    },
+    "proposal": "withheld",
+    "diagnosis": "cause_needs_evidence",
+    "cause_grade": "Low",
+    "explanation": "Without the change record worker_memory_limit on basalt_readings_chain, the records left no longer support the cause. Tracer would withhold the change: no mechanism claim stands on the records read.",
+    "scenario_id": "S1",
+    "reason_codes": [
+     "cause_supported:supported->unknown",
+     "value_recorded:supported->unknown",
+     "change_linked:supported->unknown",
+     "resource_identified:supported->unknown",
+     "state_previous_healthy_value:supported->unknown",
+     "cause:Medium->Low"
+    ],
+    "remaining_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7",
+     "E20"
+    ],
+    "schema_version": "1.0",
+    "kept_statements": [
+     "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+     "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z"
+    ],
+    "lost_statements": [
+     "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+     "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started."
+    ],
+    "changed_premises": [
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "The records that establish why basalt_shape_readings failed",
+      "finding": "no mechanism claim stands on the records read",
+      "question": "Is the cause that this change addresses supported by the records?",
+      "premise_id": "cause_supported",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "The change record of worker_memory_limit with the value before it",
+      "finding": "no change record that was read holds the earlier value",
+      "question": "Is the earlier value to restore on record?",
+      "premise_id": "value_recorded",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "A record that shows worker_memory_limit was in use by basalt_shape_readings when it failed",
+      "finding": "the record of the change was not read",
+      "question": "Do the records tie this change to the failure?",
+      "premise_id": "change_linked",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "The record that names the one resource basalt_shape_readings takes worker_memory_limit from",
+      "finding": "no record names the resource",
+      "question": "Is it certain which resource has to change?",
+      "premise_id": "resource_identified",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     },
+     {
+      "after": "unknown",
+      "before": "supported",
+      "needed": "A record that settles this: Is the value to return to known to work?",
+      "finding": "no record holds the value before the change",
+      "question": "Is the value to return to known to work?",
+      "premise_id": "state_previous_healthy_value",
+      "evidence_ids": [],
+      "schema_version": "1.0"
+     }
+    ]
+   },
+   {
+    "role": "diagnosis_proof",
+    "request": null,
+    "excluded": {
+     "label": "freshness sample basalt-fleet-board:2026-12-14T09:30:00Z",
+     "origins": [
+      "freshness:basalt-fleet-board:2026-12-14T09:30:00Z"
+     ],
+     "evidence_ids": [
+      "E5"
+     ],
+     "derivation_ids": [
+      "D1"
+     ],
+     "schema_version": "1.0"
+    },
+    "proposal": "still_supported",
+    "diagnosis": "cause_supported",
+    "cause_grade": "Medium",
+    "explanation": "Without the freshness sample basalt-fleet-board:2026-12-14T09:30:00Z, the cause stands as before. Other sources still meet every condition for the change.",
+    "scenario_id": "S2",
+    "reason_codes": [
+     "nothing_changed"
+    ],
+    "remaining_ids": [
+     "E19",
+     "E20",
+     "E25"
+    ],
+    "schema_version": "1.0",
+    "kept_statements": [
+     "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z",
+     "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+     "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started."
+    ],
+    "lost_statements": [
+     "basalt-fleet-board \u2014 delivery is 15 minutes past deadline"
+    ],
+    "changed_premises": []
+   },
+   {
+    "role": "control",
+    "request": null,
+    "excluded": {
+     "label": "change record v12.0.3 on basalt-sensor-hub",
+     "origins": [
+      "deploy:dep-4380"
+     ],
+     "evidence_ids": [
+      "E26"
+     ],
+     "derivation_ids": [],
+     "schema_version": "1.0"
+    },
+    "proposal": "still_supported",
+    "diagnosis": "cause_supported",
+    "cause_grade": "Medium",
+    "explanation": "Without the change record v12.0.3 on basalt-sensor-hub, the cause stands as before. The change does not depend on this record.",
+    "scenario_id": "S3",
+    "reason_codes": [
+     "nothing_changed"
+    ],
+    "remaining_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7",
+     "E19",
+     "E20",
+     "E25"
+    ],
+    "schema_version": "1.0",
+    "kept_statements": [
+     "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+     "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z",
+     "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+     "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started."
+    ],
+    "lost_statements": [],
+    "changed_premises": []
+   }
+  ],
+  "runtime_ms": 20.6,
+  "cause_grade": "Medium",
+  "limitations": [
+   "Only records that this investigation had already read were weighed again; nothing was read, run or changed.",
+   "It shows what the decision rests on. It does not show that the change will work in production.",
+   "The value of worker_memory_limit in use now was not read; the change records stop at the cutoff."
+  ],
+  "model_calls": 0,
+  "source_reads": 0,
+  "policy_version": "1.2",
+  "schema_version": "1.0",
+  "premises_checked": 6
+ },
+ "diagnosis": {
+  "rival": {
+   "source": "playbook:infra_config",
+   "status": "unresolved",
+   "relation": "none",
+   "component": "basalt_shape_readings",
+   "mechanism": "input_growth_exhausted_resources",
+   "related_to": null,
+   "description": "The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.",
+   "evidence_for": [
+    "E20"
+   ],
+   "failure_class": "infra_config",
+   "hypothesis_id": "H28",
+   "closure_reason": "the records that would settle it are not among those available to read",
+   "schema_version": "1.0",
+   "evidence_against": [],
+   "separating_check": null,
+   "defining_observed": true,
+   "trigger_observations": [],
+   "expected_observations": [
+    "resource_limit_error",
+    "input_volume_jump"
+   ],
+   "contradicting_observations": [
+    "input_missing_or_incomplete"
+   ],
+   "corroborating_observations": [],
+   "cheapest_discriminating_check": "metrics.query on input_table"
+  },
+  "claims": [
+   {
+    "kind": "computed",
+    "object": "delivery is 15 minutes past deadline",
+    "origin": "deterministic",
+    "quoted": [],
+    "status": "established",
+    "values": [],
+    "subject": "basalt-fleet-board",
+    "claim_id": "C1",
+    "on_chain": true,
+    "relation": "observed",
+    "revision": null,
+    "statement": "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+    "cause_time": null,
+    "assumptions": [],
+    "effect_time": null,
+    "time_interval": null,
+    "mechanism_fact": null,
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "conflicting_ids": [],
+    "validator_results": {
+     "grounding": "n/a",
+     "mechanism": "n/a",
+     "relevance": "pass",
+     "attribution": "n/a",
+     "propagation": "n/a",
+     "alternatives": "n/a",
+     "temporal_order": "n/a",
+     "citation_integrity": "pass"
+    }
+   },
+   {
+    "kind": "observed",
+    "object": "failed for batch 2026-12-14T09:00:00Z",
+    "origin": "deterministic",
+    "quoted": [],
+    "status": "established",
+    "values": [],
+    "subject": "basalt_shape_readings",
+    "claim_id": "C2",
+    "on_chain": true,
+    "relation": "failed",
+    "revision": null,
+    "statement": "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z",
+    "cause_time": null,
+    "assumptions": [],
+    "effect_time": null,
+    "time_interval": null,
+    "mechanism_fact": null,
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E20"
+    ],
+    "conflicting_ids": [],
+    "validator_results": {
+     "grounding": "pass",
+     "mechanism": "n/a",
+     "relevance": "pass",
+     "attribution": "n/a",
+     "propagation": "n/a",
+     "alternatives": "n/a",
+     "temporal_order": "n/a",
+     "citation_integrity": "pass"
+    }
+   },
+   {
+    "kind": "inferred",
+    "object": "failure of basalt_shape_readings",
+    "origin": "deterministic",
+    "quoted": [],
+    "status": "established",
+    "values": [],
+    "subject": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d.",
+    "claim_id": "C3",
+    "on_chain": true,
+    "relation": "caused",
+    "revision": null,
+    "statement": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+    "cause_time": null,
+    "assumptions": [],
+    "effect_time": "2026-12-14T09:02:05Z",
+    "time_interval": null,
+    "mechanism_fact": "changed_setting_governs_error",
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E20"
+    ],
+    "conflicting_ids": [],
+    "validator_results": {
+     "grounding": "pass",
+     "mechanism": "pass",
+     "relevance": "pass",
+     "attribution": "n/a",
+     "propagation": "n/a",
+     "alternatives": "pass",
+     "temporal_order": "n/a: no record says when the cause arose, so the order is not claimed",
+     "citation_integrity": "pass"
+    }
+   },
+   {
+    "kind": "inferred",
+    "object": "A configuration or infrastructure change preceded the failure.",
+    "origin": "deterministic",
+    "quoted": [],
+    "status": "established",
+    "values": [],
+    "subject": "the change before the failure",
+    "claim_id": "C4",
+    "on_chain": true,
+    "relation": "initiated",
+    "revision": null,
+    "statement": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+    "cause_time": "2026-12-14T08:50:00Z",
+    "assumptions": [],
+    "effect_time": "2026-12-14T09:00:20Z",
+    "time_interval": null,
+    "mechanism_fact": "config_change_before_failure",
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E25"
+    ],
+    "conflicting_ids": [],
+    "validator_results": {
+     "grounding": "pass",
+     "mechanism": "pass",
+     "relevance": "pass",
+     "attribution": "pass",
+     "propagation": "n/a",
+     "alternatives": "pass",
+     "temporal_order": "pass",
+     "citation_integrity": "pass"
+    }
+   },
+   {
+    "kind": "inferred",
+    "object": "delivery is past its deadline",
+    "origin": "deterministic",
+    "quoted": [],
+    "status": "established",
+    "values": [],
+    "subject": "basalt-fleet-board",
+    "claim_id": "C5",
+    "on_chain": false,
+    "relation": "affected",
+    "revision": null,
+    "statement": "basalt-fleet-board affected delivery is past its deadline",
+    "cause_time": null,
+    "assumptions": [],
+    "effect_time": null,
+    "time_interval": null,
+    "mechanism_fact": null,
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "D1",
+     "E2",
+     "E3",
+     "E5",
+     "E6",
+     "E7",
+     "E9"
+    ],
+    "conflicting_ids": [],
+    "validator_results": {
+     "grounding": "n/a",
+     "mechanism": "n/a",
+     "relevance": "pass",
+     "attribution": "n/a",
+     "propagation": "pass",
+     "alternatives": "n/a",
+     "temporal_order": "n/a",
+     "citation_integrity": "pass"
+    }
+   },
+   {
+    "kind": "inferred",
+    "object": "next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+    "origin": "deterministic",
+    "quoted": [],
+    "status": "established",
+    "values": [],
+    "subject": "basalt-telemetry-dump",
+    "claim_id": "C6",
+    "on_chain": false,
+    "relation": "at_risk",
+    "revision": null,
+    "statement": "basalt-telemetry-dump at_risk next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+    "cause_time": null,
+    "assumptions": [],
+    "effect_time": null,
+    "time_interval": null,
+    "mechanism_fact": null,
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E31",
+     "E32"
+    ],
+    "conflicting_ids": [],
+    "validator_results": {
+     "grounding": "n/a",
+     "mechanism": "n/a",
+     "relevance": "pass",
+     "attribution": "n/a",
+     "propagation": "pass",
+     "alternatives": "n/a",
+     "temporal_order": "n/a",
+     "citation_integrity": "pass"
+    }
+   }
+  ],
+  "symptom": "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+  "narrative": [
+   {
+    "text": "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+    "cites": [
+     "C1"
+    ],
+    "source": "rules",
+    "wording": "claims",
+    "schema_version": "1.0"
+   },
+   {
+    "text": "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z",
+    "cites": [
+     "C2"
+    ],
+    "source": "rules",
+    "wording": "claims",
+    "schema_version": "1.0"
+   },
+   {
+    "text": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+    "cites": [
+     "C3"
+    ],
+    "source": "rules",
+    "wording": "claims",
+    "schema_version": "1.0"
+   },
+   {
+    "text": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+    "cites": [
+     "C4"
+    ],
+    "source": "rules",
+    "wording": "claims",
+    "schema_version": "1.0"
+   },
+   {
+    "text": "The cause is graded Medium.",
+    "cites": [
+     "C3",
+     "C4"
+    ],
+    "source": "rules",
+    "wording": "claims",
+    "schema_version": "1.0"
+   }
+  ],
+  "root_cause": "C3",
+  "cause_grade": "Medium",
+  "causal_links": [
+   {
+    "order": 1,
+    "status": "established",
+    "claim_id": "C1",
+    "statement": "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "reversing_evidence": "evidence that delivery is 15 minutes past deadline did not hold would reverse this link",
+    "counterevidence_ids": []
+   },
+   {
+    "order": 2,
+    "status": "established",
+    "claim_id": "C2",
+    "statement": "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z",
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E20"
+    ],
+    "reversing_evidence": "evidence that failed for batch 2026-12-14T09:00:00Z did not hold would reverse this link",
+    "counterevidence_ids": []
+   },
+   {
+    "order": 3,
+    "status": "established",
+    "claim_id": "C3",
+    "statement": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E20"
+    ],
+    "reversing_evidence": "evidence that failure of basalt_shape_readings did not hold would reverse this link",
+    "counterevidence_ids": []
+   },
+   {
+    "order": 4,
+    "status": "established",
+    "claim_id": "C4",
+    "statement": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+    "schema_version": "1.0",
+    "supporting_ids": [
+     "E25"
+    ],
+    "reversing_evidence": "evidence that A configuration or infrastructure change preceded the failure. did not hold would reverse this link",
+    "counterevidence_ids": []
+   }
+  ],
+  "failure_class": "infra_config",
+  "grade_reasons": [
+   "rival H28 is unresolved"
+  ],
+  "missing_checks": [],
+  "open_questions": [
+   "Could another cause fit (H28)? The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before. It stays unresolved: the records that would settle it are not among those available to read."
+  ],
+  "schema_version": "1.0",
+  "counterevidence": [],
+  "initiating_event": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+  "leading_standing": "supported",
+  "leading_mechanism": "configuration_regression",
+  "root_cause_statement": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started."
+ },
+ "knowledge": {
+  "assumed": [],
+  "inferred": [],
+  "confirmed": [
+   {
+    "text": "basalt-fleet-board \u2014 delivery is 15 minutes past deadline",
+    "evidence_ids": [
+     "D1",
+     "E2",
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "text": "basalt_shape_readings failed for batch 2026-12-14T09:00:00Z",
+    "evidence_ids": [
+     "E20"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "text": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+    "evidence_ids": [
+     "E20"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "text": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+    "evidence_ids": [
+     "E25"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "text": "basalt-fleet-board affected delivery is past its deadline",
+    "evidence_ids": [
+     "D1",
+     "E2",
+     "E3",
+     "E5",
+     "E6",
+     "E7",
+     "E9"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "text": "basalt-telemetry-dump at_risk next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+    "evidence_ids": [
+     "E31",
+     "E32"
+    ],
+    "schema_version": "1.0"
+   }
+  ],
+  "schema_version": "1.0",
+  "evidence_available": {
+   "alert": 2,
+   "task_run": 9,
+   "service_log": 2,
+   "lineage_edge": 5,
+   "asset_catalog": 5,
+   "batch_manifest": 2,
+   "delivery_policy": 1,
+   "schema_snapshot": 2,
+   "deployment_event": 2,
+   "freshness_sample": 2,
+   "consumer_schedule": 2,
+   "maintenance_window": 1
+  },
+  "evidence_unavailable": [
+   "silent-failure baseline for basalt_sensor_feed: only 1 comparable points, need 7"
+  ]
+ },
+ "prevention": {
+  "kind": "trial",
+  "rule": "One trial run of basalt_shape_readings succeeds with the change before the change goes live.",
+  "runs": "on each change to the settings, code or libraries of basalt_readings_chain",
+  "quiet": 0,
+  "before": "the failure",
+  "limits": [
+   "No earlier normal reading is on record, so it is not known how often this check would raise a false alarm.",
+   "It takes a trial run to fail in the way the scheduled run did.",
+   "It was replayed over the records of this incident only. Tracer has not set it up anywhere."
+  ],
+  "summary": "This check would have caught it at 08:50 UTC, 12 minutes before the failure.",
+  "readings": [
+   {
+    "time": "2026-12-14T08:50:00Z",
+    "fires": true,
+    "label": "worker_memory_limit set to 2Gi: run sched-0900, the first after it, failed",
+    "evidence_ids": [
+     "E25",
+     "E20"
+    ],
+    "schema_version": "1.0"
+   }
+  ],
+  "caught_at": "2026-12-14T08:50:00Z",
+  "evidence_ids": [
+   "E25",
+   "E20"
+  ],
+  "false_alarms": 0,
+  "lead_minutes": 12.1,
+  "schema_version": "1.0"
+ },
+ "fingerprint": "8f8c5519d09620423302e8b1d2d01b971f7907ec4e8a8a1fb0805d6e05f0bcf7",
+ "observation": {
+  "alerts": [
+   {
+    "rule": "dashboard_freshness",
+    "fired_at": "2026-12-14T09:30:00Z",
+    "signal_id": "E2",
+    "evidence_ids": [
+     "E2"
+    ],
+    "schema_version": "1.0",
+    "grouping_reason": "primary signal",
+    "source_event_id": "evt-if_positive-1"
+   },
+   {
+    "rule": "task_failed",
+    "fired_at": "2026-12-14T09:03:00Z",
+    "signal_id": "E1",
+    "evidence_ids": [
+     "E1"
+    ],
+    "schema_version": "1.0",
+    "grouping_reason": "shares the failed execution of basalt_shape_readings for batch 2026-12-14T09:00:00Z through a verified dependency path",
+    "source_event_id": "evt-if_positive-2"
+   }
+  ],
+  "policy": {
+   "policy_id": "pol-delivery-1",
+   "evidence_ids": [
+    "E7",
+    "E6"
+   ],
+   "grace_minutes": 15,
+   "cadence_minutes": 30
+  },
+  "trigger": "alert on basalt-fleet-board",
+  "verdict": "REAL",
+  "lateness": {
+   "late": true,
+   "due_at": "2026-12-14T09:15:00Z",
+   "observed_at": "2026-12-14T09:30:00Z",
+   "derivation_id": "D1",
+   "batches_behind": 1,
+   "expected_batch": "2026-12-14T09:00:00Z",
+   "data_age_minutes": 60,
+   "last_published_batch": "2026-12-14T08:30:00Z",
+   "minutes_past_deadline": 15,
+   "excused_by_maintenance": false
+  },
+  "severity": {
+   "rule": "a critical consumer misses its deadline",
+   "basis": {
+    "signal": "freshness",
+    "sla_breach": "delivery deadline missed by 15 min (D1)",
+    "business_impact": [
+     "critical dashboard basalt-fleet-board confirmed affected",
+     "critical extract basalt-telemetry-dump at risk"
+    ],
+    "downstream_spread": "1 consumer(s) confirmed affected, 1 at risk, 5 verified downstream edge target(s) known"
+   },
+   "level": "S2",
+   "factors": [
+    {
+     "name": "Criticality",
+     "raises": true,
+     "finding": "basalt-fleet-board counts as critical",
+     "recorded": true,
+     "evidence_ids": [
+      "D1",
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "E9"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "Affected dependencies",
+     "raises": true,
+     "finding": "3 components depend on basalt_shape_readings. Of the reports and extracts among them, 1 confirmed affected and 1 at risk",
+     "recorded": true,
+     "evidence_ids": [
+      "E8",
+      "E14",
+      "E15"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "Business impact",
+     "raises": true,
+     "finding": "dashboard basalt-fleet-board is affected, extract basalt-telemetry-dump is at risk",
+     "recorded": true,
+     "evidence_ids": [
+      "D1",
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "E9",
+      "E31",
+      "E32"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "Data availability",
+     "raises": false,
+     "finding": "the output of basalt_shape_readings for batch 2026-12-14T09:00:00Z is missing",
+     "recorded": true,
+     "evidence_ids": [
+      "E20"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "Agreed deadline",
+     "raises": true,
+     "finding": "the delivery deadline was missed by 15 minutes",
+     "recorded": true,
+     "evidence_ids": [
+      "D1"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "Duration and extent",
+     "raises": false,
+     "finding": "one batch so far, first seen at 2026-12-14T09:02:05Z, 33 minutes before the last record that was read",
+     "recorded": true,
+     "evidence_ids": [
+      "E20"
+     ],
+     "schema_version": "1.0"
+    }
+   ],
+   "elements": [
+    {
+     "asset": "basalt-fleet-board",
+     "confirmed": true,
+     "criticality": "critical",
+     "evidence_ids": [
+      "D1",
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "E9"
+     ],
+     "incorrect_data": false,
+     "missed_deadline": true
+    },
+    {
+     "asset": "basalt-telemetry-dump",
+     "confirmed": false,
+     "criticality": "critical",
+     "evidence_ids": [
+      "E31",
+      "E32"
+     ],
+     "incorrect_data": false,
+     "missed_deadline": false
+    }
+   ],
+   "provisional": false,
+   "evidence_ids": [
+    "D1",
+    "E14",
+    "E15",
+    "E2",
+    "E20",
+    "E3",
+    "E31",
+    "E32",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "schema_version": "1.0",
+   "missing_policy_data": []
+  },
+  "locations": {
+   "evidence_ids": [
+    "E2",
+    "E7",
+    "E6",
+    "E5"
+   ],
+   "ordering_note": null,
+   "alerting_asset": "basalt-fleet-board",
+   "schema_version": "1.0",
+   "first_failing_time": "2026-12-14T09:02:05Z",
+   "initiating_change_time": "2026-12-14T08:50:00Z",
+   "first_failing_component": "basalt_shape_readings",
+   "suspected_initiating_change": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started."
+  },
+  "other_alerts": [],
+  "schema_version": "1.0",
+  "verdict_reason": "verified policy violation: 15 min past the deadline for the 2026-12-14T09:00:00Z batch (D1)",
+  "recovery_status": "not_recovered",
+  "separate_issues": [],
+  "failure_class_final": "infra_config",
+  "trigger_evidence_ids": [
+   "E2",
+   "E7",
+   "E6",
+   "E5"
+  ],
+  "failure_class_provisional": "data_pipeline"
+ },
+ "investigation": {
+  "edges": [
+   {
+    "kind": "data",
+    "valid_to": null,
+    "to_handle": "basalt-fleet-board",
+    "scoped_run": null,
+    "valid_from": null,
+    "from_handle": "basalt_push_readings",
+    "evidence_ids": [
+     "E8"
+    ],
+    "verification": "verified",
+    "schema_version": "1.0"
+   },
+   {
+    "kind": "control",
+    "valid_to": null,
+    "to_handle": "basalt_push_readings",
+    "scoped_run": null,
+    "valid_from": null,
+    "from_handle": "basalt_shape_readings",
+    "evidence_ids": [
+     "E14"
+    ],
+    "verification": "verified",
+    "schema_version": "1.0"
+   },
+   {
+    "kind": "data",
+    "valid_to": null,
+    "to_handle": "basalt-telemetry-dump",
+    "scoped_run": null,
+    "valid_from": null,
+    "from_handle": "basalt_push_readings",
+    "evidence_ids": [
+     "E15"
+    ],
+    "verification": "verified",
+    "schema_version": "1.0"
+   },
+   {
+    "kind": "data",
+    "valid_to": null,
+    "to_handle": "basalt_shape_readings",
+    "scoped_run": null,
+    "valid_from": null,
+    "from_handle": "basalt_sensor_feed",
+    "evidence_ids": [
+     "E21"
+    ],
+    "verification": "verified",
+    "schema_version": "1.0"
+   },
+   {
+    "kind": "data",
+    "valid_to": null,
+    "to_handle": "basalt_sensor_feed",
+    "scoped_run": null,
+    "valid_from": null,
+    "from_handle": "basalt-sensor-hub",
+    "evidence_ids": [
+     "E22"
+    ],
+    "verification": "verified",
+    "schema_version": "1.0"
+   }
+  ],
+  "loops": [],
+  "impact": [
+   {
+    "asset": "basalt-fleet-board",
+    "reason": "delivery is past its deadline",
+    "status": "confirmed_affected",
+    "asset_type": "dashboard",
+    "criticality": "critical",
+    "evidence_ids": [
+     "D1",
+     "E2",
+     "E3",
+     "E5",
+     "E6",
+     "E7",
+     "E9"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "asset": "basalt-telemetry-dump",
+    "reason": "next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+    "status": "at_risk",
+    "asset_type": "extract",
+    "criticality": "critical",
+    "evidence_ids": [
+     "E31",
+     "E32"
+    ],
+    "schema_version": "1.0"
+   }
+  ],
+  "handles": {
+   "rh_01MB0H4MTMRR8JNY4F61CDP6T0": "alert stream",
+   "rh_01MB0H4MVK14TH3HRY2A4BXV0G": "basalt_shape_readings",
+   "rh_01MB0H4MW25N8NRX33JWFBZ6TS": "basalt-fleet-board",
+   "rh_01MB0H4MZAW3FTM1Q65RSJ9J23": "basalt_push_readings",
+   "rh_01MB0H4N0HF64B3HAB4MJWM7J8": "basalt_readings_chain",
+   "rh_01MB0H4N2K114Z30FNMBC9TM24": "basalt-telemetry-dump",
+   "rh_01MB0H4N3742E1XQMTJ71JBQDJ": "bjob-bf-stage",
+   "rh_01MB0H4N3KNGV5QGP716RC7JGR": "bjob-0730-stage",
+   "rh_01MB0H4N3YYMY7SR3A9197NR7Z": "bjob-0800-stage",
+   "rh_01MB0H4N462VKY32SXPMSBHTJH": "bjob-0830-stage",
+   "rh_01MB0H4N4YB5DM8HPZNYX8JD39": "bjob-0900-stage",
+   "rh_01MB0H4N5S4RX4V6065D2WJNGA": "basalt_sensor_feed",
+   "rh_01MB0H4N6GERR4PNCCH0HMKK1M": "basalt-sensor-hub"
+  },
+  "timeline": [
+   {
+    "kind": "deployment",
+    "time": "2026-12-12T10:00:00Z",
+    "label": "producer deployment v12.0.3 of basalt-sensor-hub",
+    "evidence_ids": [
+     "E26"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   },
+   {
+    "kind": "last_success",
+    "time": "2026-12-14T08:30:20Z",
+    "label": "basalt_shape_readings last succeeded, for batch 2026-12-14T08:30:00Z",
+    "evidence_ids": [
+     "E19"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   },
+   {
+    "kind": "deployment",
+    "time": "2026-12-14T08:50:00Z",
+    "label": "config deployment cfg-13 of basalt_readings_chain",
+    "evidence_ids": [
+     "E25"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   },
+   {
+    "kind": "service_error",
+    "time": "2026-12-14T08:58:12Z",
+    "label": "basalt-sensor-hub answered with status 429 for the 09:00 batch",
+    "evidence_ids": [
+     "E27"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   },
+   {
+    "kind": "failure",
+    "time": "2026-12-14T09:00:20Z",
+    "label": "basalt_shape_readings started its failing run for batch 2026-12-14T09:00:00Z",
+    "evidence_ids": [
+     "E20"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   },
+   {
+    "kind": "alert",
+    "time": "2026-12-14T09:03:00Z",
+    "label": "alert task_failed on basalt_shape_readings",
+    "evidence_ids": [
+     "E1"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   },
+   {
+    "kind": "alert",
+    "time": "2026-12-14T09:30:00Z",
+    "label": "alert dashboard_freshness on basalt-fleet-board",
+    "evidence_ids": [
+     "E2"
+    ],
+    "schema_version": "1.0",
+    "after_first_failure": false
+   }
+  ],
+  "hypotheses": [
+   {
+    "source": "generic",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "unexplained_failure",
+    "related_to": null,
+    "description": "The failure is real but none of the catalogued mechanisms explains it. It is described in plain language and the missing evidence is listed.",
+    "evidence_for": [],
+    "failure_class": "other",
+    "hypothesis_id": "H1",
+    "closure_reason": "defining observation not seen: No catalogued mechanism explains the established failure: the records rule every one of them out.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "no_known_mechanism_explains"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": null
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "source_unavailable_or_incomplete",
+    "related_to": null,
+    "description": "The source dependency kept failing or throttling and the input for the batch is incomplete.",
+    "evidence_for": [
+     "E27"
+    ],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H2",
+    "closure_reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E24",
+     "E27",
+     "E28"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "input_missing_or_incomplete",
+     "rate_limit_events_seen",
+     "retries_exhausted"
+    ],
+    "contradicting_observations": [
+     "retry_succeeded",
+     "input_complete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "data.profile.get on input_table"
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "dependency_errors_left_input_incomplete",
+    "related_to": null,
+    "description": "The dependency returned errors for this batch before the run failed and the input is incomplete. The records do not show whether the failed calls were made good.",
+    "evidence_for": [
+     "E27"
+    ],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H3",
+    "closure_reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E24",
+     "E27",
+     "E28"
+    ],
+    "separating_check": null,
+    "defining_observed": true,
+    "trigger_observations": [],
+    "expected_observations": [
+     "rate_limit_events_seen",
+     "input_missing_or_incomplete"
+    ],
+    "contradicting_observations": [
+     "retry_succeeded",
+     "input_complete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "logs.query on producer"
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "source_unavailable_then_recovered",
+    "related_to": null,
+    "description": "The source dependency throttled or was unavailable for a while, and a later retry succeeded, so the failure cleared without intervention.",
+    "evidence_for": [
+     "E27",
+     "E28"
+    ],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H4",
+    "closure_reason": "contradicted by observation: The latest attempt of the failing component for the affected batch failed.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": true,
+    "trigger_observations": [],
+    "expected_observations": [
+     "rate_limit_events_seen",
+     "retry_succeeded"
+    ],
+    "contradicting_observations": [
+     "retries_exhausted",
+     "batch_still_failing"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "logs.query on producer"
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "request_refused_before_input_arrived",
+    "related_to": null,
+    "description": "The dependency refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so the input never arrived in full.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H5",
+    "closure_reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E24",
+     "E27",
+     "E28"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "dependency_rejected_request",
+     "input_missing_or_incomplete",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [
+     "retry_succeeded",
+     "input_complete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "logs.query on producer"
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "request_refused_by_dependency",
+    "related_to": null,
+    "description": "The dependency answered and refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so retrying cannot succeed.",
+    "evidence_for": [],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H6",
+    "closure_reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E27",
+     "E28"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "dependency_rejected_request"
+    ],
+    "contradicting_observations": [
+     "retry_succeeded"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "logs.query on producer"
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "dependency_throttled_or_down",
+    "related_to": null,
+    "description": "The failing component reports that the dependency throttled its requests.",
+    "evidence_for": [
+     "E27"
+    ],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H7",
+    "closure_reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E27",
+     "E28"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "throttling_error"
+    ],
+    "contradicting_observations": [
+     "retry_succeeded"
+    ],
+    "corroborating_observations": [
+     "rate_limit_events_seen"
+    ],
+    "cheapest_discriminating_check": null
+   },
+   {
+    "source": "playbook:api_dependency",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "dependency_reported_unavailable",
+    "related_to": null,
+    "description": "The failing component reports that the dependency was unavailable or did not reply.",
+    "evidence_for": [
+     "E27"
+    ],
+    "failure_class": "api_dependency",
+    "hypothesis_id": "H8",
+    "closure_reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E27",
+     "E28"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "dependency_unavailable_error"
+    ],
+    "contradicting_observations": [
+     "retry_succeeded",
+     "delivery_unanswered_error"
+    ],
+    "corroborating_observations": [
+     "rate_limit_events_seen"
+    ],
+    "cheapest_discriminating_check": null
+   },
+   {
+    "source": "playbook:auth_permissions",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "entitlement_missing_or_revoked",
+    "related_to": null,
+    "description": "The failing operation was denied by authorisation, and an identity or entitlement change preceded it.",
+    "evidence_for": [],
+    "failure_class": "auth_permissions",
+    "hypothesis_id": "H9",
+    "closure_reason": "defining observation not seen: The failing operation was denied by authorisation. (Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "permission_denied_error",
+     "identity_changed_before_failure"
+    ],
+    "contradicting_observations": [
+     "connection_failure_error"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:auth_permissions",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "connection_path_broken",
+    "related_to": null,
+    "description": "The request never reached authorisation because the connection or name resolution failed.",
+    "evidence_for": [],
+    "failure_class": "auth_permissions",
+    "hypothesis_id": "H10",
+    "closure_reason": "defining observation not seen: The failing operation reports a connection or name-resolution failure. (Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "connection_failure_error"
+    ],
+    "contradicting_observations": [
+     "permission_denied_error"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:auth_permissions",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "access_missing_without_recorded_change",
+    "related_to": null,
+    "description": "The identity lacks the access the operation needs, and no recorded change removed it.",
+    "evidence_for": [],
+    "failure_class": "auth_permissions",
+    "hypothesis_id": "H11",
+    "closure_reason": "defining observation not seen: The failing operation was denied by authorisation. (Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "permission_denied_error"
+    ],
+    "contradicting_observations": [
+     "identity_changed_before_failure"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:auth_permissions",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "credential_replaced_by_change",
+    "related_to": null,
+    "description": "The credential was rejected after a configuration change replaced or altered it.",
+    "evidence_for": [
+     "E20",
+     "E25"
+    ],
+    "failure_class": "auth_permissions",
+    "hypothesis_id": "H12",
+    "closure_reason": "defining observation not seen: The failure reports an expired, revoked or invalid credential. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "credential_rejected_error",
+     "config_change_before_failure",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:auth_permissions",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "credential_rejected",
+    "related_to": null,
+    "description": "The service rejected the credential itself, because it expired, was revoked or was replaced.",
+    "evidence_for": [],
+    "failure_class": "auth_permissions",
+    "hypothesis_id": "H13",
+    "closure_reason": "defining observation not seen: The failure reports an expired, revoked or invalid credential. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "credential_rejected_error"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:auth_permissions",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "certificate_rejected",
+    "related_to": null,
+    "description": "The connection was refused because a certificate expired or could not be verified.",
+    "evidence_for": [],
+    "failure_class": "auth_permissions",
+    "hypothesis_id": "H14",
+    "closure_reason": "defining observation not seen: The failure reports a certificate that was not accepted. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "certificate_rejected_error"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "upstream_input_never_completed",
+    "related_to": null,
+    "description": "A required upstream partition never arrived or arrived incomplete, so the dependent task could not run on a full input.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H15",
+    "closure_reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E24"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "input_missing_or_incomplete",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [
+     "input_complete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "data.profile.get on input_table"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "downstream_step_failed_after_upstream_success",
+    "related_to": null,
+    "description": "Every upstream task succeeded, and the request with which the last step delivers the result to its consumer got no reply.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H16",
+    "closure_reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E13"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "delivery_unanswered_error",
+     "failure_after_successful_upstream",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [
+     "publish_skipped_by_upstream_failure"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "expected_input_never_arrived",
+    "related_to": null,
+    "description": "The run expected for the batch never started because its input batch was never delivered.",
+    "evidence_for": [],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H17",
+    "closure_reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E24"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "input_batch_absent",
+     "expected_run_absent"
+    ],
+    "contradicting_observations": [
+     "input_complete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "data.profile.get on input_table"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "scheduled_run_stopped_by_change",
+    "related_to": null,
+    "description": "A recorded change paused, disabled or moved the job, so the run that was due did not start.",
+    "evidence_for": [],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H18",
+    "closure_reason": "defining observation not seen: The run expected for the affected batch did not start within its cadence and grace. (a run for the affected batch is recorded)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "expected_run_absent",
+     "run_stopped_by_change"
+    ],
+    "contradicting_observations": [
+     "input_batch_absent"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "scheduled_run_never_started",
+    "related_to": null,
+    "description": "The run that was due did not start, and nothing that was read says why.",
+    "evidence_for": [],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H19",
+    "closure_reason": "defining observation not seen: The run expected for the affected batch did not start within its cadence and grace. (a run for the affected batch is recorded)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "expected_run_absent"
+    ],
+    "contradicting_observations": [
+     "input_batch_absent"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "upstream_rescheduled_past_consumer",
+    "related_to": null,
+    "description": "An upstream task was moved to a later time, so the consumer ran before its input was ready.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H20",
+    "closure_reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E13"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "upstream_finished_after_start",
+     "upstream_schedule_changed",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [
+     "publish_skipped_by_upstream_failure"
+    ],
+    "corroborating_observations": [
+     "missing_object_error"
+    ],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "input_not_ready_when_run_started",
+    "related_to": null,
+    "description": "The consumer started before its upstream task had finished the batch.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H21",
+    "closure_reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E13"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "upstream_finished_after_start",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [
+     "publish_skipped_by_upstream_failure"
+    ],
+    "corroborating_observations": [
+     "missing_object_error"
+    ],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "conflicting_concurrent_work",
+    "related_to": null,
+    "description": "The task lost a lock or serialisation conflict with other work on the same data.",
+    "evidence_for": [],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H22",
+    "closure_reason": "defining observation not seen: The failure reports a lock conflict with other work. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "lock_conflict_error"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": null
+   },
+   {
+    "source": "playbook:data_pipeline",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "referenced_object_absent",
+    "related_to": null,
+    "description": "The task needed a table, file or object that did not exist when it ran.",
+    "evidence_for": [],
+    "failure_class": "data_pipeline",
+    "hypothesis_id": "H23",
+    "closure_reason": "defining observation not seen: The failure names a table, file or object that was not found. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "missing_object_error"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:framework_defect",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "runtime_or_code_defect",
+    "related_to": null,
+    "description": "The failure carries an application stack trace and a runtime or dependency version changed while the code stayed the same, or the code itself changed.",
+    "evidence_for": [],
+    "failure_class": "framework_defect",
+    "hypothesis_id": "H24",
+    "closure_reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "stack_trace_in_error",
+     "runtime_or_dependency_changed"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [
+     "program_error"
+    ],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:framework_defect",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "code_release_introduced_failure",
+    "related_to": null,
+    "description": "The application raised an exception and a code release had reached it after the last healthy run.",
+    "evidence_for": [],
+    "failure_class": "framework_defect",
+    "hypothesis_id": "H25",
+    "closure_reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E19",
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "stack_trace_in_error",
+     "code_release_before_failure"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [
+     "program_error"
+    ],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "supported",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "configuration_regression",
+    "related_to": null,
+    "description": "A configuration or infrastructure change reached the affected workload before the first failure.",
+    "evidence_for": [
+     "E20",
+     "E25"
+    ],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H26",
+    "closure_reason": "every expected observation holds and no contradicting observation was seen",
+    "schema_version": "1.0",
+    "evidence_against": [],
+    "separating_check": null,
+    "defining_observed": true,
+    "trigger_observations": [],
+    "expected_observations": [
+     "config_change_before_failure",
+     "task_failed_for_batch"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [
+     "changed_setting_governs_error"
+    ],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "weakened",
+    "relation": "refined",
+    "component": "basalt_shape_readings",
+    "mechanism": "resource_limit_reached",
+    "related_to": "H26",
+    "description": "The workload exhausted memory, disk or compute.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H27",
+    "closure_reason": "explained by the more specific mechanism H26, which satisfies more discriminating observations",
+    "schema_version": "1.0",
+    "evidence_against": [],
+    "separating_check": null,
+    "defining_observed": true,
+    "trigger_observations": [],
+    "expected_observations": [
+     "resource_limit_error"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "unresolved",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "input_growth_exhausted_resources",
+    "related_to": null,
+    "description": "The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.",
+    "evidence_for": [
+     "E20"
+    ],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H28",
+    "closure_reason": "the records that would settle it are not among those available to read",
+    "schema_version": "1.0",
+    "evidence_against": [],
+    "separating_check": null,
+    "defining_observed": true,
+    "trigger_observations": [],
+    "expected_observations": [
+     "resource_limit_error",
+     "input_volume_jump"
+    ],
+    "contradicting_observations": [
+     "input_missing_or_incomplete"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "metrics.query on input_table"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "input_growth_exceeded_time_limit",
+    "related_to": null,
+    "description": "The input grew far beyond its usual size, and the workload ran past a time limit that had been enough before.",
+    "evidence_for": [],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H29",
+    "closure_reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "time_limit_error",
+     "input_volume_jump"
+    ],
+    "contradicting_observations": [
+     "input_missing_or_incomplete",
+     "provider_incident_overlaps_failure"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "metrics.query on input_table"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "time_limit_reached",
+    "related_to": null,
+    "description": "The workload ran past the time limit set for it.",
+    "evidence_for": [],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H30",
+    "closure_reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "time_limit_error"
+    ],
+    "contradicting_observations": [
+     "input_missing_or_incomplete",
+     "provider_incident_overlaps_failure"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:infra_config",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "worker_stopped_before_completion",
+    "related_to": null,
+    "description": "The worker running the task was stopped or lost contact before the task finished.",
+    "evidence_for": [],
+    "failure_class": "infra_config",
+    "hypothesis_id": "H31",
+    "closure_reason": "contradicted by observation: The failure reports exhausted memory, disk or compute.",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "worker_lost_error"
+    ],
+    "contradicting_observations": [
+     "resource_limit_error"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "runs.list on failing_component"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "field_changed_at_source_reader_unchanged",
+    "related_to": null,
+    "description": "A field the reader depends on was removed or renamed at the source, and the reader code that ran in the failing batch still references it.",
+    "evidence_for": [
+     "E19",
+     "E20"
+    ],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H32",
+    "closure_reason": "defining observation not seen: A field present in the healthy input is absent from the failing input. (removed [], added [])",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E29",
+     "E30"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "schema_field_removed",
+     "failure_references_removed_field",
+     "reader_unchanged_between_runs",
+     "reader_expects_removed_field"
+    ],
+    "contradicting_observations": [
+     "failure_references_name_present_in_input"
+    ],
+    "corroborating_observations": [
+     "unknown_field_error"
+    ],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "field_type_changed_at_source",
+    "related_to": null,
+    "description": "A field changed its data type at the source, and the unchanged reader still treats it as the old type.",
+    "evidence_for": [
+     "E19",
+     "E20"
+    ],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H33",
+    "closure_reason": "defining observation not seen: A field of the input has a different data type at the failure than at the healthy run. (type changes: none)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E29",
+     "E30"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "schema_field_type_changed",
+     "failure_involves_changed_field",
+     "reader_unchanged_between_runs"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "required_field_became_optional",
+    "related_to": null,
+    "description": "A field that had to be present became optional at the source, and the output still requires it.",
+    "evidence_for": [],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H34",
+    "closure_reason": "defining observation not seen: A field of the input that was required at the healthy run allows nulls at the failure. (now optional: none)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E29",
+     "E30"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "schema_field_became_optional",
+     "null_violation_error",
+     "failure_involves_changed_field"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "added_field_made_name_ambiguous",
+    "related_to": null,
+    "description": "A second input of the query gained a column whose name the query uses without saying which input it means.",
+    "evidence_for": [
+     "E19",
+     "E20"
+    ],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H35",
+    "closure_reason": "defining observation not seen: One input gained a column whose name another input of the same query already had, and the query does not say which it means. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "joined_input_gained_same_name",
+     "query_rejected_error",
+     "reader_unchanged_between_runs"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "added_field_passed_into_output",
+    "related_to": null,
+    "description": "The input gained a column, and the reader selects every column, so its output no longer fits the table it writes to.",
+    "evidence_for": [],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H36",
+    "closure_reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20",
+     "E29",
+     "E30"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [
+     "producer_change_before_failure"
+    ],
+    "expected_observations": [
+     "schema_rejected_error",
+     "input_gained_field",
+     "reader_takes_every_field"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.schema.get on input_table"
+   },
+   {
+    "source": "playbook:schema_contract",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "arriving_data_does_not_fit_table",
+    "related_to": null,
+    "description": "The table refused what arrived, because its columns or their types are not the declared ones.",
+    "evidence_for": [],
+    "failure_class": "schema_contract",
+    "hypothesis_id": "H37",
+    "closure_reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "schema_rejected_error"
+    ],
+    "contradicting_observations": [
+     "schema_field_type_changed",
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": null
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "unresolved",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "expression_or_join_defect",
+    "related_to": null,
+    "description": "The failing query references a name that exists in the actual input, or joins on keys that are not unique, so the defect is in the transformation itself.",
+    "evidence_for": [],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H38",
+    "closure_reason": "the records that would settle it are not among those available to read",
+    "schema_version": "1.0",
+    "evidence_against": [],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "failure_references_name_present_in_input",
+     "reader_expects_removed_field"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.job.get on failing_job"
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "reader_references_absent_name",
+    "related_to": null,
+    "description": "A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code.",
+    "evidence_for": [
+     "E29",
+     "E30"
+    ],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H39",
+    "closure_reason": "defining observation not seen: The failing run used a different reader code revision from the healthy run. (revisions rev-bam-8 and rev-bam-8)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E19",
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "reader_changed_between_runs",
+     "reader_line_names_failing_field",
+     "failure_names_field_absent_from_input",
+     "input_schema_unchanged"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "warehouse.job.get on failing_job"
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "unresolved",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "duplicate_keys_upstream",
+    "related_to": null,
+    "description": "Duplicate keys already exist in the upstream input, which multiplies rows in a join.",
+    "evidence_for": [],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H40",
+    "closure_reason": "the records that would settle it are not among those available to read",
+    "schema_version": "1.0",
+    "evidence_against": [],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "duplicate_keys_in_input"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [
+     "duplicate_key_error"
+    ],
+    "cheapest_discriminating_check": "data.profile.get on input_table"
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "query_change_introduced_failure",
+    "related_to": null,
+    "description": "The warehouse rejected the query, and a release had changed the query after the last healthy run.",
+    "evidence_for": [],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H41",
+    "closure_reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E19",
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "query_rejected_error",
+     "code_release_before_failure",
+     "failing_line_changed_in_release"
+    ],
+    "contradicting_observations": [
+     "schema_field_removed",
+     "schema_field_type_changed"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "query_error_in_unchanged_code",
+    "related_to": null,
+    "description": "The warehouse rejected the query although its code did not change, so the data now reaches a case the query does not handle.",
+    "evidence_for": [
+     "E19",
+     "E20"
+    ],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H42",
+    "closure_reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "query_rejected_error",
+     "reader_unchanged_between_runs"
+    ],
+    "contradicting_observations": [
+     "code_release_before_failure",
+     "statement_malformed_error",
+     "joined_input_gained_same_name"
+    ],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": null
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "query_change_altered_output",
+    "related_to": null,
+    "description": "The output became abnormal while the input stayed normal, and a release had changed the transformation.",
+    "evidence_for": [],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H43",
+    "closure_reason": "defining observation not seen: A code release reached the failing workload after the last healthy run. (both runs used the same code revision)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E19",
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "code_release_before_failure",
+     "output_anomaly_with_normal_input"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "commit_altered_output",
+    "related_to": null,
+    "description": "The output became abnormal while the input stayed normal, and a commit had changed the transformation; no record says which revision ran.",
+    "evidence_for": [],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H44",
+    "closure_reason": "defining observation not seen: A commit changed the code of the failing workload after the last healthy run; which revision ran is not recorded. (no commit to the code of the workload is recorded in the window)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E25",
+     "E26"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "commit_before_failure",
+     "output_anomaly_with_normal_input"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "deploy.get on failing_pipeline"
+   },
+   {
+    "source": "playbook:sql_transformation",
+    "status": "rejected",
+    "relation": "none",
+    "component": "basalt_shape_readings",
+    "mechanism": "key_not_unique_in_statement",
+    "related_to": null,
+    "description": "The statement found more than one row for a key it requires to be unique.",
+    "evidence_for": [],
+    "failure_class": "sql_transformation",
+    "hypothesis_id": "H45",
+    "closure_reason": "defining observation not seen: The failure reports duplicate rows for a key that must be unique. (the error text reports something else)",
+    "schema_version": "1.0",
+    "evidence_against": [
+     "E20"
+    ],
+    "separating_check": null,
+    "defining_observed": false,
+    "trigger_observations": [],
+    "expected_observations": [
+     "duplicate_key_error"
+    ],
+    "contradicting_observations": [],
+    "corroborating_observations": [],
+    "cheapest_discriminating_check": "data.profile.get on input_table"
+   }
+  ],
+  "stop_reason": "grade reached or no further evidence is obtainable",
+  "dependencies": {
+   "note": "",
+   "centre": "basalt_shape_readings",
+   "upstream": [
+    {
+     "distance": 1,
+     "component": "basalt_sensor_feed",
+     "condition": "received all 12 parts of this batch",
+     "evidence_ids": [
+      "E24"
+     ],
+     "component_type": "table",
+     "schema_version": "1.0"
+    },
+    {
+     "distance": 2,
+     "component": "basalt-sensor-hub",
+     "condition": "has no recorded state for this batch",
+     "evidence_ids": [
+      "E22"
+     ],
+     "component_type": "service",
+     "schema_version": "1.0"
+    }
+   ],
+   "downstream": [
+    {
+     "distance": 1,
+     "component": "basalt_push_readings",
+     "condition": "was skipped",
+     "evidence_ids": [
+      "E13"
+     ],
+     "component_type": "task",
+     "schema_version": "1.0"
+    },
+    {
+     "distance": 2,
+     "component": "basalt-fleet-board",
+     "condition": "has not received the batch that was due",
+     "evidence_ids": [
+      "D1"
+     ],
+     "component_type": "dashboard",
+     "schema_version": "1.0"
+    },
+    {
+     "distance": 2,
+     "component": "basalt-telemetry-dump",
+     "condition": "is at risk: next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+     "evidence_ids": [
+      "E31",
+      "E32"
+     ],
+     "component_type": "extract",
+     "schema_version": "1.0"
+    }
+   ],
+   "propagation": [
+    {
+     "time": "2026-12-14T08:50:00Z",
+     "what": "Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+     "order": 1,
+     "component": "basalt_readings_chain",
+     "evidence_ids": [
+      "E25"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "time": "2026-12-14T09:02:05Z",
+     "what": "failed, the first component to fail",
+     "order": 2,
+     "component": "basalt_shape_readings",
+     "evidence_ids": [
+      "E20"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "time": "2026-12-14T09:02:05Z",
+     "what": "was skipped",
+     "order": 3,
+     "component": "basalt_push_readings",
+     "evidence_ids": [
+      "E13",
+      "E14"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "time": "2026-12-14T09:15:00Z",
+     "what": "has not received the batch that was due, where the alert was raised",
+     "order": 4,
+     "component": "basalt-fleet-board",
+     "evidence_ids": [
+      "D1",
+      "E8"
+     ],
+     "schema_version": "1.0"
+    }
+   ],
+   "schema_version": "1.0"
+  },
+  "coverage_gaps": [
+   "silent-failure baseline for basalt_sensor_feed: only 1 comparable points, need 7"
+  ],
+  "first_bad_run": {
+   "task": "basalt_shape_readings",
+   "batch": "2026-12-14T09:00:00Z",
+   "run_id": "sched-0900",
+   "status": "failed",
+   "evidence_id": "E20",
+   "code_revision": "rev-bam-8"
+  },
+  "history_hints": [],
+  "last_good_run": {
+   "task": "basalt_shape_readings",
+   "batch": "2026-12-14T08:30:00Z",
+   "run_id": "sched-0830",
+   "status": "success",
+   "evidence_id": "E19",
+   "code_revision": "rev-bam-8"
+  },
+  "coverage_notes": [],
+  "schema_version": "1.0",
+  "skipped_checks": [],
+  "observed_differences": []
+ },
+ "recommendation": {
+  "owner": "team-data-platform",
+  "risks": [
+   "The change has not been tested against production data.",
+   "Raising the setting again can change cost or capacity; apply it first to a limited deployment."
+  ],
+  "scope": "infra_config",
+  "status": "proposed_not_applied",
+  "target": "basalt_shape_readings",
+  "decision": {
+   "scope": {
+    "file": null,
+    "kind": "config_setting",
+    "lines": [],
+    "setting": "worker_memory_limit",
+    "resource": "basalt_readings_chain",
+    "revision": "cfg-13",
+    "repository": null,
+    "schema_version": "1.0"
+   },
+   "outcome": "proposed",
+   "reasons": [],
+   "playbook": "infra_config 1.2",
+   "premises": [
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. This explains the failure of basalt_shape_readings.",
+     "question": "Is the cause that this change addresses supported by the records?",
+     "premise_id": "cause_supported",
+     "evidence_ids": [
+      "E20"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "8Gi is the value recorded before change dep-4510",
+     "question": "Is the earlier value to restore on record?",
+     "premise_id": "value_recorded",
+     "evidence_ids": [
+      "E25"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "a configuration change could produce the observed failure",
+     "question": "Do the records tie this change to the failure?",
+     "premise_id": "change_linked",
+     "evidence_ids": [
+      "E25"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "the record names basalt_readings_chain",
+     "question": "Is it certain which resource has to change?",
+     "premise_id": "resource_identified",
+     "evidence_ids": [
+      "E25"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_applying",
+     "needed": "Confirm that worker_memory_limit still has the state shown here",
+     "result": "unknown",
+     "finding": "no later change is on record up to the cutoff; the live state was not read",
+     "question": "Is worker_memory_limit still as this advice found it?",
+     "premise_id": "still_current",
+     "evidence_ids": [],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "config change is among the responses that the infra_config playbook declares",
+     "question": "Does the infra_config playbook allow this kind of response?",
+     "premise_id": "response_allowed",
+     "evidence_ids": [],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_applying",
+     "needed": "Apply the value to one limited deployment first and check it there",
+     "result": "unknown",
+     "finding": "only a person can settle this before the change is carried out",
+     "question": "Does the value work on a limited deployment?",
+     "premise_id": "limited_deployment_validation",
+     "evidence_ids": [],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    },
+    {
+     "stage": "before_proposing",
+     "needed": null,
+     "result": "supported",
+     "finding": "run sched-0830 succeeded before the value was changed",
+     "question": "Is the value to return to known to work?",
+     "premise_id": "state_previous_healthy_value",
+     "evidence_ids": [
+      "E25",
+      "E19"
+     ],
+     "schema_version": "1.0",
+     "conflicting_ids": []
+    }
+   ],
+   "policy_version": "1.2",
+   "schema_version": "1.0"
+  },
+  "exposure": {
+   "assets": [
+    {
+     "name": "basalt-fleet-board",
+     "state": "hurt",
+     "effect": "delivery is past its deadline",
+     "distance": 1,
+     "asset_type": "dashboard",
+     "criticality": "critical",
+     "evidence_ids": [
+      "E8",
+      "D1",
+      "E2",
+      "E3",
+      "E5",
+      "E6"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "basalt-telemetry-dump",
+     "state": "at_risk",
+     "effect": "next scheduled run at 2026-12-14T10:00:00Z will read data downstream of the failure",
+     "distance": 1,
+     "asset_type": "extract",
+     "criticality": "critical",
+     "evidence_ids": [
+      "E15",
+      "E31",
+      "E32"
+     ],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "basalt_push_readings",
+     "state": "unknown",
+     "effect": "no record says how it is now",
+     "distance": 0,
+     "asset_type": "task",
+     "criticality": "unknown",
+     "evidence_ids": [],
+     "schema_version": "1.0"
+    },
+    {
+     "name": "basalt_shape_readings",
+     "state": "hurt",
+     "effect": "it failed for the affected batch",
+     "distance": 0,
+     "asset_type": "task",
+     "criticality": "standard",
+     "evidence_ids": [
+      "E20",
+      "E35"
+     ],
+     "schema_version": "1.0"
+    }
+   ],
+   "target": "worker_memory_limit",
+   "reached": 4,
+   "unknown": [],
+   "starts_at": [
+    "basalt_push_readings",
+    "basalt_shape_readings"
+   ],
+   "truncated": false,
+   "schema_version": "1.0"
+  },
+  "rollback": "If basalt_shape_readings fails with a different error, keep worker_memory_limit at 8Gi, hold publication, keep the last verified output marked stale and investigate the new error. If the change itself raises the memory use or the cost of basalt_shape_readings beyond what team-data-platform accepts, stop the limited rollout and ask team-data-platform to choose a safe value; no record that was read sets that limit. 2Gi is the value that preceded this failure, so it is not a safe fallback.",
+  "rehearsal": null,
+  "acceptance": [
+   {
+    "known": true,
+    "stage": "before",
+    "if_not": "Stop: someone changed it since, so this advice starts from a state that no longer exists.",
+    "expected": "2Gi",
+    "question": "What is worker_memory_limit on basalt_readings_chain now?",
+    "evidence_ids": [
+     "E25"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "known": false,
+    "stage": "before",
+    "if_not": "Do not rerun. Have the owner remove or complete the partial output first.",
+    "expected": "No record that was read states it; the owner of basalt_shape_readings has to.",
+    "question": "Does the output of basalt_shape_readings already hold rows of the affected batch?",
+    "evidence_ids": [],
+    "schema_version": "1.0"
+   },
+   {
+    "known": true,
+    "stage": "after",
+    "if_not": "Stop the rollout, hold publication and escalate; no other value is supported by a healthy run.",
+    "expected": "8Gi, the value in effect when run sched-0830 succeeded",
+    "question": "What is worker_memory_limit on basalt_readings_chain after the change?",
+    "evidence_ids": [
+     "E25",
+     "E19"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "known": true,
+    "stage": "after",
+    "if_not": "If basalt_shape_readings fails with a different error, keep worker_memory_limit at 8Gi, hold publication, keep the last verified output marked stale and investigate the new error. If the change itself raises the memory use or the cost of basalt_shape_readings beyond what team-data-platform accepts, stop the limited rollout and ask team-data-platform to choose a safe value; no record that was read sets that limit. 2Gi is the value that preceded this failure, so it is not a safe fallback.",
+    "expected": "it succeeds, with one published output for the batch",
+    "question": "How does basalt_shape_readings end for the affected batch?",
+    "evidence_ids": [],
+    "schema_version": "1.0"
+   }
+  ],
+  "phase_note": null,
+  "validation": [
+   "Proposed check: confirm worker_memory_limit on basalt_readings_chain is 8Gi and that basalt_shape_readings succeeds for the affected batch"
+  ],
+  "assumptions": [],
+  "description": "Set worker_memory_limit on basalt_readings_chain back to 8Gi (revision cfg-12, before change dep-4510); it was changed from 8Gi to 2Gi before the failure.",
+  "advice_grade": "Medium",
+  "before_after": null,
+  "evidence_ids": [
+   "D1",
+   "E2",
+   "E5",
+   "E6",
+   "E7",
+   "E20",
+   "E25"
+  ],
+  "prerequisites": [
+   "Confirm with the owner that change dep-4510 has no purpose that must be kept",
+   "Confirm that worker_memory_limit still has the state shown here",
+   "Apply the value to one limited deployment first and check it there"
+  ],
+  "response_type": "config_change",
+  "schema_version": "1.0",
+  "proposed_change": {
+   "diff": "- worker_memory_limit: 2Gi\n+ worker_memory_limit: 8Gi",
+   "file": null,
+   "kind": "config_setting",
+   "line": null,
+   "basis": "8Gi is the value recorded before change dep-4510",
+   "label": "PROPOSED, NOT APPLIED",
+   "setting": "worker_memory_limit",
+   "resource": "basalt_readings_chain",
+   "revision": "cfg-13",
+   "operation": "restore_setting",
+   "repository": null,
+   "evidence_ids": [
+    "E25"
+   ],
+   "schema_version": "1.0"
+  },
+  "stop_conditions": [
+   "Stop if worker_memory_limit on basalt_readings_chain no longer has the value this advice starts from: someone has changed it since.",
+   "Stop if basalt_shape_readings fails again in a separate run of the affected batch, with this error or another one.",
+   "Stop before the batch is released if a key is missing or repeated, or if totals, row counts or a null rate do not match the source batch and no record explains the difference."
+  ],
+  "withheld_reason": null,
+  "validation_status": {
+   "check": "rehearsal",
+   "state": "inapplicable",
+   "needed": null,
+   "finding": "only a change to a query can be tried on made-up rows",
+   "complete": true,
+   "required": false,
+   "schema_version": "1.0"
+  },
+  "affected_components": [
+   {
+    "name": "basalt_shape_readings",
+    "effect": "failed first; the advice is about this component",
+    "evidence_ids": [
+     "E20"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "name": "basalt-fleet-board",
+    "effect": "already affected by the failure",
+    "evidence_ids": [
+     "D1",
+     "E2",
+     "E3",
+     "E5",
+     "E6",
+     "E7",
+     "E9"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "name": "basalt-telemetry-dump",
+    "effect": "at risk while the batch is missing",
+    "evidence_ids": [
+     "E31",
+     "E32"
+    ],
+    "schema_version": "1.0"
+   },
+   {
+    "name": "basalt_push_readings",
+    "effect": "reads what basalt_shape_readings writes",
+    "evidence_ids": [
+     "E14"
+    ],
+    "schema_version": "1.0"
+   }
+  ]
+ },
+ "schema_version": "1.0",
+ "ai_contribution": {
+  "roles": [
+   {
+    "role": "planner",
+    "status": "disabled",
+    "details": {},
+    "summary": "checks ordered by rules: identity resolution, separation of hypotheses, cost, name",
+    "accepted": 0,
+    "decision": {
+     "checks": [],
+     "effect": "none; checks ordered by rules: identity resolution, separation of hypotheses, cost, name",
+     "reason": "the model is disabled by configuration",
+     "accepted": [],
+     "attempts": [
+      {
+       "calls": 0,
+       "rival": null,
+       "number": 1,
+       "status": "disabled",
+       "purpose": "order_checks",
+       "trigger": null,
+       "verdict": null,
+       "rejected": [],
+       "latency_s": null,
+       "rule_rank": null,
+       "consequence": "none",
+       "disproved_by": null,
+       "input_tokens": null,
+       "model_choice": null,
+       "model_digest": null,
+       "output_tokens": null,
+       "prompt_sha256": null,
+       "cited_evidence": [],
+       "default_choice": null,
+       "prompt_version": null,
+       "schema_version": "1.0",
+       "fallback_reason": "the model is disabled by configuration",
+       "trigger_evidence": [],
+       "returned_evidence": []
+      }
+     ],
+     "cited_by": [],
+     "rejected": [],
+     "influence": "none",
+     "result_ids": [],
+     "suggestions": [],
+     "schema_version": "1.0",
+     "selected_check": null,
+     "selected_evidence": []
+    },
+    "rejected": 0,
+    "schema_version": "1.0"
+   },
+   {
+    "role": "diagnostician",
+    "status": "disabled",
+    "details": {},
+    "summary": "claims and grade from rules only",
+    "accepted": 0,
+    "decision": {
+     "checks": [],
+     "effect": "none; claims and grade from rules only",
+     "reason": "the model is disabled by configuration",
+     "accepted": [],
+     "attempts": [
+      {
+       "calls": 0,
+       "rival": null,
+       "number": 1,
+       "status": "disabled",
+       "purpose": "add_claims",
+       "trigger": null,
+       "verdict": null,
+       "rejected": [],
+       "latency_s": null,
+       "rule_rank": null,
+       "consequence": "none",
+       "disproved_by": null,
+       "input_tokens": null,
+       "model_choice": null,
+       "model_digest": null,
+       "output_tokens": null,
+       "prompt_sha256": null,
+       "cited_evidence": [],
+       "default_choice": null,
+       "prompt_version": null,
+       "schema_version": "1.0",
+       "fallback_reason": "the model is disabled by configuration",
+       "trigger_evidence": [],
+       "returned_evidence": []
+      }
+     ],
+     "cited_by": [],
+     "rejected": [],
+     "influence": "none",
+     "result_ids": [],
+     "suggestions": [],
+     "schema_version": "1.0",
+     "selected_check": null,
+     "selected_evidence": []
+    },
+    "rejected": 0,
+    "schema_version": "1.0"
+   },
+   {
+    "role": "adviser",
+    "status": "disabled",
+    "details": {},
+    "summary": "recommendation worded by rules",
+    "accepted": 0,
+    "decision": {
+     "checks": [],
+     "effect": "none; recommendation worded by rules",
+     "reason": "the model is disabled by configuration",
+     "accepted": [],
+     "attempts": [
+      {
+       "calls": 0,
+       "rival": null,
+       "number": 1,
+       "status": "disabled",
+       "purpose": "word_advice",
+       "trigger": null,
+       "verdict": null,
+       "rejected": [],
+       "latency_s": null,
+       "rule_rank": null,
+       "consequence": "none",
+       "disproved_by": null,
+       "input_tokens": null,
+       "model_choice": null,
+       "model_digest": null,
+       "output_tokens": null,
+       "prompt_sha256": null,
+       "cited_evidence": [],
+       "default_choice": null,
+       "prompt_version": null,
+       "schema_version": "1.0",
+       "fallback_reason": "the model is disabled by configuration",
+       "trigger_evidence": [],
+       "returned_evidence": []
+      }
+     ],
+     "cited_by": [],
+     "rejected": [],
+     "influence": "none",
+     "result_ids": [],
+     "suggestions": [],
+     "schema_version": "1.0",
+     "selected_check": null,
+     "selected_evidence": []
+    },
+    "rejected": 0,
+    "schema_version": "1.0"
+   },
+   {
+    "role": "narrator",
+    "status": "disabled",
+    "details": {},
+    "summary": "summary built from the validated claims by rules",
+    "accepted": 0,
+    "decision": {
+     "checks": [],
+     "effect": "none; summary built from the validated claims by rules",
+     "reason": "the model is disabled by configuration",
+     "accepted": [],
+     "attempts": [
+      {
+       "calls": 0,
+       "rival": null,
+       "number": 1,
+       "status": "disabled",
+       "purpose": "order_summary",
+       "trigger": null,
+       "verdict": null,
+       "rejected": [],
+       "latency_s": null,
+       "rule_rank": null,
+       "consequence": "none",
+       "disproved_by": null,
+       "input_tokens": null,
+       "model_choice": null,
+       "model_digest": null,
+       "output_tokens": null,
+       "prompt_sha256": null,
+       "cited_evidence": [],
+       "default_choice": null,
+       "prompt_version": null,
+       "schema_version": "1.0",
+       "fallback_reason": "the model is disabled by configuration",
+       "trigger_evidence": [],
+       "returned_evidence": []
+      }
+     ],
+     "cited_by": [],
+     "rejected": [],
+     "influence": "none",
+     "result_ids": [],
+     "suggestions": [],
+     "schema_version": "1.0",
+     "selected_check": null,
+     "selected_evidence": []
+    },
+    "rejected": 0,
+    "schema_version": "1.0"
+   }
+  ],
+  "statement": "The model did not take part in this run; every result comes from rules over the evidence.",
+  "model_name": "disabled",
+  "model_enabled": false,
+  "schema_version": "1.0"
+ },
+ "run_declaration": {
+  "seed": 42,
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "denials": 0,
+  "repairs": 0,
+  "retries": 0,
+  "sampling": {
+   "num_ctx": 8192,
+   "thinking": false,
+   "temperature": 0.2
+  },
+  "elapsed_s": 1.4,
+  "resources": {
+   "worker_cpu_seconds": 0.71,
+   "worker_peak_memory_mb": 869
+  },
+  "cache_hits": 8,
+  "cost_basis": "local compute only; no external service",
+  "model_name": "disabled",
+  "model_calls": 0,
+  "model_digest": "none",
+  "model_time_s": 0.0,
+  "source_calls": {
+   "alert.get": 1,
+   "asset.get": 5,
+   "quota.get": 1,
+   "runs.list": 3,
+   "deploy.get": 2,
+   "logs.query": 1,
+   "policy.get": 1,
+   "contract.get": 1,
+   "lineage.list": 6,
+   "metrics.query": 2,
+   "data.profile.get": 1,
+   "incidents.search": 1,
+   "warehouse.job.get": 1,
+   "service_health.list": 1,
+   "warehouse.schema.get": 1
+  },
+  "token_counts": "none",
+  "coverage_gaps": [
+   "silent-failure baseline for basalt_sensor_feed: only 1 comparable points, need 7"
+  ],
+  "prompt_hashes": {
+   "repair": "e6c2e0abe1ce4d81f682dac1dad049aeefad0496aff6ea5b240d042c154e47ce",
+   "adviser": "c081c866f85c420ee05ea870e84c7f1e8a0cfb0059002c6d3122bfd2fde6bfb5",
+   "planner": "04f7ec2e9f13436a030f1caa9a752983ef88cef731000b0d18df7a7460d66e9e",
+   "narrator": "c60c8bf5ab5d6876543f50e12839e0edd2baf17111d58af7a46b9d1c50abefbe",
+   "diagnostician": "a3a9525d408d6eb49f5d21b2fb3d97ab1e75f9f98df55b8e5168161777e2f8d1"
+  },
+  "ollama_version": null,
+  "schema_version": "1.0",
+  "prompt_versions": {
+   "repair": "2",
+   "adviser": "4",
+   "planner": "5",
+   "narrator": "3",
+   "diagnostician": "3"
+  },
+  "trace_reference": "/api/v1/runs/run_01MB0H4MSYPTBFQ4YQ35EFAMVY/trace",
+  "external_services": [],
+  "playbook_versions": {
+   "generic": "1.0",
+   "gcp_service": "1.2",
+   "data_quality": "1.1",
+   "infra_config": "1.2",
+   "data_pipeline": "1.2",
+   "api_dependency": "1.4",
+   "schema_contract": "1.5",
+   "auth_permissions": "1.2",
+   "framework_defect": "1.2",
+   "sql_transformation": "1.3"
+  },
+  "model_calls_failed": 0,
+  "model_calls_completed": 0
+ }
+}

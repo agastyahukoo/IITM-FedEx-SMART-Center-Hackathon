@@ -6,7 +6,7 @@ from pydantic import Field
 from tracer.domain.base import TracerModel, Verdict
 from tracer.domain.cases import HandleView
 from tracer.domain.package import AiRole, ImpactItem, LoopEntry, TimelineEntry
-from tracer.domain.reasoning import Claim, Hypothesis, Recommendation
+from tracer.domain.reasoning import Claim, Guard, Hypothesis, Recommendation
 
 
 class WorkflowState(TracerModel):
@@ -15,6 +15,7 @@ class WorkflowState(TracerModel):
     data_cutoff: datetime
     deadline: datetime
     environment: str = "unknown"
+    project: str = "unknown"
     input_source: dict[str, Any] = Field(default_factory=dict)
     primary_alert_id: str | None = None
     handles: list[HandleView] = Field(default_factory=list)
@@ -25,6 +26,7 @@ class WorkflowState(TracerModel):
     signal_kind: str | None = None
     signal_verified: bool = True
     disputes: list[dict[str, Any]] = Field(default_factory=list)
+    separate_issues: list[dict[str, Any]] = Field(default_factory=list)
     alerts: list[dict[str, Any]] = Field(default_factory=list)
     lateness: dict[str, Any] = Field(default_factory=dict)
     policy: dict[str, Any] = Field(default_factory=dict)
@@ -57,6 +59,7 @@ class WorkflowState(TracerModel):
     cause: dict[str, Any] = Field(default_factory=dict)
     history_hints: list[dict[str, Any]] = Field(default_factory=list)
     recommendation: Recommendation | None = None
+    prevention: Guard | None = None
     degraded: bool = False
     ai_roles: list[AiRole] = Field(default_factory=list)
     degraded_reasons: list[str] = Field(default_factory=list)
@@ -66,6 +69,9 @@ class WorkflowState(TracerModel):
     follow_up_question: str | None = None
     follow_up_context: dict[str, Any] = Field(default_factory=dict)
     model_check: dict[str, Any] | None = None
+    model_checks: list[dict[str, Any]] = Field(default_factory=list)
+    explanation: dict[str, Any] | None = None
+    second_choice: dict[str, Any] | None = None
 
     def mark_degraded(self, reason: str) -> None:
         self.degraded = True

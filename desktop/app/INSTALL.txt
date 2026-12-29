@@ -1,0 +1,22 @@
+Tracer for Windows 10 and 11 (64-bit)
+
+1. Extract this zip.
+2. Run the installer. It installs for you only and needs no administrator rights.
+   It is not code-signed, so Windows may show a warning. If your organisation
+   blocks unsigned programs, use Tracer in a browser instead (see README.md).
+   "Preparing Tracer" at the end creates the database, so that opening is quick.
+   To update an older version, run the installer over it. Your data stays.
+3. Open Tracer from the Start menu.
+4. Create the administrator account, follow the setup, then add a reviewer.
+
+An AI model is optional. Tracer works without one. To use one, install Ollama from
+https://ollama.com and choose a model during setup or later under Models. You can
+also connect Claude, OpenAI or Ollama Cloud there with an API key.
+
+Try it: sign in as the reviewer, choose Demo > Break the demo parcel hub, and
+watch Tracer find the cause. File > Add a folder of exports reads your own files.
+
+Everything is stored on this computer, in %LOCALAPPDATA%\org.tracer.desktop.
+Nothing leaves it unless you connect an online model. The
+uninstaller asks whether to delete it. Tracer needs about 2 GB of disk and works best with 8 GB of memory.
+Windows may download Microsoft's WebView2 during installation if it is missing.

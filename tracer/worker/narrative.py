@@ -7,7 +7,7 @@ from tracer.domain.package import AiRole, NarrativeLine, RoleDecision
 from tracer.domain.reasoning import Claim
 from tracer.model.prompts import trusted
 from tracer.model.schemas import NarrativeSentence, NarratorOutput
-from tracer.model.structured import call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, model_fallback
 from tracer.worker.book import EvidenceBook
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
@@ -138,7 +138,6 @@ async def narrate(
             AiRole(role="narrator", status="skipped", summary="no validated claims to summarise")
         )
         return fallback
-    cited = {i for c in claims for i in c.supporting_ids}
     payload: dict[str, Any] = {
         "grade": trusted(grade.value),
         "leading_mechanism": trusted(str(state.cause.get("mechanism") or "none")),
@@ -147,16 +146,10 @@ async def narrate(
             {
                 "id": c.claim_id,
                 "statement": said(c),
-                "supporting_ids": c.supporting_ids,
-                "status": trusted(c.status.value),
+                "status": None if c.status.value == "established" else trusted(c.status.value),
             }
             for c in claims
         ],
-        "evidence": [
-            {"id": e.evidence_id, "excerpt": (e.excerpt or "")[:240]}
-            for e in ctx.book.items.values()
-            if e.evidence_id in cited
-        ][:24],
     }
     result = await call_structured(
         deps.model,
@@ -204,6 +197,16 @@ async def narrate(
                 f" claims, {len(kept) - chosen} in its own words"
                 if kept
                 else "none; the rule summary was kept",
+                attempts=[
+                    attempt_of(
+                        "order_summary",
+                        result,
+                        rejected=[r["reason"] for r in rejected],
+                        consequence=f"{len(kept)} sentences kept"
+                        if kept
+                        else "none; the rule summary was kept",
+                    )
+                ],
             ),
         )
     )

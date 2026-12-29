@@ -1,0 +1,49 @@
+body {
+  padding-bottom: 34px;
+}
+#replay {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+}
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+  background: var(--rail);
+  color: var(--ink-muted);
+  font-size: 0.893rem;
+  white-space: nowrap;
+}
+.replay strong {
+  color: var(--warn);
+  font-weight: 600;
+}
+.replay span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.replay button {
+  height: 24px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  cursor: pointer;
+}
+.decide {
+  bottom: 34px;
+}
+.rail-foot,
+a[href^="/api/v1/"][href$="/report.html"] {
+  display: none;
+}
+@media (min-width: 861px) {
+  .rail {
+    height: calc(100vh - 34px);
+  }
+}

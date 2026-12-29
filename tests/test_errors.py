@@ -4,7 +4,22 @@ import pytest
 
 from tracer.worker.analysis.errors import read_error
 
+THROTTLED = {"symptoms": frozenset({"throttled"})}
 CASES: list[tuple[str, str, set[str], dict[str, Any]]] = [
+    (
+        "worded denial",
+        "PermissionDenied: nightly-sync-3 may not query finance.ledger_lines",
+        {"permission"},
+        {"identity": "nightly-sync-3", "tables": ("finance.ledger_lines",)},
+    ),
+    (
+        "worded refusal",
+        "job stopped: courier-svc is not permitted to read ops.dock_plan",
+        {"permission"},
+        {"identity": "courier-svc", "tables": ("ops.dock_plan",)},
+    ),
+    ("rate limit by status alone", "urllib.error.HTTPError: HTTP Error 429: back off", set(), THROTTLED),
+    ("rate limit in words", "partner reply: request rate is above the agreed ceiling", set(), THROTTLED),
     (
         "bigquery name",
         "Unrecognized name: unit_price at [22:7]",

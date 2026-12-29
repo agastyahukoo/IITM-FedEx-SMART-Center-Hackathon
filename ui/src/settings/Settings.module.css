@@ -1,0 +1,143 @@
+.banner {
+  padding: 16px 32px 0;
+}
+.banner a {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.split {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 48px;
+}
+.split nav {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.split nav a {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.split nav a:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.split nav a[aria-current] {
+  background: var(--raised);
+  color: var(--ink);
+}
+.pane,
+.pane > section {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  max-width: 760px;
+}
+.pane :is(h2, h3) + p {
+  margin-top: -12px;
+}
+.stack {
+  display: grid;
+  gap: 18px;
+  max-width: 460px;
+}
+.form {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.form button {
+  justify-self: start;
+}
+.rule {
+  margin-top: -8px;
+  color: var(--ink-muted);
+}
+.connections {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  list-style: none;
+}
+.connections > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 15px;
+  padding: 17px 20px;
+}
+.connections > li + li {
+  border-top: 1px solid var(--line);
+}
+.connections h3 + p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.connections dl {
+  display: grid;
+  gap: 3px;
+  margin-top: 9px;
+  font-size: 0.929rem;
+}
+.connections dl > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+}
+.connections dt {
+  color: var(--ink-faint);
+}
+.connections dd {
+  color: var(--ink-muted);
+}
+.connections dd code + code {
+  margin-left: 12px;
+}
+.icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 24%;
+  background: var(--rail);
+  color: var(--ink-muted);
+  place-items: center;
+}
+.events {
+  display: grid;
+  gap: 6px;
+  margin-top: -8px;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 0.929rem;
+  list-style: none;
+}
+.events li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+}
+.events time {
+  color: var(--ink-faint);
+}
+@media (max-width: 860px) {
+  .banner {
+    padding: 14px 16px 0;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .split nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .events li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

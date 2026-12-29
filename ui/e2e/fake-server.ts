@@ -6,7 +6,40 @@ import { fileURLToPath } from "node:url";
 
 const GOLDEN = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "golden-package.json"), "utf8")) as {
   identity: { incident_id: string };
+  fingerprint: string;
+  review: Record<string, unknown> & { subject: { kind: string } };
+  run_declaration: Record<string, unknown>;
+  ai_contribution: { roles: { role: string; status: string; decision: Record<string, unknown> }[] };
 };
+const OUTCOMES: Record<string, [string, string]> = {
+  approve: ["approved", "Recommendation approved"],
+  reject: ["rejected", "Recommendation rejected"],
+  request_more: ["more_requested", "More evidence requested"],
+};
+
+const ATTEMPT = {
+  number: 1, purpose: "order_checks", status: "used", trigger: null, trigger_evidence: [], default_choice: "warehouse job of the failing run", model_choice: "schema history of zephyr_raw_orders",
+  rule_rank: 2, rival: null, cited_evidence: ["E20"], disproved_by: null, returned_evidence: ["E33", "E34"], verdict: "the check was allowed", consequence: "The schema history was read before the warehouse job.",
+  rejected: [], fallback_reason: null, latency_s: 14.2, calls: 1, input_tokens: 2104, output_tokens: 96,
+};
+
+function modelledPackage() {
+  const copy = structuredClone(GOLDEN);
+  copy.run_declaration["model_name"] = "qwen3:8b-q4_K_M";
+  const planner = copy.ai_contribution.roles.find((role) => role.role === "planner");
+  if (!planner) throw new Error("the package has no planner");
+  planner.status = "used";
+  planner.decision["attempts"] = [
+    ATTEMPT,
+    { ...ATTEMPT, number: 2, purpose: "separate_rivals", status: "rejected", trigger: "two explanations were still open", trigger_evidence: ["E31"], model_choice: null, returned_evidence: [], cited_evidence: [], verdict: null, consequence: "none", rejected: ["the named check was not on the list"], fallback_reason: "the answer named a check that was not offered" },
+  ];
+  return copy;
+}
+
+const BUNDLES = [
+  { bundle_handle: "golden", label: "Renamed field, documented", environment: "production", alert_rule: "dashboard_freshness", alert_asset: "zephyr-sales-dashboard" },
+  { bundle_handle: "quota", label: "Warehouse quota reached", environment: "production", alert_rule: "task_failed", alert_asset: "zephyr_publish_orders" },
+];
 
 const step = (seq: number, type: string, payload: Record<string, unknown>) => ({ seq, ts: `2026-12-14T09:30:0${seq}Z`, stage: "investigate", type, payload });
 const STEPS = [
@@ -17,7 +50,10 @@ const STEPS = [
 ];
 
 interface Options {
+  inbox: boolean;
   locked: boolean;
+  takenByOther: boolean;
+  modelled: boolean;
   offline: boolean;
   failVerification: boolean;
   failDownload: boolean;
@@ -25,7 +61,15 @@ interface Options {
   smallDisk: boolean;
   hardwareDelayMs: number;
   demoHint: boolean;
+  sso?: "sso" | "both";
+  ssoRefused?: string;
   defaultAdmin: boolean;
+  noEngine: boolean;
+  stoppedEngine: boolean;
+  lateRequests: number;
+  connected: string[];
+  online: { name: string; provider: string } | null;
+  setupToken: string | null;
   installed: string[];
   verified: string[];
   completed: boolean;
@@ -88,27 +132,54 @@ export interface FakeServer {
   close: () => Promise<void>;
 }
 
+const SERVICES = [
+  { connection_id: "model_downloads", label: "Model downloads", hosts: ["registry.ollama.ai"], purpose: "Ollama downloads the open models that you choose.", sends: "Only the name of the model.", needs_key: false, key_url: null },
+  { connection_id: "model_search", label: "Model search", hosts: ["ollama.com", "huggingface.co"], purpose: "Looks up models beyond the curated list.", sends: "Only the words you search for.", needs_key: false, key_url: null },
+  { connection_id: "anthropic", label: "Claude", hosts: ["api.anthropic.com"], purpose: "Answers with a Claude model from Anthropic.", sends: "Masked evidence and findings of each new investigation.", needs_key: true, key_url: "https://example.org/keys" },
+  { connection_id: "openai", label: "OpenAI", hosts: ["api.openai.com"], purpose: "Answers with a GPT or Codex model from OpenAI.", sends: "Masked evidence and findings of each new investigation.", needs_key: true, key_url: "https://example.org/keys" },
+  { connection_id: "ollama_cloud", label: "Ollama Cloud", hosts: ["ollama.com"], purpose: "Answers with a large open model that Ollama hosts.", sends: "Masked evidence and findings of each new investigation.", needs_key: true, key_url: "https://example.org/keys" },
+];
+
+const ONLINE_MODELS: Record<string, { name: string; display: string }[]> = {
+  anthropic: [
+    { name: "claude-opus-5-6", display: "Claude Opus 5.6" },
+    { name: "claude-sonnet-5-6", display: "Claude Sonnet 5.6" },
+    { name: "claude-haiku-5-5", display: "Claude Haiku 5.5" },
+  ],
+  openai: [{ name: "gpt-example-codex", display: "gpt-example-codex" }],
+  ollama_cloud: [{ name: "gpt-oss:120b", display: "gpt-oss:120b" }],
+};
+
 export function startFakeServer(port: number, distDir: string): Promise<FakeServer> {
   let options: Options;
-  let setup: { step: number; model_name: string | null; completed: boolean };
+  let decided: Record<string, unknown> | null = null;
+  let writes = 0;
+  let setup: { step: number; model_name: string | null; completed: boolean; rules_only?: boolean };
   let installed: Map<string, string>;
-  let active: { name: string; digest: string; tokens_per_second: number; verified_at: string } | null;
+  let active: { name: string; digest: string; tokens_per_second: number; verified_at: string; provider?: string } | null;
   let downloads: DownloadJob[];
   let verifications: Map<string, VerificationJob>;
   let verified: Set<string>;
   let reviewers: string[];
+  let connections: Map<string, { allowed: boolean; key: string | null }>;
+  let changes: { connection_id: string; label: string; action: string; actor: string; at: string }[];
   let timer: NodeJS.Timeout | undefined;
   let failures = 0;
   let expired = false;
   let passwords: Record<string, string>;
 
   const reset = (next: Partial<Options> = {}) => {
-    options = { locked: false, offline: false, failVerification: false, failDownload: false, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, installed: [], verified: [], completed: false, active: null, ...next };
+    options = { inbox: false, locked: false, takenByOther: false, modelled: false, offline: false, failVerification: false, failDownload: false, sso: undefined, ssoRefused: undefined, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, noEngine: false, stoppedEngine: false, lateRequests: 0, connected: [], online: null, setupToken: null, installed: [], verified: [], completed: false, active: null, ...next };
     setup = { step: 1, model_name: null, completed: options.completed };
+    decided = null;
+    writes = 0;
     installed = new Map(options.installed.map((name) => [name, digestOf(name)]));
     active = options.active
       ? { name: options.active, digest: digestOf(options.active), tokens_per_second: 41.7, verified_at: "2026-12-01T10:00:00Z" }
       : null;
+    if (options.online) active = { name: options.online.name, digest: `online:${options.online.provider}`, tokens_per_second: 96.2, verified_at: "2026-12-01T10:00:00Z", provider: options.online.provider };
+    connections = new Map(SERVICES.map((s) => [s.connection_id, { allowed: !s.needs_key || options.connected.includes(s.connection_id), key: options.connected.includes(s.connection_id) ? "4f2a" : null }]));
+    changes = [];
     downloads = [];
     verifications = new Map();
     verified = new Set([...options.verified, ...(options.active ? [options.active] : [])]);
@@ -222,8 +293,15 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     });
 
   const activeJson = () => ({
-    active: active && { profile_id: "mp_1", ...active, ollama_version: "0.9.6", family: "Qwen", licence: "Apache-2.0" },
+    active: active && { profile_id: "mp_1", provider: "ollama", ...active, ...(active.provider ? { ollama_version: null, family: null, licence: null } : { ollama_version: "0.9.6", family: "Qwen", licence: "Apache-2.0" }) },
     locked: options.locked,
+    rules_only: !active && Boolean(setup.rules_only),
+  });
+
+  const engineRuns = () => !options.noEngine && !options.stoppedEngine;
+  const connectionsJson = () => ({
+    connections: SERVICES.map((s) => ({ ...s, allowed: connections.get(s.connection_id)!.allowed, key_hint: connections.get(s.connection_id)!.key, blocked: options.offline ? "This system is in offline mode, so every outside connection is off." : null, updated_by: null, updated_at: null })),
+    events: changes,
   });
 
   const hardware = () => ({
@@ -248,14 +326,21 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     const url = new URL(request.url ?? "/", "http://fake");
     const user = userOf(request);
     if (path === "/setup/status") {
-      return json(response, 200, { eval_locked: options.locked, offline: options.offline, needs_setup: !options.locked && !setup.completed });
+      return json(response, 200, { eval_locked: options.locked, offline: options.offline, needs_setup: !options.locked && !setup.completed, needs_account: options.setupToken !== null });
     }
     const sessionOf = (name: User) => {
       const flagged = name === "admin" && options.defaultAdmin;
-      return { username: name, role: ACCOUNTS[name].role, csrf_token: ACCOUNTS[name].token, default_password: flagged, default_accounts: flagged ? ["admin"] : [], idle_minutes: 30 };
+      return { username: name, role: ACCOUNTS[name].role, csrf_token: ACCOUNTS[name].token, default_password: flagged, default_accounts: flagged ? ["admin"] : [], idle_minutes: 30, federated: Boolean(options.sso) };
     };
     if (path === "/auth/login" && method === "GET") {
-      return json(response, 200, { mode: "local", demo_hint: options.demoHint ? "Demo reviewer: rita / rita-pass" : null });
+      return json(response, 200, { mode: options.sso ?? "local", sso_label: options.sso ? "Example SSO" : null, demo_hint: options.demoHint ? "Demo reviewer: rita / rita-pass" : null });
+    }
+    if (path === "/auth/sso/start") {
+      const refused = options.ssoRefused;
+      expired = false;
+      response.writeHead(303, { location: refused ? `/#/sign-in/${refused}` : "/", ...(refused ? {} : { "set-cookie": "sid=rita; Path=/; HttpOnly" }) });
+      response.end();
+      return;
     }
     if (path === "/auth/login" && method === "POST") {
       if (failures >= 3) return json(response, 429, { detail: "too many failed sign-in attempts; try again later" });
@@ -269,6 +354,15 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       expired = false;
       response.setHeader("set-cookie", `sid=${name}; Path=/; HttpOnly`);
       return json(response, 200, sessionOf(name));
+    }
+    if (path === "/setup/account" && method === "POST") {
+      const first = await body(request);
+      if (!options.setupToken || first["token"] !== options.setupToken) return json(response, 404, { detail: "this address cannot create the first account" });
+      passwords.admin = String(first["password"]);
+      options.setupToken = null;
+      expired = false;
+      response.setHeader("set-cookie", "sid=admin; Path=/; HttpOnly");
+      return json(response, 201, sessionOf("admin"));
     }
     if (!user || expired) return json(response, 401, { detail: "session expired" });
     if (path === "/auth/me") return json(response, 200, sessionOf(user));
@@ -284,15 +378,60 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       return json(response, 200, { status: "logged_out" });
     }
     if (path === "/models/active" && method === "GET") return json(response, 200, activeJson());
+    if (path === "/incidents/page") {
+      const items = options.inbox ? [{
+        incident_id: url.searchParams.has("cursor") ? "INC-older" : "INC-newer",
+        environment: "production",
+        status: "awaiting_review",
+        asset: url.searchParams.has("cursor") ? "Older critical incident" : "Recent incident",
+        severity: url.searchParams.has("cursor") ? "S1" : "S2",
+        signal_count: 1,
+        first_observed: null,
+        deadline: null,
+        stage: null,
+        review_status: "pending",
+        current_revision: 1,
+      }] : [];
+      return json(response, 200, {
+        items,
+        next_cursor: options.inbox && !url.searchParams.has("cursor") ? "later" : null,
+        all_count: options.inbox ? 2 : 0,
+        pending_count: options.inbox ? 2 : 0,
+        active_count: 0,
+      });
+    }
     if (path === "/incidents") return json(response, 200, []);
-    if (path === "/bundles") return json(response, 200, []);
+    if (path === "/bundles") return json(response, 200, BUNDLES);
+    if (path === "/bundles/golden/runs") return json(response, 202, { incident_id: "INC-1" });
     if (path === "/incidents/INC-1") {
       return json(response, 200, { incident_id: "INC-1", environment: "demo", status: "investigating", asset: null, severity: null, signal_count: 0, first_observed: null, deadline: null, stage: null, review_status: "none", current_revision: null, latest_event_seq: 0, active_run_id: "run-1", revisions: [] });
     }
     if (path === "/incidents/" + GOLDEN.identity.incident_id) {
-      return json(response, 200, { incident_id: GOLDEN.identity.incident_id, environment: "production", status: "awaiting_review", asset: "zephyr-sales-dashboard", severity: "S2", signal_count: 2, first_observed: null, deadline: null, stage: null, review_status: "awaiting_review", current_revision: 1, latest_event_seq: 0, active_run_id: null, revisions: [1] });
+      return json(response, 200, { incident_id: GOLDEN.identity.incident_id, environment: "production", status: decided ? "reviewed" : "awaiting_review", asset: "zephyr-sales-dashboard", severity: "S2", signal_count: 2, first_observed: null, deadline: null, stage: null, review_status: "awaiting_review", current_revision: 1, latest_event_seq: 0, active_run_id: null, revisions: [1] });
     }
-    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1`) return json(response, 200, GOLDEN);
+    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1`) {
+      return json(response, 200, { ...(options.modelled ? modelledPackage() : GOLDEN), review: { ...GOLDEN.review, ...decided } });
+    }
+    if (path === `/incidents/${GOLDEN.identity.incident_id}/packages/1/review` && method === "POST") {
+      const sent = await body(request);
+      const [state, outcome] = OUTCOMES[String(sent["decision"])] ?? ["", ""];
+      writes += 1;
+      if (request.headers["x-csrf-token"] !== ACCOUNTS[user].token) return json(response, 403, { detail: "csrf token missing or wrong" });
+      if (options.takenByOther || decided || sent["fingerprint"] !== GOLDEN.fingerprint || !state) {
+        decided ??= { decision_state: "rejected", outcome: "Recommendation rejected", reviewer_reference: "sam", decided_at: "2026-12-14T09:50:00Z", reason: "decided first" };
+        return json(response, 409, { detail: "stale" });
+      }
+      decided = {
+        decision_state: state,
+        outcome,
+        resolution: state === "approved" ? "Approval records a decision. It does not confirm that the incident is resolved." : null,
+        reviewer_reference: user,
+        decided_at: "2026-12-14T09:50:00Z",
+        reason: sent["reason"] ?? null,
+        question: sent["question"] ?? null,
+      };
+      return json(response, 200, { decision: sent["decision"], outcome, replayed: false });
+    }
     if (path === "/projects") {
       return json(response, 200, [{ project: "parcel-hub", monitored: true, checked_at: "2026-12-14T09:30:00Z", note: "2 abnormal signals" }]);
     }
@@ -302,6 +441,21 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
         ? json(response, 202, { incident_id: "INC-1" })
         : json(response, 422, { detail: "unusable report" });
     }
+    if (path.endsWith("/trial") && method === "POST") {
+      if (request.headers["x-csrf-token"] !== ACCOUNTS[user].token) return json(response, 403, { detail: "csrf token missing or wrong" });
+      const draft = await body(request);
+      const good = String(draft["text"]).includes("src.net_amount_minor as net_cents");
+      return json(response, 200, {
+        status: good ? "confirmed" : "fails",
+        summary: good ? "Your draft runs and returns what the query returned before the failure." : "Your draft does not run on made-up rows.",
+        reproduced: true,
+        recorded_error: null,
+        steps: [{ step: "changed", title: "With your draft", ran: good, outcome: good ? "runs and returns 4 rows, the same as before" : "fails on invalid SQL", columns: ["order_id"], rows: good ? 4 : null }],
+        assumptions: ["The rows are made up."],
+        evidence_ids: [draft["evidence_id"]],
+        engine: "DuckDB",
+      });
+    }
     if (/^\/runs\/[^/]+\/events$/.test(path)) return json(response, 200, Number(url.searchParams.get("after_seq")) ? [] : STEPS);
     if (path.startsWith("/runs/")) return json(response, 200, []);
     if (ACCOUNTS[user].role !== "admin") return json(response, 403, { detail: "administrator role required" });
@@ -309,7 +463,6 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       if (request.headers["x-csrf-token"] !== ACCOUNTS[user].token) return json(response, 403, { detail: "csrf token missing or wrong" });
       if (options.locked) return json(response, 423, { detail: "locked for evaluation" });
     }
-    if (path === "/bundles/golden/runs") return json(response, 202, { incident_id: "INC-1" });
     if (path === "/setup/state" && method === "GET") return json(response, 200, setup);
     if (path === "/setup/state" && method === "PUT") {
       const next = await body(request);
@@ -324,16 +477,48 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       return json(response, 201, { username, role: "reviewer" });
     }
     if (path === "/setup/complete") {
-      if (!active) return json(response, 409, { detail: "choose and verify a model first" });
-      setup = { ...setup, completed: true };
+      const rulesOnly = Boolean((await body(request))["rules_only"]);
+      if (!active && !rulesOnly) return json(response, 409, { detail: "choose and verify a model first" });
+      setup = { ...setup, completed: true, rules_only: rulesOnly };
       return json(response, 200, setup);
     }
-    if (path === "/models/status") return json(response, 200, { locked: options.locked, offline: options.offline, ollama_reachable: true, ollama_version: "0.9.6" });
+    if (path.startsWith("/models/") && options.lateRequests > 0) {
+      options.lateRequests -= 1;
+      return json(response, 502, { detail: "The model service is not reachable." });
+    }
+    if (path === "/models/status") return json(response, 200, { locked: options.locked, offline: options.offline, ollama_reachable: engineRuns(), ollama_version: engineRuns() ? "0.9.6" : null, ollama_state: engineRuns() ? "running" : options.noEngine ? "missing" : "stopped", can_start_ollama: options.stoppedEngine, install_page: "https://example.org/ollama", online_available: true });
+    if (path === "/models/ollama/start") {
+      options.stoppedEngine = false;
+      return json(response, 200, { ollama_state: "running" });
+    }
+    if (path === "/models/connections") return json(response, 200, connectionsJson());
+    const connection = /^\/models\/connections\/([a-z_]+)(\/key)?$/.exec(path);
+    if (connection) {
+      const held = connections.get(connection[1] ?? "");
+      if (!held) return json(response, 404, { detail: "unknown connection" });
+      const next = method === "PUT" ? await body(request) : {};
+      if (!connection[2]) held.allowed = Boolean(next["allowed"]);
+      else if (method === "DELETE") held.key = null;
+      else if (String(next["key"]).length < 20) return json(response, 422, { detail: "that does not look like a complete key" });
+      else held.key = String(next["key"]).slice(-4);
+      const action = connection[2] ? (method === "DELETE" ? "key removed" : "key saved") : held.allowed ? "allowed" : "stopped";
+      changes.unshift({ connection_id: connection[1]!, label: SERVICES.find((s) => s.connection_id === connection[1])!.label, action, actor: "admin", at: new Date().toISOString() });
+      return json(response, 200, connectionsJson());
+    }
+    const online = /^\/models\/online\/([a-z_]+)\/models$/.exec(path);
+    if (online) {
+      const held = connections.get(online[1] ?? "");
+      if (!held?.allowed || !held.key) return json(response, 409, { detail: "This connection is not allowed." });
+      return json(response, 200, {
+        models: (ONLINE_MODELS[online[1] ?? ""] ?? []).map((m) => ({ ...m, provider: online[1], active: active?.name === m.name, verification: verified.has(m.name) ? { verification_id: "v2", passed: true, tokens_per_second: 96.2, verified_at: "2026-12-01T10:00:00Z" } : null })),
+      });
+    }
     if (path === "/models/hardware") {
       if (options.hardwareDelayMs) await new Promise((done) => setTimeout(done, options.hardwareDelayMs));
       return json(response, 200, hardware());
     }
     if (path === "/models/catalogue") return json(response, 200, catalogueJson());
+    if (path === "/models/installed" && method === "GET" && !engineRuns()) return json(response, 502, { detail: "Ollama is not running." });
     if (path === "/models/installed" && method === "GET") return json(response, 200, installedJson());
     if (path === "/models/installed" && method === "DELETE") {
       const name = url.searchParams.get("name") ?? "";
@@ -405,9 +590,10 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     if (path === "/models/active" && method === "POST") {
       const next = await body(request);
       const name = String(next["name"]);
-      if (!installed.has(name)) return json(response, 404, { detail: "the model is not installed" });
+      const provider = next["provider"] ? String(next["provider"]) : undefined;
+      if (!provider && !installed.has(name)) return json(response, 404, { detail: "the model is not installed" });
       if (!verified.has(name)) return json(response, 409, { detail: "the model must pass verification before it can be activated" });
-      active = { name, digest: digestOf(name), tokens_per_second: 41.7, verified_at: new Date().toISOString() };
+      active = { name, digest: provider ? `online:${provider}` : digestOf(name), tokens_per_second: 41.7, verified_at: new Date().toISOString(), ...(provider ? { provider } : {}) };
       return json(response, 200, { active: activeJson().active });
     }
     if (path === "/models/browse") {
@@ -427,7 +613,7 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       expired = true;
       return json(response, 200, { ok: true });
     }
-    if (url.pathname === "/__state") return json(response, 200, { installed: [...installed.keys()], active: active?.name ?? null, setup, reviewers });
+    if (url.pathname === "/__state") return json(response, 200, { installed: [...installed.keys()], active: active?.name ?? null, setup, reviewers, writes, decided });
     if (url.pathname.startsWith("/api/v1/")) return api(request, response, url.pathname.slice("/api/v1".length));
     const file = normalize(join(distDir, url.pathname === "/" ? "index.html" : url.pathname));
     if (!file.startsWith(distDir)) return json(response, 403, { detail: "forbidden" });

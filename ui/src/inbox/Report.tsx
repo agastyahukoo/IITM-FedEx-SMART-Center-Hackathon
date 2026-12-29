@@ -9,7 +9,7 @@ export function Watching({ projects }: { projects: Project[] }) {
   const watched = projects.filter((p) => p.monitored);
   if (!watched.length) return null;
   return (
-    <p className="hint" data-testid="watching">
+    <p data-testid="watching">
       Watching{" "}
       {watched.map((p) => `${p.project} (${p.note ?? "not checked yet"}, last check ${ago(p.checked_at)})`).join(", ")}
     </p>
@@ -41,8 +41,8 @@ export function Report({ projects, open }: { projects: Project[]; open: (inciden
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <button>
-          <MessageSquareWarning size={16} />
+        <button className="btn primary">
+          <MessageSquareWarning size={16} aria-hidden="true" />
           Report a problem
         </button>
       </Dialog.Trigger>
@@ -72,13 +72,13 @@ export function Report({ projects, open }: { projects: Project[]; open: (inciden
             />
           </label>
           {error && (
-            <p role="alert" className="warn">
+            <p role="alert" className="callout">
               {error}
             </p>
           )}
           <div className="actions">
-            <Dialog.Close disabled={busy}>Cancel</Dialog.Close>
-            <button className="bright" disabled={busy || words.trim().length < 8} onClick={() => void send()}>
+            <Dialog.Close className="btn ghost" disabled={busy}>Cancel</Dialog.Close>
+            <button className="btn primary" disabled={busy || words.trim().length < 8} onClick={() => void send()}>
               {busy ? "Starting…" : "Start investigation"}
             </button>
           </div>

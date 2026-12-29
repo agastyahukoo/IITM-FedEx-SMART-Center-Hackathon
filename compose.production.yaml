@@ -1,0 +1,377 @@
+name: tracer-production
+
+x-limits: &limits
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  group_add: ["${SECRETS_GID:?run tools/production_init.py first}"]
+  pids_limit: 512
+  logging:
+    driver: json-file
+    options:
+      max-size: 20m
+      max-file: "5"
+
+x-tracer: &tracer
+  <<: *limits
+  image: ${TRACER_IMAGE:?name the image of this release by digest}
+  user: "10001:10001"
+  tmpfs:
+    - /tmp:size=256m,mode=1777
+    - /bundles:size=1m,mode=0555
+
+x-common: &common
+  TRACER_DEPLOYMENT: production
+  TRACER_MODE: live
+  TRACER_TRANSPORT__MODE: tls
+  TRACER_TRANSPORT__AUTHORITY: /run/secrets/authority
+  TRACER_STORAGE__ENCRYPTION: ${STORAGE_ENCRYPTION:?say how the volumes and backups are encrypted, managed or customer_managed}
+  TRACER_STORAGE__KEY_REFERENCE: ${STORAGE_KEY_REFERENCE:-}
+  TRACER_MODEL__ENABLED: ${MODEL_ENABLED:-true}
+  TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+  TRACER_MODEL__DIGEST: ${MODEL_DIGEST:-}
+  TRACER_EVAL_LOCK: "true"
+  TRACER_OFFLINE: "true"
+
+services:
+  postgres:
+    <<: *limits
+    image: ${DATABASE_IMAGE:?name the database image of this release by digest}
+    user: "999:999"
+    entrypoint: ["/bin/sh", "/etc/tracer/database.sh"]
+    command:
+      - postgres
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/run/tls/server.crt
+      - -c
+      - ssl_key_file=/run/tls/server.key
+      - -c
+      - ssl_min_protocol_version=TLSv1.2
+      - -c
+      - hba_file=/etc/tracer/pg_hba.conf
+      - -c
+      - password_encryption=scram-sha-256
+    environment:
+      POSTGRES_USER: migrator
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+      POSTGRES_DB: tracer
+    tmpfs:
+      - /tmp:size=64m
+      - /run/tls:size=1m,uid=999,gid=999,mode=0700
+      - /var/run/postgresql:size=1m,uid=999,gid=999
+    shm_size: 256m
+    volumes:
+      - database:/var/lib/postgresql/data
+    secrets: [database_password, database_certificate, database_key]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U migrator -d tracer"]
+      interval: 5s
+      retries: 30
+    networks: [db_migrate, db_gateway, db_worker, db_api]
+
+  migrate:
+    <<: *tracer
+    restart: "no"
+    command: ["python", "-m", "tracer.ops.migrate"]
+    environment:
+      <<: *common
+      TRACER_DB__MIGRATOR_URL_FILE: /run/secrets/migrator_url
+      TRACER_PASSWORD_APP_API_FILE: /run/secrets/password_app_api
+      TRACER_PASSWORD_APP_WORKER_FILE: /run/secrets/password_app_worker
+      TRACER_PASSWORD_APP_GATEWAY_FILE: /run/secrets/password_app_gateway
+      TRACER_PASSWORD_APP_MODELS_FILE: /run/secrets/password_app_models
+      TRACER_PASSWORD_APP_RETENTION_FILE: /run/secrets/password_app_retention
+      TRACER_ADMIN_FILE: /run/secrets/first_admin
+    secrets:
+      - authority
+      - migrator_url
+      - password_app_api
+      - password_app_worker
+      - password_app_gateway
+      - password_app_models
+      - password_app_retention
+      - first_admin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [db_migrate]
+
+  gateway:
+    <<: *tracer
+    command: ["tracer-gateway"]
+    environment:
+      <<: *common
+      TRACER_DB__GATEWAY_URL_FILE: /run/secrets/gateway_url
+      TRACER_GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+      TRACER_TRANSPORT__CERTIFICATE: /run/secrets/gateway_certificate
+      TRACER_TRANSPORT__KEY: /run/secrets/gateway_key
+      TRACER_LIVE__ROOT: /sources
+      TRACER_LIVE__SNAPSHOTS: /snapshots
+      TRACER_GATEWAY__LISTEN: 0.0.0.0
+      TRACER_BUDGET__IN_FLIGHT: ${READS_AT_ONCE:-8}
+    secrets: [authority, gateway_url, gateway_token, gateway_certificate, gateway_key]
+    volumes:
+      - snapshots:/snapshots
+      - ${SOURCES_DIR:?name the folder that holds one folder of exports per project}:/sources:ro
+    mem_limit: ${GATEWAY_MEMORY:-3g}
+    healthcheck: &tls_health
+      test:
+        - CMD
+        - python
+        - -c
+        - "import ssl, urllib.request as r; r.urlopen('https://127.0.0.1:8081/readyz', context=ssl.create_default_context(cafile='/run/secrets/authority'))"
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [db_gateway, internal]
+
+  worker:
+    <<: *tracer
+    command: ["tracer-worker"]
+    environment:
+      <<: *common
+      TRACER_DB__WORKER_URL_FILE: /run/secrets/worker_url
+      TRACER_GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+      TRACER_GATEWAY__URL: https://gateway:8081
+      TRACER_MODEL__URL: https://model:11443
+      TRACER_MODEL__IN_FLIGHT: ${MODEL_CALLS_AT_ONCE:-1}
+      TRACER_WORKER__SLOTS: ${WORKER_SLOTS:-2}
+      TRACER_WORKER__PER_PROJECT: ${RUNS_PER_PROJECT:-2}
+      TRACER_WORKER__ALIVE_FILE: /tmp/alive
+      TRACER_BUDGET__IN_FLIGHT: ${READS_AT_ONCE:-8}
+    secrets: [authority, worker_url, gateway_token]
+    mem_limit: ${WORKER_MEMORY:-1g}
+    stop_grace_period: 45s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/alive') > 60)"
+      interval: 15s
+      retries: 20
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks: [db_worker, internal, model]
+
+  api:
+    <<: *tracer
+    command: ["tracer-api"]
+    environment:
+      <<: *common
+      TRACER_DB__API_URL_FILE: /run/secrets/api_url
+      TRACER_SESSION_SECRET_FILE: /run/secrets/session_secret
+      TRACER_WEBHOOK_SECRET_FILE: /run/secrets/webhook_secret
+      TRACER_INTERNAL_TOKEN_FILE: /run/secrets/internal_token
+      TRACER_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+      TRACER_TRANSPORT__CERTIFICATE: /run/secrets/api_certificate
+      TRACER_TRANSPORT__KEY: /run/secrets/api_key
+      TRACER_MANAGER__URL: ""
+      TRACER_WEBHOOK__PROJECT: ${ALERT_PROJECT:-}
+      TRACER_AUTH__LISTEN: 0.0.0.0
+      TRACER_AUTH__BIND: 0.0.0.0
+      TRACER_AUTH__PUBLIC_URL: ${PUBLIC_URL:?the https address reviewers open}
+      TRACER_AUTH__TRUSTED_PROXIES: ${INGRESS_ADDRESS:-172.30.250.10}
+      TRACER_AUTH__IDLE_MINUTES: ${IDLE_MINUTES:-30}
+      TRACER_SECURE_COOKIES: "true"
+    secrets:
+      - authority
+      - api_url
+      - session_secret
+      - webhook_secret
+      - internal_token
+      - metrics_token
+      - api_certificate
+      - api_key
+    mem_limit: ${API_MEMORY:-2g}
+    healthcheck:
+      <<: *tls_health
+      test:
+        - CMD
+        - python
+        - -c
+        - "import ssl, urllib.request as r; r.urlopen('https://127.0.0.1:8080/api/v1/readyz', context=ssl.create_default_context(cafile='/run/secrets/authority'))"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      db_api:
+      front:
+
+  ingress:
+    <<: *limits
+    image: ${INGRESS_IMAGE:?name the ingress image of this release by digest}
+    user: "101:101"
+    tmpfs: ["/tmp:size=64m,uid=101,gid=101"]
+    secrets: [authority, public_certificate, public_key]
+    ports:
+      - "${BIND:-0.0.0.0}:${PUBLIC_PORT:-443}:8443"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      edge:
+      front:
+        ipv4_address: ${INGRESS_ADDRESS:-172.30.250.10}
+
+  model:
+    <<: *limits
+    profiles: [model]
+    image: ${MODEL_FRONT_IMAGE:?name the model front image of this release by digest}
+    user: "101:101"
+    tmpfs: ["/tmp:size=64m,uid=101,gid=101"]
+    secrets: [model_certificate, model_key]
+    depends_on: [ollama]
+    networks: [model, inference]
+
+  ollama:
+    <<: *limits
+    profiles: [model]
+    image: &ollama ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+    user: "10002:10002"
+    environment:
+      HOME: /tmp
+      OLLAMA_MODELS: /models/models
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: ${MODEL_CALLS_AT_ONCE:-1}
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    mem_limit: ${MODEL_MEMORY:-16g}
+    volumes:
+      - models:/models:ro
+    networks: [inference]
+
+  model-prep:
+    profiles: [setup]
+    image: *ollama
+    entrypoint: ["/bin/bash", "/prepare.sh"]
+    environment:
+      MODEL_NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+    volumes:
+      - models:/root/.ollama
+      - ./docker/ollama/prepare.sh:/prepare.sh:ro
+      - .:/work
+    networks: [setup]
+
+  operations:
+    <<: *tracer
+    profiles: [operations]
+    restart: "no"
+    image: ${TRACER_OPERATIONS_IMAGE:?name the operations image of this release by digest}
+    environment:
+      <<: *common
+      TRACER_LIVE__SNAPSHOTS: /snapshots
+      TRACER_DB__MIGRATOR_URL_FILE: /run/secrets/migrator_url
+      TRACER_DB__RETENTION_URL_FILE: /run/secrets/retention_url
+      TRACER_PASSWORD_APP_API_FILE: /run/secrets/password_app_api
+      TRACER_PASSWORD_APP_WORKER_FILE: /run/secrets/password_app_worker
+      TRACER_PASSWORD_APP_GATEWAY_FILE: /run/secrets/password_app_gateway
+      TRACER_PASSWORD_APP_MODELS_FILE: /run/secrets/password_app_models
+      TRACER_PASSWORD_APP_RETENTION_FILE: /run/secrets/password_app_retention
+    secrets:
+      - authority
+      - migrator_url
+      - retention_url
+      - password_app_api
+      - password_app_worker
+      - password_app_gateway
+      - password_app_models
+      - password_app_retention
+    volumes:
+      - snapshots:/snapshots
+      - ${BACKUPS_DIR:-./backups}:/backups
+      - ${ACCESS_DIR:-./access}:/access:ro
+    networks: [db_migrate]
+
+volumes:
+  database:
+  snapshots:
+  models:
+
+networks:
+  db_migrate:
+    internal: true
+  db_gateway:
+    internal: true
+  db_worker:
+    internal: true
+  db_api:
+    internal: true
+  internal:
+    internal: true
+  model:
+    internal: true
+  inference:
+    internal: true
+  front:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${FRONT_SUBNET:-172.30.250.0/28}
+          ip_range: ${FRONT_DYNAMIC_RANGE:-172.30.250.0/29}
+  edge:
+  setup:
+
+secrets:
+  authority:
+    file: ${SECRETS_DIR:?run tools/production_init.py first}/authority.crt
+  database_password:
+    file: ${SECRETS_DIR}/database_password
+  database_certificate:
+    file: ${SECRETS_DIR}/postgres.crt
+  database_key:
+    file: ${SECRETS_DIR}/postgres.key
+  migrator_url:
+    file: ${SECRETS_DIR}/migrator_url
+  retention_url:
+    file: ${SECRETS_DIR}/retention_url
+  api_url:
+    file: ${SECRETS_DIR}/api_url
+  worker_url:
+    file: ${SECRETS_DIR}/worker_url
+  gateway_url:
+    file: ${SECRETS_DIR}/gateway_url
+  password_app_api:
+    file: ${SECRETS_DIR}/password_app_api
+  password_app_worker:
+    file: ${SECRETS_DIR}/password_app_worker
+  password_app_gateway:
+    file: ${SECRETS_DIR}/password_app_gateway
+  password_app_models:
+    file: ${SECRETS_DIR}/password_app_models
+  password_app_retention:
+    file: ${SECRETS_DIR}/password_app_retention
+  first_admin:
+    file: ${SECRETS_DIR}/first_admin
+  gateway_token:
+    file: ${SECRETS_DIR}/gateway_token
+  session_secret:
+    file: ${SECRETS_DIR}/session_secret
+  webhook_secret:
+    file: ${SECRETS_DIR}/webhook_secret
+  internal_token:
+    file: ${SECRETS_DIR}/internal_token
+  metrics_token:
+    file: ${SECRETS_DIR}/metrics_token
+  gateway_certificate:
+    file: ${SECRETS_DIR}/gateway.crt
+  gateway_key:
+    file: ${SECRETS_DIR}/gateway.key
+  api_certificate:
+    file: ${SECRETS_DIR}/api.crt
+  api_key:
+    file: ${SECRETS_DIR}/api.key
+  model_certificate:
+    file: ${SECRETS_DIR}/model.crt
+  model_key:
+    file: ${SECRETS_DIR}/model.key
+  public_certificate:
+    file: ${SECRETS_DIR}/public.crt
+  public_key:
+    file: ${SECRETS_DIR}/public.key

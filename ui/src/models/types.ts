@@ -88,6 +88,7 @@ export interface ActiveProfile {
   family: string | null;
   licence: string | null;
   activated_at?: string | null;
+  provider?: string;
 }
 
 export interface ActiveState {
@@ -101,6 +102,48 @@ export interface ServiceStatus {
   offline: boolean;
   ollama_reachable: boolean;
   ollama_version: string | null;
+  ollama_state?: EngineState;
+  can_start_ollama?: boolean;
+  install_page?: string | null;
+  online_available?: boolean;
+}
+
+export type EngineState = "running" | "starting" | "stopped" | "missing";
+
+export interface Connection {
+  connection_id: string;
+  label: string;
+  hosts: string[];
+  purpose: string;
+  sends: string;
+  needs_key: boolean;
+  key_url: string | null;
+  key_hint: string | null;
+  allowed: boolean;
+  blocked: string | null;
+  updated_by: string | null;
+  updated_at: string | null;
+}
+
+export interface ConnectionEvent {
+  connection_id: string;
+  label: string;
+  action: string;
+  actor: string;
+  at: string | null;
+}
+
+export interface Connections {
+  connections: Connection[];
+  events: ConnectionEvent[];
+}
+
+export interface OnlineModel {
+  name: string;
+  display: string;
+  provider: string;
+  verification: VerificationSummary | null;
+  active: boolean;
 }
 
 export type DownloadState = "queued" | "downloading" | "verifying" | "complete" | "failed" | "cancelled";
@@ -159,6 +202,7 @@ export interface SetupStatus {
   eval_locked: boolean;
   offline: boolean;
   needs_setup: boolean;
+  needs_account?: boolean;
 }
 
 export interface SetupState {

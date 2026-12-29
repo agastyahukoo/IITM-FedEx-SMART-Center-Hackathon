@@ -10,7 +10,7 @@ from tracer.domain.reasoning import Claim, ClaimStatus, Hypothesis, HypothesisSt
 from tracer.worker.analysis.attribution import unconfirmed
 from tracer.worker.analysis.consumption import confirms
 from tracer.worker.analysis.facts import FactResult
-from tracer.worker.analysis.runs import attempts_for, batch_of, confirmed_elsewhere, disputing
+from tracer.worker.analysis.runs import attempts_for, batch_of, confirmed_elsewhere, disputing, job_link
 from tracer.worker.book import EvidenceBook
 from tracer.worker.restate import recorded
 
@@ -35,6 +35,7 @@ class ValidationContext:
     verdict: Verdict | None = None
     impact_since: datetime | None = None
     leading_id: str | None = None
+    excluded_jobs: frozenset[str] = frozenset()
 
 
 def record_text(book: EvidenceBook, ident: str) -> str | None:
@@ -65,6 +66,9 @@ def check_citations(claim: Claim, vc: ValidationContext) -> str:
     cited = [*claim.supporting_ids, *claim.conflicting_ids]
     if not claim.supporting_ids:
         return f"{FAIL}: no supporting record cited"
+    excluded = sorted(vc.excluded_jobs.intersection(claim.supporting_ids))
+    if excluded and (claim.on_chain or claim.relation in CAUSAL | {"failed"}):
+        return f"{FAIL}: {', '.join(excluded)} could not be linked to the investigated execution"
     missing = [i for i in cited if i not in vc.book.items and i not in vc.book.derivations]
     if missing:
         return f"{FAIL}: unknown or cross-incident ids {missing}"
@@ -77,11 +81,12 @@ def check_citations(claim: Claim, vc: ValidationContext) -> str:
     for ident in claim.supporting_ids:
         if problem := derivation_problem(vc.book, ident):
             return f"{FAIL}: {problem}"
-    texts = [t for i in cited if (t := record_text(vc.book, i)) is not None]
+    backing = [i for i in claim.supporting_ids if i not in claim.conflicting_ids]
+    texts = [t for i in backing if (t := record_text(vc.book, i)) is not None]
     haystack = " ".join(texts)
     for snippet in claim.quoted:
         if normalise(snippet) not in haystack:
-            return f"{FAIL}: quoted text not found in cited records: {snippet[:60]!r}"
+            return f"{FAIL}: a quoted text is in none of the records cited for the claim"
     for value in claim.values:
         if normalise(str(value)) not in haystack:
             return f"{FAIL}: value {value!r} not found in cited records"
@@ -132,7 +137,15 @@ def typed_support(claim: Claim, vc: ValidationContext) -> str:
             name = evidence.values.get("task") or vc.book.name_of(evidence)
             status = str(evidence.values.get("status") or evidence.values.get("state") or "").lower()
             batch = str(evidence.values.get("batch") or "")
-            if name == claim.subject and status == "failed" and batch in claim.object:
+            if evidence.source_type == "warehouse_job":
+                if status == "failed" and any(
+                    run.values.get("task") == claim.subject
+                    and str(run.values.get("batch") or "") in claim.object
+                    and job_link(run, evidence).status == "compatible"
+                    for run in vc.book.of_type("task_run")
+                ):
+                    return PASS
+            elif name == claim.subject and status == "failed" and batch in claim.object:
                 return disputed(claim, evidence, vc.book) or PASS
         return f"{FAIL}: no cited run of {claim.subject} failed for the stated batch"
     if claim.relation in CAUSAL:
@@ -240,12 +253,18 @@ def check_propagation(claim: Claim, vc: ValidationContext) -> str:
 
 
 def strongest_rival(hypotheses: list[Hypothesis]) -> Hypothesis | None:
-    others = [h for h in hypotheses if h.status is not HypothesisStatus.supported and h.source != "generic"]
+    others = [
+        h
+        for h in hypotheses
+        if h.source != "generic"
+        and (h.status is not HypothesisStatus.supported or h.relation == "independent")
+    ]
     if not others:
         return None
     return max(
         others,
         key=lambda h: (
+            h.relation in {"competes", "independent"},
             h.status is not HypothesisStatus.rejected and h.defining_observed,
             h.status is not HypothesisStatus.rejected and bool(h.evidence_for),
             len(h.evidence_for),
@@ -299,7 +318,24 @@ def validate_claims(claims: list[Claim], vc: ValidationContext) -> tuple[list[Cl
 
 
 def independent_origins(ids: list[str], book: EvidenceBook) -> int:
-    return len({origin_of(e) for i in ids if (e := book.items.get(i)) is not None})
+    pending = list(ids)
+    seen: set[str] = set()
+    origins: set[str] = set()
+    copies: set[tuple[str, str]] = set()
+    while pending:
+        ident = pending.pop()
+        if ident in seen:
+            continue
+        seen.add(ident)
+        if derived := book.derivations.get(ident):
+            pending.extend(derived.inputs)
+        elif evidence := book.items.get(ident):
+            signature = (evidence.source_type, evidence.sha256)
+            if evidence.sha256 and signature in copies:
+                continue
+            copies.add(signature)
+            origins.add(origin_of(evidence))
+    return len(origins)
 
 
 def origin_of(evidence: Evidence) -> str:

@@ -1,0 +1,34 @@
+.gauge {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  font-size: 0.929rem;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+.head strong {
+  font-weight: 500;
+}
+.head span {
+  color: var(--ink-muted);
+}
+.track {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hover);
+}
+.track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.track > .short {
+  background: var(--warn);
+}

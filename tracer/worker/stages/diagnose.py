@@ -7,9 +7,10 @@ from tracer.domain.base import Grade, Verdict
 from tracer.domain.evidence import Evidence
 from tracer.domain.package import AiRole, ImpactItem, LoopEntry, RoleDecision
 from tracer.domain.reasoning import Claim, ClaimKind, Hypothesis, HypothesisStatus
+from tracer.gateway.catalog import ASSET_TYPES
 from tracer.model.prompts import trusted
 from tracer.model.schemas import DiagnosticianOutput
-from tracer.model.structured import call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, model_fallback
 from tracer.worker.analysis.consumption import confirms, consumed_at, earlier_failure
 from tracer.worker.analysis.facts import (
     CHANGE_FACTS,
@@ -17,6 +18,7 @@ from tracer.worker.analysis.facts import (
     SECOND_HAND_FACTS,
     FactContext,
     FactResult,
+    change_kind,
     evaluate_all,
     in_force_since,
     undated_snapshots,
@@ -34,7 +36,7 @@ from tracer.worker.analysis.traversal import build_graph, downstream
 from tracer.worker.book import EvidenceBook
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
-from tracer.worker.grading import grade_cause, pick_leading
+from tracer.worker.grading import CauseGrade, grade_cause, pick_leading
 from tracer.worker.grounding import unsupported
 from tracer.worker.relations import severity_factors
 from tracer.worker.restate import FLAGGED, SYSTEM_ID, denies, names_of, recorded, sentences
@@ -58,6 +60,10 @@ MECHANISM_FACTS = (
     "dependency_rejected_request",
     "schema_field_type_changed",
     "schema_field_became_optional",
+    "input_volume_jump",
+    "joined_input_gained_same_name",
+    "input_gained_field",
+    "reader_takes_every_field",
     "output_anomaly_with_normal_input",
     "failure_references_removed_field",
     "failure_names_field_absent_from_input",
@@ -74,6 +80,8 @@ MECHANISM_FACTS = (
     "upstream_finished_after_start",
     "publish_skipped_by_upstream_failure",
 )
+REPORTED = {*SYMPTOM_FACTS, "resource_limit_error"}
+INPUT_FACTS = {"input_volume_jump", "input_gained_field", "joined_input_gained_same_name"}
 MAX_RETURNS = 2
 
 SAYS_MORE = {
@@ -83,6 +91,7 @@ SAYS_MORE = {
 LIES_IN_CODE = {"schema_contract", "sql_transformation", "framework_defect"}
 MODEL_EVIDENCE = 18
 IMPACT_TYPES = {"dashboard", "extract"}
+MOST_USERS = 6
 
 
 def describe_change(values: dict[str, Any]) -> str:
@@ -130,7 +139,7 @@ def trigger_gap(
             reason = result.note or "no record shows it"
             claim = FACTS[fact_id].description.rstrip(".")
             return f"Not established that {claim[0].lower()}{claim[1:]}: {reason}."
-    if leading.expected_observations[0] in SYMPTOM_FACTS and not set(CHANGE_FACTS) & set(
+    if leading.expected_observations[0] in SYMPTOM_FACTS and not {*CHANGE_FACTS, *INPUT_FACTS} & set(
         leading.expected_observations
     ):
         return "What led to it is not established: no recorded change to this workload in the window explains it."
@@ -153,9 +162,9 @@ def unique(ids: list[str]) -> list[str]:
 
 class ClaimBuilder:
     def __init__(
-        self, ctx: RunContext, state: WorkflowState, fc: FactContext, leading: Hypothesis | None
+        self, book: EvidenceBook, state: WorkflowState, fc: FactContext, leading: Hypothesis | None
     ) -> None:
-        self.ctx, self.state, self.fc, self.leading = ctx, state, fc, leading
+        self.book, self.state, self.fc, self.leading = book, state, fc, leading
         self.claims: list[Claim] = []
         run = fc.failing_run()
         self.failure_time: datetime | None = run.event_time if run else None
@@ -188,9 +197,9 @@ class ClaimBuilder:
         elif relation == "initiated":
             deployment = next(
                 (
-                    self.ctx.book.items[i]
+                    self.book.items[i]
                     for i in supporting
-                    if i in self.ctx.book.items and self.ctx.book.items[i].source_type == "deployment_event"
+                    if i in self.book.items and self.book.items[i].source_type == "deployment_event"
                 ),
                 None,
             )
@@ -219,7 +228,7 @@ class ClaimBuilder:
             statement=statement,
             **fields,
         )
-        if claim.origin == "model" and (known := recorded(claim, self.ctx.book)[0]):
+        if claim.origin == "model" and (known := recorded(claim, self.book)[0]):
             claim = claim.model_copy(update={"statement": known, "kind": ClaimKind.observed})
         self.claims.append(claim)
         return claim
@@ -242,7 +251,7 @@ class ClaimBuilder:
 
     def build_chain(self) -> list[Claim]:
         state, fc = self.state, self.fc
-        lateness = [d.derivation_id for d in self.ctx.book.derivations.values() if d.kind == "lateness"]
+        lateness = [d.derivation_id for d in self.book.derivations.values() if d.kind == "lateness"]
         if lateness and state.lateness.get("late"):
             self.add(
                 "observed",
@@ -255,10 +264,10 @@ class ClaimBuilder:
         failing = fc.failing_run()
         component = state.locations.get("first_failing_component")
         if failing is not None and component:
-            tried = attempts_for(self.ctx.book, component, state.target_batch)
+            tried = attempts_for(self.book, component, state.target_batch)
             against, backing = disputing(tried, failing), []
             if against:
-                backing = [e for a in tried if a.state == "conflict" for e in corroborating(self.ctx.book, a)]
+                backing = [e for a in tried if a.state == "conflict" for e in corroborating(self.book, a)]
             self.add(
                 "failed",
                 component,
@@ -284,7 +293,8 @@ class ClaimBuilder:
                 *messages,
                 *self.leading.trigger_observations,
             ]
-        mechanism_fact = next((f for f in expected if f in MECHANISM_FACTS), None)
+        telling = [f for f in expected if f in MECHANISM_FACTS]
+        mechanism_fact = next((f for f in telling if f in INPUT_FACTS), telling[0] if telling else None)
         for fact_id in expected:
             result = self.result(fact_id)
             if (
@@ -311,7 +321,8 @@ class ClaimBuilder:
         if mechanism_fact:
             result = self.result(mechanism_fact)
             if result is not None and result.holds is True and result.evidence_ids:
-                said = [i for f in messages if (r := self.result(f)) for i in r.evidence_ids]
+                told = [*messages, *(f for f in expected if f in REPORTED and f not in messages)]
+                said = [i for f in told if (r := self.result(f)) and r.holds is True for i in r.evidence_ids]
                 cited = list(dict.fromkeys([*result.evidence_ids, *said]))
                 self.add(
                     "caused",
@@ -328,7 +339,7 @@ class ClaimBuilder:
         for fact_id in expected:
             result = self.result(fact_id)
             if result is not None and result.holds is True and self.is_change(fact_id, result):
-                records = [e for i in result.evidence_ids if (e := self.ctx.book.items.get(i))]
+                records = [e for i in result.evidence_ids if (e := self.book.items.get(i))]
                 changes = [e for e in records if e.source_type == "deployment_event"] or records
                 times = [e.event_time for e in changes if e.event_time]
                 self.add(
@@ -344,7 +355,7 @@ class ClaimBuilder:
                 )
                 if result.detail.get("clock_disagreement"):
                     claim = self.claims[-1]
-                    batch = self.ctx.book.items[result.detail["ordered_by"]]
+                    batch = self.book.items[result.detail["ordered_by"]]
                     self.claims[-1] = claim.model_copy(
                         update={
                             "cause_time": batch.event_time,
@@ -360,7 +371,7 @@ class ClaimBuilder:
         if failed:
             return f"failure of {component}"
         if self.state.signal_kind == "stalled_run":
-            handle = self.ctx.book.handle_by_name(component) if component else None
+            handle = self.book.handle_by_name(component) if component else None
             waits = handle is not None and handle.resource_type == "table"
             return f"missing run of {self.state.alerting_asset if waits else component}"
         if self.fc.service_failure() is not None:
@@ -369,7 +380,7 @@ class ClaimBuilder:
 
     def is_change(self, fact_id: str, result: FactResult) -> bool:
         return fact_id in CHANGE_FACTS and any(
-            (e := self.ctx.book.items.get(i)) is not None and e.source_type == "deployment_event"
+            (e := self.book.items.get(i)) is not None and e.source_type == "deployment_event"
             for i in result.evidence_ids
         )
 
@@ -384,7 +395,7 @@ class ClaimBuilder:
         records = [
             e
             for i in result.evidence_ids
-            if i not in own and (e := self.ctx.book.items.get(i)) and not self.measures_batch(e)
+            if i not in own and (e := self.book.items.get(i)) and not self.measures_batch(e)
         ]
         times = [
             (in_force_since(self.fc, e)[0] or e.event_time)
@@ -404,9 +415,55 @@ class ClaimBuilder:
         revisions = {
             e.revision
             for i in ids
-            if (e := self.ctx.book.items.get(i)) and e.source_type == "repo_file" and e.revision
+            if (e := self.book.items.get(i)) and e.source_type == "repo_file" and e.revision
         }
         return next(iter(revisions)) if len(revisions) == 1 else None
+
+
+async def read_owners(ctx: RunContext, state: WorkflowState, root: str) -> None:
+    roles = fact_context(ctx, state).roles
+    named = [ctx.book.handle_by_name(root), roles.get("input_table"), roles.get("producer")]
+    handles = {h.handle: h for h in named if h is not None and h.resource_type in ASSET_TYPES}
+    await ctx.read_many(
+        [
+            {"capability": "asset.get", "handle": h, "question": f"Who owns {h.display_name}?"}
+            for h in handles.values()
+        ]
+    )
+
+
+async def read_users(ctx: RunContext, state: WorkflowState, root: str) -> None:
+    pipeline = fact_context(ctx, state).roles.get("failing_pipeline")
+    if pipeline is None or pipeline.display_name == root:
+        return
+    shared = [
+        e
+        for e in ctx.book.of_type("deployment_event")
+        if e.values.get("target") == pipeline.display_name and change_kind(e.values) != "code"
+    ]
+    if not shared:
+        return
+    asked = {"capability": "runs.list", "handle": pipeline}
+    await ctx.read_many([{**asked, "question": f"Which steps run in {pipeline.display_name}?"}])
+    steps = {str(r.values.get("task")) for r in ctx.book.where("task_run", pipeline=pipeline.display_name)}
+    known = {str(e["from"]) for e in state.edges}
+    handles = [h for n in sorted(steps - known - {root}) if (h := ctx.book.handle_by_name(n))]
+    await ctx.read_many(
+        [
+            {"capability": "lineage.list", "handle": h, "question": f"What consumes {h.display_name}?"}
+            for h in handles[:MOST_USERS]
+        ]
+    )
+    merge_lineage(ctx.book, state)
+    readers = {str(e["to"]) for e in state.edges if str(e["from"]) in steps - {root}}
+    consumers = [h for n in sorted(readers) if (h := ctx.book.handle_by_name(n))]
+    await ctx.read_many(
+        [
+            {"capability": "asset.get", "handle": h, "question": f"How critical is {h.display_name}?"}
+            for h in consumers[:MOST_USERS]
+            if h.resource_type in IMPACT_TYPES
+        ]
+    )
 
 
 async def trace_downstream(ctx: RunContext, state: WorkflowState, root: str) -> None:
@@ -619,7 +676,15 @@ def note_open_rival(state: WorkflowState, leading: Hypothesis | None = None) -> 
         return
     what = (rival.description or rival.mechanism.replace("_", " ")).rstrip(".")
     reason = (rival.closure_reason or "not yet tested").rstrip(".")
-    if reason.startswith("explained by the more specific mechanism"):
+    if rival.relation == "independent":
+        question = f"Which part of the failure does the other cause explain ({rival.hypothesis_id})? {what}. It is {reason}."
+        issue = {
+            "text": f"A second cause is supported as well ({rival.hypothesis_id}): {what}. Correcting the first cause alone may not be enough.",
+            "evidence_ids": rival.evidence_for,
+        }
+        if issue not in state.separate_issues:
+            state.separate_issues.append(issue)
+    elif rival.relation == "refined":
         question = f"A less specific reading also fits ({rival.hypothesis_id}): {what}. It is {reason}."
     elif rival.defining_observed or rival.evidence_for:
         question = f"Could another cause fit ({rival.hypothesis_id})? {what}. It stays {rival.status.value}: {reason}."
@@ -636,7 +701,11 @@ def suspected_text(
         return None
     initiated = next((c.statement for c in claims if c.relation == "initiated"), None)
     found = next(
-        (r.says for f in leading.expected_observations if (r := fc.results.get(f)) and r.holds and r.says),
+        (
+            r.says
+            for f in sorted(leading.expected_observations, key=lambda f: f not in INPUT_FACTS)
+            if (r := fc.results.get(f)) and r.holds and r.says
+        ),
         None,
     )
 
@@ -697,6 +766,16 @@ RELATIONS = frozenset(
 )
 
 
+def known_relation(claim: Claim) -> str:
+    return claim.relation if claim.relation in RELATIONS else "other"
+
+
+def told_checks(claim: Claim) -> dict[str, str]:
+    if claim.origin != "model":
+        return claim.validator_results
+    return {name: result.partition(":")[0] for name, result in claim.validator_results.items()}
+
+
 def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list[Claim]) -> None:
     role = next((r for r in state.ai_roles if r.role == "diagnostician" and r.status == "used"), None)
     if role is None:
@@ -704,7 +783,7 @@ def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list
     role.accepted = sum(c.origin == "model" for c in kept)
     role.rejected = sum(c.origin == "model" for c in rejected)
     role.details["rejected_claims"] = [
-        {"relation": c.relation, "checks": c.validator_results} for c in rejected if c.origin == "model"
+        {"relation": known_relation(c), "checks": told_checks(c)} for c in rejected if c.origin == "model"
     ][:6]
     if role.accepted == 0 and role.rejected:
         role.status = "rejected"
@@ -715,7 +794,7 @@ def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list
         rejected=[
             {
                 "claim": c.claim_id,
-                "relation": c.relation if c.relation in RELATIONS else "other",
+                "relation": known_relation(c),
                 "cites": ", ".join(i for i in c.supporting_ids if SYSTEM_ID.fullmatch(i)),
                 "reason": ", ".join(k for k, v in c.validator_results.items() if v.startswith("fail")),
             }
@@ -724,6 +803,7 @@ def record_diagnostician(state: WorkflowState, kept: list[Claim], rejected: list
         ][:6],
         reason="each claim must cite evidence and pass every validator check",
         effect=f"added {len(model_kept)} validated claims" if model_kept else "no claim was added",
+        attempts=role.decision.attempts,
     )
 
 
@@ -794,6 +874,8 @@ def note_grade_proposal(state: WorkflowState, rule: Grade, final: Grade, proposa
         effect = f"its grade {proposed.value} matched the rule grade {rule.value}"
     role.summary = f"{role.accepted} model claims kept, {role.rejected} rejected by the validator; {effect}"
     role.decision.effect = f"{role.decision.effect}; {effect}"
+    for attempt in role.decision.attempts:
+        attempt.consequence = role.decision.effect
 
 
 def evidence_for_model(ctx: RunContext, builder: ClaimBuilder) -> list[Evidence]:
@@ -865,6 +947,7 @@ async def model_claims(
                 "proposed_claims": len(result.value.claims),
                 "proposed_grade": result.value.proposed_grade,
             },
+            decision=RoleDecision(attempts=[attempt_of("add_claims", result)]),
         )
     )
     cited = [i for i in result.value.doubt_evidence_ids if i in ctx.book.items or i in ctx.book.derivations]
@@ -885,6 +968,52 @@ def note_limits(state: WorkflowState, fc: FactContext) -> None:
         )
 
 
+def cap_grade(
+    grade: CauseGrade, state: WorkflowState, fc: FactContext, claims: list[Claim], least: int
+) -> None:
+    if not state.signal_verified and grade.grade is Grade.high:
+        grade.grade = Grade.medium
+        grade.reasons.append("the alert itself could not be verified, so the grade is capped at Medium")
+    if grade.grade is Grade.high and any(
+        d.kind == "metric_anomaly" and d.result.get("flagged") and d.result.get("points", least) < least
+        for d in fc.book.derivations.values()
+    ):
+        grade.grade = Grade.medium
+        grade.reasons.append("the usual value rests on few measurements, so the grade is capped at Medium")
+        grade.missing_checks.append(f"at least {least} earlier measurements of the value that changed")
+    if grade.leading is not None and "commit_before_failure" in grade.leading.expected_observations:
+        if grade.grade is Grade.high:
+            grade.grade = Grade.medium
+        grade.reasons.append(
+            "a commit is recorded but not which revision ran, so the grade is at most Medium"
+        )
+        component = fc.state.locations.get("first_failing_component") or "the failing step"
+        grade.missing_checks.append(f"the run record of {component} with the code revision it used")
+    cited = {i for c in claims if c.on_chain for i in c.supporting_ids}
+    if any((e := fc.book.items.get(i)) and e.values.get("time_basis") for i in cited):
+        if grade.grade is Grade.high:
+            grade.grade = Grade.medium
+        grade.reasons.append(
+            "two copies of a file show the change but not when it was made, so the grade is at most Medium"
+        )
+        grade.missing_checks.append("a record of when the change in that file was made")
+    if (
+        grade.grade is Grade.high
+        and fc.service_failure() is not None
+        and not any(c.relation == "initiated" and c.on_chain for c in claims)
+    ):
+        grade.grade = Grade.medium
+        grade.reasons.append(
+            "the service's own log proves the symptom, and no record shows what led to it, so the grade is at most Medium"
+        )
+    if state.locations.get("lineage_unverified") and grade.grade is Grade.high:
+        grade.grade = Grade.medium
+    if state.locations.get("lineage_unverified"):
+        grade.reasons.append(
+            "no recorded lineage connects the failing component to the alerting asset, so the grade is at most Medium"
+        )
+
+
 async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> WorkflowState:
     ctx.trace.stage = "diagnose"
     ctx.trace.emit("stage_started", question="What is the cause, and what does it affect?")
@@ -896,9 +1025,11 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
     proposed: GradeProposal | None = None
     claims: list[Claim] = []
     if state.diagnosable() and root:
-        builder = ClaimBuilder(ctx, state, fc, leading)
+        builder = ClaimBuilder(ctx.book, state, fc, leading)
         builder.build_chain()
         await trace_downstream(ctx, state, root)
+        await read_owners(ctx, state, root)
+        await read_users(ctx, state, root)
         fc = fact_context(ctx, state)
         evaluate_all(fc)
         state.impact = classify_impact(ctx, state, root)
@@ -917,6 +1048,7 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
             state.verdict,
             state.target_batch,
             leading.hypothesis_id if leading else None,
+            frozenset(link.job.evidence_id for link in fc.warehouse_links() if link.status != "compatible"),
         )
         note_open_rival(state, leading)
         kept, rejected = validate_claims(builder.claims, context)
@@ -925,8 +1057,8 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
                 "claim_rejected",
                 detail={
                     "claim_id": claim.claim_id,
-                    "relation": claim.relation,
-                    "checks": claim.validator_results,
+                    "relation": known_relation(claim),
+                    "checks": told_checks(claim),
                 },
             )
         claims = kept
@@ -943,51 +1075,18 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
         note_grade_proposal(state, rule, grade.grade, proposed)
         if grade.grade.rank < rule.rank:
             grade.reasons.append(
-                f"the local model lowered {rule.value} to {grade.grade.value} for a doubt of its own that is not"
+                f"the model lowered {rule.value} to {grade.grade.value} for a doubt of its own that is not"
                 f" verified, citing {', '.join(proposed.evidence_ids)}: “{proposed.doubt}”"
             )
     if grade.leading is None and root and state.diagnosable() and (gap := state_behind(fc, root)):
         grade.missing_checks.insert(1, gap)
-    if not state.signal_verified and grade.grade is Grade.high:
-        grade.grade = Grade.medium
-        grade.reasons.append("the alert itself could not be verified, so the grade is capped at Medium")
     least = ctx.settings.anomaly.min_points
-    if grade.grade is Grade.high and any(
-        d.kind == "metric_anomaly" and d.result.get("flagged") and d.result.get("points", least) < least
-        for d in ctx.book.derivations.values()
-    ):
-        grade.grade = Grade.medium
-        grade.reasons.append("the usual value rests on few measurements, so the grade is capped at Medium")
-    if grade.leading is not None and "commit_before_failure" in grade.leading.expected_observations:
-        if grade.grade is Grade.high:
-            grade.grade = Grade.medium
-        grade.reasons.append(
-            "a commit is recorded but not which revision ran, so the grade is at most Medium"
-        )
-    cited = {i for c in state.claims if c.on_chain for i in c.supporting_ids}
-    if any((e := ctx.book.items.get(i)) and e.values.get("time_basis") for i in cited):
-        if grade.grade is Grade.high:
-            grade.grade = Grade.medium
-        grade.reasons.append(
-            "two copies of a file show the change but not when it was made, so the grade is at most Medium"
-        )
-    if (
-        grade.grade is Grade.high
-        and fc.service_failure() is not None
-        and not any(c.relation == "initiated" and c.on_chain for c in state.claims)
-    ):
-        grade.grade = Grade.medium
-        grade.reasons.append(
-            "the service's own log proves the symptom, and no record shows what led to it, so the grade is at most Medium"
-        )
-    if state.locations.get("lineage_unverified") and grade.grade is Grade.high:
-        grade.grade = Grade.medium
-    if state.locations.get("lineage_unverified"):
-        grade.reasons.append(
-            "no recorded lineage connects the failing component to the alerting asset, so the grade is at most Medium"
-        )
+    cap_grade(grade, state, fc, claims, least)
+    by_rules = grade_cause(state.hypotheses, claims, fc.results, ctx.book, located=located)
+    cap_grade(by_rules, state, fc, claims, least)
     state.cause = {
         "grade": grade.grade.value,
+        "rule_grade": by_rules.grade.value,
         "reasons": grade.reasons,
         "hypothesis_id": grade.leading.hypothesis_id if grade.leading else None,
         "mechanism": grade.leading.mechanism if grade.leading else None,
@@ -1010,6 +1109,22 @@ async def diagnose(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workflo
         else state.failure_class_provisional
     )
     note_candidates(state, fc)
+    for link in fc.warehouse_links():
+        if link.status != "compatible":
+            question = (
+                f"Provide the warehouse job record for the failing attempt. "
+                f"Record {link.job.evidence_id} could not be linked because "
+                f"{', '.join(link.reasons)}."
+            )
+            if question not in state.open_questions:
+                state.open_questions.append(question)
+                ctx.trace.emit(
+                    "check_replayed",
+                    question="Does the warehouse job match the failing attempt?",
+                    evidence_ids=[link.job.evidence_id],
+                    outcome=link.status,
+                    detail={"reasons": list(link.reasons)},
+                )
     note_single_origin(ctx, state, grade.grade, claims)
     match_history(ctx, state, fc)
     state.facts = {k: {"holds": v.holds, "evidence": v.evidence_ids} for k, v in fc.results.items()}

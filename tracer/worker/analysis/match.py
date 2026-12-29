@@ -149,7 +149,7 @@ GRANTED_VERB = {
     "delete": re.compile(r"(?i)(?:delete|remove|drop)$"),
 }
 DENIED_VERB = re.compile(
-    r"(?i)(?:(?:not|no longer) (?:\w+ )?(?:allowed|permitted|authori[sz]ed|able) to|cannot|can't|denied|refused)\s+(?:to\s+)?(\w+)"
+    r"(?i)(?:(?:not|no longer) (?:\w+ )?(?:allowed|permitted|authori[sz]ed|able) to|cannot|can't|may not|denied|refused)\s+(?:to\s+)?(\w+)"
 )
 
 

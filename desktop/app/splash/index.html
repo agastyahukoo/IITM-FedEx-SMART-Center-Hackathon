@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tracer</title>
+    <link rel="stylesheet" href="splash.css" />
+    <script src="splash.js" defer></script>
+  </head>
+  <body>
+    <header id="bar">
+      <button type="button" data-ask="minimise" aria-label="Minimise">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+      </button>
+      <button type="button" data-ask="maximise" aria-label="Maximise">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1.5" /></svg>
+      </button>
+      <button type="button" data-ask="close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
+      </button>
+    </header>
+    <main>
+      <img src="icon.svg" alt="" width="56" height="56" />
+      <h1>Tracer</h1>
+      <div class="line"><i></i></div>
+      <p id="text" role="status">Starting</p>
+      <div id="failed" hidden>
+        <pre id="detail"></pre>
+        <button type="button" data-ask="retry">Try again</button>
+        <button type="button" data-ask="data">Open the logs</button>
+      </div>
+    </main>
+  </body>
+</html>

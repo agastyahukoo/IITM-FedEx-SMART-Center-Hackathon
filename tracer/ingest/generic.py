@@ -280,6 +280,7 @@ def runs(rows: list[Row], source: str, into: Collected) -> None:
                 "warehouse_job_id": text_of(row, "job"),
                 "code_revision": text_of(row, "revision"),
                 "region": text_of(row, "region"),
+                **{key: row[key] for key in ("environment", "project") if key in row},
                 **(
                     {"identity": str(ran_as)}
                     if (ran_as := row.get("service_account") or row.get("run_as"))

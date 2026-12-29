@@ -4,3 +4,7 @@
 *.ndjson text eol=lf
 *.jsonl text eol=lf
 *.sql text eol=lf
+
+desktop/** text=auto eol=lf
+*.png binary
+*.ico binary

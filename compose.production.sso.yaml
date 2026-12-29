@@ -1,0 +1,34 @@
+services:
+  api:
+    environment:
+      TRACER_OIDC__ISSUER: ${OIDC_ISSUER:?}
+      TRACER_OIDC__CLIENT_ID: ${OIDC_CLIENT_ID:?}
+      TRACER_OIDC__CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+      TRACER_OIDC__PROXY: http://identity-proxy:8888
+      TRACER_AUTH__LOCAL_LOGIN: ${LOCAL_LOGIN:-admin}
+      TRACER_SCIM_TOKEN_FILE: /run/secrets/scim_token
+    secrets: [oidc_client_secret, scim_token]
+    networks:
+      identity:
+
+  identity-proxy:
+    image: ${PROXY_IMAGE:?name the proxy image by digest}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    volumes:
+      - ${IDENTITY_ALLOWLIST:?one line per host of the identity provider}:/etc/tinyproxy/allowlist.txt:ro
+    networks: [identity, egress]
+
+networks:
+  identity:
+    internal: true
+  egress:
+
+secrets:
+  oidc_client_secret:
+    file: ${SECRETS_DIR}/oidc_client_secret
+  scim_token:
+    file: ${SECRETS_DIR}/scim_token

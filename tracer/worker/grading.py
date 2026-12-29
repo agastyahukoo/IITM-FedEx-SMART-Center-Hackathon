@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from tracer.domain.base import Grade
 from tracer.domain.reasoning import Claim, ClaimStatus, Hypothesis, HypothesisStatus
 from tracer.worker.analysis.facts import (
+    ABSENCE_FACTS,
     FACTS,
     LOCATION_FACTS,
     SECOND_HAND_FACTS,
@@ -59,8 +60,14 @@ def pick_leading(
     return max(candidates, key=lambda h: strength(h, known), default=None)
 
 
+STEP_BACK = {"input_volume_jump"}
+
+
 def competes(other: Hypothesis, leading: Hypothesis) -> bool:
     if other.hypothesis_id == leading.hypothesis_id:
+        return False
+    held, asked = (set(h.expected_observations) - LOCATION_FACTS for h in (leading, other))
+    if held < asked and asked - held <= STEP_BACK and other.status is not HypothesisStatus.supported:
         return False
     contained = {
         *leading.expected_observations,
@@ -163,6 +170,7 @@ def grade_cause(
 ) -> CauseGrade:
     leading = pick_leading(hypotheses, facts)
     rival = strongest_rival([h for h in hypotheses if leading is None or competes(h, leading)])
+    apart = [h for h in hypotheses if h.relation == "independent" and h is not leading]
     if leading is None:
         reasons = ["no mechanism is supported by the evidence read"]
         if (known := facts.get("no_known_mechanism_explains")) is not None and known.note:
@@ -178,19 +186,34 @@ def grade_cause(
         established = all(c.status is ClaimStatus.established for c in chain)
         support_ids = sorted({i for c in chain for i in c.supporting_ids})
         origins = independent_origins(support_ids, book)
+        link_origins = {c.claim_id: independent_origins(c.supporting_ids, book) for c in chain}
         rival_rejected = rival is None or (
             rival.status is HypothesisStatus.rejected and bool(rival.evidence_against)
         )
         idle = rival is not None and not rival_rejected and unsupported_rival(rival, leading, facts, located)
         contradictions = [c for c in chain if c.conflicting_ids]
         triggered = trigger_known(leading, facts)
-        if established and origins >= 2 and (rival_rejected or idle) and not contradictions and triggered:
+        inferred = bool(ABSENCE_FACTS & set(leading.expected_observations)) and not any(
+            c.relation == "initiated" for c in chain
+        )
+        if (
+            established
+            and origins >= 2
+            and all(link_origins.values())
+            and not apart
+            and (rival_rejected or idle)
+            and not contradictions
+            and triggered
+            and not inferred
+        ):
             reasons = [
                 "mechanism claim established",
                 "every link from trigger to symptom established"
                 if any(c.relation == "initiated" for c in chain)
                 else "every link from the immediate cause to the symptom established; what set it off is not on record",
-                f"{origins} independent origins corroborate",
+                f"{origins} independent origins corroborate the chain ("
+                + ", ".join(f"{claim}: {count}" for claim, count in link_origins.items())
+                + ")",
                 f"no record supports the strongest rival {rival.hypothesis_id}, which stays an open question"
                 if idle and rival is not None
                 else "strongest rival rejected with evidence",
@@ -203,12 +226,27 @@ def grade_cause(
             reasons.append("at least one causal link is inferred, not established")
         if origins < 2:
             reasons.append(f"only {origins} independent origin supports the chain")
-        if not rival_rejected and rival is not None:
-            reasons.append(f"rival {rival.hypothesis_id} is {rival.status.value}")
+        if apart:
+            reasons.append(
+                f"{', '.join(h.hypothesis_id for h in apart)} is supported on records of its own, so this may not be the whole cause"
+            )
+        elif not rival_rejected and rival is not None:
+            reasons.append(
+                f"rival {rival.hypothesis_id} is {rival.status.value}"
+                + (f"; {rival.separating_check} would separate them" if rival.separating_check else "")
+            )
         if contradictions:
             reasons.append("conflicting records remain on the chain")
         if not triggered:
             reasons.append("the mechanism is shown, but no record proves what set it off")
+        if inferred:
+            reasons.append(
+                "the mechanism rests on a record that is missing; no record shows what became of the batch"
+            )
+            missing = [
+                *missing,
+                "The delivery or load record of the missing batch, which would show whether it was sent, delayed or lost",
+            ]
         rule = Grade.medium
         if origins < 2 and set(leading.expected_observations) - LOCATION_FACTS <= SECOND_HAND_FACTS:
             rule = Grade.low

@@ -1,0 +1,151 @@
+{
+ "seed": 55213,
+ "cases": {
+  "f01": {
+   "set": "frozen",
+   "evidence": "26dc835ce08928c3b9e51e5a7a32fff27a0730a0371d6ed89fc6f53881095a0a",
+   "decisive": [
+    {
+     "why": "the contract that names the replacement",
+     "source_type": "data_contract",
+     "origin_key": "contract:agr-807",
+     "sha256": "d638fed0112bb42e5f5db082791a167b24e0c77f67e62b2c233b39b3992cf085"
+    },
+    {
+     "why": "the schema of the failing batch",
+     "source_type": "schema_snapshot",
+     "origin_key": "schema:landing_toll_obsidian:2026-10-16T17:00:40Z",
+     "sha256": "56de0c312dc85e51bdc10921c7e1c421c654b70b160df4296277f3a760d0816b"
+    }
+   ]
+  },
+  "f17": {
+   "set": "frozen",
+   "evidence": "dee8e4efe20c1beba0d57bc97a0756f1bc546d60cf67419cd94a6206926f76ae",
+   "decisive": [
+    {
+     "why": "the record that says which access was removed",
+     "source_type": "deployment_event",
+     "origin_key": "deploy:chg-74181",
+     "sha256": "2125502b6576089b1008b8bcd648d8fcc169d4b15e39433b284239586a0c5449"
+    }
+   ]
+  },
+  "b04": {
+   "set": "frozen",
+   "evidence": "6a853a697e5fedab2b45cf9b2884ee0394a25950ce40c5cf75d02149ee7cec33",
+   "decisive": [
+    {
+     "why": "the failed run, which is all that the sources hold",
+     "source_type": "task_run",
+     "origin_key": "run:sch-11201600:load_waybill_lantern",
+     "sha256": "58d860a9172db6c24cec7e9462d0e218756f855dbb03077106e51e76a676cd3e"
+    }
+   ]
+  },
+  "h01": {
+   "set": "held_out",
+   "evidence": "8cb195442be70d0d18f098b27d82d845dbe50738b1134d868bc6c318bd7c0662",
+   "decisive": [
+    {
+     "why": "the contract that names the replacement",
+     "source_type": "data_contract",
+     "origin_key": "contract:agr-820",
+     "sha256": "2d736cf512f264e10724fa21e31ae320187b0a25f79248c0bdc112d8b48cce21"
+    },
+    {
+     "why": "the schema of the failing batch",
+     "source_type": "schema_snapshot",
+     "origin_key": "schema:landing_customs_tamarind:2026-12-11T13:00:40Z",
+     "sha256": "97cebea09c33586a97dbe796a546f15d115917a704433ec604ce3736c85a1b0f"
+    }
+   ]
+  },
+  "h02": {
+   "set": "held_out",
+   "evidence": "a69cf2e41b85cda6bc89ab68da4bf74f5406ee3d98895f959c8fa86fbfb01758",
+   "decisive": [
+    {
+     "why": "the contract that gives the replacement another unit",
+     "source_type": "data_contract",
+     "origin_key": "contract:agr-872",
+     "sha256": "7aa196bf3f3b78aef8325ca99bf24086a96f15bc115b99e46a258fcfe7379499"
+    }
+   ]
+  },
+  "h03": {
+   "set": "held_out",
+   "evidence": "30cda02b29cdf9ba7b030fa9b5521b6fa390fbefd636e5138e728007bccccd4a",
+   "decisive": [
+    {
+     "why": "the schema that shows the field is gone",
+     "source_type": "schema_snapshot",
+     "origin_key": "schema:landing_manifest_lantern:2026-10-16T06:00:40Z",
+     "sha256": "d496d4e9d620ae25f81b7f9568da62ff20bdae1e186c283928c90d0c0ec632fd"
+    }
+   ]
+  },
+  "h04": {
+   "set": "held_out",
+   "evidence": "ccb90768c7be290871717345cd44c63d71859ed2ce56e95f60405b00d1cf4679",
+   "decisive": [
+    {
+     "why": "the sample that shows the dashboard was up to date",
+     "source_type": "freshness_sample",
+     "origin_key": "freshness:pallet-tamarind-overview:2026-12-25T06:38:00Z",
+     "sha256": "9bdcf31ad54727e42bc6cffb9f0d36ed024adaae1f9014526cf9db6685381791"
+    }
+   ]
+  },
+  "h05": {
+   "set": "held_out",
+   "evidence": "2b475cc6928e963e93bff60c35fe5d97a48b6438083c53b83a4567077c7eb5e2",
+   "decisive": [
+    {
+     "why": "the release that changed the query",
+     "source_type": "deployment_event",
+     "origin_key": "deploy:chg-70204",
+     "sha256": "207c8b7b96586ecab6c667d6a1020a52a5f523f1fd87a5e5632fa19bed017a56"
+    },
+    {
+     "why": "the query as it ran",
+     "source_type": "repo_file",
+     "origin_key": "repo:warehouse-wicker:models/clean_settlement_wicker.sql:3ce991f2:1-7",
+     "sha256": "6c8cfabf9900fdfc3eb5c7201e64036898ca34489b4ec63adcd7e57a5e0a238f"
+    }
+   ],
+   "false_lead": "reader_references_absent_name"
+  },
+  "h06": {
+   "set": "held_out",
+   "evidence": "56efe8e208fcd345ae8aafe850537718ee530d7d34358f78a3ddc4c6cb2ad79c",
+   "decisive": [
+    {
+     "why": "the schema that still holds the field",
+     "source_type": "schema_snapshot",
+     "origin_key": "schema:landing_toll_lantern:2026-11-14T10:00:40Z",
+     "sha256": "d26e99557f96b766370e9ee11ff08527ba5b4f3963198dc3eb442ea1baa57f5d"
+    },
+    {
+     "why": "the query as it ran",
+     "source_type": "repo_file",
+     "origin_key": "repo:warehouse-lantern:models/load_toll_lantern.sql:44a1af0e:1-7",
+     "sha256": "56340ab0f3c5de85eadcf2493c6186f97c40594c50b7c353719932d787a828dc"
+    }
+   ],
+   "false_lead": "field_changed_at_source_reader_unchanged"
+  },
+  "h07": {
+   "set": "held_out",
+   "evidence": "ea0976a1d427c10e249d4777bf3cb06307788ea814ef8ca153d215061d547984",
+   "decisive": [
+    {
+     "why": "the record that says which access was removed",
+     "source_type": "deployment_event",
+     "origin_key": "deploy:chg-70488",
+     "sha256": "f5a5816b8d0d28ceedf9846127aa89bb6f68fbd20426688c508da782283afce6"
+    }
+   ]
+  }
+ }
+}

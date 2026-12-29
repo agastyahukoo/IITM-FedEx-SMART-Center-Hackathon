@@ -201,6 +201,23 @@ def test_setup_cannot_complete_without_an_active_verified_model(
     assert rig.client.get("/api/v1/setup/status").json()["needs_setup"] is False
 
 
+def test_setup_can_finish_with_rules_only_when_the_administrator_says_so(
+    rig: Rig, migrator_engine: Engine, models_db: Engine
+) -> None:
+    headers = rig.as_admin()
+    with migrator_engine.begin() as connection:
+        connection.execute(text("delete from active_model"))
+        connection.execute(text("delete from setup_state"))
+    route = "/api/v1/setup/complete"
+    assert send(rig, "POST", route, {"rules_only": False}, headers).status_code == 409
+    assert rig.client.get("/api/v1/models/active").json()["rules_only"] is False
+    assert send(rig, "POST", route, {"rules_only": True}, headers).status_code == 200
+    assert rig.client.get("/api/v1/setup/status").json()["needs_setup"] is False
+    assert rig.client.get("/api/v1/models/active").json()["rules_only"] is True
+    activate(models_db, "alpha:4b", "sha256:aaaaaa111111")
+    assert rig.client.get("/api/v1/models/active").json()["rules_only"] is False
+
+
 def test_first_reviewer_account_is_created_with_the_reviewer_role(rig: Rig, migrator_engine: Engine) -> None:
     headers = rig.as_admin()
     with migrator_engine.begin() as connection:

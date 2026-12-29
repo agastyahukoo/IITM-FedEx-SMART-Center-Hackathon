@@ -7,14 +7,16 @@ from typing import Annotated, Any
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy import Engine, text
 
 from tracer.api.deps import (
+    USERNAME,
     Principal,
     current_principal,
     get_engine,
     get_settings_dep,
+    has_accounts,
     hasher,
     require_admin,
     require_admin_reader,
@@ -22,6 +24,7 @@ from tracer.api.deps import (
     require_unlocked,
 )
 from tracer.common.settings import Settings
+from tracer.db.access import as_session
 
 router = APIRouter()
 Engines = Annotated[Engine, Depends(get_engine)]
@@ -30,7 +33,6 @@ Reader = Annotated[Principal, Depends(current_principal)]
 AdminRead = Annotated[Principal, Depends(require_admin_reader)]
 ModelName = Annotated[str, Query(pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,200}$")]
 ONBOARDING_KEY = "onboarding"
-USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,39}$")
 MIN_PASSWORD = 10
 LAST_STEP = 4
 UNREACHABLE = "The model service is not reachable."
@@ -41,6 +43,10 @@ class SetupStateIn(BaseModel):
     model_name: str | None = Field(default=None, max_length=200)
 
 
+class SetupCompleteIn(BaseModel):
+    rules_only: bool = False
+
+
 class ReviewerIn(BaseModel):
     username: str = Field(max_length=40)
     password: str = Field(min_length=MIN_PASSWORD, max_length=200)
@@ -48,6 +54,15 @@ class ReviewerIn(BaseModel):
 
 class NameIn(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,200}$")
+    provider: str = Field(default="ollama", pattern=r"^[a-z_]{3,20}$")
+
+
+class AllowIn(BaseModel):
+    allowed: bool
+
+
+class KeyIn(BaseModel):
+    key: SecretStr = Field(max_length=400)
 
 
 def read_setup(engine: Engine) -> dict[str, Any]:
@@ -74,7 +89,7 @@ def active_from_database(engine: Engine) -> dict[str, Any] | None:
         row = connection.execute(
             text(
                 "select p.profile_id, p.model_name, p.digest, p.ollama_version, p.tokens_per_second,"
-                " p.verified_at, p.family, p.licence from active_model a join model_profiles p using (profile_id)"
+                " p.verified_at, p.family, p.licence, p.provider from active_model a join model_profiles p using (profile_id)"
             )
         ).first()
     if row is None:
@@ -88,6 +103,7 @@ def active_from_database(engine: Engine) -> dict[str, Any] | None:
         "verified_at": row[5].isoformat() if row[5] else None,
         "family": row[6],
         "licence": row[7],
+        "provider": row[8],
     }
 
 
@@ -98,6 +114,7 @@ def setup_status(engine: Engines, settings: Config) -> dict[str, Any]:
         "eval_locked": settings.locked,
         "offline": settings.offline,
         "needs_setup": not settings.locked and not completed,
+        "needs_account": bool(settings.setup_token.get_secret_value()) and not has_accounts(engine),
     }
 
 
@@ -141,16 +158,21 @@ def create_reviewer(body: ReviewerIn, engine: Engines) -> dict[str, str]:
 
 
 @router.post("/setup/complete", dependencies=[Depends(require_admin), Depends(require_unlocked)])
-def complete_setup(engine: Engines) -> dict[str, Any]:
-    if active_from_database(engine) is None:
+def complete_setup(engine: Engines, body: SetupCompleteIn | None = None) -> dict[str, Any]:
+    rules_only = body is not None and body.rules_only
+    if active_from_database(engine) is None and not rules_only:
         raise HTTPException(status_code=409, detail="activate a verified model first")
-    state = {**read_setup(engine), "step": LAST_STEP, "completed": True}
+    state = {**read_setup(engine), "step": LAST_STEP, "completed": True, "rules_only": rules_only}
     write_setup(engine, state)
     return state
 
 
 @router.get("/models/active")
-def active_model(_: Reader, engine: Engines, settings: Config) -> dict[str, Any]:
+def active_model(principal: Reader, engine: Engines, settings: Config) -> dict[str, Any]:
+    if principal.role != "admin":
+        with as_session(engine, principal.session_token).connect() as connection:
+            if not connection.scalar(text("select tracer_workspace_member()")):
+                raise HTTPException(status_code=403, detail="project membership required")
     if not settings.model.enabled:
         return {"locked": settings.locked, "offline": settings.offline, "active": None, "rules_only": True}
     if settings.locked:
@@ -166,9 +188,12 @@ def active_model(_: Reader, engine: Engines, settings: Config) -> dict[str, Any]
                 "verified_at": None,
                 "family": None,
                 "licence": None,
+                "provider": "ollama",
             },
         }
-    return {"locked": False, "offline": settings.offline, "active": active_from_database(engine)}
+    active = active_from_database(engine)
+    chosen = active is None and bool(read_setup(engine).get("rules_only"))
+    return {"locked": False, "offline": settings.offline, "active": active, "rules_only": chosen}
 
 
 def client_of(request: Request) -> httpx.AsyncClient:
@@ -186,7 +211,10 @@ async def forward(request: Request, method: str, path: str, principal: Principal
     return Response(upstream.content, upstream.status_code, media_type="application/json")
 
 
-READ_ROUTES = ("status", "hardware", "catalogue", "installed", "active", "downloads", "fit")
+READ_ROUTES = (
+    *("status", "hardware", "catalogue", "installed", "active", "downloads", "fit"),
+    *("connections", "online"),
+)
 
 
 @router.get("/models/{path:path}")
@@ -229,11 +257,45 @@ Locked = [Depends(require_admin), Depends(require_unlocked)]
 Remote = [Depends(require_admin), Depends(require_unlocked), Depends(require_online)]
 
 
+def connection_path(connection_id: str, more: str = "") -> str:
+    if not re.fullmatch(r"[a-z_]{3,20}", connection_id):
+        raise HTTPException(status_code=404, detail="unknown connection")
+    return f"/connections/{connection_id}{more}"
+
+
+Admin = Annotated[Principal, Depends(require_admin)]
+
+
+@router.post("/models/ollama/start", dependencies=Locked)
+async def start_ollama(request: Request, principal: Admin) -> Response:
+    return await forward(request, "POST", "/ollama/start", principal)
+
+
+@router.put("/models/connections/{connection_id}", dependencies=Locked)
+async def allow_connection(connection_id: str, body: AllowIn, request: Request, principal: Admin) -> Response:
+    return await forward(request, "PUT", connection_path(connection_id), principal, json=body.model_dump())
+
+
+@router.put("/models/connections/{connection_id}/key", dependencies=Locked)
+async def save_connection_key(
+    connection_id: str, body: KeyIn, request: Request, principal: Admin
+) -> Response:
+    held = {"key": body.key.get_secret_value()}
+    return await forward(request, "PUT", connection_path(connection_id, "/key"), principal, json=held)
+
+
+@router.delete("/models/connections/{connection_id}/key", dependencies=Locked)
+async def forget_connection_key(connection_id: str, request: Request, principal: Admin) -> Response:
+    return await forward(request, "DELETE", connection_path(connection_id, "/key"), principal)
+
+
 @router.post("/models/downloads", dependencies=Remote)
 async def start_download(
     body: NameIn, request: Request, principal: Annotated[Principal, Depends(require_admin)]
 ) -> Response:
-    return await forward(request, "POST", "/downloads", principal, json=body.model_dump())
+    return await forward(
+        request, "POST", "/downloads", principal, json=body.model_dump(exclude_defaults=True)
+    )
 
 
 @router.post("/models/downloads/{download_id}/cancel", dependencies=Locked)
@@ -251,14 +313,16 @@ async def cancel_download(
 async def start_verification(
     body: NameIn, request: Request, principal: Annotated[Principal, Depends(require_admin)]
 ) -> Response:
-    return await forward(request, "POST", "/verifications", principal, json=body.model_dump())
+    return await forward(
+        request, "POST", "/verifications", principal, json=body.model_dump(exclude_defaults=True)
+    )
 
 
 @router.post("/models/active", dependencies=Locked)
 async def set_active(
     body: NameIn, request: Request, principal: Annotated[Principal, Depends(require_admin)]
 ) -> Response:
-    return await forward(request, "POST", "/active", principal, json=body.model_dump())
+    return await forward(request, "POST", "/active", principal, json=body.model_dump(exclude_defaults=True))
 
 
 @router.delete("/models/installed", dependencies=Locked)

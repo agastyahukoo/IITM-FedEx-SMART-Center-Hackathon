@@ -36,7 +36,7 @@ ROLE_GRANTS = {
     "roles/storage.objectadmin": {"storage.objects.get", "storage.objects.list", "storage.objects.create"},
 }
 DENIAL = re.compile(
-    r"(?i)access denied|permission denied|does not have (?:the )?permission|accessdenied|not authori[sz]ed"
+    r"(?i)access denied|permission\s*denied|does not have (?:the )?permission|accessdenied|not authori[sz]ed"
     r"|unauthori[sz]ed|(?:no longer|not) allowed to|forbidden|\b403\b|insufficient (?:privileges|permissions)"
     r"|lacks? (?:the )?(?:access|permission|role)|\baccess to \S+ is (?:not allowed|prohibited|denied)\b"
 )
@@ -45,6 +45,10 @@ PRINCIPAL = re.compile(
 )
 LACKING = re.compile(
     r"(?i)(?<![\w.@\-])([a-z0-9][\w.@\-]*[a-z0-9])['\"`]?\s+lacks?\s+(?:the\s+)?(?:access|permission|role)"
+)
+DENIED_PRINCIPAL = re.compile(
+    r"(?i)(?:access denied|permission\s*denied)\s*:\s*['\"`]?([a-z0-9][\w.@-]+)['\"`]?"
+    r"\s+(?:does not have|may not|cannot|is not permitted to)\b"
 )
 ACCOUNT = re.compile(r"(?i)[\w.\-]+@[\w.\-]+\.gserviceaccount\.com")
 VERBS = {"does", "is", "was", "has", "not"}
@@ -335,6 +339,7 @@ def proof_issues(package: dict[str, Any], change: dict[str, Any], context: str) 
     } | {m.group(1).lower() for m in PRINCIPAL.finditer(text) if m.group(1).lower() not in VERBS}
     principals |= {m.group(0).lower() for m in ACCOUNT.finditer(text)}
     principals |= {m.group(1).lower() for m in LACKING.finditer(text)}
+    principals |= {m.group(1).lower() for m in DENIED_PRINCIPAL.finditer(text)}
     if str(values.get("identity") or "").lower() not in principals:
         issues.append(
             (

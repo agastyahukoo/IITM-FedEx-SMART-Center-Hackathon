@@ -1,14 +1,15 @@
 import json
-import re
 from datetime import datetime
 from typing import Any, Literal
 
 from sqlalchemy import text
 
 from tracer.common.canonical import canonical_hash
+from tracer.common.logging import get_logger
 from tracer.common.timeutil import parse_ts, utcnow
 from tracer.domain.base import Grade, Severity, Verdict
 from tracer.domain.cases import BudgetState
+from tracer.domain.challenge import Challenge
 from tracer.domain.evidence import Evidence
 from tracer.domain.graph import Edge
 from tracer.domain.package import (
@@ -26,22 +27,36 @@ from tracer.domain.package import (
     RunDeclaration,
     SeverityFactor,
     SeverityResult,
+    Statement,
+    Suggestion,
 )
-from tracer.domain.reasoning import Claim, ClaimStatus, Hypothesis
-from tracer.gateway.sanitise.credentials import mask_credentials, secret_fields
-from tracer.gateway.sanitise.pii import mask_pattern_pii
-from tracer.gateway.sanitise.pipeline import TOKEN, looks_secret
-from tracer.gateway.sanitise.text import PLACEHOLDER, WITHHELD
+from tracer.domain.reasoning import (
+    Claim,
+    ClaimStatus,
+    Hypothesis,
+    ProposalDecision,
+    RecommendationStatus,
+)
 from tracer.model.client import DisabledModelClient, ModelInfo, ModelUnavailable
-from tracer.worker.analysis.revisions import follow_up_answer, what_changed
-from tracer.worker.book import reads_of
+from tracer.worker.analysis.eligibility import decide
+from tracer.worker.analysis.revisions import follow_up_answer, follow_up_basis, what_changed
+from tracer.worker.book import EvidenceBook, reads_of
+from tracer.worker.challenge import challenge, unavailable
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
+from tracer.worker.grounding import NAMED_CHANGE
 from tracer.worker.narrative import narrate, rule_narrative, settled
+from tracer.worker.privacy import fault, screen, withheld_in
 from tracer.worker.relations import dependencies_of, knowledge_of, settled_severity
 from tracer.worker.resources import machine, used
+from tracer.worker.stages.investigate import fact_context
+from tracer.worker.stages.recommend import deciding_case
+from tracer.worker.stages.safeguards import withhold
 from tracer.worker.state import WorkflowState
+from tracer.worker.validator import derivation_problem
 
+LEAST_LEFT_S = 15.0
+log = get_logger("worker.prepare")
 EXCLUDED_FROM_FINGERPRINT = {"review", "fingerprint"}
 
 
@@ -120,23 +135,29 @@ def diagnosis_of(state: WorkflowState) -> Diagnosis:
     )
 
 
+def alerts_of(state: WorkflowState, grouped: bool) -> list[GroupedAlert]:
+    return [
+        GroupedAlert(
+            signal_id=a["signal_id"],
+            source_event_id=a["source_event_id"],
+            rule=a["rule"],
+            fired_at=a["fired_at"],
+            grouping_reason=a["grouping_reason"],
+            evidence_ids=a.get("evidence_ids", []),
+        )
+        for a in state.alerts
+        if a.get("grouped", True) is grouped
+    ]
+
+
 def observation_of(state: WorkflowState) -> Observation:
     severity = state.severity
     return Observation(
         trigger=f"alert on {state.alerting_asset}",
         trigger_evidence_ids=state.locations.get("trigger_evidence_ids", []),
-        alerts=[
-            GroupedAlert(
-                signal_id=a["signal_id"],
-                source_event_id=a["source_event_id"],
-                rule=a["rule"],
-                fired_at=a["fired_at"],
-                grouping_reason=a["grouping_reason"],
-                evidence_ids=a.get("evidence_ids", []),
-            )
-            for a in state.alerts
-            if a.get("grouped", True)
-        ],
+        alerts=alerts_of(state, True),
+        other_alerts=alerts_of(state, False),
+        separate_issues=[Statement(**issue) for issue in state.separate_issues],
         verdict=state.verdict or Verdict.inconclusive,
         verdict_reason=state.verdict_reason,
         recovery_status=state.recovery_status,
@@ -191,46 +212,6 @@ def edges_of(state: WorkflowState) -> list[Edge]:
     return edges
 
 
-IDENTIFIER = re.compile(
-    r"[a-z]+(?:_[a-z]+)+|(?:INC|run|bdl|att|rh)[-_][0-9A-Za-z]+|[0-9a-f]{32,64}|/api/v1/runs/run_[0-9A-Z]+/trace"
-    r"|[a-z0-9_.\-]+(?:/[a-z0-9_.\-]+)+"
-)
-
-
-def unsafe(value: str) -> bool:
-    if (
-        mask_credentials(value, lambda v: "[SECRET-0]")[1]
-        or mask_pattern_pii(value, lambda k, v: f"[{k}-0]")[1]
-    ):
-        return True
-    tokens = TOKEN.findall(PLACEHOLDER.sub("", value))
-    return any(not IDENTIFIER.fullmatch(t) and looks_secret(t) for t in tokens)
-
-
-def screen(value: Any, found: list[str], path: str = "") -> Any:
-    if isinstance(value, str):
-        if unsafe(value):
-            found.append(path)
-            return WITHHELD
-        return value
-    if isinstance(value, dict):
-        hidden = {k for k in secret_fields(value) if not masked(value[k])}
-        checked = {}
-        for k, v in value.items():
-            inner = f"{path}.{k}" if path else k
-            if k in hidden:
-                found.append(inner)
-            checked[k] = WITHHELD if k in hidden else screen(v, found, inner)
-        return checked
-    if isinstance(value, list):
-        return [screen(v, found, path) for v in value]
-    return value
-
-
-def masked(value: Any) -> bool:
-    return isinstance(value, str) and (value == WITHHELD or PLACEHOLDER.fullmatch(value) is not None)
-
-
 ANSWERED = frozenset({"ok", "empty", "unsupported", "partial"})
 
 
@@ -246,11 +227,29 @@ def check_citations(package: ApprovalPackage) -> None:
     )
     claims = {c.claim_id for c in package.diagnosis.claims}
     cited.update(i for line in package.diagnosis.narrative for i in line.cites if i not in claims)
+    linked = {link.claim_id for link in package.diagnosis.causal_links} | {package.diagnosis.root_cause}
+    if unknown := linked - claims - {None}:
+        raise PackageRejected(f"the causal chain names unknown claims {sorted(map(str, unknown))}")
     cited.update(package.recommendation.evidence_ids)
+    if change := package.recommendation.proposed_change:
+        if not change.evidence_ids:
+            raise PackageRejected("the proposed change cites no record")
+        cited.update(change.evidence_ids)
+    if decision := package.recommendation.decision:
+        cited.update(i for p in decision.premises for i in [*p.evidence_ids, *p.conflicting_ids])
+    for scenario in package.challenge.scenarios if package.challenge else []:
+        cited.update([*scenario.excluded.evidence_ids, *scenario.excluded.derivation_ids])
+        cited.update(
+            [*scenario.remaining_ids, *(i for p in scenario.changed_premises for i in p.evidence_ids)]
+        )
+        if set(scenario.remaining_ids) & set(scenario.excluded.evidence_ids):
+            raise PackageRejected(f"scenario {scenario.scenario_id} rests on a record that it leaves out")
     cited.update(package.observation.trigger_evidence_ids)
     cited.update(package.observation.severity.evidence_ids)
     for section in (
         package.recommendation.affected_components,
+        package.recommendation.exposure.assets if package.recommendation.exposure else [],
+        package.recommendation.acceptance,
         package.investigation.impact,
         package.investigation.edges,
         package.investigation.timeline,
@@ -270,6 +269,42 @@ def check_citations(package: ApprovalPackage) -> None:
         cited.update(derivation.inputs)
     if cited - known:
         raise PackageRejected(f"claims cite unknown records {sorted(cited - known)}")
+    book = EvidenceBook(
+        items={r.evidence_id: r for r in package.evidence.records},
+        derivations={d.derivation_id: d for d in package.evidence.derivations},
+    )
+    prose = package.recommendation.description
+    refs = set(NAMED_CHANGE.findall(prose))
+    if refs:
+        cited_deployments = {
+            str(record.values.get("deploy_id")).casefold()
+            for ident in package.recommendation.evidence_ids
+            if (record := book.items.get(ident)) is not None and record.source_type == "deployment_event"
+        }
+        missing = {ref.rstrip(".").casefold() for ref in refs} - cited_deployments
+        if missing:
+            raise PackageRejected(
+                f"the recommendation names a change without its own source {sorted(missing)}"
+            )
+    for ident in book.derivations:
+        if problem := derivation_problem(book, ident):
+            raise PackageRejected(problem)
+
+
+def readable_advice(package: ApprovalPackage) -> ApprovalPackage:
+    rec = package.recommendation
+    parts = [rec.proposed_change.model_dump() if rec.proposed_change else None, rec.before_after, rec.target]
+    if rec.status is not RecommendationStatus.proposed_not_applied or not withheld_in(
+        [*parts, rec.description, rec.rollback]
+    ):
+        return package
+    reason = "part of the advice was withheld at the final privacy screen, so nobody could check it"
+    decision = rec.decision or ProposalDecision(policy_version="none", playbook="none", outcome="withheld")
+    component = package.observation.locations.first_failing_component or "the component"
+    held = withhold(
+        rec, component, decision.model_copy(update={"reasons": [reason], "scope": None, "premises": []})
+    )
+    return package.model_copy(update={"recommendation": held, "challenge": unavailable(reason)})
 
 
 def fingerprint_of(package: dict[str, Any]) -> str:
@@ -280,6 +315,20 @@ def token_counts(state: BudgetState) -> Literal["reported", "partly_estimated", 
     if state.model_calls_completed == 0:
         return "none"
     return "partly_estimated" if state.token_counts_estimated else "reported"
+
+
+def followed(picked: dict[str, Any], state: WorkflowState, claims: list[Any]) -> Suggestion:
+    ids = set(picked["evidence_ids"])
+    cited = [c.claim_id for c in claims if ids & set(c.supporting_ids)]
+    found = Suggestion(**picked)
+    if cited and found.outcome == "returned":
+        return found.model_copy(update={"outcome": "cited", "reason": f"cited in {', '.join(cited[:6])}"})
+    if found.outcome == "returned":
+        return found.model_copy(update={"reason": "it returned records that no published claim cites"})
+    if found.outcome == "skipped" and not found.reason:
+        why = state.stop_reason or "every open mechanism was settled first"
+        return found.model_copy(update={"reason": f"not reached: {why}"})
+    return found
 
 
 def planner_results(state: WorkflowState, records: list[Evidence], claims: list[Any]) -> None:
@@ -308,6 +357,14 @@ def planner_results(state: WorkflowState, records: list[Evidence], claims: list[
                 + (f". {decision.effect}" if decision.effect and decision.effect != "none" else "")
             )
         if role.role == "planner" and role.status == "used":
+            for again in role.decision.attempts[1:]:
+                told = again.verdict or again.fallback_reason or "; ".join(again.rejected)
+                role.decision.effect += (
+                    f". Asked again because {again.trigger}: "
+                    + (f"it chose {again.model_choice}; " if again.model_choice else "")
+                    + f"{told}; {again.consequence}"
+                )
+            role.decision.suggestions = [followed(s, state, claims) for s in state.model_checks]
             role.decision.result_ids = [
                 e.evidence_id
                 for e in records
@@ -339,18 +396,21 @@ def usage_of(ctx: RunContext, state: WorkflowState, declaration: RunDeclaration)
         "model_time_s": declaration.model_time_s,
         "resources": declaration.resources,
         "hardware_profile": machine(),
-        "external_services": [],
+        "external_services": declaration.external_services,
         "cost_statement": declaration.cost_basis,
     }
 
 
-def contribution_of(state: WorkflowState, enabled: bool, name: str) -> AiContribution:
+def contribution_of(state: WorkflowState, enabled: bool, name: str, digest: str) -> AiContribution:
+    for role in state.ai_roles:
+        for attempt in role.decision.attempts:
+            attempt.model_digest = digest if enabled else None
     used = [r.role for r in state.ai_roles if r.status == "used"]
     statement = (
         f"The model ({name}) {'helped as ' + ', '.join(used) if used else 'was consulted but none of its output was used'}. "
-        "It can order permitted checks, propose open hypotheses, add claims that the validator checks, "
-        "lower the grade, choose and order the claims of the summary, and reword the advice; it cannot read sources, "
-        "raise a grade, change a recommendation's status or state a fact that no validated claim states."
+        "It can order permitted checks, choose one further check when new records contradict the explanation, propose open hypotheses, add claims that the validator checks, "
+        "lower the grade, choose and order the claims of the summary, add risks and checks to the advice and name its weakest premise; it cannot read sources, "
+        "raise a grade, change a recommendation's status without a record that the rules verify, or state a fact that no validated claim states."
         if enabled
         else AiContribution().statement
     )
@@ -380,9 +440,54 @@ def conclusion_of(package: ApprovalPackage) -> dict[str, Any]:
     }
 
 
+def challenged(ctx: RunContext, state: WorkflowState, deps: Deps) -> Challenge:
+    budget = ctx.budget.state
+    spent = budget.source_attempts_used, budget.model_calls_used
+    try:
+        if ctx.budget.remaining_s() < LEAST_LEFT_S:
+            found = unavailable("the run had no time left for the comparison")
+        else:
+            settings = ctx.settings
+            found = challenge(
+                state, ctx.book, deps.registry, settings.patch.max_changed_lines, settings.anomaly.min_points
+            )
+    except Exception as error:
+        log.error("challenge failed", run_id=state.run_id, **fault(error))
+        found = unavailable("the comparison could not be completed")
+    found.source_reads = budget.source_attempts_used - spent[0]
+    found.model_calls = budget.model_calls_used - spent[1]
+    ctx.trace.emit(
+        "challenge_assessed",
+        question="Which sources does the change depend on?",
+        outcome=found.status,
+        duration_ms=round(found.runtime_ms),
+        evidence_ids=[i for s in found.scenarios for i in s.excluded.evidence_ids],
+        detail={
+            "reason": found.reason,
+            "scenarios": [
+                {
+                    "id": s.scenario_id,
+                    "excluded": s.excluded.evidence_ids,
+                    "diagnosis": s.diagnosis,
+                    "proposal": s.proposal,
+                    "reason_codes": s.reason_codes,
+                    "remaining": s.remaining_ids,
+                }
+                for s in found.scenarios
+            ],
+        },
+    )
+    return found
+
+
 def coverage_notes(ctx: RunContext) -> list[str]:
     notes = [n for s in ctx.source_outcomes if s["note"] for n in str(s["note"]).split("; ")]
-    return list(dict.fromkeys(n for n in notes if n.startswith(("import: ", "fields outside the allowlist"))))
+    kept = [n for n in notes if n.startswith(("import: ", "fields outside the allowlist"))]
+    left_out = [
+        f"{capability}: {count} record(s) left out, {reason}"
+        for (capability, reason), count in sorted(ctx.book.excluded.items())
+    ]
+    return list(dict.fromkeys([*kept, *left_out]))
 
 
 def announce(ctx: RunContext, package: ApprovalPackage) -> None:
@@ -467,6 +572,15 @@ async def prepare(
 
     if state.follow_up_question and revision > 1:
         parent_revision = revision - 1
+    rec = state.recommendation
+    if rec and rec.proposed_change:
+        fc = fact_context(ctx, state)
+        fc.patch_limit = ctx.settings.patch.max_changed_lines
+        case = deciding_case(state, fc, deps)
+        decision = decide(rec, case)
+        if decision.outcome == "withheld":
+            state.recommendation = withhold(rec, case.component, decision)
+    assessment = challenged(ctx, state, deps)
     package = ApprovalPackage(
         identity=Identity(
             incident_id=state.incident_id,
@@ -504,9 +618,13 @@ async def prepare(
         ),
         diagnosis=diagnosis,
         knowledge=knowledge_of(state, ctx.book),
-        ai_contribution=contribution_of(state, not isinstance(deps.model, DisabledModelClient), info.name),
+        ai_contribution=contribution_of(
+            state, not isinstance(deps.model, DisabledModelClient), info.name, info.digest
+        ),
         evidence=EvidenceSection(records=records, derivations=derivations),
         recommendation=state.recommendation,
+        challenge=assessment,
+        prevention=state.prevention,
         run_declaration=RunDeclaration(
             model_name=info.name,
             model_digest=info.digest,
@@ -534,8 +652,10 @@ async def prepare(
             model_time_s=round(budget.model_seconds, 1),
             resources=used(budget, info.memory),
             coverage_gaps=state.coverage_gaps,
-            external_services=[],
-            cost_basis="local compute only; no external service",
+            external_services=[info.external] if info.external else [],
+            cost_basis=f"billed by the account at {info.external}; everything else ran locally"
+            if info.external
+            else "local compute only; no external service",
             trace_reference=f"/api/v1/runs/{state.run_id}/trace",
         ),
     )
@@ -553,6 +673,7 @@ async def prepare(
         }
         changed = what_changed(reviewed, current, reads)
         package.identity.what_changed = changed
+        package.identity.follow_up_basis = follow_up_basis(reviewed, current)
         package.identity.follow_up_answer = follow_up_answer(
             state.follow_up_question or "", reviewed, current, changed
         )
@@ -564,7 +685,7 @@ async def prepare(
         dumped["identity"]["degraded_reasons"].append(
             f"{len(found)} value(s) withheld at the final privacy screen in: {fields}"[:400]
         )
-        package = ApprovalPackage.model_validate(dumped)
+        package = readable_advice(ApprovalPackage.model_validate(dumped))
         dumped = json.loads(package.model_dump_json())
     check_citations(package)
     package.fingerprint = fingerprint_of(dumped)

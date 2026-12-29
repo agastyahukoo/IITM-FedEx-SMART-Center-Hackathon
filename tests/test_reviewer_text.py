@@ -57,4 +57,6 @@ async def test_properties_that_are_open_for_one_reason_are_named_together(
     package, _ = await run_case(tmp_path, "golden", migrator_engine, gateway_db, worker_db)
     reason = package["recommendation"]["withheld_reason"]
     assert "unit, scale, null policy and currency are not documented for the old field" in reason
-    assert reason.count("not documented") == 1
+    told = re.findall(r"not documented for (the old field(?: and the new field)?)", reason)
+    assert sorted(told) == ["the old field", "the old field and the new field"]
+    assert reason.count("not documented") == len(told)

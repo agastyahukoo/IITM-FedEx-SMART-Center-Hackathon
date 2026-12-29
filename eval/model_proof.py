@@ -14,12 +14,14 @@ import httpx
 from eval.capacity import choose
 from eval.inprocess import ROOT, keep_earlier
 from eval.model_mode import ModelRequestFailed, model_for
+from eval.paired.measure import decisive_reads, second_decisions
 from eval.semantic import semantic_issues
 from eval.stack import model_environment, run_alerts
 from tracer.common.settings import get_settings
 
 BUDGET_S = 900
 ALERT = ROOT / "eval/live_example/alert.json"
+LABELLED = json.loads((ROOT / "eval/paired/live_example.json").read_text())["decisive"]
 
 
 def digest_of(folder: Path) -> str:
@@ -45,6 +47,11 @@ def substantive(package: dict[str, Any]) -> list[str]:
                 f"diagnostician claim {claim['claim_id']} was validated and published: {claim['statement'][:120]}"
             )
     return found
+
+
+def events_of(folder: Path) -> list[dict[str, Any]]:
+    rows = [json.loads(line) for line in (folder / "trace.ndjson").read_text().splitlines() if line]
+    return [{"type": r["type"], "at": r["ts"], "payload": r} for r in rows]
 
 
 def row(result: dict[str, Any]) -> dict[str, Any]:
@@ -73,6 +80,9 @@ def row(result: dict[str, Any]) -> dict[str, Any]:
             if r["status"] in {"used", "rejected"}
         },
         "substantive": substantive(package),
+        "attempts": {r["role"]: (r.get("decision") or {}).get("attempts", []) for r in roles},
+        "second_decisions": second_decisions(package),
+        "decisive": decisive_reads({"decisive": LABELLED}, package, events_of(folder)),
         "model_name": declaration.get("model_name"),
         "model_digest": declaration.get("model_digest"),
         "server_version": declaration.get("ollama_version"),
@@ -153,7 +163,8 @@ def markdown(report: dict[str, Any]) -> str:
         "| Run | " + " | ".join(columns) + " | tokens in/out |",
         "|---|" + "---|" * (len(columns) + 1),
     ]
-    for name, r in [("rules only", rules), *[(f"model {n}", r) for n, r in enumerate(runs, 1)]]:
+    after = [("rules only again", report["rules_only_after"])] if "rules_only_after" in report else []
+    for name, r in [("rules only", rules), *[(f"model {n}", r) for n, r in enumerate(runs, 1)], *after]:
         lines.append(
             f"| {name} | "
             + " | ".join(str(r[c]) for c in columns)
@@ -164,6 +175,17 @@ def markdown(report: dict[str, Any]) -> str:
         lines.append(f"- model {n}: " + ("; ".join(r["substantive"]) or "nothing that reached the diagnosis"))
         for role, decision in r["decisions"].items():
             lines.append(f"  - {role} ({r['roles'][role]}): {decision.get('effect', '')}")
+        for a in r.get("second_decisions", []):
+            told = a["verdict"] or a["fallback_reason"] or "; ".join(a["rejected"])
+            lines.append(
+                f"  - {a['purpose'].replace('_', ' ')} ({a['status']}): default {a['default_choice']}; model {a['model_choice']}; {told}; {a['consequence']}"
+            )
+    if "comparison" in report:
+        reads = report["comparison"]["reads_to_all_decisive_records"]
+        lines += [
+            "",
+            f"Reads before the decisive records: rules {reads['rules_only']}, model {reads['model']}.",
+        ]
     lines += ["", f"Sources unchanged: {report['sources_unchanged']}.", ""]
     return "\n".join(lines)
 
@@ -233,7 +255,10 @@ def prove(
         names=[f"model-{n}" for n in range(1, repeats + 1)],
         **common,
     )
-    rules = row(rules_report["results"][0])
+    after_report = run_alerts(
+        [alert], output=output / "rules-after", database="tracer_proof_rules_tmp", **common
+    )
+    rules, rules_after = row(rules_report["results"][0]), row(after_report["results"][0])
     runs = [row(r) for r in model_report["results"]]
     unchanged = digest_of(sources) == before
     status, reason = verdict_of(rules, runs, unchanged)
@@ -249,6 +274,9 @@ def prove(
         else "verified local model",
         "repeats": repeats,
         "rules_only": rules,
+        "rules_only_after": rules_after,
+        "order": ["rules only", *(f"model {n}" for n in range(1, repeats + 1)), "rules only again"],
+        "cache": "each arm starts with an empty source cache; the model server keeps its prompt cache between the model runs",
         "model_runs": runs,
         "comparison": {
             "same_verdict": all(r["verdict"] == rules["verdict"] for r in runs),
@@ -261,7 +289,18 @@ def prove(
             "tokens_in": spread([r["tokens"]["input"] for r in runs]),
             "tokens_out": spread([r["tokens"]["output"] for r in runs]),
             "tool_calls": spread([r["tool_calls"] for r in runs]),
-            "rules_only_end_to_end_s": rules["end_to_end_s"],
+            "rules_only_end_to_end_s": spread([rules["end_to_end_s"], rules_after["end_to_end_s"]]),
+            "rules_only_agrees_with_itself": all(
+                rules[k] == rules_after[k]
+                for k in ("verdict", "first_failing_component", "mechanism", "grade")
+            ),
+            "reads_to_all_decisive_records": {
+                "rules_only": rules["decisive"]["all_decisive_read"],
+                "model": [r["decisive"]["all_decisive_read"] for r in runs],
+            },
+            "runs_with_fallback": sum(
+                any(s in {"rejected", "unavailable", "timed_out"} for s in r["roles"].values()) for r in runs
+            ),
         },
         "totals": {
             "model_calls_attempted": sum(r["model_calls_attempted"] for r in runs),

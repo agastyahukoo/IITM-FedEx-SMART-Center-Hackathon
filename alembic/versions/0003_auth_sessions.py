@@ -1,9 +1,7 @@
-import os
-
 from sqlalchemy import text
 
 from alembic import op
-from tracer.db.roles import ROLES, apply_roles
+from tracer.db.roles import apply_roles, role_passwords
 
 revision = "0003"
 down_revision = "0002"
@@ -19,8 +17,7 @@ def upgrade() -> None:
     connection.execute(
         text("alter table sessions add column if not exists default_password boolean not null default false")
     )
-    passwords = {role: os.environ.get(f"TRACER_PASSWORD_{role.upper()}", role) for role in ROLES}
-    apply_roles(connection, passwords)
+    apply_roles(connection, role_passwords())
 
 
 def downgrade() -> None:

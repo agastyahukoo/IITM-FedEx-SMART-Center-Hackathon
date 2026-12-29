@@ -6,7 +6,7 @@ from tracer.domain.evidence import Evidence
 from tracer.worker.analysis.errors import read_error
 from tracer.worker.analysis.facts import FactContext, upstream_of
 from tracer.worker.analysis.facts_changes import code_changed, previous_revision
-from tracer.worker.analysis.runs import failing_record
+from tracer.worker.analysis.runs import failing_record, job_links
 from tracer.worker.book import EvidenceBook
 from tracer.worker.state import WorkflowState
 
@@ -93,12 +93,28 @@ def choose_input(state: WorkflowState, book: EvidenceBook, component: str) -> Ha
 
 
 def choose_reader(state: WorkflowState, book: EvidenceBook, component: str | None) -> HandleView | None:
-    files = book.handles_of_type("repo_file")
     runs = runs_of(state, book, component)
-    jobs = {r.values.get("warehouse_job_id") for r in runs} - {None}
-    for job in book.of_type("warehouse_job"):
-        query = job.values.get("query_file") or {}
-        if job.values.get("job_id") in jobs and query.get("path"):
+    inputs = {
+        name
+        for name in predecessors(state, component or "")
+        if (handle := book.handle_by_name(name)) and handle.resource_type == "table"
+    }
+    links = [link for run in runs for link in job_links(book, run, inputs)]
+    verified_files = {
+        f"{query.get('repo')}:{query['path']}"
+        for link in links
+        if link.status == "compatible" and (query := link.job.values.get("query_file") or {}).get("path")
+    }
+    files = [
+        handle
+        for handle in book.handles_of_type("repo_file")
+        if (source := book.items.get(handle.discovered_in or "")) is None
+        or source.source_type != "warehouse_job"
+        or handle.display_name in verified_files
+    ]
+    for link in (link for link in links if link.status == "compatible"):
+        query = link.job.values.get("query_file") or {}
+        if query.get("path"):
             name = f"{query.get('repo')}:{query['path']}"
             if found := next((f for f in files if f.display_name == name), None):
                 return found

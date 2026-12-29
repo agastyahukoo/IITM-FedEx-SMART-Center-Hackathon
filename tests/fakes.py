@@ -33,7 +33,7 @@ class ScriptedModelClient:
 ROLE_MARKERS = {
     "help choose what to read next": "planner",
     "write small claims": "diagnostician",
-    "propose the smallest response": "adviser",
+    "review the draft advice": "adviser",
     "choose and order the validated claims": "narrator",
     "did not match the schema": "repair",
 }

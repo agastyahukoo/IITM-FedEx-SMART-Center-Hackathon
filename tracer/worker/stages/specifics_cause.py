@@ -7,11 +7,15 @@ from tracer.domain.reasoning import ResponseType
 from tracer.worker.analysis.equivalence import changed_meaning
 from tracer.worker.analysis.errors import exhausted
 from tracer.worker.analysis.facts import FactContext
-from tracer.worker.analysis.facts_changes import Candidate, candidate_changes, code_changed
+from tracer.worker.analysis.facts_changes import Candidate, candidate_changes, code_changed, in_effect
+from tracer.worker.analysis.facts_inputs import number
 from tracer.worker.analysis.patch import (
+    Restored,
     cast_field,
     guard_division,
     is_masked,
+    leave_out_field,
+    qualify_name,
     restore_release,
     setting_back,
     version_back,
@@ -58,14 +62,6 @@ def candidate(fc: FactContext) -> Candidate | None:
     return found[-1] if found else None
 
 
-def in_effect(fc: FactContext, change: Evidence) -> bool:
-    new, old = change.values.get("new_value"), change.values.get("previous_value")
-    text = fc.error_text().lower()
-    if new is None or len(str(new)) < 2 or new == old:
-        return False
-    return bool(re.search(rf"(?<![\w.]){re.escape(str(new).lower())}(?!\w|\.\d)", text))
-
-
 def describe(change: Evidence) -> str:
     values = change.values
     if values.get("setting"):
@@ -88,6 +84,14 @@ def undo_text(change: Evidence) -> str:
     return f"undo change {change_ref(change)}"
 
 
+def told_apart(component: str, state: str, asked: str, change: str) -> str:
+    return (
+        f"If {component} fails with a different error, keep {state}, hold publication, keep the last verified output marked"
+        f" stale and investigate the new error. If the same error comes back, {change} was not the cause: stop, and ask"
+        f" {asked} before it is applied again."
+    )
+
+
 def with_candidate(fc: FactContext, component: str, opening: str, otherwise: Specifics) -> Specifics:
     found = candidate(fc)
     if found is None:
@@ -105,17 +109,18 @@ def with_candidate(fc: FactContext, component: str, opening: str, otherwise: Spe
                 f"Proposed check: confirm {component} succeeds for the affected batch with the earlier value",
                 "Proposed check: compare the value in effect for the last healthy run and for the failing run",
             ],
-            f"Set the value of change {change_ref(change)} again if the batch still fails.",
+            told_apart(component, "the earlier value", owner(fc, component), f"change {change_ref(change)}"),
             response=ResponseType.config_change,
             change=setting_back(change) or version_back(change),
+            evidence_ids=[change.evidence_id],
         )
     seen = ", and the error reports that new value" if used else ""
     return Specifics(
         f"{opening} {describe(change)}{seen}. It is a candidate and not a confirmed cause, because {found.doubt}. "
-        f"If the failing run was the first to need more than it allows, {undo}."
+        f"If the failing run was the first to need more than it allows, its owner can decide whether to {undo}."
         if used
         else f"{opening} {describe(change)}. It is a candidate and not a confirmed cause, because {found.doubt}. "
-        f"If the failing run was the first to use it, {undo}.",
+        f"If the failing run was the first to use it, its owner can decide whether to {undo}.",
         validation=[
             "Proposed check: compare the input size and the value in effect for the last healthy run and for the failing run"
             if used
@@ -124,6 +129,7 @@ def with_candidate(fc: FactContext, component: str, opening: str, otherwise: Spe
         missing=f"{found.doubt}, so the records do not show why the same setting was enough before"
         if used
         else f"no record shows that change {change_ref(change)} was in effect for the failing run and not for the run before it",
+        evidence_ids=[change.evidence_id],
     )
 
 
@@ -159,6 +165,7 @@ def credential(fc: FactContext, component: str) -> Specifics:
         f"The service rejected the credential {component} used: {sentence(quoted(fc))} Access rights need no change."
     )
     renew.risks.append(f"The change is a candidate and not a confirmed cause, because {found.doubt}.")
+    renew.evidence_ids.append(change.evidence_id)
     return renew
 
 
@@ -440,47 +447,166 @@ def changed_type(fc: FactContext, component: str) -> Specifics:
     )
 
 
+def ambiguous_name(fc: FactContext, component: str) -> Specifics:
+    found = fc.other("joined_input_gained_same_name").detail
+    name, old, new = (str(found.get(k) or "the column") for k in ("field", "held_by", "added_to"))
+    line = role_values(fc).get("failure_line")
+    made = qualify_name(fc, int(line), name, old, fc.patch_limit) if line else None
+    if made is None or made.change is None or made.rewrite is None:
+        reason = made.problem if made else "the failure names no line of the query"
+        return Specifics(
+            f"Say in the query of {component} that {name} comes from {old}, as it did before {new} gained a column of that name.",
+            missing=f"no edit of this query can be shown to keep its output: {reason}",
+        )
+    return Specifics(
+        f"Read {name} from {old} by name in {reader_place(fc)}, as the query did before {new} gained a column of that name; {made.rewrite.output}.",
+        [f"Confirm with {owner(fc, component)} that {component} still means the {name} of {old}"],
+        [f"Other queries that join {new} can stop on {name} in the same way."],
+        [
+            f"Proposed check: compare the total of {name} with the previous healthy batch",
+            f"Proposed check: search the other readers of {new} for {name} without the name of its input",
+        ],
+        f"Return the query to its present form if {new} drops {name} again.",
+        response=ResponseType.code_change,
+        change=made.change,
+    )
+
+
+def passed_on_field(fc: FactContext, component: str) -> Specifics:
+    fields = [str(f) for f in fc.other("input_gained_field").detail.get("fields") or []]
+    line = fc.other("reader_takes_every_field").detail.get("line")
+    table, listed = fc.input_name() or "the input", ", ".join(fields)
+    made = leave_out_field(fc, int(line), fields, fc.patch_limit) if line and fields else None
+    asked = owner(fc, component)
+    if made is None or made.change is None:
+        return Specifics(
+            f"{component} passes every column of {table} on, and {table} now has {listed}. Ask {asked} whether the output takes {listed} too or the query leaves it out.",
+            [f"The decision whether the output of {component} takes {listed}"],
+            [f"Adding {listed} to the output changes what every consumer receives."],
+            [f"Proposed check: confirm that the output of {component} has the columns its consumers expect"],
+            "Return the query or the output table to its present form if a consumer stops.",
+            response=ResponseType.escalation,
+        )
+    return Specifics(
+        f"Leave {listed} out in {made.change.file} line {made.change.line}, so that {component} writes the columns it wrote before {table} gained it. If the output is to hold {listed}, its table has to change first.",
+        [f"Confirm with {asked} that the output is to stay without {listed} for now"],
+        [f"Consumers that expect {listed} do not receive it until the output table has it."],
+        [
+            f"Proposed check: confirm that the output of {component} has the same columns as the previous healthy batch"
+        ],
+        f"Remove the exception when the output table has {listed}.",
+        response=ResponseType.code_change,
+        change=made.change,
+    )
+
+
+def input_growth(fc: FactContext, component: str) -> Specifics:
+    found = fc.other("input_volume_jump").detail
+    table, times = found.get("table"), found.get("times")
+    seen, usual = number(float(found.get("observed") or 0)), number(float(found.get("usual") or 0))
+    what = str(found.get("metric") or "size").replace("_", " ")
+    timed = fc.other("time_limit_error").holds is True
+    short = "time" if timed else exhausted(fc.error_text())
+    made = fc.other("config_change_before_failure")
+    also = next((e for i in made.evidence_ids if made.holds is True and (e := fc.book.items.get(i))), None)
+    changed = (
+        f" {describe(also)} as well, so settle first whether the earlier value would have been enough."
+        if also
+        else ""
+    )
+    return Specifics(
+        f"Ask {owner(fc, str(table))} whether the {what} of {seen} is right, against a usual {usual}. If it is, run the batch of {component} in parts or with about {times} times the {short} it has now. If it is not, correct the batch first and leave the limit alone.{changed}",
+        [
+            f"The owner of {table} says whether the larger batch is expected, and whether the next ones will be as large"
+        ],
+        [
+            f"A higher limit costs more on every run, and hides the growth of {table} until it reaches the new one.",
+            "If the extra rows are duplicates, a run that succeeds publishes them.",
+        ],
+        [
+            f"Proposed check: compare the {what} of {table} with its source, and count its keys and its duplicate keys",
+            f"Proposed check: confirm that a run of {component} on part of the batch stays within its limit",
+        ],
+        "Return the limit to its present value after the batch, unless the larger size is there to stay.",
+        response=ResponseType.infrastructure_correction,
+    )
+
+
 def release(fc: FactContext, component: str) -> Specifics:
     detail = code_changed(fc).detail
     committed = fc.other("commit_before_failure").holds is True
     revision, before = detail.get("revision"), detail.get("previous_revision")
-    code, change = restore_release(fc, fc.patch_limit)
+    restored = restore_release(fc, fc.patch_limit)
+    code, change = restored.code, restored.change
     files = [str(f) for f in detail.get("files") or []]
     path = (code.failing.values.get("path") if code else None) or (files[0] if files else None)
     if not before and code is not None:
         before = code.earlier.revision
-    if change is not None:
-        lead = f"Put back the lines of {path} that revision {revision} changed; revision {before} was the last to succeed."
-    elif before:
-        where = f"{path} in {component}" if path else component
-        lead = f"Return {where} to revision {before}, the last that succeeded; revision {revision} {'changed' if committed else 'reached'} it before the failure."
-    else:
+    if change is None and before:
+        return release_review(fc, component, restored, str(revision), str(before), path, committed)
+    if change is None:
         return Specifics(
             f"Revision {revision} reached {component} before the failure, but no record names the revision before it.",
             missing="the revision that ran before the release",
         )
-    failed = (
-        f"{component} then failed with {sentence(quoted(fc))}"
-        if fc.quote()
-        else f"The output of {component} was abnormal afterwards while its input was normal."
-    )
+    kept = "; its other edits stay" if restored.left else ""
+    lead = f"Put back the lines of {path} that revision {revision} changed{' at the failure' if kept else ''}{kept}; revision {before} was the last to succeed."
     ran = [
         f"Confirm that {component} ran revision {revision} in the affected batch: only the commit is recorded"
     ]
     return Specifics(
-        f"{lead} {failed}",
+        f"{lead} {after_release(fc, component)}",
         [
             *(ran if committed else []),
             f"Confirm with the author of revision {revision} what it was meant to do, so that part can be kept",
         ],
-        ["Undoing the release also removes any other correction it carried."],
+        ["Undoing these lines also removes any correction they carried."],
         [
             f"Proposed check: confirm {component} succeeds for the affected batch with the earlier lines",
             "Proposed check: compare row counts and totals with the previous healthy batch",
         ],
-        f"Deploy revision {revision} again if the batch still fails with the earlier lines.",
-        response=ResponseType.code_change if change else ResponseType.escalation,
+        told_apart(component, "the earlier lines", owner(fc, component), f"revision {revision}"),
+        response=ResponseType.code_change,
         change=change,
+    )
+
+
+def after_release(fc: FactContext, component: str) -> str:
+    if fc.quote():
+        return f"{component} then failed with {sentence(quoted(fc))}"
+    return f"The output of {component} was abnormal afterwards while its input was normal."
+
+
+def release_review(
+    fc: FactContext,
+    component: str,
+    restored: Restored,
+    revision: str,
+    before: str,
+    path: str | None,
+    committed: bool,
+) -> Specifics:
+    code = restored.code
+    where = f"{path} in {component}" if path else component
+    lines = [f"{a}" if a == b else f"{a} to {b}" for a, b in code.spans()[:6]] if code else []
+    seen = f" Its edits are at line{'s' if len(lines) > 1 else ''} {', '.join(lines)}." if lines else ""
+    reached = "changed" if committed else "reached"
+    return Specifics(
+        f"Ask the author of revision {revision} which of its edits to {where} led to this, and whether to return to"
+        f" revision {before}, the last that succeeded. Revision {revision} {reached} it before the failure, and"
+        f" {restored.problem}.{seen} {after_release(fc, component)}",
+        [
+            f"Confirm that {component} ran revision {revision} in the affected batch"
+            + (": only the commit is recorded" if committed else ""),
+            f"Read both revisions of {path or 'the changed files'} side by side",
+        ],
+        ["Returning the whole release also removes every other correction it carried."],
+        [
+            f"Proposed check: confirm {component} succeeds for the affected batch with the edit the author names",
+            "Proposed check: compare row counts and totals with the previous healthy batch",
+        ],
+        f"Keep revision {revision} if the author finds that none of its edits is the cause.",
+        response=ResponseType.escalation,
     )
 
 
@@ -683,6 +809,10 @@ BY_MECHANISM: dict[str, Callable[[FactContext, str], Specifics]] = {
     "required_value_missing": missing_value,
     "required_field_became_optional": missing_value,
     "field_type_changed_at_source": changed_type,
+    "added_field_made_name_ambiguous": ambiguous_name,
+    "added_field_passed_into_output": passed_on_field,
+    "input_growth_exhausted_resources": input_growth,
+    "input_growth_exceeded_time_limit": input_growth,
     "query_change_introduced_failure": release,
     "query_change_altered_output": release,
     "commit_altered_output": release,

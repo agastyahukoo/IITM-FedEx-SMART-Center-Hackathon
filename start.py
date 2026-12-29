@@ -1,5 +1,3 @@
-"""Run the parcel lab on a private, temporary PostgreSQL cluster."""
-
 import os
 import secrets
 import shutil

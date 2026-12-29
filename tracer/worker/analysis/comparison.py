@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
-MATCH_KEYS = ("environment", "region", "partition_type", "backfill")
+MATCH_KEYS = ("project", "environment", "region", "partition_type", "backfill")
 DIFF_KEYS = (
     "code_revision",
     "producer_revision",
@@ -10,6 +10,11 @@ DIFF_KEYS = (
     "identity",
     "contract_version",
     "schema_version",
+    "input_table",
+    "referenced_tables",
+    "destination_table",
+    "policy_id",
+    "runtime",
 )
 
 
@@ -46,7 +51,16 @@ def diff_attributes(
     changes = []
     for key in keys:
         if (key in failing or key in healthy) and failing.get(key) != healthy.get(key):
-            changes.append({"attribute": key, "healthy": healthy.get(key), "failing": failing.get(key)})
+            changes.append(
+                {
+                    "attribute": key,
+                    "healthy": healthy.get(key),
+                    "failing": failing.get(key),
+                    "standing": "unknown"
+                    if healthy.get(key) is None or failing.get(key) is None
+                    else "different",
+                }
+            )
     return changes
 
 

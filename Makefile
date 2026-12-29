@@ -1,4 +1,4 @@
-.PHONY: lab lab-start lab-break lab-truth lab-check doctor smoke blind robust submission handover challenge-foreign setup up up-setup down run local import samples run-all test eval challenge holdout compare-model model-check model-proof browser-review validate demo lint validate-playbooks fixtures ui-fixture live live-sources live-demo stack alert
+.PHONY: images scan rehearse-production upgrade-check load lab lab-start lab-break lab-truth lab-check doctor smoke blind robust submission handover challenge-foreign setup up up-setup down run local import samples run-all test eval challenge holdout compare-model model-check model-proof browser-review validate demo lint validate-playbooks fixtures ui-fixture live live-sources live-demo stack alert
 
 BUNDLE ?= golden_documented
 API ?= http://localhost:8080/api/v1
@@ -150,3 +150,26 @@ ui-fixture:
 
 challenge-fixtures:
 	uv run python -m eval.challenge.cases
+
+RELEASE ?= release
+RELEASE_IMAGES = $(foreach n,app operations database ingress model-front proxy,tracer-$(n):$(RELEASE))
+
+images:
+	docker build --target service -t tracer-app:$(RELEASE) .
+	docker build --target operations -t tracer-operations:$(RELEASE) .
+	docker build --target database -t tracer-database:$(RELEASE) docker/production
+	docker build --target ingress -t tracer-ingress:$(RELEASE) docker/production
+	docker build --target model-front -t tracer-model-front:$(RELEASE) docker/production
+	docker build -t tracer-proxy:$(RELEASE) docker/proxy
+
+scan:
+	tools/scan.sh runs/production/scan $(RELEASE_IMAGES)
+
+rehearse-production:
+	uv run python -m eval.production --release $(RELEASE) --output runs/production/rehearsal.json
+
+upgrade-check:
+	uv run python -m eval.upgrade_check
+
+load:
+	uv run python -m eval.load $(SCENARIOS)

@@ -1,5 +1,5 @@
 id: sql_transformation
-version: "1.1"
+version: "1.3"
 name: SQL or transformation
 description: Executed SQL, warehouse job error, joins, filters and key cardinality are examined, with row counts before and after the suspect step. Tests whether a stable query broke against a changed contract, or whether duplicate keys already exist upstream.
 failure_class: sql_transformation
@@ -48,7 +48,7 @@ mechanisms:
   - id: query_error_in_unchanged_code
     description: The warehouse rejected the query although its code did not change, so the data now reaches a case the query does not handle.
     expected_observations: [query_rejected_error, reader_unchanged_between_runs]
-    contradicting_observations: [code_release_before_failure, statement_malformed_error]
+    contradicting_observations: [code_release_before_failure, statement_malformed_error, joined_input_gained_same_name]
   - id: query_change_altered_output
     description: The output became abnormal while the input stayed normal, and a release had changed the transformation.
     expected_observations: [code_release_before_failure, output_anomaly_with_normal_input]
@@ -76,6 +76,6 @@ allowed_capabilities: [warehouse.job.get, warehouse.schema.get, data.profile.get
 fallback_checks:
   - {capability: warehouse.job.get, role: failing_job}
 proposal:
-  allowed_response_types: [code_change, escalation, collect_evidence]
+  allowed_response_types: [code_change, data_reconciliation, escalation, collect_evidence]
   required_fields: [scope, target, validation, rollback]
   safety_conditions: [validate_totals_and_uniqueness_on_known_batches]

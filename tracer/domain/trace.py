@@ -35,13 +35,18 @@ TRACE_EVENT_TYPES = (
     "hypothesis_opened",
     "hypothesis_updated",
     "model_call",
+    "model_reconsidered",
     "claim_rejected",
     "claim_removed",
     "loop_return",
     "budget_limit",
+    "change_rehearsed",
+    "check_replayed",
+    "challenge_assessed",
     "degraded",
     "conclusion",
     "package_published",
+    "run_stopped",
 )
 
 

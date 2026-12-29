@@ -1,12 +1,12 @@
 import re
+import threading
 from collections.abc import Callable
 from functools import lru_cache
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
-from presidio_analyzer import AnalyzerEngine
-from presidio_analyzer.nlp_engine import NlpEngineProvider
-from presidio_anonymizer import AnonymizerEngine
-from presidio_anonymizer.entities import OperatorConfig
+if TYPE_CHECKING:
+    from presidio_analyzer import AnalyzerEngine
+    from presidio_anonymizer import AnonymizerEngine
 
 ENTITY_KINDS = {
     "EMAIL_ADDRESS": "EMAIL",
@@ -70,8 +70,19 @@ def operational(name: str) -> bool:
     return bool(words) and all(word.lower() in OPERATIONAL_WORDS for word in words)
 
 
+LOADING = threading.Lock()
+
+
+def analyzer() -> "AnalyzerEngine":
+    with LOADING:
+        return loaded_analyzer()
+
+
 @lru_cache(maxsize=1)
-def analyzer() -> AnalyzerEngine:
+def loaded_analyzer() -> "AnalyzerEngine":
+    from presidio_analyzer import AnalyzerEngine
+    from presidio_analyzer.nlp_engine import NlpEngineProvider
+
     provider = NlpEngineProvider(
         nlp_configuration={
             "nlp_engine_name": "spacy",
@@ -82,9 +93,11 @@ def analyzer() -> AnalyzerEngine:
 
 
 @lru_cache(maxsize=1)
-def anonymizer() -> AnonymizerEngine:
+def anonymizer() -> "AnonymizerEngine":
+    from presidio_anonymizer import AnonymizerEngine
+
     factory: Any = AnonymizerEngine
-    return cast(AnonymizerEngine, factory())
+    return cast("AnonymizerEngine", factory())
 
 
 def mask_pattern_pii(value: str, alias: Callable[[str, str], str]) -> tuple[str, int]:
@@ -129,6 +142,8 @@ def mask_free_text_pii(value: str, alias: Callable[[str, str], str]) -> tuple[st
     ]
     if not results:
         return value, 0
+    from presidio_anonymizer.entities import OperatorConfig
+
     operators = {
         entity: OperatorConfig("custom", {"lambda": lambda original, kind=kind: alias(kind, original)})
         for entity, kind in ENTITY_KINDS.items()

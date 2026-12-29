@@ -1,6 +1,7 @@
 import re
 
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:[_.\-][A-Za-z0-9]+)*|\d+(?:[.:,]\d+)*")
+NAMED_CHANGE = re.compile(r"(?i)\bchange\s+((?:chg|dep)-[\w.-]*\d[\w.-]*)")
 NUMBER = re.compile(r"\d+(?:[.:,]\d+)*")
 STOP_WORDS = """
 job jobs report reported reports step steps happened occurred led lead leads resulted result due cause caused

@@ -42,7 +42,7 @@ PARTIAL = build(Scenario("contracts"))["contracts.json"]
 
 
 class Interrupted(BaseException):
-    """The worker process is gone: nothing inside it can catch this and carry on."""
+    pass
 
 
 class Desk:
@@ -143,6 +143,9 @@ class Dying:
         if self.left < 0:
             raise Interrupted
         return await self.inner.read(request)
+
+    async def prepare(self, requests: list[GatewayRequest]) -> None:
+        await self.inner.prepare(requests)
 
 
 @pytest.fixture

@@ -1,5 +1,5 @@
 id: gcp_service
-version: "1.1"
+version: "1.2"
 name: Cloud service degradation or misconfiguration
 description: Service, project, region, quota usage, service-health events and unrelated workloads are compared. Tests whether a provider incident overlaps the failure or whether one project hit a verified local limit while comparable projects succeed. A blank status feed cannot rule out an outage.
 failure_class: gcp_service
@@ -42,6 +42,6 @@ allowed_capabilities: [service_health.list, quota.get, runs.list, logs.query]
 fallback_checks:
   - {capability: service_health.list, role: producer}
 proposal:
-  allowed_response_types: [wait_and_recheck, infrastructure_correction, escalation, collect_evidence]
+  allowed_response_types: [wait_and_recheck, config_change, infrastructure_correction, escalation, collect_evidence]
   required_fields: [scope, owner]
   safety_conditions: [state_cost_implications]

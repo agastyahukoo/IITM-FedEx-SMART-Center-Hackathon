@@ -8,6 +8,7 @@ import sqlglot
 from sqlglot import exp
 
 from tracer.common.levels import ERROR_LEVELS
+from tracer.common.settings import AnomalyConfig
 from tracer.common.timeutil import iso, parse_ts
 from tracer.domain.base import Verdict
 from tracer.domain.cases import HandleView
@@ -36,7 +37,7 @@ from tracer.worker.analysis.match import (
 )
 from tracer.worker.analysis.resources import Ref, parse
 from tracer.worker.analysis.rewrite import SQL
-from tracer.worker.analysis.runs import attempts_for, failing_record, moment, state_of
+from tracer.worker.analysis.runs import JobLink, attempts_for, failing_record, job_links, moment, state_of
 from tracer.worker.book import EvidenceBook
 from tracer.worker.state import WorkflowState
 
@@ -133,7 +134,10 @@ class FactContext:
     roles: dict[str, HandleView]
     results: dict[str, FactResult] = field(default_factory=dict)
     patch_limit: int = 10
+    anomaly: AnomalyConfig | None = None
     chosen_calls: BatchCalls | None = None
+    read_errors: tuple[object, list[tuple[Evidence, str]]] | None = None
+    found_run: tuple[object, Evidence | None] | None = None
 
     def target_batch(self) -> datetime | None:
         return self.state.target_batch
@@ -143,7 +147,11 @@ class FactContext:
         batch = self.state.target_batch
         if not name or batch is None:
             return None
-        return failing_record(self.book, str(name), batch, self.state.locations.get("disputed_failure"))
+        disputed = self.state.locations.get("disputed_failure")
+        known = (len(self.book.items), name, batch, disputed)
+        if self.found_run is None or self.found_run[0] != known:
+            self.found_run = known, failing_record(self.book, str(name), batch, disputed)
+        return self.found_run[1]
 
     def service_failure(self) -> Evidence | None:
         name, at = (self.state.locations.get(k) for k in ("first_failing_component", "first_failing_time"))
@@ -214,13 +222,31 @@ class FactContext:
         return self.book.items.get(ident) if ident else None
 
     def error_sources(self) -> list[tuple[Evidence, str]]:
+        known = (
+            len(self.book.items),
+            self.state.locations.get("first_failing_component"),
+            self.target_batch(),
+        )
+        if self.read_errors is None or self.read_errors[0] != known:
+            self.read_errors = known, self.find_errors()
+        return self.read_errors[1]
+
+    def find_errors(self) -> list[tuple[Evidence, str]]:
         run = self.failing_run()
-        found = [(run, str(run.values["error"]))] if run and run.values.get("error") else []
+        links = self.warehouse_links()
+        disputed_messages = {
+            str(error.get("message") if isinstance(error, dict) else error).strip().casefold()
+            for link in links
+            if link.status != "compatible" and (error := link.job.values.get("error"))
+        }
+        message = str(run.values.get("error") or "") if run else ""
+        copied = any(fragment and fragment in message.strip().casefold() for fragment in disputed_messages)
+        found = [(run, message)] if run and message and not copied else []
         for job in self.failing_jobs():
             error = job.values.get("error")
-            message = error.get("message") if isinstance(error, dict) else error
-            if message:
-                found.append((job, str(message)))
+            job_message = error.get("message") if isinstance(error, dict) else error
+            if job_message:
+                found.append((job, str(job_message)))
         if any(read_error(text).familiar for _, text in found):
             return found
 
@@ -319,10 +345,12 @@ class FactContext:
         found = self.reading().line
         return str(found) if found else None
 
+    def warehouse_links(self) -> list[JobLink]:
+        name = self.input_name()
+        return job_links(self.book, self.failing_run(), {name} if name else None)
+
     def failing_jobs(self) -> list[Evidence]:
-        run = self.failing_run()
-        job_id = run.values.get("warehouse_job_id") if run else None
-        return [e for e in self.book.of_type("warehouse_job") if job_id and e.values.get("job_id") == job_id]
+        return [link.job for link in self.warehouse_links() if link.status == "compatible"]
 
     def input_name(self) -> str | None:
         handle = self.roles.get("input_table")
@@ -388,6 +416,7 @@ TOLD_BY_FAILURE = frozenset(
 
 FORM_FACTS = frozenset({"stack_trace_in_error"})
 
+ABSENCE_FACTS = frozenset({"input_batch_absent"})
 SECOND_HAND_FACTS = frozenset(
     {"throttling_error", "dependency_unavailable_error", "delivery_unanswered_error", "worker_lost_error"}
 )
@@ -1018,7 +1047,11 @@ def target_at_deployed_revision(fc: FactContext) -> FactResult:
 )
 def producer_change_before_failure(fc: FactContext) -> FactResult:
     if not any(e.source_type == "deployment_event" for e in fc.book.items.values()):
-        return FactResult(None, note="no deployment evidence read")
+        left_out = fc.book.left_out("deploy.get")
+        note = (
+            f"no deployment record could be used ({left_out})" if left_out else "no deployment evidence read"
+        )
+        return FactResult(None, note=note)
     found = attribution.producer_trigger(fc)
     detail: dict[str, Any] = {
         "times": [e.event_time.isoformat() for e in found.changes if e.event_time],
@@ -1049,7 +1082,7 @@ def contract_documents_change(fc: FactContext) -> FactResult:
 
 @fact(
     "semantics_verified",
-    "Unit, type, scale and null policy of the replacement are verified as equivalent.",
+    "The replacement preserves the documented business meaning and technical properties.",
     (("contract.get", "input_table"),),
 )
 def semantics_verified(fc: FactContext) -> FactResult:
@@ -1060,13 +1093,27 @@ def semantics_verified(fc: FactContext) -> FactResult:
         "added": sorted(removed_fields(fc)[1]),
         "standing": found.standing,
         "properties": {
-            p.name: {"standing": p.standing, "before": p.old, "now": p.new} for p in found.properties
+            p.name: {
+                "standing": p.standing,
+                "before": p.old,
+                "now": p.new,
+                "source_ids": list(p.source_ids),
+                "reason": p.said(),
+            }
+            for p in found.properties
         },
         "reason": found.reason,
+        "superseded_contract_ids": found.superseded_ids,
     }
     if found.standing == "equivalent":
-        return FactResult(True, found.ids, "type, unit, scale and null policy documented as equal", detail)
+        return FactResult(
+            True, found.ids, "contract evidence verifies business meaning and technical compatibility", detail
+        )
     return FactResult(False if found.standing == "incompatible" else None, found.ids, found.reason, detail)
+
+
+def mapped(fc: FactContext) -> bool:
+    return fc.other("semantics_verified").detail.get("standing") in {"equivalent", "lineage"}
 
 
 @fact(
@@ -1750,6 +1797,7 @@ def output_anomaly_with_normal_input(fc: FactContext) -> FactResult:
 
 
 from tracer.worker.analysis import attribution, equivalence, facts_changes
+from tracer.worker.analysis import facts_inputs as facts_inputs
 from tracer.worker.analysis import facts_symptoms as facts_symptoms
 
 

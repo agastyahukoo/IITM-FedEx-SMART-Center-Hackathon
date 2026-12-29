@@ -11,18 +11,20 @@ from tracer.domain.package import AiRole, RoleDecision, TimelineEntry
 from tracer.domain.reasoning import Hypothesis, HypothesisStatus
 from tracer.gateway.catalog import CAPABILITIES
 from tracer.model.prompts import trusted
-from tracer.model.schemas import PlannerOutput
-from tracer.model.structured import call_structured, model_fallback
+from tracer.model.schemas import PlannerOutput, ProposedCheck
+from tracer.model.structured import attempt_of, call_structured, model_fallback
 from tracer.playbooks.schema import Check
-from tracer.worker.analysis.comparison import TaskRun, select_comparison
+from tracer.worker.analysis.comparison import DIFF_KEYS, MATCH_KEYS, Comparison, TaskRun, select_comparison
 from tracer.worker.analysis.facts import FACTS, FactContext, outage
 from tracer.worker.analysis.history import PastIncident, rank
 from tracer.worker.analysis.runs import attempts_for, failed_records, histories
 from tracer.worker.analysis.timeline import Moment, build_timeline, eligible_initiating_changes
-from tracer.worker.checks import CandidateCheck, gather_candidates, rank_checks, resolve_check
+from tracer.worker.book import EvidenceBook
+from tracer.worker.checks import CandidateCheck, check_reason, gather_candidates, rank_checks, resolve_check
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.hypotheses import evaluate, open_from_playbooks, shown_by
+from tracer.worker.reconsider import follow_explanation, judge_second, known_facts, reconsider
 from tracer.worker.roles import predecessors, resolve_roles, role_values
 from tracer.worker.stages.common import merge_lineage
 from tracer.worker.state import WorkflowState
@@ -31,18 +33,7 @@ ROUND_SIZE = 4
 LONG_WINDOW = timedelta(days=45)
 FIRST_ROUND_EXTRAS = 1
 PLANNER_CHECKS = 12
-ATTRIBUTES = (
-    "environment",
-    "region",
-    "partition_type",
-    "backfill",
-    "code_revision",
-    "producer_revision",
-    "config_revision",
-    "identity",
-    "contract_version",
-    "schema_version",
-)
+ATTRIBUTES = (*MATCH_KEYS, *DIFF_KEYS)
 
 
 def task_run_of(evidence: Any) -> TaskRun:
@@ -57,26 +48,35 @@ def task_run_of(evidence: Any) -> TaskRun:
     )
 
 
-def select_comparable_run(ctx: RunContext, state: WorkflowState) -> None:
+def compare_runs(book: EvidenceBook, state: WorkflowState) -> Comparison | None:
     failing_name = state.locations.get("first_failing_component")
     if not failing_name or state.target_batch is None:
-        return
-    runs = [e for e in ctx.book.of_type("task_run") if e.values.get("task") == failing_name]
-    tried = attempts_for(ctx.book, failing_name, state.target_batch, backfill=True)
+        return None
+    runs = [e for e in book.of_type("task_run") if e.values.get("task") == failing_name]
+    tried = attempts_for(book, failing_name, state.target_batch, backfill=True)
     failing = failed_records(tried)
-    if not failing and (disputed := ctx.book.items.get(state.locations.get("disputed_failure") or "")):
+    if not failing and (disputed := book.items.get(state.locations.get("disputed_failure") or "")):
         failing = [disputed]
     if not failing:
-        return
-
+        return None
     settled = [a.record for h in histories(runs).values() for a in h if a.state != "conflict"]
-    result = select_comparison(task_run_of(failing[-1]), [task_run_of(r) for r in settled])
+    return select_comparison(task_run_of(failing[-1]), [task_run_of(r) for r in settled])
+
+
+def select_comparable_run(ctx: RunContext, state: WorkflowState) -> None:
+    result = compare_runs(ctx.book, state)
+    if result is None:
+        return
     inputs = [result.failing.evidence_id] + ([result.healthy.evidence_id] if result.healthy else [])
+    if state.comparison.get("failing_evidence") == inputs[0] and state.comparison.get("healthy_evidence") == (
+        inputs[1] if len(inputs) == 2 else None
+    ):
+        return
     derivation = ctx.derive(
         "comparable_run",
         inputs,
-        "latest earlier success with identical environment, region, partition type and backfill flag",
-        {"task": failing_name},
+        "latest earlier success with matching project, environment, region, partition type and backfill flag",
+        {"task": state.locations["first_failing_component"]},
         {
             "healthy": result.healthy.evidence_id if result.healthy else None,
             "differences": result.differences,
@@ -316,15 +316,22 @@ def match_history(ctx: RunContext, state: WorkflowState, fc: FactContext) -> Non
     if state.alerting_asset:
         names.setdefault(state.alerting_asset, "alerting asset")
     query = " or ".join(f'"{n}"' for n in names if '"' not in n)
-    if query:
+    if query and state.project != "unknown" and state.environment != "unknown":
         with ctx.engine.connect() as connection:
             rows = connection.execute(
                 text(
-                    "select incident_id, closed_at, summary from past_incidents"
-                    " where incident_id <> :i and tsv @@ websearch_to_tsquery('english', :q)"
-                    " order by closed_at desc limit 10"
+                    "select p.incident_id, p.closed_at, p.summary from past_incidents p"
+                    " join incidents i on i.incident_id = p.incident_id"
+                    " where p.incident_id <> :i and p.tsv @@ websearch_to_tsquery('english', :q)"
+                    " and i.project_scope = :project and i.environment = :environment"
+                    " order by p.closed_at desc limit 10"
                 ),
-                {"i": state.incident_id, "q": query},
+                {
+                    "i": state.incident_id,
+                    "q": query,
+                    "project": state.project,
+                    "environment": state.environment,
+                },
             ).all()
         past += [
             PastIncident(
@@ -332,7 +339,7 @@ def match_history(ctx: RunContext, state: WorkflowState, fc: FactContext) -> Non
                 str(row[2].get("root_cause") or ""),
                 row[2].get("failure_class"),
                 iso(row[1]),
-                "approved review in this system",
+                "earlier review here; whether the repair worked is not recorded",
                 None,
                 (str(row[2].get("asset") or ""), str(row[2].get("component") or "")),
             )
@@ -397,28 +404,82 @@ def relevant_facts(state: WorkflowState, deps: Deps, fc: FactContext) -> list[st
     return sorted(f for f in FACTS if f in asked or fc.other(f).holds)
 
 
+def suggestion(c: CandidateCheck, source: str, ranks: dict[str, int]) -> dict[str, Any]:
+    return {
+        "key": c.key,
+        "check": f"{c.capability} on {c.handle.display_name}",
+        "capability": c.capability,
+        "resource": c.handle.display_name,
+        "revision": c.known_revision,
+        "parameters": dict(c.parameters),
+        "source": source,
+        "rule_rank": ranks.get(c.key),
+        "outcome": "skipped",
+        "reason": "",
+        "evidence_ids": [],
+    }
+
+
+def bind_check(
+    ctx: RunContext, named: ProposedCheck, permitted: dict[str, CandidateCheck]
+) -> CandidateCheck | dict[str, Any] | None:
+
+    def fits(c: CandidateCheck) -> bool:
+        return (c.capability, c.handle.display_name) == (named.capability, named.resource)
+
+    if named.key is not None:
+        chosen = permitted.get(named.key)
+        return chosen if chosen is not None and fits(chosen) else None
+    if matching := [c for c in permitted.values() if fits(c)]:
+        return matching[0]
+    read = [
+        e.evidence_id
+        for e in ctx.book.items.values()
+        if e.capability == named.capability and ctx.book.name_of(e) == named.resource
+    ]
+    if not read:
+        return None
+    return {
+        "key": f"{named.capability}|{named.resource}",
+        "check": f"{named.capability} on {named.resource}",
+        "capability": named.capability,
+        "resource": named.resource,
+        "source": "mechanism",
+        "outcome": "already_read",
+        "reason": "it was read before the model was asked",
+        "evidence_ids": read[:20],
+    }
+
+
 async def consult_planner(
     ctx: RunContext, state: WorkflowState, deps: Deps, fc: FactContext, ranked: list[CandidateCheck]
 ) -> list[CandidateCheck]:
-    permitted = {f"K{n}": c for n, c in enumerate(ranked, 1)}
+    permitted = {f"K{n}": c for n, c in enumerate(ranked[:PLANNER_CHECKS], 1)}
+    standing = [h for h in state.hypotheses if h.status is not HypothesisStatus.rejected]
     payload = {
         "failing_component": state.locations.get("first_failing_component"),
         "error": fc.error_text()[:400],
-        "hypotheses": [
-            {"id": h.hypothesis_id, "mechanism": trusted(h.mechanism), "status": trusted(h.status.value)}
-            for h in state.hypotheses
-        ],
+        "hypotheses": {
+            status: {h.hypothesis_id: trusted(h.mechanism) for h in standing if h.status.value == status}
+            for status in sorted({h.status.value for h in standing})
+        },
+        "comparison": {
+            "healthy_record": state.comparison.get("healthy_evidence"),
+            "failing_record": state.comparison.get("failing_evidence"),
+            "differences": state.observed_differences,
+        },
         "checks": [
             {
                 "key": trusted(key),
                 "capability": trusted(c.capability),
                 "resource": c.handle.display_name,
-                "informs": sorted(c.informs),
+                "informs": trusted(
+                    " ".join(h.hypothesis_id for h in standing if h.hypothesis_id in c.informs)
+                ),
             }
             for key, c in list(permitted.items())[:PLANNER_CHECKS]
         ],
         "known_facts": [trusted(f) for f in relevant_facts(state, deps, fc)],
-        "resources": sorted(state.roles.values()),
         "review_question": state.follow_up_question or "",
     }
     result = await call_structured(
@@ -447,9 +508,11 @@ async def consult_planner(
     reordered = [permitted[k] for k in order] + [c for c in ranked if c.key not in chosen]
     known = {r.display_name for r in fc.roles.values()}
     capabilities = {c.capability for c in ranked}
+    ranks = {c.key: n for n, c in enumerate(ranked, 1)}
+    state.model_checks = [suggestion(permitted[k], "order", ranks) for k in order]
     accepted: list[str] = []
     refused: list[dict[str, str]] = []
-    for planned in plan.hypotheses[:2]:
+    for position, planned in enumerate(plan.hypotheses[:2], 1):
         facts = [*planned.expected_observations, *planned.contradicting_observations]
         problem = (
             "no expected observation"
@@ -458,8 +521,11 @@ async def consult_planner(
             if any(f not in FACTS for f in facts)
             else "resource outside the investigation"
             if planned.check.resource not in known
+            or (planned.component is not None and planned.component not in known)
             else "capability not permitted now"
             if planned.check.capability not in capabilities
+            else "no permitted check reads that from this resource"
+            if (bound := bind_check(ctx, planned.check, permitted)) is None
             else "unknown failure class"
             if planned.failure_class not in shows
             else "no observation of its own class: the place, the time or another class does not show it"
@@ -467,11 +533,12 @@ async def consult_planner(
             else None
         )
         if problem:
-            refused.append({"description": planned.description[:120], "reason": problem})
+            proposal = f"model proposal {position}"
+            refused.append({"proposal": proposal, "reason": problem})
             ctx.trace.emit(
                 "hypothesis_updated",
                 outcome="refused",
-                detail={"rejected_planner_proposal": planned.description[:80], "reason": problem},
+                detail={"rejected_planner_proposal": proposal, "reason": problem},
             )
             continue
         number = len(state.hypotheses) + 1
@@ -489,8 +556,16 @@ async def consult_planner(
             )
         )
         accepted.append(f"H{number}")
+        assert bound is not None
+        if isinstance(bound, CandidateCheck):
+            if all(s["key"] != bound.key for s in state.model_checks):
+                state.model_checks.append(suggestion(bound, "mechanism", ranks))
+        else:
+            state.model_checks.append(bound)
         opened(ctx, state.hypotheses[-1:])
     moved = [c.key for c in reordered] != [c.key for c in ranked]
+    named = [f"{c.capability} on {c.handle.display_name}" for c in ranked]
+    chose = permitted[order[0]] if order else None
     if order:
         first = permitted[order[0]]
         state.model_check = {
@@ -518,6 +593,22 @@ async def consult_planner(
                 reason="only permitted checks and registered observations are kept",
                 effect=("changed the order of permitted checks" if moved else "kept the rule order")
                 + (f"; opened {', '.join(accepted)} as open hypotheses" if accepted else ""),
+                attempts=[
+                    attempt_of(
+                        "order_checks",
+                        result,
+                        default_choice=named[0] if named else None,
+                        model_choice=named[ranks[chose.key] - 1] if chose else None,
+                        rule_rank=ranks[chose.key] if chose else None,
+                        rejected=[
+                            *(r["reason"] for r in refused),
+                            *["unknown check key"] * len(unknown_keys),
+                        ],
+                        consequence="changed the order of permitted checks"
+                        if moved
+                        else "kept the rule order",
+                    )
+                ],
             ),
             details={
                 "order": [f"{c.capability} on {c.handle.display_name}" for c in reordered][:8],
@@ -588,7 +679,12 @@ async def run_round(ctx: RunContext, state: WorkflowState, deps: Deps) -> bool:
     playbooks = {p.id: p for p in (deps.registry.get(i) for i in state.active_playbooks)}
     done = set(state.checks_done)
     candidates, waiting = gather_candidates(playbooks, state.hypotheses, fc.roles, values, done)
-    ranked = rank_checks(candidates, state.hypotheses)
+    unavailable = {
+        (item["capability"], item["resource"])
+        for item in ctx.source_outcomes
+        if item["outcome"] in {"unavailable", "unsupported", "denied", "timeout"}
+    }
+    ranked = rank_checks(candidates, state.hypotheses, unavailable)
     if state.follow_up_question:
         words = set(re.findall("[a-z]{4,}", state.follow_up_question.lower()))
 
@@ -604,8 +700,20 @@ async def run_round(ctx: RunContext, state: WorkflowState, deps: Deps) -> bool:
             return len(words.intersection(re.findall("[a-z]{4,}", terms.lower())))
 
         ranked.sort(key=relevance, reverse=True)
+    facts = known_facts(state, fc)
+    second = None
     if not any(r.role == "planner" for r in state.ai_roles):
         ranked = await consult_planner(ctx, state, deps, fc, ranked)
+    elif (second := await reconsider(ctx, state, deps, facts, ranked)) is not None:
+        if (known := next((s for s in state.model_checks if s["key"] == second.key), None)) is None:
+            ranks = {c.key: n for n, c in enumerate(ranked, 1)}
+            state.model_checks.append(known := suggestion(second, "order", ranks))
+        known["outcome"] = "skipped"
+    follow_explanation(state, facts, set(ctx.book.items))
+    wanted = {s["key"]: n for n, s in enumerate(state.model_checks, 1) if s["outcome"] == "skipped"}
+    if second is not None:
+        wanted[second.key] = 0
+    ranked.sort(key=lambda c: wanted.get(c.key, len(state.model_checks) + 1))
     baseline = baseline_checks(fc.roles, values, done) if not state.checks_done else []
     keys = {c.key for c in baseline}
     chosen: list[CandidateCheck] = (
@@ -625,20 +733,29 @@ async def run_round(ctx: RunContext, state: WorkflowState, deps: Deps) -> bool:
             "known_revision": c.known_revision,
             "parameters": dict(c.parameters) or None,
             "hypothesis_id": sorted(c.informs)[0] if c.informs else None,
-            "reason": f"ranked first among {len(ranked)} candidate checks",
+            "reason": (
+                "baseline evidence for comparing the failing and healthy execution"
+                if c.key in keys
+                else check_reason(c, state.hypotheses, unavailable)
+            ),
         }
         for c in chosen
     }
-    picked = state.model_check
-    if picked and not picked["executed"] and picked["key"] in pending:
+    for picked in [s for s in state.model_checks if s["outcome"] == "skipped" and s["key"] in pending]:
         request: dict[str, Any] = pending.pop(picked["key"])
         request["reason"] = "selected by the planner among the permitted checks"
         result = await ctx.read(**request)
-        picked["executed"] = result.response is not None
-        picked["evidence_ids"] = [r.evidence_id for r in result.records]
-        picked["outcome"] = result.skipped_reason or (
+        returned = [r.evidence_id for r in result.records]
+        said = result.skipped_reason or (
             str(result.response.source_status.outcome) if result.response else "not read"
         )
+        picked["evidence_ids"] = returned
+        picked["outcome"] = "returned" if returned else "executed" if result.response else "skipped"
+        picked["reason"] = said
+        if state.model_check and state.model_check["key"] == picked["key"]:
+            state.model_check.update(
+                executed=result.response is not None, evidence_ids=returned, outcome=said
+            )
     await ctx.read_many(list(pending.values()))
     state.checks_done.extend(c.key for c in chosen)
     return True
@@ -716,7 +833,10 @@ async def investigate(ctx: RunContext, state: WorkflowState, deps: Deps) -> Work
         state.active_playbooks = [p.id for p in routed]
         state.hypotheses = open_from_playbooks(routed, [], state.locations.get("first_failing_component"))
         opened(ctx, state.hypotheses)
+    known_evidence = set(ctx.book.items)
     progressed = await run_round(ctx, state, deps)
+    if set(ctx.book.items) - known_evidence:
+        select_comparable_run(ctx, state)
     build_state_timeline(ctx, state)
     fc = fact_context(ctx, state)
     late = [
@@ -729,6 +849,7 @@ async def investigate(ctx: RunContext, state: WorkflowState, deps: Deps) -> Work
         opened(ctx, added)
     remaining = {h.hypothesis_id: progressed for h in state.hypotheses}
     update_hypotheses(ctx, state, fc, remaining)
+    judge_second(state, fc.results, ROUND_SIZE)
     state.facts = {k: {"holds": v.holds, "evidence": v.evidence_ids} for k, v in fc.results.items()}
     unsettled = [
         h

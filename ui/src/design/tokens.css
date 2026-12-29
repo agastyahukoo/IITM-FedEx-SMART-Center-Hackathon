@@ -1,34 +1,54 @@
+@font-face {
+  font-family: "Plex Sans";
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
 :root {
-  --navy-900: #090909;
-  --navy-800: #101010;
-  --navy-700: #1a1a1a;
-  --ink: #f1f1f1;
-  --ink-muted: #b6b6b6;
-  --ink-faint: #969696;
-  --blue-700: #d6d6d6;
-  --blue-600: #f6f6f6;
-  --blue-500: #d9d9d9;
-  --blue-100: #373737;
-  --blue-50: #232323;
-  --surface: #111111;
-  --canvas: #080808;
-  --line: #303030;
-  --line-soft: #222222;
-  --green-700: #90e2bf;
-  --green-50: #10261d;
-  --amber-800: #f7d28c;
-  --amber-700: #e8bb73;
-  --amber-50: #251e13;
-  --red-700: #ffa29c;
-  --red-50: #301b1b;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%), 0 1px 3px rgb(0 0 0 / 8%);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 6%);
-  --shadow-lg: 0 18px 48px rgb(0 0 0 / 16%), 0 4px 12px rgb(0 0 0 / 8%);
-  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--blue-500);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bar: 0px;
+  --canvas: #1f1f1f;
+  --rail: #181818;
+  --code: #1a1a1a;
+  --surface: #262626;
+  --raised: #2f2f2f;
+  --hover: #383838;
+  --line: #353535;
+  --line-strong: #4b4b4b;
+  --ink: #ececec;
+  --ink-muted: #bdbdbd;
+  --ink-faint: #a0a0a0;
+  --accent: #e4e4e4;
+  --accent-strong: #ffffff;
+  --accent-wash: #333333;
+  --accent-line: #555555;
+  --on-accent: #1a1a1a;
+  --good: #89d1a0;
+  --good-wash: #23332a;
+  --good-line: #3b5a47;
+  --warn: #e5bd78;
+  --warn-wash: #35301f;
+  --warn-line: #5c5030;
+  --bad: #f2a39a;
+  --bad-wash: #3b2624;
+  --bad-line: #6b403c;
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-lg: 10px;
+  --shadow-pop: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 18px 48px rgb(0 0 0 / 55%);
+  --focus: 0 0 0 2px var(--canvas), 0 0 0 4px var(--accent);
+  --font: "Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Consolas, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

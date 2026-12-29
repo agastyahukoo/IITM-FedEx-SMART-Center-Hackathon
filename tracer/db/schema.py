@@ -19,6 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.schema import Computed
 
+REVISION = "0010"
 metadata = MetaData()
 TS = DateTime(timezone=True)
 
@@ -86,8 +87,14 @@ runs = Table(
     Column("state", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
     Column("scope", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
     Column("model_profile_id", String),
+    Column("claims", Integer, nullable=False, server_default="0"),
+    Column("claimed_at", TS),
+    Column("started_at", TS),
+    Column("finished_at", TS),
     ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"]),
     Index("runs_status_created", "status", "created_at"),
+    Index("runs_claimed", "claimed_at"),
+    Index("runs_finished", "finished_at"),
 )
 
 run_scopes = Table(
@@ -108,6 +115,7 @@ run_events = Table(
     Column("type", String, nullable=False),
     Column("payload", JSONB, nullable=False),
     ForeignKeyConstraint(["run_id"], ["runs.run_id"]),
+    Index("run_events_kind", "type", "ts"),
 )
 
 resource_handles = Table(
@@ -193,6 +201,7 @@ attempts = Table(
     Column("denial_reason", String),
     Column("created_at", TS, nullable=False, server_default=text("now()")),
     Index("attempts_run", "run_id"),
+    Index("attempts_created", "created_at"),
 )
 
 derivations = Table(
@@ -349,6 +358,7 @@ reviewers = Table(
     Column("username", String, nullable=False, unique=True),
     Column("password_hash", String, nullable=False),
     Column("role", String, nullable=False, server_default="reviewer"),
+    Column("disabled_at", TS),
 )
 
 sessions = Table(
@@ -393,6 +403,7 @@ model_profiles = Table(
     Column("verified_at", TS, nullable=False),
     Column("created_by", String, nullable=False),
     Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Column("provider", String, nullable=False, server_default="ollama"),
     ForeignKeyConstraint(["verification_id"], ["model_verifications.verification_id"]),
 )
 
@@ -404,6 +415,27 @@ active_model = Table(
     Column("updated_at", TS, nullable=False, server_default=text("now()")),
     CheckConstraint("singleton"),
     ForeignKeyConstraint(["profile_id"], ["model_profiles.profile_id"]),
+)
+
+connections = Table(
+    "connections",
+    metadata,
+    Column("connection_id", String, primary_key=True),
+    Column("allowed", Boolean, nullable=False),
+    Column("sealed_key", String),
+    Column("key_hint", String),
+    Column("updated_by", String, nullable=False),
+    Column("updated_at", TS, nullable=False, server_default=text("now()")),
+)
+
+connection_events = Table(
+    "connection_events",
+    metadata,
+    Column("event_id", BigInteger, Identity(), primary_key=True),
+    Column("connection_id", String, nullable=False),
+    Column("action", String, nullable=False),
+    Column("actor", String, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
 )
 
 setup_state = Table(
@@ -439,3 +471,142 @@ findings = Table(
     CheckConstraint("status in ('new', 'related', 'joined', 'raised')", name="findings_status"),
 )
 Index("findings_open", findings.c.project, findings.c.resolved_at)
+
+
+organizations = Table(
+    "organizations",
+    metadata,
+    Column("organization_id", String, primary_key=True),
+    Column("name", String, nullable=False),
+)
+
+projects = Table(
+    "projects",
+    metadata,
+    Column("project_scope", String, primary_key=True),
+    Column("organization_id", String, nullable=False),
+    Column("name", String, nullable=False),
+    Column("intake_digest", String),
+    ForeignKeyConstraint(["organization_id"], ["organizations.organization_id"]),
+)
+
+project_memberships = Table(
+    "project_memberships",
+    metadata,
+    Column("project_scope", String, primary_key=True),
+    Column("reviewer_id", String, primary_key=True),
+    Column("role", String, nullable=False),
+    ForeignKeyConstraint(["project_scope"], ["projects.project_scope"]),
+    ForeignKeyConstraint(["reviewer_id"], ["reviewers.reviewer_id"]),
+    CheckConstraint("role in ('viewer','operator','reviewer','owner')", name="project_membership_role"),
+)
+
+workspace_access = Table(
+    "workspace_access",
+    metadata,
+    Column("singleton", Boolean, primary_key=True, server_default=text("true")),
+    Column("enforced", Boolean, nullable=False, server_default=text("false")),
+    CheckConstraint("singleton", name="workspace_access_singleton"),
+)
+
+
+workspace_access_events = Table(
+    "workspace_access_events",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("applied_at", TS, nullable=False, server_default=text("now()")),
+    Column("applied_by", String, nullable=False),
+    Column("ownership_digest", String, nullable=False),
+    Column("projects", Integer, nullable=False),
+)
+
+
+identities = Table(
+    "identities",
+    metadata,
+    Column("issuer", String, primary_key=True),
+    Column("subject", String, primary_key=True),
+    Column("reviewer_id", String, nullable=False, unique=True),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Column("last_login_at", TS),
+    ForeignKeyConstraint(["reviewer_id"], ["reviewers.reviewer_id"]),
+)
+
+sign_ins = Table(
+    "sign_ins",
+    metadata,
+    Column("state_hash", String, primary_key=True),
+    Column("browser_hash", String, nullable=False),
+    Column("nonce", String, nullable=False),
+    Column("code_verifier", String, nullable=False),
+    Column("expires_at", TS, nullable=False),
+)
+
+account_events = Table(
+    "account_events",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("at", TS, nullable=False, server_default=text("now()")),
+    Column("actor", String, nullable=False),
+    Column("action", String, nullable=False),
+    Column("reviewer_id", String, nullable=False),
+    Column("detail", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Index("account_events_reviewer", "reviewer_id", "at"),
+)
+
+intake_bindings = Table(
+    "intake_bindings",
+    metadata,
+    Column("binding_id", String, primary_key=True),
+    Column("project_scope", String, nullable=False),
+    Column("digest", String, nullable=False),
+    ForeignKeyConstraint(["project_scope"], ["projects.project_scope"]),
+)
+
+retention_policies = Table(
+    "retention_policies",
+    metadata,
+    Column("project_scope", String, primary_key=True),
+    Column("package_days", Integer),
+    Column("snapshot_days", Integer),
+    Column("expire_undecided", Boolean, nullable=False, server_default=text("false")),
+    Column("updated_by", String, nullable=False),
+    Column("updated_at", TS, nullable=False, server_default=text("now()")),
+    CheckConstraint("package_days is null or package_days >= 1", name="retention_package_days"),
+    CheckConstraint("snapshot_days is null or snapshot_days >= 0", name="retention_snapshot_days"),
+)
+
+legal_holds = Table(
+    "legal_holds",
+    metadata,
+    Column("hold_id", String, primary_key=True),
+    Column("project_scope", String, nullable=False),
+    Column("incident_id", String),
+    Column("reason", Text, nullable=False),
+    Column("placed_by", String, nullable=False),
+    Column("placed_at", TS, nullable=False, server_default=text("now()")),
+    Column("released_by", String),
+    Column("released_at", TS),
+    Index("legal_holds_active", "project_scope", postgresql_where=text("released_at is null")),
+)
+
+retention_events = Table(
+    "retention_events",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("at", TS, nullable=False, server_default=text("now()")),
+    Column("actor", String, nullable=False),
+    Column("action", String, nullable=False),
+    Column("project_scope", String, nullable=False),
+    Column("subject", String, nullable=False),
+    Column("detail", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+)
+
+service_health = Table(
+    "service_health",
+    metadata,
+    Column("service", String, primary_key=True),
+    Column("instance", String, primary_key=True),
+    Column("seen_at", TS, nullable=False, server_default=text("now()")),
+    Column("detail", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+)

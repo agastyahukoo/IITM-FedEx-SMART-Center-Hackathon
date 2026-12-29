@@ -3,8 +3,9 @@ import { AlertCircle, Check, ChevronDown, Lock, Settings2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ModelLogo } from "../components/ModelLogo";
 import { Spinner } from "../components/Spinner";
-import { modelsApi, problemText } from "../models/api";
+import { modelsApi, onModelChange, problemText } from "../models/api";
 import { familyOf, shortDigest } from "../models/format";
+import { serviceOf } from "../models/services";
 import type { ActiveState, InstalledModel } from "../models/types";
 import styles from "./ModelChip.module.css";
 
@@ -41,13 +42,17 @@ export function ModelChip({ admin, route }: { admin: boolean; route: string }) {
   useEffect(() => {
     load();
     const timer = setInterval(load, 30000);
-    return () => clearInterval(timer);
+    const stop = onModelChange(load);
+    return () => {
+      clearInterval(timer);
+      stop();
+    };
   }, [load, route]);
   const opened = (open: boolean) => {
     if (open) load();
   };
   const choose = async (name: string) => {
-    if (name === state?.active?.name) return;
+    if (name === state?.active?.name && !serviceOf(state.active.provider)) return;
     setBusy(name);
     setProblem(null);
     try {
@@ -62,6 +67,7 @@ export function ModelChip({ admin, route }: { admin: boolean; route: string }) {
   };
   if (!state) return null;
   const active = state.active;
+  const service = serviceOf(active?.provider);
   const rulesOnly = !active && Boolean(state.rules_only);
   const label = active
     ? `Active model ${active.name}${state.locked ? ", locked for evaluation" : ""}`
@@ -71,7 +77,7 @@ export function ModelChip({ admin, route }: { admin: boolean; route: string }) {
   return (
     <Menu.Root onOpenChange={opened}>
       <Menu.Trigger className={`${styles.trigger} ${active || rulesOnly ? "" : styles.warn}`} aria-label={`${label}. Choose model`}>
-        {active && <ModelLogo family={familyOf(active.name, active.family)} size={18} />}
+        {active && <ModelLogo family={familyOf(active.name, active.family)} vendor={service?.vendor} size={18} />}
         {!active && !rulesOnly && <AlertCircle size={16} aria-hidden="true" />}
         <span className={styles.name}>{active ? active.name : rulesOnly ? "Rules only" : "No model"}</span>
         {state.locked && !rulesOnly && <Lock size={12} aria-hidden="true" className={styles.faint} />}
@@ -80,13 +86,13 @@ export function ModelChip({ admin, route }: { admin: boolean; route: string }) {
       <Menu.Portal>
         <Menu.Content key={models === null ? "loading" : "ready"} className={styles.menu} sideOffset={8} align="end">
           <Menu.Label className={styles.heading}>Model</Menu.Label>
-          {!admin && active && (
+          {active && (!admin || service) && (
             <div className={styles.row} data-current="true">
-              <ModelLogo family={familyOf(active.name, active.family)} size={20} />
+              <ModelLogo family={familyOf(active.name, active.family)} vendor={service?.vendor} size={20} />
               <span className={styles.text}>
                 <span className={styles.title}>{active.name}</span>
                 <span className={styles.sub}>
-                  {shortDigest(active.digest)}
+                  {service ? `Online, ${service.label}` : shortDigest(active.digest)}
                   {active.tokens_per_second ? ` · ${active.tokens_per_second} tok/s` : ""}
                 </span>
               </span>
@@ -106,7 +112,7 @@ export function ModelChip({ admin, route }: { admin: boolean; route: string }) {
             </div>
           )}
           {admin && models && (
-            <Menu.RadioGroup value={active?.name ?? ""} onValueChange={(name) => void choose(name)}>
+            <Menu.RadioGroup value={service ? "" : (active?.name ?? "")} onValueChange={(name) => void choose(name)}>
               {models.map((model) => {
                 const usable = Boolean(model.verification?.passed) && !state.locked;
                 return (
@@ -132,7 +138,7 @@ export function ModelChip({ admin, route }: { admin: boolean; route: string }) {
                   </Menu.RadioItem>
                 );
               })}
-              {models.length === 0 && <p className={styles.note}>No model is installed.</p>}
+              {models.length === 0 && !service && <p className={styles.note}>No model is installed.</p>}
             </Menu.RadioGroup>
           )}
           {problem && (

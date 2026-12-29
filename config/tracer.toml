@@ -14,6 +14,14 @@ seed = 42
 temperature = 0.2
 num_ctx = 8192
 thinking = false
+in_flight = 1
+
+[worker]
+slots = 1
+per_project = 2
+max_claims = 5
+lease_s = 90
+drain_s = 30
 
 [budget]
 wall_clock_s = 900

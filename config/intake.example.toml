@@ -1,0 +1,29 @@
+[[channels]]
+name = "pagerduty-orders"
+provider = "pagerduty"
+project = "orders"
+environment = "production"
+secret_files = ["/run/secrets/pagerduty_webhook"]
+events = ["incident.triggered"]
+services = { PORDERS = { name = "nightly_orders_task", type = "task" } }
+
+[[channels]]
+name = "slack-orders"
+provider = "slack"
+project = "orders"
+environment = "production"
+secret_files = ["/run/secrets/slack_signing_secret"]
+team_id = "T0000001"
+app_id = "A0000001"
+channels = ["C0000001"]
+events = ["app_mention"]
+workspace = "example"
+
+[[channels]]
+name = "teams-orders"
+provider = "teams"
+project = "orders"
+environment = "production"
+secret_files = ["/run/secrets/teams_security_token"]
+tenant_id = "00000000-0000-0000-0000-000000000001"
+channels = ["19:example@thread.tacv2"]

@@ -420,7 +420,7 @@ def test_only_a_measurement_that_names_the_batch_is_free_of_the_order(
         target_batch=lambda: TARGET,
     )
     state = SimpleNamespace(locations={}, signal_kind="metric_anomaly")
-    context = SimpleNamespace(book=SimpleNamespace(items={"E7": sample}))
-    inputs: tuple[Any, Any, Any] = (context, state, facts)
+    book = SimpleNamespace(items={"E7": sample})
+    inputs: tuple[Any, Any, Any] = (book, state, facts)
     builder = ClaimBuilder(*inputs, None)
     assert builder.mechanism_time(FactResult(True, ["E7"])) == (parse_ts(dated) if dated else None)

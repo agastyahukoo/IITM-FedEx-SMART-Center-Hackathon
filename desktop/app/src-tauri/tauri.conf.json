@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tracer",
+  "mainBinaryName": "Tracer",
+  "version": "1.2.0",
+  "identifier": "org.tracer.desktop",
+  "build": {
+    "frontendDist": "../splash"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'",
+      "freezePrototype": true,
+      "capabilities": []
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "DesignBuildFly at MPSTME",
+    "shortDescription": "Finds why a data pipeline failed, with the evidence",
+    "icon": [
+      "../../src-tauri/icons/32x32.png",
+      "../../src-tauri/icons/128x128.png",
+      "../../src-tauri/icons/128x128@2x.png",
+      "../../src-tauri/icons/icon.ico"
+    ],
+    "resources": { "../payload/": "payload/" },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "installerHooks": "hooks.nsh", "languages": ["English"] }
+    }
+  }
+}

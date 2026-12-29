@@ -1,11 +1,11 @@
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
-from typing import Any
+from datetime import UTC, datetime, timedelta
+from typing import Any, Literal
 
 from tracer.common.canonical import canonical_json
-from tracer.common.timeutil import parse_ts
+from tracer.common.timeutil import iso, parse_ts
 from tracer.domain.evidence import Evidence
 from tracer.worker.book import EvidenceBook
 
@@ -61,6 +61,11 @@ def by_content(record: Evidence) -> tuple[str, int]:
     return content(record), number_of(record)
 
 
+def in_order(records: Iterable[Evidence], key: Callable[[Evidence], Any]) -> list[Evidence]:
+    found = list(records)
+    return found if len(found) < 2 else sorted(found, key=key)
+
+
 @dataclass(frozen=True)
 class Attempt:
     state: str
@@ -98,9 +103,9 @@ class Attempt:
 
 
 def ranked(records: list[Evidence]) -> list[Evidence]:
-    return sorted(
+    return in_order(
         records,
-        key=lambda r: (not r.values.get("error"), -len(str(r.values.get("error") or "")), *by_content(r)),
+        lambda r: (not r.values.get("error"), -len(str(r.values.get("error") or "")), *by_content(r)),
     )
 
 
@@ -130,7 +135,7 @@ def tells(record: Evidence) -> bool:
 
 
 def settle(records: list[Evidence]) -> Attempt:
-    everything = tuple(sorted(records, key=by_content))
+    everything = tuple(in_order(records, by_content))
     ended = [r for r in records if tells(r)]
     if not ended:
         open_ones = [r for r in records if state_of(r) == "pending"] or records
@@ -147,7 +152,7 @@ def settle(records: list[Evidence]) -> Attempt:
 def separate(records: list[Evidence]) -> list[list[Evidence]]:
     groups: list[list[Evidence]] = []
     until: datetime | None = None
-    for record in sorted(records, key=lambda r: (r.event_time or EARLIEST, *by_content(r))):
+    for record in in_order(records, lambda r: (r.event_time or EARLIEST, *by_content(r))):
         start, end = record.event_time, moment(record, "ended_at")
         if groups and (start is None or until is None or start <= until):
             groups[-1].append(record)
@@ -210,13 +215,126 @@ def failed_records(tried: list[Attempt]) -> list[Evidence]:
     return [a.record for a in tried if a.state == "failed" and a.status == "failed"]
 
 
+@dataclass(frozen=True)
+class JobLink:
+    job: Evidence
+    status: Literal["compatible", "conflicting", "unproven"]
+    reasons: tuple[str, ...] = ()
+
+
+def clock_precision(record: Evidence) -> int:
+    value = record.clock_uncertainty_ms
+    if value is None:
+        value = record.values.get("clock_uncertainty_ms")
+    return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 60_000 else 0
+
+
+def job_link(run: Evidence, job: Evidence, inputs: set[str] | None = None) -> JobLink:
+    attempt, query = run.values, job.values
+    conflicts: list[str] = []
+    missing: list[str] = []
+    if not attempt.get("warehouse_job_id") or attempt["warehouse_job_id"] != query.get("job_id"):
+        return JobLink(job, "conflicting", ("job identity differs",))
+    task = attempt.get("task")
+    delegated = (
+        query.get("parent_task") == task
+        and bool(task)
+        and bool(attempt.get("run_id"))
+        and query.get("parent_run_id") == attempt["run_id"]
+        and query.get("parent_attempt") is not None
+        and str(query["parent_attempt"]) == str(attempt_of(run))
+    )
+    if query.get("task") and task and query["task"] != task and not delegated:
+        conflicts.append("task differs and delegation is unverified")
+    for key in ("project", "environment", "run_id", "attempt", "destination_table"):
+        a, b = attempt.get(key), query.get(key)
+        if a is not None and b is not None and str(a).strip().casefold() != str(b).strip().casefold():
+            conflicts.append(f"{key.replace('_', ' ')} differs")
+    if batch_of(run) and batch_of(job) and batch_of(run) != batch_of(job):
+        conflicts.append("logical batch differs")
+    revision = query.get("code_revision") or (query.get("query_file") or {}).get("revision")
+    if run.revision and revision and run.revision != revision:
+        conflicts.append("code revision differs")
+
+    references = query.get("referenced_tables") or []
+    expected = set(inputs or ()) | set(attempt.get("referenced_tables") or [])
+    if attempt.get("input_table"):
+        expected.add(str(attempt["input_table"]))
+    if (
+        references
+        and expected
+        and not any(
+            str(ref).casefold() == name.casefold()
+            or ("." not in name and str(ref).casefold().endswith("." + name.casefold()))
+            for name in expected
+            for ref in references
+        )
+    ):
+        conflicts.append("referenced inputs do not match the attempt")
+
+    started, ended = moment(run, "started_at"), moment(run, "ended_at")
+    created, began, finished = moment(job, "created_at"), moment(job, "started_at"), moment(job, "ended_at")
+    own = timedelta(milliseconds=clock_precision(job))
+    if created and began and created > began + own:
+        conflicts.append(f"the warehouse job was created at {iso(created)}, after it started at {iso(began)}")
+    if created and finished and created > finished + own:
+        conflicts.append(
+            f"the warehouse job was created at {iso(created)}, after it ended at {iso(finished)}"
+        )
+    uncertainty = timedelta(milliseconds=clock_precision(run) + clock_precision(job))
+    if (started and ended and ended < started) or (began and finished and finished + own < began):
+        conflicts.append("recorded execution interval is inverted")
+    began = began or created
+    if began and ended and began > ended + uncertainty:
+        conflicts.append("warehouse execution began after the attempt ended")
+    if finished and started and finished + uncertainty < started:
+        conflicts.append("warehouse execution ended before the attempt began")
+    if (
+        finished
+        and ended
+        and finished > ended + uncertainty
+        and not (delegated and query.get("async_submission") is True)
+    ):
+        conflicts.append("warehouse execution ended after the attempt")
+    if not (started and ended and began and finished):
+        missing.append("complete execution timestamps are missing")
+    if not (task and query.get("task")) and not delegated:
+        missing.append("task identity is missing")
+    if conflicts:
+        return JobLink(job, "conflicting", tuple(conflicts))
+    if missing:
+        return JobLink(job, "unproven", tuple(missing))
+    return JobLink(job, "compatible")
+
+
+def job_links(book: EvidenceBook, run: Evidence | None, inputs: set[str] | None = None) -> list[JobLink]:
+    job_id = run.values.get("warehouse_job_id") if run is not None else None
+    if run is None or not job_id:
+        return []
+    links = [
+        job_link(run, job, inputs) for job in in_order(book.where("warehouse_job", job_id=job_id), by_content)
+    ]
+    compatible = [link for link in links if link.status == "compatible"]
+    signatures = {
+        canonical_json({key: link.job.values.get(key) for key in ("state", "error", "query_file")})
+        for link in compatible
+    }
+    if len(signatures) > 1:
+        return [
+            JobLink(link.job, "conflicting", ("compatible execution records disagree about the job result",))
+            if link.status == "compatible"
+            else link
+            for link in links
+        ]
+    return links
+
+
 def corroborating(book: EvidenceBook, attempt: Attempt) -> list[Evidence]:
     values = attempt.record.values
-    jobs = {r.values.get("warehouse_job_id") for r in attempt.records} - {None, ""}
     broken = [
-        j
-        for j in book.of_type("warehouse_job")
-        if j.values.get("job_id") in jobs and str(j.values.get("state") or "").lower() in FAILED
+        link.job
+        for link in job_links(book, attempt.record)
+        if link.status == "compatible" and str(link.job.values.get("state") or "").lower() in FAILED
     ]
     skipped = [
         r

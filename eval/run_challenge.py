@@ -31,6 +31,15 @@ async def score_suite(
         results[label] = judge(answer, run.package)
     summary = summarise(results, answers)
     summary["mean_run_s"] = round(statistics.mean(seconds), 2) if seconds else None
+    ordered = sorted(seconds)
+    summary["latency_s"] = (
+        {
+            f"p{percent}": round(ordered[min(len(ordered) - 1, len(ordered) * percent // 100)], 2)
+            for percent in (50, 95, 99)
+        }
+        if ordered
+        else {}
+    )
     return summary, results
 
 

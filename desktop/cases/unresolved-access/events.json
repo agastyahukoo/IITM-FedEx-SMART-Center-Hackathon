@@ -1,0 +1,3112 @@
+[
+ {
+  "seq": 1,
+  "ts": "2026-12-29T09:12:05.979669+00:00",
+  "stage": "observe",
+  "type": "stage_started",
+  "payload": {
+   "question": "What fired, and is it real?"
+  }
+ },
+ {
+  "seq": 2,
+  "ts": "2026-12-29T09:12:05.987301+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Which alerts fired for this scope?",
+   "capability": "alert.get",
+   "parameters": {
+    "resource": "alert stream"
+   },
+   "next_step_reason": "Collect the original alert list."
+  }
+ },
+ {
+  "seq": 3,
+  "ts": "2026-12-29T09:12:06.030497+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "alert.get",
+   "parameters": {
+    "resource": "alert stream",
+    "cache_hit": false
+   },
+   "duration_ms": 2,
+   "evidence_ids": [
+    "E1",
+    "E2"
+   ]
+  }
+ },
+ {
+  "seq": 4,
+  "ts": "2026-12-29T09:12:06.050492+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What is, and how critical is, orchid-demand-view?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-demand-view"
+   }
+  }
+ },
+ {
+  "seq": 5,
+  "ts": "2026-12-29T09:12:06.066817+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-demand-view",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E3"
+   ]
+  }
+ },
+ {
+  "seq": 6,
+  "ts": "2026-12-29T09:12:06.069135+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What freshness and metric samples exist for orchid-demand-view?",
+   "capability": "metrics.query",
+   "parameters": {
+    "resource": "orchid-demand-view"
+   }
+  }
+ },
+ {
+  "seq": 7,
+  "ts": "2026-12-29T09:12:06.094270+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "metrics.query",
+   "parameters": {
+    "resource": "orchid-demand-view",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E4",
+    "E5"
+   ]
+  }
+ },
+ {
+  "seq": 8,
+  "ts": "2026-12-29T09:12:06.096235+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What delivery policy applies to orchid-demand-view?",
+   "capability": "policy.get",
+   "parameters": {
+    "resource": "orchid-demand-view"
+   }
+  }
+ },
+ {
+  "seq": 9,
+  "ts": "2026-12-29T09:12:06.111902+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "policy.get",
+   "parameters": {
+    "resource": "orchid-demand-view",
+    "cache_hit": false
+   },
+   "duration_ms": 1,
+   "evidence_ids": [
+    "E6",
+    "E7"
+   ]
+  }
+ },
+ {
+  "seq": 10,
+  "ts": "2026-12-29T09:12:06.118035+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds orchid-demand-view?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-demand-view"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 11,
+  "ts": "2026-12-29T09:12:06.142833+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-demand-view",
+    "cache_hit": false
+   },
+   "duration_ms": 4,
+   "evidence_ids": [
+    "E8",
+    "E9"
+   ]
+  }
+ },
+ {
+  "seq": 12,
+  "ts": "2026-12-29T09:12:06.144670+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Did orchid_release_bookings succeed for the affected batch?",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "orchid_release_bookings"
+   },
+   "next_step_reason": "Stop a branch where the output is proven healthy for the same batch."
+  }
+ },
+ {
+  "seq": 13,
+  "ts": "2026-12-29T09:12:06.194949+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "orchid_release_bookings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+   ]
+  }
+ },
+ {
+  "seq": 14,
+  "ts": "2026-12-29T09:12:06.197058+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds orchid_release_bookings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_release_bookings"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 15,
+  "ts": "2026-12-29T09:12:06.230521+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_release_bookings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E8",
+    "E14",
+    "E15"
+   ]
+  }
+ },
+ {
+  "seq": 16,
+  "ts": "2026-12-29T09:12:06.232591+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Did orchid_normalise_bookings succeed for the affected batch?",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "orchid_normalise_bookings"
+   },
+   "next_step_reason": "Stop a branch where the output is proven healthy for the same batch."
+  }
+ },
+ {
+  "seq": 17,
+  "ts": "2026-12-29T09:12:06.317674+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "orchid_normalise_bookings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+   ]
+  }
+ },
+ {
+  "seq": 18,
+  "ts": "2026-12-29T09:12:06.319576+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds orchid_normalise_bookings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_normalise_bookings"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 19,
+  "ts": "2026-12-29T09:12:06.341840+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_normalise_bookings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E14",
+    "E21"
+   ]
+  }
+ },
+ {
+  "seq": 20,
+  "ts": "2026-12-29T09:12:06.343832+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds orchid_booking_events?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_booking_events"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 21,
+  "ts": "2026-12-29T09:12:06.378973+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_booking_events",
+    "cache_hit": false
+   },
+   "duration_ms": 5,
+   "evidence_ids": [
+    "E21",
+    "E22"
+   ]
+  }
+ },
+ {
+  "seq": 22,
+  "ts": "2026-12-29T09:12:06.381013+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds orchid-booking-gateway?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-booking-gateway"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 23,
+  "ts": "2026-12-29T09:12:06.394167+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-booking-gateway",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E22"
+   ]
+  }
+ },
+ {
+  "seq": 24,
+  "ts": "2026-12-29T09:12:06.396412+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Is the profile of orchid_booking_events healthy?",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "orchid_booking_events"
+   },
+   "next_step_reason": "Check available profiles for missing partitions, duplicates or distribution change."
+  }
+ },
+ {
+  "seq": 25,
+  "ts": "2026-12-29T09:12:06.419975+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "orchid_booking_events",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E23",
+    "E24"
+   ]
+  }
+ },
+ {
+  "seq": 26,
+  "ts": "2026-12-29T09:12:06.422579+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "detail": {
+    "excluded": []
+   },
+   "question": "Which alerts share verified dependencies?"
+  }
+ },
+ {
+  "seq": 27,
+  "ts": "2026-12-29T09:12:06.424264+00:00",
+  "stage": "observe",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "verdict": "REAL"
+   },
+   "next_step_reason": "Verdict REAL: verified policy violation: 15 min past the deadline for the 2026-12-14T09:00:00Z batch (D1)"
+  }
+ },
+ {
+  "seq": 28,
+  "ts": "2026-12-29T09:12:06.429871+00:00",
+  "stage": "observe",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 29,
+  "ts": "2026-12-29T09:12:06.435099+00:00",
+  "stage": "investigate",
+  "type": "stage_started",
+  "payload": {
+   "question": "Which mechanism explains the failure?"
+  }
+ },
+ {
+  "seq": 30,
+  "ts": "2026-12-29T09:12:06.442161+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Has a similar incident been closed before?",
+   "capability": "incidents.search",
+   "parameters": {
+    "resource": "alert stream"
+   },
+   "next_step_reason": "A past incident can suggest what to check; it never counts as evidence of this cause."
+  }
+ },
+ {
+  "seq": 31,
+  "ts": "2026-12-29T09:12:06.452876+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "incidents.search",
+   "parameters": {
+    "resource": "alert stream",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 32,
+  "ts": "2026-12-29T09:12:06.454845+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "What else changed on the platform before the failure?",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "alert stream"
+   }
+  }
+ },
+ {
+  "seq": 33,
+  "ts": "2026-12-29T09:12:06.471408+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "unsupported",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "alert stream",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 34,
+  "ts": "2026-12-29T09:12:06.475161+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "generic",
+    "mechanism": "unexplained_failure",
+    "failure_class": "other"
+   },
+   "outcome": "open",
+   "question": "The failure is real but none of the catalogued mechanisms explains it. It is described in plain language and the missing evidence is listed.",
+   "hypothesis_id": "H1"
+  }
+ },
+ {
+  "seq": 35,
+  "ts": "2026-12-29T09:12:06.476956+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "source_unavailable_or_incomplete",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The source dependency kept failing or throttling and the input for the batch is incomplete.",
+   "hypothesis_id": "H2"
+  }
+ },
+ {
+  "seq": 36,
+  "ts": "2026-12-29T09:12:06.478721+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "dependency_errors_left_input_incomplete",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The dependency returned errors for this batch before the run failed and the input is incomplete. The records do not show whether the failed calls were made good.",
+   "hypothesis_id": "H3"
+  }
+ },
+ {
+  "seq": 37,
+  "ts": "2026-12-29T09:12:06.480540+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "source_unavailable_then_recovered",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The source dependency throttled or was unavailable for a while, and a later retry succeeded, so the failure cleared without intervention.",
+   "hypothesis_id": "H4"
+  }
+ },
+ {
+  "seq": 38,
+  "ts": "2026-12-29T09:12:06.482218+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "request_refused_before_input_arrived",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The dependency refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so the input never arrived in full.",
+   "hypothesis_id": "H5"
+  }
+ },
+ {
+  "seq": 39,
+  "ts": "2026-12-29T09:12:06.484589+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "request_refused_by_dependency",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The dependency answered and refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so retrying cannot succeed.",
+   "hypothesis_id": "H6"
+  }
+ },
+ {
+  "seq": 40,
+  "ts": "2026-12-29T09:12:06.486255+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "dependency_throttled_or_down",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The failing component reports that the dependency throttled its requests.",
+   "hypothesis_id": "H7"
+  }
+ },
+ {
+  "seq": 41,
+  "ts": "2026-12-29T09:12:06.487914+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "dependency_reported_unavailable",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The failing component reports that the dependency was unavailable or did not reply.",
+   "hypothesis_id": "H8"
+  }
+ },
+ {
+  "seq": 42,
+  "ts": "2026-12-29T09:12:06.489569+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "entitlement_missing_or_revoked",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The failing operation was denied by authorisation, and an identity or entitlement change preceded it.",
+   "hypothesis_id": "H9"
+  }
+ },
+ {
+  "seq": 43,
+  "ts": "2026-12-29T09:12:06.491181+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "connection_path_broken",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The request never reached authorisation because the connection or name resolution failed.",
+   "hypothesis_id": "H10"
+  }
+ },
+ {
+  "seq": 44,
+  "ts": "2026-12-29T09:12:06.492747+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "access_missing_without_recorded_change",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The identity lacks the access the operation needs, and no recorded change removed it.",
+   "hypothesis_id": "H11"
+  }
+ },
+ {
+  "seq": 45,
+  "ts": "2026-12-29T09:12:06.494340+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "credential_replaced_by_change",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The credential was rejected after a configuration change replaced or altered it.",
+   "hypothesis_id": "H12"
+  }
+ },
+ {
+  "seq": 46,
+  "ts": "2026-12-29T09:12:06.496175+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "credential_rejected",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The service rejected the credential itself, because it expired, was revoked or was replaced.",
+   "hypothesis_id": "H13"
+  }
+ },
+ {
+  "seq": 47,
+  "ts": "2026-12-29T09:12:06.497779+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "certificate_rejected",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The connection was refused because a certificate expired or could not be verified.",
+   "hypothesis_id": "H14"
+  }
+ },
+ {
+  "seq": 48,
+  "ts": "2026-12-29T09:12:06.499572+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "upstream_input_never_completed",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "A required upstream partition never arrived or arrived incomplete, so the dependent task could not run on a full input.",
+   "hypothesis_id": "H15"
+  }
+ },
+ {
+  "seq": 49,
+  "ts": "2026-12-29T09:12:06.501097+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "downstream_step_failed_after_upstream_success",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "Every upstream task succeeded, and the request with which the last step delivers the result to its consumer got no reply.",
+   "hypothesis_id": "H16"
+  }
+ },
+ {
+  "seq": 50,
+  "ts": "2026-12-29T09:12:06.502712+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "expected_input_never_arrived",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The run expected for the batch never started because its input batch was never delivered.",
+   "hypothesis_id": "H17"
+  }
+ },
+ {
+  "seq": 51,
+  "ts": "2026-12-29T09:12:06.509911+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "scheduled_run_stopped_by_change",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "A recorded change paused, disabled or moved the job, so the run that was due did not start.",
+   "hypothesis_id": "H18"
+  }
+ },
+ {
+  "seq": 52,
+  "ts": "2026-12-29T09:12:06.511447+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "scheduled_run_never_started",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The run that was due did not start, and nothing that was read says why.",
+   "hypothesis_id": "H19"
+  }
+ },
+ {
+  "seq": 53,
+  "ts": "2026-12-29T09:12:06.512859+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "upstream_rescheduled_past_consumer",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "An upstream task was moved to a later time, so the consumer ran before its input was ready.",
+   "hypothesis_id": "H20"
+  }
+ },
+ {
+  "seq": 54,
+  "ts": "2026-12-29T09:12:06.514386+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "input_not_ready_when_run_started",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The consumer started before its upstream task had finished the batch.",
+   "hypothesis_id": "H21"
+  }
+ },
+ {
+  "seq": 55,
+  "ts": "2026-12-29T09:12:06.515852+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "conflicting_concurrent_work",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The task lost a lock or serialisation conflict with other work on the same data.",
+   "hypothesis_id": "H22"
+  }
+ },
+ {
+  "seq": 56,
+  "ts": "2026-12-29T09:12:06.517233+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "referenced_object_absent",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The task needed a table, file or object that did not exist when it ran.",
+   "hypothesis_id": "H23"
+  }
+ },
+ {
+  "seq": 57,
+  "ts": "2026-12-29T09:12:06.518770+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:framework_defect",
+    "mechanism": "runtime_or_code_defect",
+    "failure_class": "framework_defect"
+   },
+   "outcome": "open",
+   "question": "The failure carries an application stack trace and a runtime or dependency version changed while the code stayed the same, or the code itself changed.",
+   "hypothesis_id": "H24"
+  }
+ },
+ {
+  "seq": 58,
+  "ts": "2026-12-29T09:12:06.520188+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:framework_defect",
+    "mechanism": "code_release_introduced_failure",
+    "failure_class": "framework_defect"
+   },
+   "outcome": "open",
+   "question": "The application raised an exception and a code release had reached it after the last healthy run.",
+   "hypothesis_id": "H25"
+  }
+ },
+ {
+  "seq": 59,
+  "ts": "2026-12-29T09:12:06.521607+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "configuration_regression",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "A configuration or infrastructure change reached the affected workload before the first failure.",
+   "hypothesis_id": "H26"
+  }
+ },
+ {
+  "seq": 60,
+  "ts": "2026-12-29T09:12:06.523051+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "resource_limit_reached",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The workload exhausted memory, disk or compute.",
+   "hypothesis_id": "H27"
+  }
+ },
+ {
+  "seq": 61,
+  "ts": "2026-12-29T09:12:06.524458+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "input_growth_exhausted_resources",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.",
+   "hypothesis_id": "H28"
+  }
+ },
+ {
+  "seq": 62,
+  "ts": "2026-12-29T09:12:06.525976+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "input_growth_exceeded_time_limit",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The input grew far beyond its usual size, and the workload ran past a time limit that had been enough before.",
+   "hypothesis_id": "H29"
+  }
+ },
+ {
+  "seq": 63,
+  "ts": "2026-12-29T09:12:06.527427+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "time_limit_reached",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The workload ran past the time limit set for it.",
+   "hypothesis_id": "H30"
+  }
+ },
+ {
+  "seq": 64,
+  "ts": "2026-12-29T09:12:06.528823+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "worker_stopped_before_completion",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The worker running the task was stopped or lost contact before the task finished.",
+   "hypothesis_id": "H31"
+  }
+ },
+ {
+  "seq": 65,
+  "ts": "2026-12-29T09:12:06.530322+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "field_changed_at_source_reader_unchanged",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A field the reader depends on was removed or renamed at the source, and the reader code that ran in the failing batch still references it.",
+   "hypothesis_id": "H32"
+  }
+ },
+ {
+  "seq": 66,
+  "ts": "2026-12-29T09:12:06.531835+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "field_type_changed_at_source",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A field changed its data type at the source, and the unchanged reader still treats it as the old type.",
+   "hypothesis_id": "H33"
+  }
+ },
+ {
+  "seq": 67,
+  "ts": "2026-12-29T09:12:06.533185+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "required_field_became_optional",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A field that had to be present became optional at the source, and the output still requires it.",
+   "hypothesis_id": "H34"
+  }
+ },
+ {
+  "seq": 68,
+  "ts": "2026-12-29T09:12:06.538191+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "added_field_made_name_ambiguous",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A second input of the query gained a column whose name the query uses without saying which input it means.",
+   "hypothesis_id": "H35"
+  }
+ },
+ {
+  "seq": 69,
+  "ts": "2026-12-29T09:12:06.539908+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "added_field_passed_into_output",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "The input gained a column, and the reader selects every column, so its output no longer fits the table it writes to.",
+   "hypothesis_id": "H36"
+  }
+ },
+ {
+  "seq": 70,
+  "ts": "2026-12-29T09:12:06.541542+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "arriving_data_does_not_fit_table",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "The table refused what arrived, because its columns or their types are not the declared ones.",
+   "hypothesis_id": "H37"
+  }
+ },
+ {
+  "seq": 71,
+  "ts": "2026-12-29T09:12:06.543173+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "expression_or_join_defect",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The failing query references a name that exists in the actual input, or joins on keys that are not unique, so the defect is in the transformation itself.",
+   "hypothesis_id": "H38"
+  }
+ },
+ {
+  "seq": 72,
+  "ts": "2026-12-29T09:12:06.544721+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "reader_references_absent_name",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code.",
+   "hypothesis_id": "H39"
+  }
+ },
+ {
+  "seq": 73,
+  "ts": "2026-12-29T09:12:06.546305+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "duplicate_keys_upstream",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "Duplicate keys already exist in the upstream input, which multiplies rows in a join.",
+   "hypothesis_id": "H40"
+  }
+ },
+ {
+  "seq": 74,
+  "ts": "2026-12-29T09:12:06.547928+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "query_change_introduced_failure",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The warehouse rejected the query, and a release had changed the query after the last healthy run.",
+   "hypothesis_id": "H41"
+  }
+ },
+ {
+  "seq": 75,
+  "ts": "2026-12-29T09:12:06.549406+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "query_error_in_unchanged_code",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The warehouse rejected the query although its code did not change, so the data now reaches a case the query does not handle.",
+   "hypothesis_id": "H42"
+  }
+ },
+ {
+  "seq": 76,
+  "ts": "2026-12-29T09:12:06.550993+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "query_change_altered_output",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The output became abnormal while the input stayed normal, and a release had changed the transformation.",
+   "hypothesis_id": "H43"
+  }
+ },
+ {
+  "seq": 77,
+  "ts": "2026-12-29T09:12:06.552453+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "commit_altered_output",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The output became abnormal while the input stayed normal, and a commit had changed the transformation; no record says which revision ran.",
+   "hypothesis_id": "H44"
+  }
+ },
+ {
+  "seq": 78,
+  "ts": "2026-12-29T09:12:06.553998+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "key_not_unique_in_statement",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The statement found more than one row for a key it requires to be unique.",
+   "hypothesis_id": "H45"
+  }
+ },
+ {
+  "seq": 79,
+  "ts": "2026-12-29T09:12:06.610367+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does contract.get on orchid_booking_events settle the open hypotheses?",
+   "capability": "contract.get",
+   "parameters": {
+    "resource": "orchid_booking_events"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 80,
+  "ts": "2026-12-29T09:12:06.618815+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "contract.get",
+   "parameters": {
+    "resource": "orchid_booking_events",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 81,
+  "ts": "2026-12-29T09:12:06.621055+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does deploy.get on orchid-booking-gateway settle the open hypotheses?",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "orchid-booking-gateway"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 82,
+  "ts": "2026-12-29T09:12:06.628824+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "unsupported",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "orchid-booking-gateway",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 83,
+  "ts": "2026-12-29T09:12:06.631022+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does logs.query on orchid-booking-gateway settle the open hypotheses?",
+   "capability": "logs.query",
+   "parameters": {
+    "resource": "orchid-booking-gateway"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 84,
+  "ts": "2026-12-29T09:12:06.676480+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "logs.query",
+   "parameters": {
+    "resource": "orchid-booking-gateway",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E25",
+    "E26"
+   ]
+  }
+ },
+ {
+  "seq": 85,
+  "ts": "2026-12-29T09:12:06.678526+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does quota.get on orchid-booking-gateway settle the open hypotheses?",
+   "capability": "quota.get",
+   "parameters": {
+    "resource": "orchid-booking-gateway"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 86,
+  "ts": "2026-12-29T09:12:06.686964+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "unsupported",
+   "capability": "quota.get",
+   "parameters": {
+    "resource": "orchid-booking-gateway",
+    "cache_hit": false
+   },
+   "duration_ms": 1,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 87,
+  "ts": "2026-12-29T09:12:06.688805+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does service_health.list on orchid-booking-gateway settle the open hypotheses?",
+   "capability": "service_health.list",
+   "parameters": {
+    "resource": "orchid-booking-gateway"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 88,
+  "ts": "2026-12-29T09:12:06.696615+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "service_health.list",
+   "parameters": {
+    "resource": "orchid-booking-gateway",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 89,
+  "ts": "2026-12-29T09:12:06.698576+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does warehouse.job.get on ojob-0900-stage settle the open hypotheses?",
+   "capability": "warehouse.job.get",
+   "parameters": {
+    "resource": "ojob-0900-stage"
+   },
+   "hypothesis_id": "H32",
+   "next_step_reason": "resolves the execution or source identity needed to interpret later evidence"
+  }
+ },
+ {
+  "seq": 90,
+  "ts": "2026-12-29T09:12:06.706901+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "warehouse.job.get",
+   "parameters": {
+    "resource": "ojob-0900-stage",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 91,
+  "ts": "2026-12-29T09:12:06.714170+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: No catalogued mechanism explains the established failure: the records rule every one of them out.",
+    "mechanism": "unexplained_failure"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H1",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 92,
+  "ts": "2026-12-29T09:12:06.715879+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "source_unavailable_or_incomplete"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E24",
+    "E26"
+   ],
+   "hypothesis_id": "H2",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 93,
+  "ts": "2026-12-29T09:12:06.717403+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "dependency_errors_left_input_incomplete"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E24",
+    "E26"
+   ],
+   "hypothesis_id": "H3",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 94,
+  "ts": "2026-12-29T09:12:06.719114+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The latest attempt of the failing component for the affected batch failed.",
+    "mechanism": "source_unavailable_then_recovered"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E26",
+    "E20"
+   ],
+   "hypothesis_id": "H4",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 95,
+  "ts": "2026-12-29T09:12:06.720918+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "request_refused_before_input_arrived"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E24",
+    "E25",
+    "E26"
+   ],
+   "hypothesis_id": "H5",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 96,
+  "ts": "2026-12-29T09:12:06.722486+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "mechanism": "request_refused_by_dependency"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E26"
+   ],
+   "hypothesis_id": "H6",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 97,
+  "ts": "2026-12-29T09:12:06.724109+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "mechanism": "dependency_throttled_or_down"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E20",
+    "E26"
+   ],
+   "hypothesis_id": "H7",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 98,
+  "ts": "2026-12-29T09:12:06.725639+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "mechanism": "dependency_reported_unavailable"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E20",
+    "E26"
+   ],
+   "hypothesis_id": "H8",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 99,
+  "ts": "2026-12-29T09:12:06.727151+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "entitlement_missing_or_revoked"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H9",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 100,
+  "ts": "2026-12-29T09:12:06.728897+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The failing operation was denied by authorisation.",
+    "mechanism": "connection_path_broken"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H10",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 101,
+  "ts": "2026-12-29T09:12:06.730661+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "every expected observation holds and no contradicting observation was seen",
+    "mechanism": "access_missing_without_recorded_change"
+   },
+   "outcome": "supported",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H11",
+   "status_change": "open -> supported"
+  }
+ },
+ {
+  "seq": 102,
+  "ts": "2026-12-29T09:12:06.734071+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an expired, revoked or invalid credential. (the error text reports something else)",
+    "mechanism": "credential_replaced_by_change"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H12",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 103,
+  "ts": "2026-12-29T09:12:06.735657+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an expired, revoked or invalid credential. (the error text reports something else)",
+    "mechanism": "credential_rejected"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H13",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 104,
+  "ts": "2026-12-29T09:12:06.737140+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports a certificate that was not accepted. (the error text reports something else)",
+    "mechanism": "certificate_rejected"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H14",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 105,
+  "ts": "2026-12-29T09:12:06.738824+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "upstream_input_never_completed"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E24"
+   ],
+   "hypothesis_id": "H15",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 106,
+  "ts": "2026-12-29T09:12:06.740315+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "mechanism": "downstream_step_failed_after_upstream_success"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E13"
+   ],
+   "hypothesis_id": "H16",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 107,
+  "ts": "2026-12-29T09:12:06.741934+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "expected_input_never_arrived"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E24"
+   ],
+   "hypothesis_id": "H17",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 108,
+  "ts": "2026-12-29T09:12:06.743450+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The run expected for the affected batch did not start within its cadence and grace. (a run for the affected batch is recorded)",
+    "mechanism": "scheduled_run_stopped_by_change"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H18",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 109,
+  "ts": "2026-12-29T09:12:06.744928+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The run expected for the affected batch did not start within its cadence and grace. (a run for the affected batch is recorded)",
+    "mechanism": "scheduled_run_never_started"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H19",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 110,
+  "ts": "2026-12-29T09:12:06.746438+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "mechanism": "upstream_rescheduled_past_consumer"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E13"
+   ],
+   "hypothesis_id": "H20",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 111,
+  "ts": "2026-12-29T09:12:06.747979+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "mechanism": "input_not_ready_when_run_started"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E13"
+   ],
+   "hypothesis_id": "H21",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 112,
+  "ts": "2026-12-29T09:12:06.749456+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports a lock conflict with other work. (the error text reports something else)",
+    "mechanism": "conflicting_concurrent_work"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H22",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 113,
+  "ts": "2026-12-29T09:12:06.751053+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure names a table, file or object that was not found. (the error text reports something else)",
+    "mechanism": "referenced_object_absent"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H23",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 114,
+  "ts": "2026-12-29T09:12:06.752479+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+    "mechanism": "runtime_or_code_defect"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H24",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 115,
+  "ts": "2026-12-29T09:12:06.753942+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+    "mechanism": "code_release_introduced_failure"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H25",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 116,
+  "ts": "2026-12-29T09:12:06.755504+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "configuration_regression"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H26",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 117,
+  "ts": "2026-12-29T09:12:06.756958+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports exhausted memory, disk or compute.",
+    "mechanism": "resource_limit_reached"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H27",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 118,
+  "ts": "2026-12-29T09:12:06.758655+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports exhausted memory, disk or compute.",
+    "mechanism": "input_growth_exhausted_resources"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H28",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 119,
+  "ts": "2026-12-29T09:12:06.762032+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
+    "mechanism": "input_growth_exceeded_time_limit"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H29",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 120,
+  "ts": "2026-12-29T09:12:06.763680+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
+    "mechanism": "time_limit_reached"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H30",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 121,
+  "ts": "2026-12-29T09:12:06.765122+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the worker running the task stopped or lost contact. (the error text reports something else)",
+    "mechanism": "worker_stopped_before_completion"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H31",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 122,
+  "ts": "2026-12-29T09:12:06.766713+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "field_changed_at_source_reader_unchanged"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H32",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 123,
+  "ts": "2026-12-29T09:12:06.768180+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "field_type_changed_at_source"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H33",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 124,
+  "ts": "2026-12-29T09:12:06.769675+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "expected observation not seen: The failure reports a null in a field that must have a value.",
+    "mechanism": "required_field_became_optional"
+   },
+   "outcome": "weakened",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H34",
+   "status_change": "open -> weakened"
+  }
+ },
+ {
+  "seq": 125,
+  "ts": "2026-12-29T09:12:06.771087+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: One input gained a column whose name another input of the same query already had, and the query does not say which it means. (the error text reports something else)",
+    "mechanism": "added_field_made_name_ambiguous"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H35",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 126,
+  "ts": "2026-12-29T09:12:06.772394+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "mechanism": "added_field_passed_into_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H36",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 127,
+  "ts": "2026-12-29T09:12:06.773851+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "mechanism": "arriving_data_does_not_fit_table"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H37",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 128,
+  "ts": "2026-12-29T09:12:06.778005+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing run used a different reader code revision from the healthy run. (revisions rev-owh-31 and rev-owh-31)",
+    "mechanism": "reader_references_absent_name"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H39",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 129,
+  "ts": "2026-12-29T09:12:06.779756+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
+    "mechanism": "query_change_introduced_failure"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H41",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 130,
+  "ts": "2026-12-29T09:12:06.781258+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
+    "mechanism": "query_error_in_unchanged_code"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H42",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 131,
+  "ts": "2026-12-29T09:12:06.782928+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A code release reached the failing workload after the last healthy run. (both runs used the same code revision)",
+    "mechanism": "query_change_altered_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H43",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 132,
+  "ts": "2026-12-29T09:12:06.784394+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A commit changed the code of the failing workload after the last healthy run; which revision ran is not recorded. (no commit to the code of the workload is recorded in the window)",
+    "mechanism": "commit_altered_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H44",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 133,
+  "ts": "2026-12-29T09:12:06.785933+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports duplicate rows for a key that must be unique. (the error text reports something else)",
+    "mechanism": "key_not_unique_in_statement"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H45",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 134,
+  "ts": "2026-12-29T09:12:06.787643+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "checks_run": 6
+   }
+  }
+ },
+ {
+  "seq": 135,
+  "ts": "2026-12-29T09:12:06.794343+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 136,
+  "ts": "2026-12-29T09:12:06.805709+00:00",
+  "stage": "investigate",
+  "type": "stage_started",
+  "payload": {
+   "question": "Which mechanism explains the failure?"
+  }
+ },
+ {
+  "seq": 137,
+  "ts": "2026-12-29T09:12:06.824244+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does data.profile.get on orchid_booking_events settle the open hypotheses?",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "orchid_booking_events"
+   },
+   "hypothesis_id": "H40",
+   "next_step_reason": "separates 6 open hypothesis pairs at read cost rank 2, source available or untested"
+  }
+ },
+ {
+  "seq": 138,
+  "ts": "2026-12-29T09:12:06.834901+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "orchid_booking_events",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E23",
+    "E24"
+   ]
+  }
+ },
+ {
+  "seq": 139,
+  "ts": "2026-12-29T09:12:06.842229+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does deploy.get on orchid_bookings_flow settle the open hypotheses?",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "orchid_bookings_flow"
+   },
+   "hypothesis_id": "H26",
+   "next_step_reason": "separates 11 open hypothesis pairs at read cost rank 1, source available or untested"
+  }
+ },
+ {
+  "seq": 140,
+  "ts": "2026-12-29T09:12:06.852534+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "unsupported",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "orchid_bookings_flow",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 141,
+  "ts": "2026-12-29T09:12:06.854622+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does warehouse.schema.get on orchid_booking_events settle the open hypotheses?",
+   "capability": "warehouse.schema.get",
+   "parameters": {
+    "resource": "orchid_booking_events"
+   },
+   "hypothesis_id": "H32",
+   "next_step_reason": "separates 18 open hypothesis pairs at read cost rank 2, source available or untested"
+  }
+ },
+ {
+  "seq": 142,
+  "ts": "2026-12-29T09:12:06.875811+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "warehouse.schema.get",
+   "parameters": {
+    "resource": "orchid_booking_events",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E27",
+    "E28"
+   ]
+  }
+ },
+ {
+  "seq": 143,
+  "ts": "2026-12-29T09:12:06.879988+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A field present in the healthy input is absent from the failing input. (removed [], added [])",
+    "mechanism": "field_changed_at_source_reader_unchanged"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20",
+    "E27",
+    "E28"
+   ],
+   "hypothesis_id": "H32",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 144,
+  "ts": "2026-12-29T09:12:06.881684+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A field of the input has a different data type at the failure than at the healthy run. (type changes: none)",
+    "mechanism": "field_type_changed_at_source"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20",
+    "E27",
+    "E28"
+   ],
+   "hypothesis_id": "H33",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 145,
+  "ts": "2026-12-29T09:12:06.883330+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A field of the input that was required at the healthy run allows nulls at the failure. (now optional: none)",
+    "mechanism": "required_field_became_optional"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E27",
+    "E28"
+   ],
+   "hypothesis_id": "H34",
+   "status_change": "weakened -> rejected"
+  }
+ },
+ {
+  "seq": 146,
+  "ts": "2026-12-29T09:12:06.884931+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "mechanism": "added_field_passed_into_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E27",
+    "E28"
+   ],
+   "hypothesis_id": "H36",
+   "status_change": "rejected -> rejected"
+  }
+ },
+ {
+  "seq": 147,
+  "ts": "2026-12-29T09:12:06.886725+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing run used a different reader code revision from the healthy run. (revisions rev-owh-31 and rev-owh-31)",
+    "mechanism": "reader_references_absent_name"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E28",
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H39",
+   "status_change": "rejected -> rejected"
+  }
+ },
+ {
+  "seq": 148,
+  "ts": "2026-12-29T09:12:06.888431+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "checks_run": 9
+   }
+  }
+ },
+ {
+  "seq": 149,
+  "ts": "2026-12-29T09:12:06.894315+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 150,
+  "ts": "2026-12-29T09:12:06.906187+00:00",
+  "stage": "investigate",
+  "type": "stage_started",
+  "payload": {
+   "question": "Which mechanism explains the failure?"
+  }
+ },
+ {
+  "seq": 151,
+  "ts": "2026-12-29T09:12:06.910973+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "entitlement_missing_or_revoked"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H9",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 152,
+  "ts": "2026-12-29T09:12:06.912667+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "configuration_regression"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H26",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 153,
+  "ts": "2026-12-29T09:12:06.914255+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "expression_or_join_defect"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [],
+   "hypothesis_id": "H38",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 154,
+  "ts": "2026-12-29T09:12:06.915913+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "duplicate_keys_upstream"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [],
+   "hypothesis_id": "H40",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 155,
+  "ts": "2026-12-29T09:12:06.917584+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "diagnose",
+    "checks_run": 9
+   }
+  }
+ },
+ {
+  "seq": 156,
+  "ts": "2026-12-29T09:12:06.920746+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "diagnose",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 157,
+  "ts": "2026-12-29T09:12:06.938186+00:00",
+  "stage": "diagnose",
+  "type": "stage_started",
+  "payload": {
+   "question": "What is the cause, and what does it affect?"
+  }
+ },
+ {
+  "seq": 158,
+  "ts": "2026-12-29T09:12:06.956933+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes orchid-billing-feed?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-billing-feed"
+   }
+  }
+ },
+ {
+  "seq": 159,
+  "ts": "2026-12-29T09:12:06.980382+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-billing-feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E15",
+    "E29"
+   ]
+  }
+ },
+ {
+  "seq": 160,
+  "ts": "2026-12-29T09:12:06.982209+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes orchid-demand-view?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-demand-view"
+   }
+  }
+ },
+ {
+  "seq": 161,
+  "ts": "2026-12-29T09:12:06.995847+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid-demand-view",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E8",
+    "E9"
+   ]
+  }
+ },
+ {
+  "seq": 162,
+  "ts": "2026-12-29T09:12:06.997556+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes orchid_normalise_bookings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_normalise_bookings"
+   }
+  }
+ },
+ {
+  "seq": 163,
+  "ts": "2026-12-29T09:12:07.007011+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_normalise_bookings",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E14",
+    "E21"
+   ]
+  }
+ },
+ {
+  "seq": 164,
+  "ts": "2026-12-29T09:12:07.008888+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes orchid_release_bookings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_release_bookings"
+   }
+  }
+ },
+ {
+  "seq": 165,
+  "ts": "2026-12-29T09:12:07.020638+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "orchid_release_bookings",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E8",
+    "E14",
+    "E15"
+   ]
+  }
+ },
+ {
+  "seq": 166,
+  "ts": "2026-12-29T09:12:07.038788+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "How critical is orchid-billing-feed?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-billing-feed"
+   }
+  }
+ },
+ {
+  "seq": 167,
+  "ts": "2026-12-29T09:12:07.051535+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-billing-feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E30"
+   ]
+  }
+ },
+ {
+  "seq": 168,
+  "ts": "2026-12-29T09:12:07.053286+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "How critical is orchid-demand-view?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-demand-view"
+   }
+  }
+ },
+ {
+  "seq": 169,
+  "ts": "2026-12-29T09:12:07.064866+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-demand-view",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E3"
+   ]
+  }
+ },
+ {
+  "seq": 170,
+  "ts": "2026-12-29T09:12:07.086212+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Who owns orchid-booking-gateway?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-booking-gateway"
+   }
+  }
+ },
+ {
+  "seq": 171,
+  "ts": "2026-12-29T09:12:07.105444+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid-booking-gateway",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E31"
+   ]
+  }
+ },
+ {
+  "seq": 172,
+  "ts": "2026-12-29T09:12:07.107517+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Who owns orchid_booking_events?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid_booking_events"
+   }
+  }
+ },
+ {
+  "seq": 173,
+  "ts": "2026-12-29T09:12:07.121630+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid_booking_events",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E32"
+   ]
+  }
+ },
+ {
+  "seq": 174,
+  "ts": "2026-12-29T09:12:07.123586+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Who owns orchid_normalise_bookings?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid_normalise_bookings"
+   }
+  }
+ },
+ {
+  "seq": 175,
+  "ts": "2026-12-29T09:12:07.140936+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "orchid_normalise_bookings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E33"
+   ]
+  }
+ },
+ {
+  "seq": 176,
+  "ts": "2026-12-29T09:12:07.151781+00:00",
+  "stage": "diagnose",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "recommend",
+    "grade": "Medium",
+    "claims": 5
+   }
+  }
+ },
+ {
+  "seq": 177,
+  "ts": "2026-12-29T09:12:07.155662+00:00",
+  "stage": "diagnose",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "recommend",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 178,
+  "ts": "2026-12-29T09:12:07.163431+00:00",
+  "stage": "recommend",
+  "type": "stage_started",
+  "payload": {
+   "question": "What should the reviewer do next?"
+  }
+ },
+ {
+  "seq": 179,
+  "ts": "2026-12-29T09:12:07.167068+00:00",
+  "stage": "recommend",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "status": "withheld_pending_evidence",
+    "response_type": "collect_evidence"
+   }
+  }
+ },
+ {
+  "seq": 180,
+  "ts": "2026-12-29T09:12:07.176426+00:00",
+  "stage": "recommend",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "prepare",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 181,
+  "ts": "2026-12-29T09:12:07.184259+00:00",
+  "stage": "prepare",
+  "type": "stage_started",
+  "payload": {
+   "question": "Is the package complete and safe to publish?"
+  }
+ },
+ {
+  "seq": 182,
+  "ts": "2026-12-29T09:12:07.189318+00:00",
+  "stage": "prepare",
+  "type": "challenge_assessed",
+  "payload": {
+   "detail": {
+    "reason": "no change is proposed, so there is no change to challenge",
+    "scenarios": []
+   },
+   "outcome": "unavailable",
+   "question": "Which sources does the change depend on?",
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 183,
+  "ts": "2026-12-29T09:12:07.262392+00:00",
+  "stage": "prepare",
+  "type": "conclusion",
+  "payload": {
+   "detail": {
+    "limits": [
+     "silent-failure baseline for orchid_booking_events: only 1 comparable points, need 7"
+    ],
+    "severity": "S2",
+    "confidence": "Medium",
+    "root_cause": "The failing operation was denied by authorisation. orchid_normalise_bookings reported: \u201cAccess Denied: permission bigquery.tables.getData denied on table orchid_booking_events for identity sa-orchid-ingest\u201d. Not established that an identity or entitlement change preceded the failure: no change records were read.",
+    "failure_class": "auth_permissions",
+    "open_questions": [
+     "Could another cause fit (H9)? The failing operation was denied by authorisation, and an identity or entitlement change preceded it. It stays unresolved: the records that would settle it are not among those available to read."
+    ],
+    "recommendation": "withheld_pending_evidence",
+    "severity_reason": "a critical consumer misses its deadline",
+    "missing_evidence": [
+     "silent-failure baseline for orchid_booking_events: only 1 comparable points, need 7"
+    ],
+    "confidence_reasons": [
+     "rival H9 is unresolved"
+    ],
+    "first_failing_component": "orchid_normalise_bookings"
+   },
+   "outcome": "REAL",
+   "question": "What does the investigation conclude, and how sure is it?",
+   "evidence_ids": [
+    "D1",
+    "E2",
+    "E5",
+    "E6",
+    "E7",
+    "E20"
+   ]
+  }
+ },
+ {
+  "seq": 184,
+  "ts": "2026-12-29T09:12:07.266958+00:00",
+  "stage": "prepare",
+  "type": "package_published",
+  "payload": {
+   "detail": {
+    "revision": 1,
+    "fingerprint": "d1cad0920626f095063a8695e23fd2542b794dc9a79e1429f75bc6b7bb46231a"
+   }
+  }
+ },
+ {
+  "seq": 185,
+  "ts": "2026-12-29T09:12:07.271271+00:00",
+  "stage": "prepare",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "done",
+    "degraded": false
+   }
+  }
+ }
+]

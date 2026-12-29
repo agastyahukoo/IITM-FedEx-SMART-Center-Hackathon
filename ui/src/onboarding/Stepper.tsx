@@ -4,7 +4,7 @@ import styles from "./Stepper.module.css";
 
 export function Stepper({ current }: { current: number }) {
   return (
-    <nav aria-label="Setup progress" className={styles.nav}>
+    <nav aria-label="Setup progress">
       <p className={styles.compact}>
         Step {current} of {STEPS.length} · {STEPS[current - 1]}
       </p>
@@ -17,7 +17,7 @@ export function Stepper({ current }: { current: number }) {
               <span className={styles.dot}>{state === "done" ? <Check size={14} aria-hidden="true" /> : number}</span>
               <span className={styles.label}>
                 {label}
-                {state === "done" && <span className={styles.hidden}> (completed)</span>}
+                {state === "done" && <span className="unseen"> (completed)</span>}
               </span>
             </li>
           );

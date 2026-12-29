@@ -58,7 +58,9 @@ class EvidenceWriter:
         clean: Sanitised,
         retrieved_at: datetime,
     ) -> Evidence:
-        locator_key = canonical_json({"capability": capability, "locator": raw.locator}).decode()
+        locator_key = canonical_json(
+            {"capability": capability, "locator": raw.locator_key or raw.locator}
+        ).decode()
         digest = canonical_hash({"values": clean.values, "excerpt": clean.excerpt, "revision": raw.revision})
         params: dict[str, Any] = {
             "incident_id": incident_id,

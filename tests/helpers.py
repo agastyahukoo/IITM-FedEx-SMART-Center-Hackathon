@@ -148,6 +148,9 @@ class InProcessGateway:
     async def read(self, request: GatewayRequest) -> GatewayResponse:
         return await self.service.read(request.model_dump(mode="json"))
 
+    async def prepare(self, requests: list[GatewayRequest]) -> None:
+        await self.service.prepare([request.model_dump(mode="json") for request in requests])
+
 
 def make_context(case: Case, worker_engine: Engine, settings: Settings | None = None) -> RunContext:
     settings = settings or case.service.settings

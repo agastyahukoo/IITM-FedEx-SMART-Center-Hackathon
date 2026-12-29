@@ -110,6 +110,9 @@ class InProcessGateway:
     async def read(self, request: GatewayRequest) -> GatewayResponse:
         return await self.service.read(request.model_dump(mode="json"))
 
+    async def prepare(self, requests: list[GatewayRequest]) -> None:
+        await self.service.prepare([request.model_dump(mode="json") for request in requests])
+
 
 def settings_for(bundles_root: Path, runs_dir: Path, **overrides: Any) -> Settings:
     base: dict[str, Any] = {
@@ -182,9 +185,9 @@ class Runner:
                 {"i": incident_id},
             ).scalar_one()
             events = [
-                {"type": row[0], "stage": row[1], "payload": row[2]}
+                {"type": row[0], "stage": row[1], "payload": row[2], "at": row[3].isoformat()}
                 for row in connection.execute(
-                    text("select type, stage, payload from run_events where run_id = :r order by seq"),
+                    text("select type, stage, payload, ts from run_events where run_id = :r order by seq"),
                     {"r": run_id},
                 ).all()
             ]

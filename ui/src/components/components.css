@@ -1,0 +1,102 @@
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+.fit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 0.929rem;
+  font-weight: 500;
+}
+.fit.gpu svg {
+  color: var(--good);
+}
+.fit.cpu svg {
+  color: var(--warn);
+}
+.fit.wont_fit svg {
+  color: var(--bad);
+}
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+.notice > svg {
+  flex: none;
+  margin-top: 2px;
+}
+.notice > div {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notice strong {
+  color: var(--ink);
+}
+.notice.warning,
+.notice.offline {
+  border-color: var(--warn-line);
+  background: var(--warn-wash);
+}
+.notice.warning > svg,
+.notice.offline > svg {
+  color: var(--warn);
+}
+.notice.error {
+  border-color: var(--bad-line);
+  background: var(--bad-wash);
+}
+.notice.error > svg {
+  color: var(--bad);
+}
+.bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hover);
+}
+.bar > * {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: transform 0.4s var(--ease);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+.facts > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.facts dt {
+  color: var(--ink-faint);
+  font-size: 0.893rem;
+}
+.facts dd {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

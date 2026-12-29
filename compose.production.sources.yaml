@@ -1,0 +1,25 @@
+services:
+  gateway:
+    environment:
+      TRACER_CONNECTORS__REGISTRY: /etc/tracer/sources.toml
+      TRACER_CONNECTORS__PROXY: http://sources-proxy:8888
+    volumes:
+      - ${CONNECTOR_REGISTRY:?name the registry of connected sources}:/etc/tracer/sources.toml:ro
+      - ${CONNECTOR_SECRETS_DIR:?name the folder with the read-only provider credentials}:/run/connectors:ro
+    networks: [sources]
+
+  sources-proxy:
+    image: ${PROXY_IMAGE:?name the proxy image by digest}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    volumes:
+      - ${SOURCES_ALLOWLIST:?write it with python -m tracer.gateway.connectors hosts}:/etc/tinyproxy/allowlist.txt:ro
+    networks: [sources, egress]
+
+networks:
+  sources:
+    internal: true
+  egress:

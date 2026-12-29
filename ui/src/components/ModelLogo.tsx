@@ -1,40 +1,59 @@
-import deepseekColor from "@lobehub/icons-static-svg/icons/deepseek-color.svg?raw";
-import deepseekMono from "@lobehub/icons-static-svg/icons/deepseek.svg?raw";
-import gemmaColor from "@lobehub/icons-static-svg/icons/gemma-color.svg?raw";
-import gemmaMono from "@lobehub/icons-static-svg/icons/gemma.svg?raw";
-import metaColor from "@lobehub/icons-static-svg/icons/meta-color.svg?raw";
-import metaMono from "@lobehub/icons-static-svg/icons/meta.svg?raw";
-import microsoftColor from "@lobehub/icons-static-svg/icons/microsoft-color.svg?raw";
-import microsoftMono from "@lobehub/icons-static-svg/icons/microsoft.svg?raw";
-import mistralColor from "@lobehub/icons-static-svg/icons/mistral-color.svg?raw";
-import mistralMono from "@lobehub/icons-static-svg/icons/mistral.svg?raw";
-import qwenColor from "@lobehub/icons-static-svg/icons/qwen-color.svg?raw";
-import qwenMono from "@lobehub/icons-static-svg/icons/qwen.svg?raw";
+import claude from "@lobehub/icons-static-svg/icons/claude-color.svg?raw";
+import codex from "@lobehub/icons-static-svg/icons/codex-color.svg?raw";
+import deepseek from "@lobehub/icons-static-svg/icons/deepseek-color.svg?raw";
+import google from "@lobehub/icons-static-svg/icons/google-color.svg?raw";
+import huggingface from "@lobehub/icons-static-svg/icons/huggingface-color.svg?raw";
+import ibm from "@lobehub/icons-static-svg/icons/ibm.svg?raw";
+import kimi from "@lobehub/icons-static-svg/icons/kimi.svg?raw";
+import meta from "@lobehub/icons-static-svg/icons/meta-color.svg?raw";
+import microsoft from "@lobehub/icons-static-svg/icons/microsoft-color.svg?raw";
+import minimax from "@lobehub/icons-static-svg/icons/minimax-color.svg?raw";
+import mistral from "@lobehub/icons-static-svg/icons/mistral-color.svg?raw";
+import nvidia from "@lobehub/icons-static-svg/icons/nvidia-color.svg?raw";
+import ollama from "@lobehub/icons-static-svg/icons/ollama.svg?raw";
+import openai from "@lobehub/icons-static-svg/icons/openai.svg?raw";
+import qwen from "@lobehub/icons-static-svg/icons/qwen-color.svg?raw";
+import zai from "@lobehub/icons-static-svg/icons/zai.svg?raw";
+import { useId } from "react";
 import { Monogram } from "./Monogram";
 import styles from "./ModelLogo.module.css";
 
-interface Logo {
-  label: string;
-  color: string;
-  mono: string;
-}
-
-const LOGOS: Record<string, Logo> = {
-  qwen: { label: "Qwen", color: qwenColor, mono: qwenMono },
-  deepseek: { label: "DeepSeek", color: deepseekColor, mono: deepseekMono },
-  meta: { label: "Meta", color: metaColor, mono: metaMono },
-  gemma: { label: "Google Gemma", color: gemmaColor, mono: gemmaMono },
-  microsoft: { label: "Microsoft", color: microsoftColor, mono: microsoftMono },
-  mistral: { label: "Mistral AI", color: mistralColor, mono: mistralMono },
+const LOGOS: Record<string, { label: string; svg: string }> = {
+  claude: { label: "Claude", svg: claude },
+  codex: { label: "Codex", svg: codex },
+  deepseek: { label: "DeepSeek", svg: deepseek },
+  google: { label: "Google", svg: google },
+  huggingface: { label: "Hugging Face", svg: huggingface },
+  ibm: { label: "IBM", svg: ibm },
+  kimi: { label: "Kimi", svg: kimi },
+  meta: { label: "Meta", svg: meta },
+  microsoft: { label: "Microsoft", svg: microsoft },
+  minimax: { label: "MiniMax", svg: minimax },
+  mistral: { label: "Mistral AI", svg: mistral },
+  nvidia: { label: "NVIDIA", svg: nvidia },
+  ollama: { label: "Ollama", svg: ollama },
+  openai: { label: "OpenAI", svg: openai },
+  qwen: { label: "Qwen", svg: qwen.replaceAll("#082dff", "#7a72f5") },
+  zai: { label: "Z.ai", svg: zai },
 };
 
 const ALIASES: [RegExp, string][] = [
-  [/^qwen|^alibaba/, "qwen"],
+  [/^qwen|^qwq|^alibaba/, "qwen"],
   [/^deepseek/, "deepseek"],
   [/^llama|^meta/, "meta"],
-  [/^gemma|^google/, "gemma"],
+  [/^gemma|^gemini|^google/, "google"],
   [/^phi|^microsoft/, "microsoft"],
-  [/^mistral/, "mistral"],
+  [/^mistral|^ministral|^magistral|^devstral|^codestral|^mixtral/, "mistral"],
+  [/^claude|^anthropic/, "claude"],
+  [/codex/, "codex"],
+  [/^gpt|^chatgpt|^openai|^o\d/, "openai"],
+  [/^nemotron|^nvidia/, "nvidia"],
+  [/^granite|^ibm/, "ibm"],
+  [/^kimi|^moonshot/, "kimi"],
+  [/^glm|^zai|^z\.ai/, "zai"],
+  [/^minimax/, "minimax"],
+  [/^hugging/, "huggingface"],
+  [/^ollama/, "ollama"],
 ];
 
 export function logoKey(...names: (string | null | undefined)[]): string | null {
@@ -46,21 +65,17 @@ export function logoKey(...names: (string | null | undefined)[]): string | null 
   return null;
 }
 
-function inline(svg: string): string {
-  return svg.replace(/<title>.*?<\/title>/s, "").replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
+function inline(svg: string, own: string): string {
+  return svg
+    .replace(/<title>.*?<\/title>/s, "")
+    .replace(/ id="([^"]+)"/g, ` id="${own}$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${own}$1)`)
+    .replace(/xlink:href="#([^"]+)"/g, `xlink:href="#${own}$1"`)
+    .replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
 }
 
-export function ModelLogo({
-  family,
-  vendor,
-  size = 44,
-  surface = "dark",
-}: {
-  family: string;
-  vendor?: string | null;
-  size?: number;
-  surface?: "dark" | "light";
-}) {
+export function ModelLogo({ family, vendor, size = 44 }: { family: string; vendor?: string | null; size?: number }) {
+  const own = useId().replace(/\W/g, "");
   const key = logoKey(family, vendor);
   const logo = key ? LOGOS[key] : undefined;
   if (!logo) return <Monogram family={family} size={size} label={`${family} model`} />;
@@ -69,10 +84,9 @@ export function ModelLogo({
       role="img"
       aria-label={`${logo.label} logo`}
       data-logo={key}
-      data-variant={surface === "dark" ? "mono" : "color"}
-      className={`${styles.tile} ${surface === "dark" ? styles.dark : styles.light}`}
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.6) }}
-      dangerouslySetInnerHTML={{ __html: inline(surface === "dark" ? logo.mono : logo.color) }}
+      className={size < 24 ? styles.plain : styles.tile}
+      style={{ width: size, height: size, fontSize: Math.round(size * (size < 24 ? 0.9 : 0.58)) }}
+      dangerouslySetInnerHTML={{ __html: inline(logo.svg, own) }}
     />
   );
 }

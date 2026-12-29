@@ -8,10 +8,13 @@ describe("ModelLogo", () => {
     expect(logoKey("Qwen")).toBe("qwen");
     expect(logoKey("DeepSeek")).toBe("deepseek");
     expect(logoKey("Llama")).toBe("meta");
-    expect(logoKey("Gemma")).toBe("gemma");
+    expect(logoKey("Gemma")).toBe("google");
     expect(logoKey("Phi")).toBe("microsoft");
     expect(logoKey("Mistral")).toBe("mistral");
-    expect(logoKey("granite", "IBM")).toBeNull();
+    expect(logoKey("unknown", "somebody")).toBeNull();
+    expect(logoKey("claude-opus-5-6")).toBe("claude");
+    expect(logoKey("gpt-5", "openai")).toBe("openai");
+    expect(logoKey("something", "ollama_cloud")).toBe("ollama");
     expect(logoKey("unknown", "Alibaba Cloud")).toBe("qwen");
   });
 
@@ -22,22 +25,27 @@ describe("ModelLogo", () => {
     expect(families.filter((family) => logoKey(family) === null)).toEqual([]);
   });
 
-  it("labels the logo and uses the monochrome variant on dark surfaces", () => {
-    const dark = renderToStaticMarkup(<ModelLogo family="Qwen" size={20} />);
-    expect(dark).toContain('role="img"');
-    expect(dark).toContain('aria-label="Qwen logo"');
-    expect(dark).toContain('data-variant="mono"');
-    expect(dark).toContain('fill="currentColor"');
-    expect(dark).toContain('aria-hidden="true"');
-    expect(dark).not.toContain("<title>");
-    const light = renderToStaticMarkup(<ModelLogo family="Qwen" size={20} surface="light" />);
-    expect(light).toContain('data-variant="color"');
+  it("labels the logo and keeps the ids of two copies apart", () => {
+    const html = renderToStaticMarkup(
+      <>
+        <ModelLogo family="Llama" size={20} />
+        <ModelLogo family="Llama" size={20} />
+      </>,
+    );
+    expect(html).toContain('role="img"');
+    expect(html).toContain('aria-label="Meta logo"');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).not.toContain("<title>");
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const [, used] of html.matchAll(/url\(#([^)]+)\)/g)) expect(ids).toContain(used);
   });
 
   it("falls back to a labelled monogram for families without a logo", () => {
-    const html = renderToStaticMarkup(<ModelLogo family="Granite" />);
-    expect(html).toContain('aria-label="Granite model"');
-    expect(html).toContain(">G<");
+    const html = renderToStaticMarkup(<ModelLogo family="Zebra" />);
+    expect(html).toContain('aria-label="Zebra model"');
+    expect(html).toContain(">Z<");
   });
 
   it("never loads a logo from the network", () => {

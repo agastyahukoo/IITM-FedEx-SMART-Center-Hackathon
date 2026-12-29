@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -9,6 +9,10 @@ class LoginIn(BaseModel):
     password: str = Field(max_length=200)
 
 
+class FirstAccountIn(LoginIn):
+    token: str = Field(max_length=200)
+
+
 class SessionOut(BaseModel):
     username: str
     role: str
@@ -16,11 +20,20 @@ class SessionOut(BaseModel):
     default_password: bool = False
     default_accounts: list[str] = []
     idle_minutes: int
+    federated: bool = False
 
 
 class LoginInfo(BaseModel):
-    mode: str
+    mode: Literal["local", "sso", "both"]
     demo_hint: str | None
+    sso_label: str | None = None
+
+
+class AccountOut(BaseModel):
+    username: str
+    role: str
+    active: bool
+    federated: bool
 
 
 class PasswordIn(BaseModel):
@@ -71,7 +84,16 @@ class IncidentRow(BaseModel):
     stage: str | None = None
     failure_class: str | None = None
     review_status: str = "none"
+    review_subject: Literal["recommendation", "assessment"] | None = None
     current_revision: int | None = None
+
+
+class IncidentPage(BaseModel):
+    items: list[IncidentRow]
+    next_cursor: str | None = None
+    all_count: int
+    pending_count: int
+    active_count: int
 
 
 class IncidentDetail(IncidentRow):

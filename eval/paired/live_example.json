@@ -1,0 +1,17 @@
+{
+ "case": "eval/live_example",
+ "decisive": [
+  {
+   "why": "the contract that names the replacement",
+   "source_type": "data_contract",
+   "origin_key": "contract:ct-orders-214",
+   "sha256": "e9ca185be646ba8342aebdc8023e729a84e389dd34e16159ee268875d8769a78"
+  },
+  {
+   "why": "the schema of the failing batch",
+   "source_type": "schema_snapshot",
+   "origin_key": "schema:zephyr_raw_orders:2026-12-14T09:00:10Z",
+   "sha256": "1149ab56a723bbb4abd70b54af1f564fa9053d40ec087a260fba92249ab9c9bb"
+  }
+ ]
+}

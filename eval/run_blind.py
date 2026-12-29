@@ -1,9 +1,3 @@
-"""Score the independent suites: what broke, where, why, what to change, and how sure the agent is.
-
-`bundles` are written to docs/GUIDE.md; `folders` are raw evidence folders that go through the importer first, and `exports` are folders of tool output
-(dbt, Airflow, git, Cloud Audit Logs) and `handover` folders laid out by a platform team that do too.
-"""
-
 import argparse
 import asyncio
 import json
@@ -109,7 +103,9 @@ def run_share(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Score the independent suites: what broke, where, why, what to change, and how sure the agent is."
+    )
     parser.add_argument("--suite", choices=sorted(SUITES), default="bundles")
     parser.add_argument("--database", default="tracer_blind_tmp")
     parser.add_argument("--output", type=Path, default=ROOT / "runs/blind")

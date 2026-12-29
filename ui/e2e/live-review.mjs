@@ -19,7 +19,7 @@ await page.goto(base + "/");
 await page.getByLabel("Username").fill(process.env.REVIEWER);
 await page.getByLabel("Password").fill(process.env.PASSWORD);
 await page.getByRole("button", { name: "Sign in" }).click();
-await page.getByRole("link", { name: "Incidents" }).waitFor();
+await page.getByRole("link", { name: "Incidents", exact: true }).waitFor();
 step("signed in through the login form");
 
 process.on("uncaughtException", async (error) => {
@@ -30,8 +30,12 @@ process.on("uncaughtException", async (error) => {
 });
 for (const [index, item] of cases.entries()) {
   await page.goto(`${base}/#/incidents/${item.incident}`);
-  await page.getByRole("heading", { name: "Root cause" }).waitFor();
-  const root = (await page.locator("section.overview .why p.lead").first().textContent()).trim();
+  await page.getByRole("heading", { name: "Why it failed" }).waitFor();
+  const root = (await page.locator(".summary .why p.lead").first().evaluate((node) => {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll(".refs").forEach((refs) => refs.remove());
+    return copy.textContent;
+  })).trim();
   assert.equal(root, item.root, "root cause shown in the UI matches package.json");
   await page.getByText(item.first, { exact: true }).first().waitFor();
   step(`${item.label}: UI shows the package root cause and first failing component`);
@@ -44,20 +48,20 @@ for (const [index, item] of cases.entries()) {
   step(`${item.label}: evidence link ${id} opened its sanitized record`);
   await page.keyboard.press("Escape");
   if (index === 0) {
-    const more = page.getByRole("button", { name: "Request more investigation" });
+    const more = page.getByRole("button", { name: "Request more evidence" });
     await more.focus();
     await page.keyboard.press("Enter");
-    await page.getByRole("dialog").getByText("records your review only").waitFor();
+    await page.getByRole("dialog").getByText("This revision stays as it is").waitFor();
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({ state: "detached" });
     step(`${item.label}: decision dialog opens with Enter and closes with Escape`);
   }
-  const label = { approve: /^Approve/, reject: /^Reject$/, request_more: /^Request more investigation$/ }[item.decision];
+  const label = { approve: /^Approve/, reject: /^Reject$/, request_more: /^Request more evidence$/ }[item.decision];
   await page.getByRole("button", { name: label }).click();
   if (item.note) await page.getByRole("dialog").locator("textarea").fill(item.note);
   await page.getByRole("button", { name: "Confirm decision" }).click();
   await page.waitForFunction(
-    (more) => document.body.innerText.includes("No change applied.") || (more && document.body.innerText.includes("· r2")),
+    (more) => document.body.innerText.includes("No change applied.") || (more && document.body.innerText.includes("· Revision 2")),
     item.decision === "request_more",
   );
   step(`${item.label}: ${item.decision} recorded through the UI`);
@@ -71,7 +75,7 @@ for (const [index, item] of cases.entries()) {
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${base}/#/incidents/${cases[0].incident}`);
-await page.getByRole("heading", { name: "Root cause" }).waitFor();
+await page.getByRole("heading", { name: "Why it failed" }).waitFor();
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 assert.ok(overflow <= 1, `no horizontal overflow on a narrow screen (overflow ${overflow}px)`);
 await page.screenshot({ path: join(out, `narrow.png`), fullPage: true });

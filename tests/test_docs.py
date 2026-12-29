@@ -1,9 +1,13 @@
+import importlib.util
 import json
 import re
 
 import yaml
+from pydantic import BaseModel
 
 from eval.inprocess import ROOT
+from tracer.common.secret_files import variable_of
+from tracer.common.settings import Settings
 from tracer.gateway.catalog import CAPABILITIES
 from tracer.worker.analysis.facts import FACTS
 
@@ -16,6 +20,50 @@ def test_there_are_three_documents_and_their_links_work() -> None:
         page = ROOT / name
         for link in re.findall(r"\]\((?!https?://|#)([^)#]+)", page.read_text()):
             assert (page.parent / link).exists(), f"{name}: {link}"
+
+
+def test_the_enterprise_pages_are_listed_and_their_links_work() -> None:
+    folder = ROOT / "docs/enterprise"
+    pages = {p.name: p.read_text() for p in folder.glob("*.md")}
+    assert all(f"({name})" in pages["README.md"] for name in pages if name != "README.md")
+    for name, text in pages.items():
+        for link, _, heading in (
+            found.partition("#") for found in re.findall(r"\]\((?!https?://)([^)]+)", text)
+        ):
+            target = folder / (link or name)
+            assert target.exists(), f"{name}: {link}"
+            if heading:
+                headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
+                slugs = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings}
+                assert heading in slugs, f"{name}: {link}#{heading}"
+
+
+def setting_paths(model: type[BaseModel], before: tuple[str, ...] = ()) -> list[tuple[str, ...]]:
+    found = []
+    for name, field in model.model_fields.items():
+        inner = isinstance(field.annotation, type) and issubclass(field.annotation, BaseModel)
+        found += setting_paths(field.annotation, (*before, name)) if inner else [(*before, name)]
+    return found
+
+
+def test_the_enterprise_pages_name_what_exists() -> None:
+    pages = {p.name: p.read_text() for p in (ROOT / "docs/enterprise").glob("*.md")}
+    text = "\n".join(pages.values())
+    targets = set(re.findall(r"^([a-z-]+):", (ROOT / "Makefile").read_text(), re.M))
+    assert set(re.findall(r"\bmake ([a-z-]+)\b(?=[`\n])", text)) <= targets
+    for name in set(
+        re.findall(r"\b(?:compose\.production[\w.]*\.yaml|config/[\w.]+\.toml|tools/\w+\.\w+)", text)
+    ):
+        assert (ROOT / name).is_file(), name
+    for module in set(re.findall(r"python -m ([\w.]+)", text)):
+        assert importlib.util.find_spec(module), module
+    settings = {variable_of(path) for path in setting_paths(Settings)}
+    compose = "\n".join(p.read_text() for p in ROOT.glob("compose.production*.yaml"))
+    for setting in set(re.findall(r"`([A-Z][A-Z_]+[A-Z])(?:=\w+)?`", text)) - {"NAME"}:
+        assert setting in settings if setting.startswith("TRACER_") else f"${{{setting}" in compose, setting
+    metrics = (ROOT / "tracer/api/routes_operations.py").read_text()
+    for metric in set(re.findall(r"`(tracer_\w+)`", pages["operations.md"])):
+        assert metric in metrics, metric
 
 
 def test_readme_launchers() -> None:

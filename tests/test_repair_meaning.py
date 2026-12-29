@@ -31,7 +31,12 @@ def contract(
 def documented(old: Row | None = None, new: Row | None = None, note: str = NOTE) -> list[Row]:
     return [
         contract("7", "2026-11-02T00:00:00Z", [{"name": OLD} | SAME | (old or {})]),
-        contract("8", "2026-12-14T08:55:00Z", [{"name": NEW, "replaces": OLD} | SAME | (new or {})], note),
+        contract(
+            "8",
+            "2026-12-14T08:55:00Z",
+            [{"name": NEW, "replaces": OLD, "equivalent_to": OLD} | SAME | (new or {})],
+            note,
+        ),
     ]
 
 
@@ -96,7 +101,7 @@ def test_the_same_value_in_another_spelling_is_still_equal(lab: Lab, old: Row, n
 
 
 def test_the_earlier_field_can_be_described_in_the_new_version(lab: Lab) -> None:
-    field = {"name": NEW, "replaces": OLD, "previous": dict(SAME)} | SAME
+    field = {"name": NEW, "replaces": OLD, "equivalent_to": OLD, "previous": dict(SAME)} | SAME
     is_proposed(
         look(lab, "previous-block", with_contracts([contract("8", "2026-12-14T08:55:00Z", [field], NOTE)]))
     )

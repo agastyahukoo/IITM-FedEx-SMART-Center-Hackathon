@@ -1,12 +1,11 @@
-import { CheckCircle2, PlayCircle } from "lucide-react";
+import { PlayCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "../components/Button";
 import { Notice } from "../components/Notice";
 import { modelsApi, problemText } from "../models/api";
+import { accountProblem } from "./account";
 import { StepFrame } from "./StepFrame";
 import styles from "./Steps.module.css";
-
-const USERNAME = /^[a-z0-9][a-z0-9._-]{2,39}$/;
 
 interface Props {
   modelName: string | null;
@@ -24,9 +23,8 @@ export function ReviewerStep({ modelName, onBack, onFinished }: Props) {
   const [busy, setBusy] = useState<"create" | "sample" | "plain" | null>(null);
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!USERNAME.test(username)) return setError("Use 3 to 40 lowercase letters, digits, dots, dashes or underscores.");
-    if (password.length < 10) return setError("The password needs at least 10 characters.");
-    if (password !== again) return setError("The two passwords do not match.");
+    const problem = accountProblem(username, password, again);
+    if (problem) return setError(problem);
     setBusy("create");
     setError("");
     try {
@@ -42,8 +40,8 @@ export function ReviewerStep({ modelName, onBack, onFinished }: Props) {
     setBusy(withSample ? "sample" : "plain");
     setError("");
     try {
-      await modelsApi.completeSetup();
-      onFinished(withSample ? (await modelsApi.runSample()).incident_id : null);
+      await modelsApi.completeSetup(modelName === null);
+      onFinished(withSample ? await modelsApi.runSample() : null);
     } catch (problem) {
       setError(problemText(problem));
       setBusy(null);
@@ -61,16 +59,13 @@ export function ReviewerStep({ modelName, onBack, onFinished }: Props) {
         next={{ label: "Run the sample incident", onClick: () => void finish(true), busy: busy === "sample" }}
         aside={<Button variant="ghost" onClick={() => void finish(false)} busy={busy === "plain"} disabled={busy !== null}>Go to Tracer</Button>}
       >
-        <div className={styles.doneCard}>
-          <CheckCircle2 size={28} aria-hidden="true" />
-          <dl>
-            <div><dt>Active model</dt><dd>{modelName ?? "none"}</dd></div>
-            <div><dt>Reviewer</dt><dd>{reviewer ?? "not created yet"}</dd></div>
-          </dl>
-        </div>
+        <dl className="facts">
+          <div><dt>Reasoning</dt><dd>{modelName ?? "Rules only"}</dd></div>
+          <div><dt>Reviewer</dt><dd>{reviewer ?? "Not created yet"}</dd></div>
+        </dl>
         {skipped && <Notice kind="info" title="No reviewer yet">An administrator can add reviewers later. Until then nobody can approve a diagnosis.</Notice>}
         {error && <Notice kind="error" title="Could not finish setup">{error}</Notice>}
-        <p className={styles.quiet}><PlayCircle size={15} aria-hidden="true" /> The sample is a recorded incident; nothing outside this machine is contacted.</p>
+        <p className={styles.quiet}><PlayCircle size={15} aria-hidden="true" /> The sample is a recorded incident. Nothing outside this machine is contacted.</p>
       </StepFrame>
     );
   }
@@ -82,21 +77,21 @@ export function ReviewerStep({ modelName, onBack, onFinished }: Props) {
       aside={<Button variant="ghost" onClick={() => setSkipped(true)}>Skip for now</Button>}
     >
       <form className={styles.form} onSubmit={(event) => void submit(event)} noValidate>
-        <label>
+        <label className="field">
           Reviewer username
           <input value={username} onChange={(event) => setUsername(event.target.value.toLowerCase())} autoComplete="off" required aria-describedby="username-rule" />
         </label>
         <small id="username-rule" className={styles.rule}>3 to 40 lowercase letters, digits, dots, dashes or underscores.</small>
-        <label>
+        <label className="field">
           Password
           <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" required aria-describedby="password-rule" />
         </label>
         <small id="password-rule" className={styles.rule}>At least 10 characters.</small>
-        <label>
+        <label className="field">
           Repeat the password
           <input type="password" value={again} onChange={(event) => setAgain(event.target.value)} autoComplete="new-password" required />
         </label>
-        {error && <p className={styles.error} role="alert">{error}</p>}
+        {error && <p className="callout" role="alert">{error}</p>}
         <Button type="submit" variant="primary" busy={busy === "create"}>Create reviewer</Button>
       </form>
     </StepFrame>

@@ -9,9 +9,11 @@ from tracer.api.schemas import RunAccepted
 from tracer.common.ids import new_incident_id, new_run_id
 from tracer.common.settings import Settings
 from tracer.common.timeutil import iso, parse_ts, utcnow
+from tracer.db.access import project_allowed
 from tracer.gateway.adapters.base import RawRecord
 from tracer.gateway.sanitise.aliases import MemoryAliasStore
 from tracer.gateway.sanitise.pipeline import Sanitiser
+from tracer.gateway.scope import scope_name
 
 WORDS = ("message", "description", "text")
 UNKNOWN = {"name": "unknown", "type": "unknown"}
@@ -30,6 +32,12 @@ def create_incident_with_run(
     incident_id, run_id, signal_id = new_incident_id(), new_run_id(), f"sig_{new_run_id()[4:]}"
     now = utcnow()
     with engine.begin() as connection:
+        if not project_allowed(connection, project, "queue"):
+            raise HTTPException(status_code=404, detail="project not found")
+        connection.execute(
+            text("select pg_advisory_xact_lock(hashtext(:key))"),
+            {"key": json.dumps([project, environment, signal["source_event_id"]])},
+        )
         existing = connection.execute(
             text(
                 "select i.incident_id, r.run_id from signals s join incident_signals x using (signal_id)"
@@ -184,7 +192,11 @@ def snapshot_scope(
 
 
 def accept_signal(
-    engine: Engine, settings: Settings, body: Any, related: list[dict[str, Any]] | None = None
+    engine: Engine,
+    settings: Settings,
+    body: Any,
+    related: list[dict[str, Any]] | None = None,
+    link: str | None = None,
 ) -> RunAccepted:
     try:
         if not isinstance(body, dict):
@@ -194,8 +206,10 @@ def accept_signal(
         raise HTTPException(status_code=422, detail="malformed alert") from error
     clean = cleaned(body, resource, rule)
     resource = clean["resource"]
-    environment = str(body.get("environment", "unknown"))[:80]
-    project = str(body.get("project", "unknown"))[:200]
+    environment = (scope_name(body.get("environment"), settings.gateway.environment_aliases) or "unknown")[
+        :80
+    ]
+    project = (scope_name(body.get("project"), settings.gateway.project_aliases) or "unknown")[:200]
     cutoff = parse_ts(fired)
     scope: dict[str, Any] = {
         "native_identity": resource,
@@ -219,7 +233,7 @@ def accept_signal(
             "display_name": str(resource.get("name", "unknown"))[:200],
             "resource_type": str(resource.get("type", "unknown"))[:80],
         },
-        "payload": clean,
+        "payload": clean | ({"link": link} if link else {}),
     }
     return create_incident_with_run(engine, settings, environment, project, signal, scope, cutoff)
 
@@ -253,19 +267,21 @@ def raise_findings(engine: Engine, settings: Settings) -> list[str]:
             )
         ).all()
         others = connection.execute(
-            text("select group_id, alert from findings where status = 'related' order by finding_id")
+            text(
+                "select group_id, project, environment, alert from findings where status = 'related' order by finding_id"
+            )
         ).all()
     for finding_id, project, group, environment, alert in rows:
         body = {**alert, "project": project, "environment": environment}
-        related = [a for g, a in others if g == group]
+        related = [a for g, p, e, a in others if (g, p, e) == (group, project, environment)]
         accepted = accept_signal(engine, settings, body, related)
         with engine.begin() as connection:
             connection.execute(
                 text(
                     "update findings set incident_id = :i, status = case when finding_id = :f then 'raised'"
-                    " else status end where group_id = :g"
+                    " else status end where group_id = :g and project = :p and environment = :e"
                 ),
-                {"i": accepted.incident_id, "f": finding_id, "g": group},
+                {"i": accepted.incident_id, "f": finding_id, "g": group, "p": project, "e": environment},
             )
         raised.append(accepted.incident_id)
     return raised + join_findings(engine)
@@ -277,9 +293,11 @@ def join_findings(engine: Engine) -> list[str]:
         rows = connection.execute(
             text(
                 "select f.finding_id, f.project, f.environment, f.alert, f.status, o.incident_id from findings f"
-                " join findings o on o.group_id = f.group_id and o.status = 'raised' and o.incident_id is not null"
+                " join findings o on o.group_id = f.group_id and o.project = f.project"
+                " and o.environment = f.environment and o.status = 'raised' and o.incident_id is not null"
                 " where f.status in ('related', 'joined') and not exists"
-                " (select 1 from signals s where s.source_event_id = f.alert ->> 'source_event_id')"
+                " (select 1 from signals s where s.source_event_id = f.alert ->> 'source_event_id'"
+                " and s.project_scope = f.project and s.environment = f.environment)"
             )
         ).all()
         for finding_id, project, environment, alert, status, incident in rows:

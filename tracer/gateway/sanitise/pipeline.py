@@ -61,6 +61,18 @@ class Sanitiser:
         self.aliases = aliases
         self.max_record_bytes = max_record_bytes
 
+    def mask_place(self, incident_id: str, place: dict[str, Any]) -> dict[str, Any]:
+        def alias(kind: str, value: str) -> str:
+            return self.aliases.alias(incident_id, kind, value)
+
+        def scrub(path: str, text: str) -> str:
+            text, _ = mask_credentials(text, lambda value: alias("SECRET", value))
+            text, _ = mask_pattern_pii(text, alias)
+            return text
+
+        clean: dict[str, Any] = map_strings(place, scrub)
+        return clean
+
     def run(self, incident_id: str, raw: RawRecord) -> Sanitised:
         kept = {key: value for key, value in raw.fields.items() if key in raw.allow}
         dropped = sorted(set(raw.fields) - set(kept))

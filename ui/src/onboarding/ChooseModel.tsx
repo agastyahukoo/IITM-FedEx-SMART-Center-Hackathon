@@ -1,13 +1,14 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "../components/Badge";
+import { Button } from "../components/Button";
 import { FitBadge } from "../components/FitBadge";
+import { Gauge } from "../components/Gauge";
 import { ModelLogo } from "../components/ModelLogo";
 import { Notice } from "../components/Notice";
 import { Spinner } from "../components/Spinner";
 import { formatGigabytes } from "../models/format";
 import type { Catalogue, Hardware } from "../models/types";
-import { Meter } from "./Meter";
 import { downloadTime, memoryFor, planChoices, type Option } from "./plan";
 import { StepFrame } from "./StepFrame";
 import styles from "./Steps.module.css";
@@ -21,6 +22,7 @@ interface Props {
   onSelect: (name: string) => void;
   onBack: () => void;
   onNext: () => void;
+  onRules: () => void;
 }
 
 function Choice({ option, hardware, selected, onSelect }: { option: Option; hardware: Hardware | null; selected: boolean; onSelect: () => void }) {
@@ -30,25 +32,25 @@ function Choice({ option, hardware, selected, onSelect }: { option: Option; hard
   return (
     <label className={`${styles.choice} ${selected ? styles.chosen : ""} ${reason ? styles.unavailable : ""}`}>
       <input type="radio" name="model" value={model.name} checked={selected} disabled={reason !== null} onChange={onSelect} aria-describedby={describedBy} />
-      {slot && <span className={styles.slot}>{slot}</span>}
-      <span className={styles.choiceHead}>
-        <ModelLogo family={model.family} vendor={model.vendor} size={40} />
-        <span className={styles.choiceTitle}>
+      <ModelLogo family={model.family} vendor={model.vendor} size={38} />
+      <span className={styles.choiceTitle}>
+        <span className={styles.choiceName}>
           <strong>{model.display}</strong>
-          <small>{model.parameters_b}B · {model.quantisation} · {model.licence}</small>
+          {slot && <Badge tone={slot.startsWith("Best") ? "blue" : "neutral"}>{slot}</Badge>}
+          {model.installed && <Badge tone="green">Installed</Badge>}
         </span>
+        <small>{model.parameters_b}B · {model.quantisation} · {model.licence}</small>
       </span>
-      <span className={styles.choiceMeta}>
+      <span className={styles.choiceSide}>
         <FitBadge verdict={model.fit.verdict} />
-        {model.installed && <Badge tone="green">Installed</Badge>}
+        <Gauge
+          label={`Needs ${formatGigabytes(memory.needed)} of ${memory.label}`}
+          value={memory.needed}
+          max={Math.max(memory.needed, memory.available)}
+          text={`${formatGigabytes(memory.available)} free`}
+          short={memory.needed > memory.available}
+        />
       </span>
-      <Meter
-        label={`Needs ${formatGigabytes(memory.needed)} of ${memory.label}`}
-        value={memory.needed}
-        max={Math.max(memory.needed, memory.available)}
-        text={`${formatGigabytes(memory.available)} free`}
-        tone={memory.needed > memory.available ? "short" : "ok"}
-      />
       <span className={styles.choiceNote} id={describedBy}>
         {reason ?? (model.installed ? "Already on this machine, no download needed." : `${formatGigabytes(model.size_gb)} download, ${downloadTime(model.size_gb)}.`)}
         {model.eval_suitable === false && " A thinking model: not yet confirmed to give Tracer's strict format, so it is never suggested."}
@@ -68,7 +70,7 @@ function Group({ title, options, hardware, selected, onSelect }: { title: string
   );
 }
 
-export function ChooseModel({ catalogue, hardware, loading, offline, selected, onSelect, onBack, onNext }: Props) {
+export function ChooseModel({ catalogue, hardware, loading, offline, selected, onSelect, onBack, onNext, onRules }: Props) {
   const [showLarge, setShowLarge] = useState(false);
   const { recommended, fits, tooLarge } = planChoices(catalogue, hardware, offline);
   const usable = [...recommended, ...fits].some((option) => option.reason === null);
@@ -78,6 +80,7 @@ export function ChooseModel({ catalogue, hardware, loading, offline, selected, o
       subtitle="Every model here is open and runs only on this machine. The suggested one is already selected; you can change it later under Models."
       onBack={onBack}
       next={{ label: "Continue", onClick: onNext, disabled: !selected }}
+      aside={<Button variant="ghost" onClick={onRules}>Set up without a model</Button>}
     >
       {!catalogue && loading && <Spinner label="Loading the model list…" />}
       {!catalogue && !loading && <Notice kind="error" title="The model list could not be loaded">Go back and check the model service, then try again.</Notice>}
@@ -91,7 +94,7 @@ export function ChooseModel({ catalogue, hardware, loading, offline, selected, o
       {fits.length > 0 && <Group title="Also fits" options={fits} hardware={hardware} selected={selected} onSelect={onSelect} />}
       {tooLarge.length > 0 && (
         <>
-          <button type="button" className={styles.more} aria-expanded={showLarge} onClick={() => setShowLarge(!showLarge)}>
+          <button type="button" className="link" aria-expanded={showLarge} onClick={() => setShowLarge(!showLarge)}>
             {showLarge ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
             {showLarge ? "Hide models that are too large" : tooLarge.length === 1 ? "Show 1 model that is too large" : `Show ${tooLarge.length} models that are too large`}
           </button>

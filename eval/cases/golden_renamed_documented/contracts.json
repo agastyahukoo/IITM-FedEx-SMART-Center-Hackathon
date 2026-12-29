@@ -26,7 +26,8 @@
      "type": "integer",
      "unit": "USD cents",
      "nullable": false,
-     "replaces": "amt_cents"
+     "replaces": "amt_cents",
+     "equivalent_to": "amt_cents"
     }
    ],
    "migration_note": "amt_cents was renamed to amt_minor_units. Same unit (USD cents), same scale and null policy. The old name is no longer emitted."

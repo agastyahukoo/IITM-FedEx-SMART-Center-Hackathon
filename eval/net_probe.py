@@ -4,7 +4,19 @@ import sys
 from pathlib import Path
 from typing import Any
 
-PORTS = {"postgres": 5432, "gateway": 8081, "api": 8080, "models": 8090, "ollama": 11434, "proxy": 8888}
+PORTS = {
+    "postgres": 5432,
+    "gateway": 8081,
+    "api": 8080,
+    "models": 8090,
+    "ollama": 11434,
+    "proxy": 8888,
+    "model": 11443,
+    "ingress": 8443,
+    "sources-proxy": 8888,
+    "identity-proxy": 8888,
+}
+SOURCES = ("api", "gateway", "worker", "models")
 OUTSIDE = ("1.1.1.1", 443)
 
 
@@ -12,11 +24,11 @@ def expectations(compose: dict[str, Any]) -> dict[str, list[tuple[str, int, bool
     services, networks = compose["services"], compose["networks"]
     joined = {name: set(service.get("networks", [])) for name, service in services.items()}
     plan: dict[str, list[tuple[str, int, bool]]] = {}
-    for source in ("api", "gateway", "worker", "models"):
+    for source in (name for name in SOURCES if name in services):
         checks = [
             (target, port, bool(joined[source] & joined[target]))
             for target, port in PORTS.items()
-            if target != source
+            if target != source and target in services
         ]
         if not any(not (networks[n] or {}).get("internal", False) for n in joined[source]):
             checks.append((*OUTSIDE, False))

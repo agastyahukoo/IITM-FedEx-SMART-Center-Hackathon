@@ -84,7 +84,7 @@ async def test_planner_orders_only_permitted_checks_and_its_mechanisms_are_judge
     assert entry["status"] == "used" and entry["details"]["ignored_keys"] == 1
     assert entry["details"]["order"][:2] == [checks["K3"], checks["K1"]]
     assert entry["details"]["refused"] == [
-        {"description": "unknown observation", "reason": "unknown observation id"}
+        {"proposal": "model proposal 2", "reason": "unknown observation id"}
     ]
     [proposed] = [h for h in package["investigation"]["hypotheses"] if h["source"] == "planner"]
     assert proposed["status"] == "weakened" and proposed["closure_reason"]

@@ -80,21 +80,13 @@ class RunContext:
         response: GatewayResponse | None = None
         token: str | None = None
         while True:
-            request = GatewayRequest(
-                incident_id=self.incident_id,
-                run_id=self.run_id,
-                attempt_id=new_attempt_id(),
-                capability=capability,
-                resource_handle=handle.handle,
-                time_window=window,
-                known_revision=known_revision,
-                page_token=token,
-                limit=limit or min(CAPABILITIES[capability].limit_cap, 40),
-                parameters=parameters or {},
+            request = self.request_for(
+                capability, handle, window, known_revision, parameters, limit, token=token
             )
             response = await self.gateway.read(request)
             denied = response.source_status.outcome is SourceOutcome.denied
             self.budget.record_read(capability, response.cost.attempts, response.cost.cache_hit, denied)
+            self.book.note_exclusions(capability, response.coverage_notes)
             for record in response.records:
                 self.report_flags(record)
                 self.book.add(record)
@@ -130,8 +122,36 @@ class RunContext:
                 duration_ms=response.cost.duration_ms,
                 evidence_ids=self.book.ids(collected),
                 parameters={"resource": handle.display_name, "cache_hit": response.cost.cache_hit},
+                detail={
+                    "scope_exclusions": [
+                        n for n in response.coverage_notes if n.startswith("scope excluded ")
+                    ]
+                },
             )
         return ReadResult(response, handle, capability)
+
+    def request_for(
+        self,
+        capability: str,
+        handle: HandleView,
+        window: TimeWindow | None = None,
+        known_revision: str | None = None,
+        parameters: dict[str, Any] | None = None,
+        limit: int | None = None,
+        token: str | None = None,
+    ) -> GatewayRequest:
+        return GatewayRequest(
+            incident_id=self.incident_id,
+            run_id=self.run_id,
+            attempt_id=new_attempt_id(),
+            capability=capability,
+            resource_handle=handle.handle,
+            time_window=window,
+            known_revision=known_revision,
+            page_token=token,
+            limit=limit or min(CAPABILITIES[capability].limit_cap, 40),
+            parameters=parameters or {},
+        )
 
     def report_flags(self, record: Evidence) -> None:
         found = [f for f in record.flags if f.get("kind") == "possible_injection"]
@@ -151,6 +171,20 @@ class RunContext:
 
     async def read_many(self, requests: list[dict[str, Any]]) -> list[ReadResult]:
         ordered = sorted(requests, key=lambda r: (r["capability"], r["handle"].display_name))
+        if len(ordered) > 1 and self.settings.budget.in_flight > 1 and self.budget.can_read():
+            await self.gateway.prepare(
+                [
+                    self.request_for(
+                        asked["capability"],
+                        asked["handle"],
+                        asked.get("window"),
+                        asked.get("known_revision"),
+                        asked.get("parameters"),
+                        asked.get("limit"),
+                    )
+                    for asked in ordered
+                ]
+            )
         return [await self.read(**request) for request in ordered]
 
     def derive(

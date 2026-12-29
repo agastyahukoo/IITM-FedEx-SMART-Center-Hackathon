@@ -1,131 +1,116 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { call, type Pack, type TraceEvent } from "../api";
+import { Spinner } from "../components/Spinner";
+import type { CitesFor } from "./cites";
+import { Block, Line, Points } from "./parts";
 import { describe } from "./steps";
+import { asSentence, moment, pretty, readable } from "./text";
 
-type Cites = (ids: string[]) => ReactNode;
-const pretty = (s: string) => s.replaceAll("_", " ");
-const clock = (s: string | null) => (s ? new Date(s).toISOString().slice(0, 16).replace("T", " ") : "");
-
-export function Severity({ severity, cites }: { severity: Pack["observation"]["severity"]; cites: Cites }) {
+export function Severity({ severity, cites }: { severity: Pack["observation"]["severity"]; cites: CitesFor }) {
   return (
-    <>
-      <h3>
-        Severity {severity.level}
-        {severity.provisional && " · provisional"}
-      </h3>
-      <p>{severity.rule}</p>
+    <Block title={`Severity ${severity.level}`} note={severity.provisional ? "Provisional" : undefined}>
+      <p>{asSentence(severity.rule)}</p>
       {(severity.factors ?? []).map((f) => (
-        <div className="line" key={f.name}>
-          <strong>{f.name}</strong>
-          <span className={f.raises ? "amber" : ""}>
-            {f.raises ? "Raises it" : f.recorded ? "Noted" : "Not recorded"}
-          </span>
-          <div>
-            {f.finding} {cites(f.evidence_ids.slice(0, 6))}
-          </div>
-        </div>
+        <Line key={f.name} name={f.name} state={f.raises ? "Raises it" : f.recorded ? "Noted" : "Not recorded"} tone={f.raises ? "amber" : ""}>
+          {readable(f.finding)} {cites(f.evidence_ids.slice(0, 6))}
+        </Line>
       ))}
-    </>
+    </Block>
   );
 }
 
-export function Travelled({ steps, cites }: { steps: Step[]; cites: Cites }) {
+type Dependencies = NonNullable<Pack["investigation"]["dependencies"]>;
+
+export function Travelled({ steps, cites }: { steps: Dependencies["propagation"]; cites: CitesFor }) {
   if (!steps.length) return null;
   return (
-    <>
-      <h2>How the failure travelled</h2>
-      {steps.map((s) => (
-        <div className="chain" key={s.order}>
-          <span className="num">{s.order}</span>
-          <div>
-            <strong>{s.component}</strong> {s.what} {s.time && <time>{clock(s.time)} UTC</time>}{" "}
-            {cites(s.evidence_ids)}
-          </div>
-        </div>
-      ))}
-    </>
+    <Block title="How the failure travelled">
+      <ol className="chain">
+        {steps.map((s) => (
+          <li key={s.order}>
+            <strong>{s.component}</strong> {s.what} {s.time && <time className="faint">{moment(s.time)} UTC</time>} {cites(s.evidence_ids)}
+          </li>
+        ))}
+      </ol>
+    </Block>
   );
 }
-type Dependencies = NonNullable<Pack["investigation"]["dependencies"]>;
-type Step = Dependencies["propagation"][number];
 
-export function Neighbours({ dependencies: d, cites }: { dependencies: Dependencies; cites: Cites }) {
+export function Neighbours({ dependencies: d, cites }: { dependencies: Dependencies; cites: CitesFor }) {
   return (
     <>
       {(["upstream", "downstream"] as const).map(
         (way) =>
           d[way].length > 0 && (
-            <div key={way}>
-              <h3>
-                {way === "upstream" ? "Upstream" : "Downstream"} of {d.centre}
-              </h3>
+            <Block key={way} title={`${way === "upstream" ? "Upstream" : "Downstream"} of ${d.centre}`}>
               {d[way].map((n) => (
-                <div className="line" key={n.component}>
-                  <strong>{n.component}</strong>
-                  <span>
-                    {n.component_type}, {n.distance} away
-                  </span>
-                  <div>
-                    {n.condition} {cites(n.evidence_ids)}
-                  </div>
-                </div>
+                <Line key={n.component} name={n.component} state={`${pretty(n.component_type)}, ${n.distance} away`}>
+                  {readable(n.condition)} {cites(n.evidence_ids)}
+                </Line>
               ))}
-            </div>
+            </Block>
           ),
       )}
-      {d.note && <p>{d.note}</p>}
+      {d.note && <p className="muted">{d.note}</p>}
     </>
   );
 }
 
-export function Known({ knowledge: k, cites }: { knowledge: NonNullable<Pack["knowledge"]>; cites: Cites }) {
+export function Known({ knowledge: k, cites }: { knowledge: NonNullable<Pack["knowledge"]>; cites: CitesFor }) {
   const available = Object.entries(k.evidence_available).map(([kind, n]) => `${n} ${pretty(kind)}`);
-  const list = (title: string, items: ReactNode[]) =>
-    items.length > 0 && (
-      <>
-        <h3>{title}</h3>
-        <ul>
-          {items.map((item, n) => (
-            <li key={n}>{item}</li>
-          ))}
-        </ul>
-      </>
-    );
   const said = (items: { text: string; evidence_ids: string[] }[]) =>
     items.map((s) => (
       <>
-        {s.text} {cites(s.evidence_ids)}
+        {readable(s.text)} {cites(s.evidence_ids)}
       </>
     ));
+  const groups: [string, ReactNode[]][] = [
+    ["Inferred, not confirmed", said(k.inferred)],
+    ["Assumed", k.assumed],
+    ["Evidence that is missing", k.evidence_unavailable],
+  ];
   return (
     <>
-      {list("Confirmed by the records", said(k.confirmed))}
-      {list("Inferred, not confirmed", said(k.inferred))}
-      {list("Assumed", k.assumed)}
-      {list("Evidence that is missing", k.evidence_unavailable)}
-      <h3>Evidence that was available</h3>
-      <p>{available.join(", ") || "None"}</p>
+      {k.confirmed.length > 0 && (
+        <details>
+          <summary>
+            {k.confirmed.length} {k.confirmed.length === 1 ? "statement" : "statements"} confirmed by the records
+          </summary>
+          <Points items={said(k.confirmed)} />
+        </details>
+      )}
+      <div className="known">
+        {groups
+          .filter(([, items]) => items.length > 0)
+          .map(([title, items]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <Points items={items} />
+            </div>
+          ))}
+      </div>
+      <p className="muted">Evidence that was available: {available.join(", ") || "none"}.</p>
     </>
   );
 }
 
 export function StepList({ events }: { events: TraceEvent[] }) {
   return (
-    <>
+    <ol className="steps">
       {events.map((e) => {
         const step = describe(e);
         return (
-          <div className="line step" key={e.seq}>
-            <time>{new Date(e.ts).toISOString().slice(11, 19)}</time>
-            <strong className={step.tone === "warn" ? "amber" : ""}>{step.title}</strong>
+          <li key={e.seq}>
+            <time dateTime={e.ts}>{new Date(e.ts).toISOString().slice(11, 19)}</time>
+            <strong className={step.tone === "warn" ? "amber" : undefined}>{step.title}</strong>
             <div>
               {step.text}
               {step.evidence.length > 0 && <small>{step.evidence.join(", ")}</small>}
             </div>
-          </div>
+          </li>
         );
       })}
-    </>
+    </ol>
   );
 }
 
@@ -163,23 +148,26 @@ export function Steps({ runId }: { runId: string }) {
   }, [runId]);
   const shown = (events ?? []).filter(KINDS[kind]);
   return (
-    <>
-      <h2>What the agent did, in order</h2>
-      <div className="actions" role="group" aria-label="Kind of step">
-        {(Object.keys(KINDS) as (keyof typeof KINDS)[]).map((k) => (
-          <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>
-            {k}
-          </button>
-        ))}
-      </div>
-      {failed && <p role="alert">The steps could not be loaded. The full trace is under Run.</p>}
-      {!failed && !events && <p>Loading the steps…</p>}
+    <Block
+      title="Every step, in order"
+      note={
+        <div className="segment" role="group" aria-label="Kind of step">
+          {(Object.keys(KINDS) as (keyof typeof KINDS)[]).map((k) => (
+            <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>
+              {k}
+            </button>
+          ))}
+        </div>
+      }
+    >
+      {failed && <p role="alert">The steps could not be loaded. Open the full trace above instead.</p>}
+      {!failed && !events && <Spinner label="Loading the steps" />}
       {events && (
-        <p>
-          {shown.length} of {events.length} steps · times are UTC
+        <p className="muted">
+          {shown.length} of {events.length} steps, times in UTC
         </p>
       )}
       <StepList events={shown} />
-    </>
+    </Block>
   );
 }

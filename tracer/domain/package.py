@@ -4,9 +4,10 @@ from typing import Any, Literal
 from pydantic import Field
 
 from tracer.domain.base import Grade, Severity, TracerModel, Verdict
+from tracer.domain.challenge import Challenge
 from tracer.domain.evidence import Derivation, Evidence
 from tracer.domain.graph import Edge
-from tracer.domain.reasoning import Claim, Hypothesis, Recommendation
+from tracer.domain.reasoning import Claim, Guard, Hypothesis, Recommendation
 
 
 class NarrativeLine(TracerModel):
@@ -15,6 +16,48 @@ class NarrativeLine(TracerModel):
 
     source: Literal["model", "rules"] = "rules"
     wording: Literal["claims", "model"] = "claims"
+
+
+class Suggestion(TracerModel):
+    key: str
+    check: str
+    capability: str
+    resource: str
+    revision: str | None = None
+    parameters: dict[str, Any] = Field(default_factory=dict)
+    source: Literal["order", "mechanism"] = "order"
+    rule_rank: int | None = None
+    outcome: Literal["cited", "returned", "executed", "already_read", "skipped"] = "skipped"
+    reason: str = ""
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class Attempt(TracerModel):
+    number: int
+    purpose: Literal[
+        "order_checks", "separate_rivals", "add_claims", "word_advice", "weakest_premise", "order_summary"
+    ]
+    status: Literal["used", "rejected", "unavailable", "timed_out", "disabled", "skipped"]
+    trigger: str | None = None
+    trigger_evidence: list[str] = Field(default_factory=list)
+    default_choice: str | None = None
+    model_choice: str | None = None
+    rule_rank: int | None = None
+    rival: str | None = None
+    cited_evidence: list[str] = Field(default_factory=list)
+    disproved_by: str | None = None
+    returned_evidence: list[str] = Field(default_factory=list)
+    verdict: str | None = None
+    consequence: str = "none"
+    rejected: list[str] = Field(default_factory=list)
+    fallback_reason: str | None = None
+    latency_s: float | None = None
+    calls: int = 0
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    prompt_version: str | None = None
+    prompt_sha256: str | None = None
+    model_digest: str | None = None
 
 
 class RoleDecision(TracerModel):
@@ -28,6 +71,8 @@ class RoleDecision(TracerModel):
     selected_evidence: list[str] = Field(default_factory=list)
     cited_by: list[str] = Field(default_factory=list)
     influence: Literal["none", "executed", "cited"] = "none"
+    suggestions: list[Suggestion] = Field(default_factory=list)
+    attempts: list[Attempt] = Field(default_factory=list)
 
 
 class AiRole(TracerModel):
@@ -49,12 +94,25 @@ class AiContribution(TracerModel):
     roles: list[AiRole] = Field(default_factory=list)
 
 
+class ConnectedSource(TracerModel):
+    name: str
+    provider: str
+    outcome: str
+    observed_at: datetime
+    records: int = 0
+    requests: int = 0
+    retries: int = 0
+    newest_record_at: datetime | None = None
+    stale: bool = False
+
+
 class InputSource(TracerModel):
     mode: Literal["recorded_bundle", "live_collection", "none"] = "recorded_bundle"
     snapshot: str | None = None
     collected_at: datetime | None = None
     files: int = 0
     digest: str | None = None
+    sources: list[ConnectedSource] = Field(default_factory=list)
 
 
 class Identity(TracerModel):
@@ -74,7 +132,13 @@ class Identity(TracerModel):
     milestone: int = 2
     what_changed: dict[str, list[str]] | None = None
     follow_up_answer: str | None = None
+    follow_up_basis: str | None = None
     input_source: InputSource = Field(default_factory=lambda: InputSource())
+
+
+class Statement(TracerModel):
+    text: str
+    evidence_ids: list[str] = Field(default_factory=list)
 
 
 class GroupedAlert(TracerModel):
@@ -97,8 +161,6 @@ class Locations(TracerModel):
 
 
 class SeverityFactor(TracerModel):
-    """One thing that severity depends on: what the records say about it, and whether it makes matters worse."""
-
     name: str
     finding: str
     raises: bool = False
@@ -121,6 +183,8 @@ class Observation(TracerModel):
     trigger: str
     trigger_evidence_ids: list[str]
     alerts: list[GroupedAlert]
+    other_alerts: list[GroupedAlert] = Field(default_factory=list)
+    separate_issues: list[Statement] = Field(default_factory=list)
     verdict: Verdict
     verdict_reason: str
     recovery_status: str
@@ -174,8 +238,6 @@ class PropagationStep(TracerModel):
 
 
 class Dependencies(TracerModel):
-    """What the first failing component reads from, what reads from it, and how the failure travelled."""
-
     centre: str | None = None
     upstream: list[Dependency] = Field(default_factory=list)
     downstream: list[Dependency] = Field(default_factory=list)
@@ -183,14 +245,7 @@ class Dependencies(TracerModel):
     note: str = ""
 
 
-class Statement(TracerModel):
-    text: str
-    evidence_ids: list[str] = Field(default_factory=list)
-
-
 class Knowledge(TracerModel):
-    """Findings the records confirm, readings that go beyond them, and records that were or were not available."""
-
     confirmed: list[Statement] = Field(default_factory=list)
     inferred: list[Statement] = Field(default_factory=list)
     assumed: list[str] = Field(default_factory=list)
@@ -250,8 +305,44 @@ class EvidenceSection(TracerModel):
     derivations: list[Derivation]
 
 
+class DecisionSubject(TracerModel):
+    kind: Literal["recommendation", "assessment"]
+    text: str
+    approve_label: str
+    revision: int
+    fingerprint: str
+
+
+class BriefPoint(TracerModel):
+    text: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class DecisiveRecord(TracerModel):
+    evidence_id: str
+    text: str
+    why: str
+
+
+class DecisionBrief(TracerModel):
+    component: str
+    consequence: BriefPoint
+    cause: str
+    response: str
+    proposed: bool
+    cause_confidence: str
+    advice_confidence: str | None = None
+    objection: BriefPoint
+    blocker: BriefPoint | None = None
+    decisive: DecisiveRecord | None = None
+
+
 class ReviewSection(TracerModel):
     review_required: Literal[True] = True
+    subject: DecisionSubject | None = None
+    outcome: str = "Awaiting review"
+    brief: DecisionBrief | None = None
+    resolution: str | None = None
     reviewed_fingerprint: str | None = None
     decision_state: str = "awaiting_review"
     reviewer_reference: str | None = None
@@ -297,6 +388,8 @@ class ApprovalPackage(TracerModel):
     knowledge: Knowledge = Field(default_factory=lambda: Knowledge())
     evidence: EvidenceSection
     recommendation: Recommendation
+    challenge: Challenge | None = None
+    prevention: Guard | None = None
     review: ReviewSection = Field(default_factory=ReviewSection)
     ai_contribution: AiContribution = Field(default_factory=AiContribution)
     run_declaration: RunDeclaration

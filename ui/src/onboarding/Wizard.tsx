@@ -1,24 +1,29 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Session } from "../api";
+import { Mark, TeamLogo } from "../components/TeamLogo";
+import { Spinner } from "../components/Spinner";
 import { modelsApi } from "../models/api";
 import { useDownloads, useModelData, useVerification } from "../models/hooks";
 import { ChooseModel } from "./ChooseModel";
 import { HardwareStep } from "./HardwareStep";
-import { clampStep, preselect } from "./plan";
+import { clampStep, preselect, STEPS } from "./plan";
 import { PrepareStep } from "./PrepareStep";
 import { ReviewerStep } from "./ReviewerStep";
 import { SignIn } from "./SignIn";
 import { Stepper } from "./Stepper";
 import styles from "./Wizard.module.css";
 
+const LAST = STEPS.length;
+
 interface Props {
   session: Session | null;
   offline: boolean;
+  notice?: string;
   onSession: (session: Session) => void;
   onFinished: (incidentId: string | null) => void;
 }
 
-export function Wizard({ session, offline, onSession, onFinished }: Props) {
+export function Wizard({ session, offline, notice, onSession, onFinished }: Props) {
   const [step, setStep] = useState(1);
   const [modelName, setModelName] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
@@ -53,28 +58,47 @@ export function Wizard({ session, offline, onSession, onFinished }: Props) {
   const entry = data.catalogue?.models.find((model) => model.name === modelName);
   const installed = data.installed.some((model) => model.name === modelName);
 
+  const withoutModel = () => {
+    setStep(LAST);
+    setModelName(null);
+    void modelsApi.saveSetupState(LAST, null).catch(() => undefined);
+  };
+  if (!session) return <SignIn offline={offline} notice={notice} onSession={onSession} />;
+  if (!restored)
+    return (
+      <div className="boot">
+        <Spinner label="Loading setup" />
+      </div>
+    );
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
-        <span className={styles.brand}>Tracer</span>
-        <span className={styles.tag}>First-time setup</span>
-      </header>
+      <aside className={styles.side} data-side="setup">
+        <span className={styles.brand} data-drag>
+          <Mark size={24} />
+          Tracer setup
+        </span>
+        <Stepper current={step} />
+        <footer>
+          <span>You can leave at any time. Setup continues where you stopped.</span>
+          <TeamLogo height={56} />
+        </footer>
+      </aside>
       <main className={styles.stage}>
-        {session && restored && <Stepper current={step} />}
-        <div className={styles.card} key={session && restored ? step : 0}>
-          {!session && <SignIn offline={offline} onSession={onSession} />}
-          {session && restored && step === 1 && (
+        <div key={step}>
+          {step === 1 && (
             <HardwareStep
               hardware={data.hardware}
               catalogue={data.catalogue}
               loading={data.loading}
               problem={data.problem}
+              status={data.status}
               offline={offline}
               onRetry={() => void reload()}
               onNext={() => go(2)}
+              onRules={withoutModel}
             />
           )}
-          {session && restored && step === 2 && (
+          {step === 2 && (
             <ChooseModel
               catalogue={data.catalogue}
               hardware={data.hardware}
@@ -84,9 +108,10 @@ export function Wizard({ session, offline, onSession, onFinished }: Props) {
               onSelect={setModelName}
               onBack={() => go(1)}
               onNext={() => go(3)}
+              onRules={withoutModel}
             />
           )}
-          {session && restored && step === 3 && modelName && (
+          {step === 3 && modelName && (
             <PrepareStep
               key={modelName}
               name={modelName}
@@ -97,10 +122,10 @@ export function Wizard({ session, offline, onSession, onFinished }: Props) {
               verification={verification}
               onBack={() => go(2)}
               onChoose={() => go(2)}
-              onActivated={() => go(4)}
+              onActivated={() => go(LAST)}
             />
           )}
-          {session && restored && step === 4 && <ReviewerStep modelName={modelName} onBack={() => go(3)} onFinished={onFinished} />}
+          {step === LAST && <ReviewerStep modelName={modelName} onBack={() => go(modelName ? 3 : 2)} onFinished={onFinished} />}
         </div>
       </main>
     </div>

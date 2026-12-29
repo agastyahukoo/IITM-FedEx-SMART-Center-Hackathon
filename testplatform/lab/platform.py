@@ -4,7 +4,9 @@ import random
 import shutil
 import sqlite3
 import tempfile
+import time
 from collections.abc import Callable
+from contextlib import closing
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -65,6 +67,16 @@ class Settings:
     paused: bool = False
 
 
+def move(folder: Path, target: Path) -> None:
+    for _ in range(50):
+        try:
+            folder.rename(target)
+            return
+        except PermissionError:
+            time.sleep(0.1)
+    folder.rename(target)
+
+
 class Platform:
     def __init__(self, seed: int, last: datetime, work: Path) -> None:
         self.seed, self.work = seed, work
@@ -103,7 +115,7 @@ class Platform:
         self.calls: list[Row] = []
         self.published: dict[str, datetime] = {}
         self.latest: dict[str, datetime] = {}
-        with sqlite3.connect(self.database) as db:
+        with closing(sqlite3.connect(self.database)) as db, db:
             for table, columns in CURATED.items():
                 db.execute(f"create table {table} ({columns}) strict")
         for name, revision in self.releases.items():
@@ -372,7 +384,7 @@ class Platform:
 
     def measure(self, task: str, batch: datetime) -> None:
         table = {**LOADS, **TRANSFORMS}[task][1]
-        with sqlite3.connect(self.database) as db:
+        with closing(sqlite3.connect(self.database)) as db, db:
             where = " where batch = ?" if table in CURATED else ""
             count = db.execute(
                 f"select count(*) from {table}{where}", (stamp(batch),) if where else ()
@@ -478,17 +490,19 @@ class Platform:
         fresh = Path(tempfile.mkdtemp(prefix=f".{folder.name}-", dir=folder.parent))
         fresh.chmod(0o755)
         for name, body in self.standing().items():
-            (fresh / name).write_text(json.dumps(body, indent=1) + "\n")
+            (fresh / name).write_text(json.dumps(body, indent=1) + "\n", newline="\n")
         for name, rows in self.files.items():
             file, key = name.split(".")
             if rows:
-                (fresh / f"{file}.json").write_text(json.dumps({key: rows}, indent=1) + "\n")
-        (fresh / "api_attempts.jsonl").write_text("".join(json.dumps(c) + "\n" for c in self.calls))
+                (fresh / f"{file}.json").write_text(json.dumps({key: rows}, indent=1) + "\n", newline="\n")
+        (fresh / "api_attempts.jsonl").write_text(
+            "".join(json.dumps(c) + "\n" for c in self.calls), newline="\n"
+        )
         for revision, files in self.revisions.items():
             for task, text in files.items():
                 path = fresh / "repo" / REPO / revision / "models" / f"{task}.sql"
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text)
+                path.write_text(text, newline="\n")
         for name in hide:
             for path in fresh.glob(f"{name}.json*"):
                 path.unlink()
@@ -497,6 +511,6 @@ class Platform:
         old = folder.with_name(f".{folder.name}-old")
         shutil.rmtree(old, ignore_errors=True)
         if folder.exists():
-            folder.rename(old)
-        fresh.rename(folder)
+            move(folder, old)
+        move(fresh, folder)
         shutil.rmtree(old, ignore_errors=True)

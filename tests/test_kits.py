@@ -174,7 +174,10 @@ def test_a_commit_is_suspected_but_never_called_a_deployment(engines: Engines, t
     assert diagnosis["leading_mechanism"] == "commit_altered_output" and diagnosis["cause_grade"] == "Medium"
     assert "deployed" not in diagnosis["root_cause_statement"]
     assert "Commit 1f2e3d4c5b" in diagnosis["root_cause_statement"]
-    assert "-WHERE v > 10" in package["recommendation"]["proposed_change"]["diff"]
+    advice = package["recommendation"]
+    assert advice["status"] == "withheld_pending_evidence" and advice["proposed_change"] is None
+    assert "no record says which revision ran" in advice["withheld_reason"]
+    assert "sql/value_boxes.sql" in advice["description"]
 
 
 def test_columns_that_do_not_fit_point_to_the_service_released_before(

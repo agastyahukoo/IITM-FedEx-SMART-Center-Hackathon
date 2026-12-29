@@ -670,6 +670,7 @@ def build(scenario: Scenario) -> dict[str, Any]:
             ]
         }
         if scenario.documented:
+            files["contracts.json"]["contracts"][0]["fields"][0]["equivalent_to"] = n.old_field
             files["contracts.json"]["contracts"].insert(0, earlier_contract(n, at(0, 0, day="2026-11-02")))
     else:
         files["contracts.json"] = {"contracts": []}

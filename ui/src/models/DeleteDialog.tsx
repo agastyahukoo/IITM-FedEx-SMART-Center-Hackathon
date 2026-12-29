@@ -2,7 +2,7 @@ import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { Trash2 } from "lucide-react";
 import { Button } from "../components/Button";
 import { formatBytes } from "./format";
-import styles from "./Dialog.module.css";
+import { useReturnFocus } from "../components/useReturnFocus";
 
 interface Props {
   target: { name: string; display: string; size: string } | null;
@@ -12,16 +12,17 @@ interface Props {
 }
 
 export function DeleteDialog({ target, busy, onConfirm, onCancel }: Props) {
+  const focus = useReturnFocus();
   return (
     <AlertDialog.Root open={target !== null} onOpenChange={(open) => !open && onCancel()}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className={styles.overlay} />
-        <AlertDialog.Content className={styles.content}>
-          <AlertDialog.Title className={styles.title}>Delete {target?.display}?</AlertDialog.Title>
-          <AlertDialog.Description className={styles.description}>
+        <AlertDialog.Overlay className="veil" />
+        <AlertDialog.Content {...focus} className="modal">
+          <AlertDialog.Title>Delete {target?.display}?</AlertDialog.Title>
+          <AlertDialog.Description>
             This frees {target?.size ?? formatBytes(0)} on disk. You can download it again later. Runs that already used this model keep their record.
           </AlertDialog.Description>
-          <div className={styles.footer}>
+          <div className="actions">
             <AlertDialog.Cancel asChild>
               <Button variant="secondary">Keep it</Button>
             </AlertDialog.Cancel>

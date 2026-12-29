@@ -109,7 +109,9 @@ async def model_for(mode: str, allow_fallback: bool = False) -> tuple[ModelClien
         if not allow_fallback:
             raise ModelRequestFailed(json.dumps(record)) from error
         return None, record | {"fallback": "rules-only packages, each marked rules_only"}
-    return client, {"mode": "model", "verification": "passed", **checks}
+    finally:
+        await client.client.aclose()
+    return OllamaClient(config), {"mode": "model", "verification": "passed", **checks}
 
 
 def main() -> None:

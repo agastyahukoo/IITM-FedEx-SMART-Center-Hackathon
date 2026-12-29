@@ -144,10 +144,11 @@ def test_a_release_of_another_environment_is_no_trigger(lab: Lab) -> None:
     def change(files: Files, environment: str) -> None:
         genuine(files)["environment"] = environment
 
-    other = files_for("contract_drift", "staging-release", lambda f: change(f, "staging"))
-    seen = lab.investigate(other, "staging-release")
+    other = files_for("contract_drift", "other-release", lambda f: change(f, "staging"))
+    seen = lab.investigate(other, "other-release")
     reader_break_is_explained(seen)
-    trigger_is_unknown(seen, "staging")
+    trigger_is_unknown(seen, "1 belongs to another environment", "no environment in a source that mixes them")
+    assert "staging" not in seen.surfaces["report.html"]
     same = files_for("contract_drift", "production-release", lambda f: change(f, "production"))
     assert triggers(lab.investigate(same, "production-release")) == [GENUINE]
 

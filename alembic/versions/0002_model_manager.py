@@ -1,9 +1,7 @@
-import os
-
 from sqlalchemy import text
 
 from alembic import op
-from tracer.db.roles import ROLES, apply_roles
+from tracer.db.roles import apply_roles, role_passwords
 from tracer.db.schema import metadata
 
 revision = "0002"
@@ -29,8 +27,7 @@ def upgrade() -> None:
                     "for each row execute function forbid_change()"
                 )
             )
-    passwords = {role: os.environ.get(f"TRACER_PASSWORD_{role.upper()}", role) for role in ROLES}
-    apply_roles(connection, passwords)
+    apply_roles(connection, role_passwords())
 
 
 def downgrade() -> None:

@@ -1,0 +1,24 @@
+[package]
+name = "tracer-review"
+version = "1.1.0"
+description = "Offline replay of recorded Tracer investigations"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", default-features = false, features = ["wry", "compression"] }
+tauri-plugin-opener = "2"
+url = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true

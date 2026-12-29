@@ -22,6 +22,8 @@ export interface ModelData {
   reload: () => Promise<void>;
 }
 
+const PATIENCE_MS = 30000;
+
 export function useModelData(enabled = true): ModelData {
   const [active, setActive] = useState<ActiveState | null>(null);
   const [installed, setInstalled] = useState<InstalledModel[]>([]);
@@ -30,6 +32,8 @@ export function useModelData(enabled = true): ModelData {
   const [status, setStatus] = useState<ServiceStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
+  const [missed, setMissed] = useState(0);
+  const began = useRef(Date.now());
   const reload = useCallback(async () => {
     if (!enabled) return;
     const [a, s, i, c, h] = await Promise.allSettled([
@@ -44,15 +48,36 @@ export function useModelData(enabled = true): ModelData {
     if (i.status === "fulfilled") setInstalled(i.value);
     if (c.status === "fulfilled") setCatalogue(c.value);
     if (h.status === "fulfilled") setHardware(h.value);
-    if (s.status === "rejected") setProblem("The model service is not reachable.");
-    else if (!s.value.ollama_reachable) setProblem("The model engine (Ollama) is not running.");
-    else if (i.status === "rejected") setProblem(problemText(i.reason));
+    if (s.status === "rejected") {
+      setMissed((n) => n + 1);
+      if (Date.now() - began.current < PATIENCE_MS) return;
+      setProblem("The model service is not reachable.");
+    } else if (i.status === "rejected" && s.value.ollama_reachable) setProblem(problemText(i.reason));
     else setProblem(null);
     setLoading(false);
   }, [enabled]);
   useEffect(() => {
     void reload();
   }, [reload]);
+  useEffect(() => {
+    if (!missed || status) return;
+    const timer = setTimeout(() => void reload(), Date.now() - began.current < PATIENCE_MS ? 1000 : 4000);
+    return () => clearTimeout(timer);
+  }, [missed, status, reload]);
+  const waiting = status !== null && !status.ollama_reachable;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => {
+      void modelsApi
+        .status()
+        .then((next) => {
+          setStatus(next);
+          if (next.ollama_reachable) void reload();
+        })
+        .catch(() => undefined);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [waiting, reload]);
   return { active, installed, catalogue, hardware, status, loading, problem, reload };
 }
 
@@ -157,7 +182,7 @@ export interface VerificationControl {
   job: VerificationJob | null;
   running: boolean;
   error: string | null;
-  run: (name: string) => Promise<void>;
+  run: (name: string, provider?: string) => Promise<void>;
   reset: () => void;
 }
 
@@ -181,11 +206,11 @@ export function useVerification(onFinished: () => void): VerificationControl {
     return () => clearInterval(timer);
   }, [job]);
 
-  const run = useCallback(async (name: string) => {
+  const run = useCallback(async (name: string, provider?: string) => {
     setError(null);
     setJob(null);
     try {
-      setJob(await modelsApi.startVerification(name));
+      setJob(await modelsApi.startVerification(name, provider));
     } catch (problem) {
       setError(problemText(problem));
     }

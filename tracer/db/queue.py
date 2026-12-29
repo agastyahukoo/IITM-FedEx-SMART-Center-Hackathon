@@ -6,6 +6,8 @@ from typing import Any
 
 from sqlalchemy import Connection, Engine, text
 
+from tracer.db.access import as_run
+
 LEASE_SECONDS = 90
 
 
@@ -28,28 +30,21 @@ class ClaimedRun:
     resumed: bool
 
 
-def claim_run(engine: Engine, ttl: int = LEASE_SECONDS) -> ClaimedRun | None:
+def claim_run(
+    engine: Engine, ttl: int = LEASE_SECONDS, per_project: int = 2, most_claims: int = 5
+) -> ClaimedRun | None:
     token = secrets.token_urlsafe(16)
     with engine.begin() as connection:
         row = connection.execute(
             text(
-                "update runs set status = 'running', lease_token = :t, lease_expires_at = now() + make_interval(secs => :ttl)"
-                " where run_id = (select run_id from runs where status = 'queued'"
-                " or (status = 'running' and lease_expires_at < now())"
-                " order by created_at for update skip locked limit 1)"
-                " returning run_id, incident_id, data_cutoff, deadline, last_complete_stage, state, budget_state,"
+                "select run_id, incident_id, data_cutoff, deadline, last_complete_stage, state, budget_state,"
                 " parent_run_id, follow_up_question, (last_complete_stage is not null) as resumed"
+                " from tracer_claim_next(:t, :ttl, :p, :c)"
             ),
-            {"t": token, "ttl": ttl},
+            {"t": token, "ttl": ttl, "p": per_project, "c": most_claims},
         ).first()
         if row is None:
             return None
-        connection.execute(
-            text(
-                "update incidents set status = 'investigating' where incident_id = :i and status in ('queued', 'awaiting_review', 'investigating')"
-            ),
-            {"i": row[1]},
-        )
     return ClaimedRun(
         row[0],
         row[1],
@@ -66,7 +61,7 @@ def claim_run(engine: Engine, ttl: int = LEASE_SECONDS) -> ClaimedRun | None:
 
 
 def renew_lease(engine: Engine, run_id: str, token: str, ttl: int = LEASE_SECONDS) -> None:
-    with engine.begin() as connection:
+    with as_run(engine, run_id, token).begin() as connection:
         updated = connection.execute(
             text(
                 "update runs set lease_expires_at = now() + make_interval(secs => :ttl)"
@@ -79,14 +74,29 @@ def renew_lease(engine: Engine, run_id: str, token: str, ttl: int = LEASE_SECOND
 
 
 def close_run(engine: Engine, run_id: str, token: str, status: str, incident_status: str) -> None:
-    with engine.begin() as connection:
+    with as_run(engine, run_id, token).begin() as connection:
         connection.execute(
             text(
-                "with closed as (update runs set status = :s, lease_token = null, lease_expires_at = null"
-                " where run_id = :r and lease_token = :t returning incident_id)"
+                "with closed as (update runs set status = :s, lease_token = null, lease_expires_at = null,"
+                " finished_at = now() where run_id = :r and lease_token = :t returning incident_id)"
                 " update incidents set status = :i where incident_id in (select incident_id from closed)"
             ),
             {"s": status, "r": run_id, "t": token, "i": incident_status},
+        )
+
+
+def release_run(engine: Engine, run_id: str, token: str, counted: bool) -> bool:
+    with as_run(engine, run_id, token).begin() as connection:
+        return (
+            connection.execute(
+                text(
+                    "with freed as (update runs set status = 'queued', lease_token = null, lease_expires_at = now(),"
+                    " claims = claims - :n where run_id = :r and lease_token = :t returning incident_id)"
+                    " update incidents set status = 'queued' where incident_id in (select incident_id from freed)"
+                ),
+                {"r": run_id, "t": token, "n": 0 if counted else 1},
+            ).rowcount
+            == 1
         )
 
 

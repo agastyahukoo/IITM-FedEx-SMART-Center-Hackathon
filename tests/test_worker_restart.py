@@ -19,7 +19,7 @@ __all__ = ["platform"]
 
 
 class Killed(BaseException):
-    """The process is gone: nothing after this point runs, not even the handling of errors."""
+    pass
 
 
 async def take(settings: Settings, worker_db: Engine, gateway_db: Engine) -> str:

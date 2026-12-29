@@ -1,11 +1,15 @@
 name: ci
 on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  UV_VERSION: 0.11.32
 jobs:
   checks:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
         env:
           POSTGRES_USER: migrator
           POSTGRES_PASSWORD: migrator
@@ -14,18 +18,110 @@ jobs:
           --health-cmd "pg_isready -U migrator" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: uv sync
+      - run: pipx install "uv==$UV_VERSION"
+      - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run python -m tracer.playbooks playbooks
       - run: uv run pytest -q
+  gates:
+    name: ${{ matrix.gate.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gate:
+          - name: Regression files
+            run: >-
+              uv run pytest -q tests/test_tracer_review.py tests/test_tracer_level2_review.py tests/test_level2_follow_up.py tests/test_tracer_ee7ada.py tests/test_safe_remediation.py tests/test_second_decision.py tests/test_tracer_hidden_cases.py
+              tests/test_recommendations.py tests/test_rehearsal.py tests/test_validator.py tests/test_review.py
+              tests/test_review_flows.py tests/test_live_collection.py
+          - name: Strict evaluation
+            run: uv run python -m eval.run_final --gate --output runs/final/gate
+          - name: Challenge scores and strict scoring rules
+            run: uv run pytest -q tests/test_challenge.py tests/test_tracer_strict_score.py
+          - name: Project isolation
+            run: >-
+              uv run pytest -q tests/test_enterprise_access_matrix.py tests/test_tracer_project_access.py
+              tests/test_tracer_scope.py tests/test_db_roles.py tests/test_enterprise_identity.py
+              tests/test_connector_safety.py tests/test_channel_intake.py
+          - name: Upgrade, rollback and backup
+            run: uv run python -m eval.upgrade_check && uv run pytest -q tests/test_enterprise_backup.py
+          - name: Schema compatibility
+            run: uv run pytest -q tests/test_schemas.py tests/test_export_formats.py tests/test_validate.py tests/test_docs.py
+    services:
+      postgres:
+        image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+        env:
+          POSTGRES_USER: migrator
+          POSTGRES_PASSWORD: migrator
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U migrator" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pipx install "uv==$UV_VERSION"
+      - run: uv sync --frozen
+      - run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+        if: contains(matrix.gate.name, 'backup')
+      - run: ${{ matrix.gate.run }}
+  approval:
+    name: Approval flow in a browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd ui && npm ci && npx playwright install --with-deps chromium
+      - run: cd ui && npm run build && node --test --test-name-pattern "records|decision" e2e/app.spec.ts
+  viewer:
+    name: Offline viewer without Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix ui && npm ci --prefix desktop
+      - run: cd desktop && npx playwright install --with-deps chromium
+      - run: npm run test --prefix desktop
+  production:
+    name: Production profile, restore and image scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install "uv==$UV_VERSION"
+      - run: uv sync --frozen
+      - run: make images
+      - run: uv run python -m eval.production --output runs/production/rehearsal.json
+      - run: make scan
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production
+          path: runs/production
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: cd ui && npm ci && npm run licences && npm run typecheck && npm run build && npm test
-      - run: cd ui && npx playwright install --with-deps chromium && npm run e2e
+      - run: cd ui && npx playwright install --with-deps chromium && SHOTS=1 npm run e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: runs/screens
       - run: sudo apt-get install -y pandoc && cd ui && npm run design-pages
   compose:
     runs-on: ubuntu-latest
@@ -43,11 +139,25 @@ jobs:
       SMOKE_PASSWORD: ci-${{ github.run_id }}-reviewer
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
-      - run: uv sync
+      - run: pipx install "uv==$UV_VERSION"
+      - run: uv sync --frozen
       - run: $COMPOSE config --quiet
       - run: $COMPOSE up --build --detach --wait --wait-timeout 300 postgres gateway worker api proxy
       - run: uv run python -m eval.smoke --bundle golden_documented --output runs/smoke
+      - name: Review walkthrough in a browser
+        env:
+          TRACER_TEST_USER: ci-reviewer
+          TRACER_TEST_PASSWORD: ci-${{ github.run_id }}-reviewer
+          TRACER_SHOTS: runs/walkthrough
+        run: |
+          uv run --with playwright==1.63.0 playwright install --with-deps chromium
+          uv run --with playwright==1.63.0 python tools/review_browser.py
+          git diff --exit-code -- eval/cases
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough
+          path: runs/walkthrough
       - name: Network isolation inside the running containers
         run: |
           plan=$(uv run python eval/net_probe.py --plan compose.yaml postgres,gateway,worker,api,proxy)

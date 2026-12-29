@@ -1,0 +1,15 @@
+{
+  "extends": "../ui/tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true,
+    "paths": {
+      "react": ["../ui/node_modules/@types/react"],
+      "react/jsx-runtime": ["../ui/node_modules/@types/react/jsx-runtime"],
+      "react-dom/client": ["../ui/node_modules/@types/react-dom/client"],
+      "@radix-ui/react-dialog": ["../ui/node_modules/@radix-ui/react-dialog"],
+      "lucide-react": ["../ui/node_modules/lucide-react"]
+    }
+  },
+  "include": ["src"]
+}

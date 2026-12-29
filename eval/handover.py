@@ -1,5 +1,3 @@
-"""Assemble the eight submission artifacts."""
-
 import argparse
 import shutil
 import subprocess
@@ -105,7 +103,7 @@ def build(root: Path, output: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Assemble the eight submission artifacts.")
     parser.add_argument("--output", type=Path, default=ROOT / "runs/handover")
     args = parser.parse_args()
     if absent := missing(ROOT):

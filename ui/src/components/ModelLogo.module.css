@@ -1,4 +1,17 @@
-.tile{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:28%;line-height:1}
-.tile svg{display:block}
-.dark{background:#1c1c1c;color:var(--ink);border:1px solid var(--line)}
-.light{background:#ffffff;color:#111111;border:1px solid #d9d9d9}
+.tile,
+.plain {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  line-height: 1;
+}
+.tile {
+  border: 1px solid var(--line);
+  border-radius: 24%;
+  background: var(--rail);
+}
+:is(.tile, .plain) svg {
+  display: block;
+}

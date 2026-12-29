@@ -1,0 +1,28 @@
+{
+  "name": "tracer-review-desktop",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "verify:cases": "node scripts/verify-cases.mjs",
+    "build:ui": "tsc --noEmit && vite build",
+    "build:html": "vite build --mode html && node scripts/seal-html.mjs",
+    "test": "npm run verify:cases && vitest run && npm run build:ui && npm run build:html && node --test e2e/replay.spec.mjs",
+    "build:windows": "npm run verify:cases && npm run build:ui && node scripts/build-installers.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "1.63.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
+}

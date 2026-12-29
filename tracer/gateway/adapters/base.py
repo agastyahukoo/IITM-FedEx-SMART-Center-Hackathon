@@ -28,6 +28,7 @@ class RawRecord:
     discovered: list[Discovery] = field(default_factory=list)
     injection_profile: str = "text"
     collapse_group: dict[str, Any] | None = None
+    locator_key: dict[str, Any] | None = None
 
 
 @dataclass

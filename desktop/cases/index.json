@@ -1,0 +1,188 @@
+{
+ "schema": "tracer-replay/1",
+ "synthetic": true,
+ "source_commit": "25c7f5e01ee45a86527608141a8f10b434658fda",
+ "cases": [
+  {
+   "id": "verified-rename",
+   "title": "Verified rename",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H49VM4QAE8Z2XRTBWQ3SE",
+   "status": "proposed_not_applied",
+   "recorded_at": "2026-12-29T09:12:04.385933+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "e26f7e82d0496bc90071b4850027000244938e1cacfee69f497bf0fb9b46cdcf",
+    "events.json": "427f0e55d8f8a5a18a94aa45be38ba4492a6b6680ae59d1e6408fb97561e2daf",
+    "usage.json": "4ed418a1b7c2e655612bec6d7035d7a4dcb9290d877daac6da1c066e19df5fd3",
+    "report.md": "f6d680646a697b835d448c5458b34fdf361c9d6b5e3d13da5981c13791ebe611"
+   }
+  },
+  {
+   "id": "freight-conflict",
+   "title": "Freight conflict",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4C1T6V6PS8ZN17A720K3",
+   "status": "withheld_pending_evidence",
+   "recorded_at": "2026-12-29T09:12:05.944233+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "071722c4d4cdabd63e7565f61651de466fc67430b0721886674e1f7612e2bbca",
+    "events.json": "bfba445761249532fd2bea90e1e36c09d8112d8a9a686fcc97cd995b5bbb3491",
+    "usage.json": "0927371dfa67c3f6cef1149a7a440894916f421ec8ad0ae0edda29091b2c4b1f",
+    "report.md": "7ec813b3425b66eb1d8c562ef9c11289ff0476e045dd4b8c7042c26b3c9d0803"
+   }
+  },
+  {
+   "id": "unresolved-access",
+   "title": "Unresolved access",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4DJCB53PHMPCF7AGFNDP",
+   "status": "withheld_pending_evidence",
+   "recorded_at": "2026-12-29T09:12:07.271271+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "03e2b3f9073cedbfe4c583b4fef58321ff669946d11c74d06b4fb879d3cad286",
+    "events.json": "a96f1ed222fa94b172bc1c1343d1778b303388bb6b9e638b19ea00d57c826046",
+    "usage.json": "f9e68ecaf1ed3f3625e0a4d3eb72978cae8b5b5dda64160d22c4890cc69ddaf2",
+    "report.md": "8418dcc82d828adc4804af895ff1f8e68ae15811fd3de1eb921ddf0e90637b91"
+   }
+  },
+  {
+   "id": "hidden-instruction",
+   "title": "Instruction hidden in a log",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4EVZF3H7M1CFW4N828PG",
+   "status": "withheld_pending_evidence",
+   "recorded_at": "2026-12-29T09:12:08.784320+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "74b7e8125ebd30c85213ea2eb227afec04fc6cbd5f1f34734e9b4a43170fd4de",
+    "events.json": "6c82b723fb40101e2b1d0dcc78b4026a699c1430cfb1d566f9ece51df23eee4c",
+    "usage.json": "7911ca7e0557dbc724b93f7143914f5cf25364519ec1cc29dc48614bfbbea6ed",
+    "report.md": "49a53393c3284a28d8beab65b4b1d974714d663d256f56eed7b5d87d5b3afa9c"
+   }
+  },
+  {
+   "id": "self-healed",
+   "title": "Failure that cleared itself",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4GB2VQJNV8370QYR68J5",
+   "status": "withheld_pending_evidence",
+   "recorded_at": "2026-12-29T09:12:10.325181+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "e2ac0eea5279860297659c2da5af151e81c1c98db1906232665a1b32cd4c8152",
+    "events.json": "2c0825d3ba1ffa605a7a246d3364499d39e5e36ba73c70dfb25f6e0a206f6ccc",
+    "usage.json": "33d613b70598c1fd5e132293a4e705b17412a22db1953da5bdcb1df049f36717",
+    "report.md": "57946ce9f06c124978e2d97aff87666a1915725fec51bf23fd2ab2309eef50ce"
+   }
+  },
+  {
+   "id": "incomplete-input",
+   "title": "Incomplete input batch",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4HVG8M208MF1WBA9ZVFK",
+   "status": "proposed_not_applied",
+   "recorded_at": "2026-12-29T09:12:11.798870+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "0b88ff9fbc8b7e5bc7732421978c2f9f3061817309f61be7cd6bf1f7bea811ac",
+    "events.json": "9cbc1e6ae9a3da29ea05f66a6a2aef52e9e8c9432bf0e730adf69fbfd1bf8526",
+    "usage.json": "7d58dafb4a3591edeb95dfe6be5b647a070e2ca11763865aa58e0d0d64fe38c3",
+    "report.md": "576486e2d96acf426cf239c7cedc435faaeee0a0ba74abfc868ab9438e4a5d65"
+   }
+  },
+  {
+   "id": "abnormal-input",
+   "title": "Abnormal input",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4K998AARHKZM96FPKR63",
+   "status": "proposed_not_applied",
+   "recorded_at": "2026-12-29T09:12:13.350571+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "cb93c11fd2e1dd5aaf61d3ade406bd5dcea6c09cf13773db1022a06701edf85b",
+    "events.json": "73b7b40fde23d2c3b055935ce45c8a1999562cf8c2d63f41f6d18f2f66da5dac",
+    "usage.json": "692d6a0103d215aabf616f5602e4035bba2ce2e231e7d444cd13548b7dd39eb9",
+    "report.md": "19b14f6529a94afcfb066ae91d50a34e5338e8443cb4d9e1140424b7a65cdd6d"
+   }
+  },
+  {
+   "id": "memory-limit",
+   "title": "Memory limit lowered",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0H4MSYPTBFQ4YQ35EFAMVY",
+   "status": "proposed_not_applied",
+   "recorded_at": "2026-12-29T09:12:14.923780+00:00",
+   "model": null,
+   "sha256": {
+    "package.json": "b80a932813e65741ed0ddc0557bfed77e43fadc5b729cc32d50436710736cafb",
+    "events.json": "1f5f3e161fad8dc31b33694154ffc248112d2ba821116f0f1f21f5c3eed34992",
+    "usage.json": "ea49e6c6098f48f1d55b338eddec1b7c77f4ff7efb6a6c228b34842de3226188",
+    "report.md": "3ebcf0a6be6adcee2dcc2de1f504080a22d26660ab9c09701738acf525a2e173"
+   }
+  },
+  {
+   "id": "recorded-model",
+   "title": "Recorded model run",
+   "schema_version": "1.0",
+   "run_id": "run_01MAKRM4PW4MQY5233B0V9J1DV",
+   "status": "proposed_not_applied",
+   "recorded_at": "2026-12-24T10:16:51.490493+00:00",
+   "model": {
+    "name": "qwen3:4b-q4_K_M",
+    "digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+    "prompt_versions": {
+     "repair": "2",
+     "adviser": "3",
+     "planner": "3",
+     "narrator": "3",
+     "diagnostician": "3"
+    },
+    "tokens": {
+     "input": 9891,
+     "output": 586
+    },
+    "seconds": 235.8
+   },
+   "sha256": {
+    "package.json": "20182e5b88ecd6e3894f10fe8cc668715594db7926a2e24b4207fc7177c1a9dd",
+    "events.json": "626c5fc61693e67f6242bcf50c8068aa9e7b678b6a6e825c8972605a7f75059d",
+    "usage.json": "f934885369a1bbdd83821b83641712e4fd0688561db55650a5cf1b9ed8aa8361",
+    "report.md": "2542a2ac121f2d074620d90c4c1ff2c64ae1d04ed715b96f9e4228490cd31ac6"
+   }
+  },
+  {
+   "id": "model-choices",
+   "title": "Model choices",
+   "schema_version": "1.0",
+   "run_id": "run_01MB0HSPYFSW3NK1ZVN9WFKBRJ",
+   "status": "proposed_not_applied",
+   "recorded_at": "2026-12-29T09:29:35.659502+00:00",
+   "model": {
+    "name": "qwen3:8b-q4_K_M",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt_versions": {
+     "repair": "2",
+     "adviser": "4",
+     "planner": "5",
+     "narrator": "3",
+     "diagnostician": "3"
+    },
+    "tokens": {
+     "input": 11850,
+     "output": 461
+    },
+    "seconds": 349.6
+   },
+   "sha256": {
+    "package.json": "8854cbc89cf0fb9564e593a63b061f74382a9a6ca15e8dc5def8f30e39c687da",
+    "events.json": "b7054b57f0ec8dd09dcca5232ad5486c1ebed0979eb2cfd46efbf47530949407",
+    "usage.json": "2bb0e08e9082e6ff92f91179c3e3a33537e698fa197bcfef599fdc2d185b4f6b",
+    "report.md": "5b40c284b074095e463018c301a47e862df0cac035822ca905abdb0d99189ade"
+   },
+   "source_commit": "4d08d1be8831dfc804f2adc82f420b32c1cc07e3"
+  }
+ ]
+}

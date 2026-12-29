@@ -1,5 +1,8 @@
 from sqlalchemy import Connection, text
 
+from tracer.common.secret_files import secret_from_environment
+from tracer.common.settings import get_settings
+
 ROLES = ("app_api", "app_worker", "app_gateway", "app_models")
 
 IMMUTABLE_TABLES = (
@@ -94,6 +97,14 @@ def apply_triggers(connection: Connection) -> None:
                 "for each row execute function forbid_change()"
             )
         )
+
+
+def role_passwords() -> dict[str, str]:
+    found = {role: secret_from_environment(f"TRACER_PASSWORD_{role.upper()}") for role in ROLES}
+    missing = sorted(role for role, password in found.items() if not password)
+    if missing and get_settings().deployment == "production":
+        raise SystemExit(f"set a password or a password file for {', '.join(missing)}")
+    return {role: password or role for role, password in found.items()}
 
 
 def apply_roles(connection: Connection, passwords: dict[str, str]) -> None:

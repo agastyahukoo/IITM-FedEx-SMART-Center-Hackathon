@@ -3,6 +3,7 @@ import platform
 import re
 import shutil
 import subprocess
+import sys
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -47,6 +48,32 @@ def parse_meminfo(text: str) -> tuple[float, float]:
     return round(total, 2), round(free, 2)
 
 
+def windows_memory() -> tuple[float, float]:
+    if sys.platform != "win32":
+        return 0.0, 0.0
+    import ctypes
+
+    status = (ctypes.c_ulonglong * 8)()
+    status[0] = ctypes.sizeof(status)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        return 0.0, 0.0
+    return round(status[1] / 2**30, 2), round(status[2] / 2**30, 2)
+
+
+def windows_processor() -> str:
+    if sys.platform != "win32":
+        return ""
+    import winreg
+
+    try:
+        with winreg.OpenKey(
+            winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+        ) as key:
+            return str(winreg.QueryValueEx(key, "ProcessorNameString")[0]).strip()
+    except OSError:
+        return ""
+
+
 def parse_cpuinfo(text: str) -> tuple[str, int]:
     names = re.findall(r"^(?:model name|Model|Hardware)\s*:\s*(.+)$", text, re.M)
     cores = len(re.findall(r"^processor\s*:", text, re.M))
@@ -85,7 +112,7 @@ def run_command(argv: list[str]) -> Completed:
 def read_gpus(runner: Runner, machine: str, system: str) -> tuple[str, str, list[Gpu]]:
     try:
         result = runner(GPU_QUERY)
-    except FileNotFoundError:
+    except OSError:
         result = None
     except subprocess.TimeoutExpired:
         return "unreadable", "The GPU driver did not answer in time, so the GPU was not used.", []
@@ -132,11 +159,13 @@ def probe(
     machine, system = platform.machine().lower(), platform.system()
     cpu_name, cpu_threads = parse_cpuinfo(read_text("/proc/cpuinfo") if cpuinfo is None else cpuinfo)
     total, free = parse_meminfo(read_text("/proc/meminfo") if meminfo is None else meminfo)
+    if not total:
+        total, free = windows_memory()
     target = model_dir if model_dir.exists() else Path("/")
     usage = disk(target)
     status, note, gpus = read_gpus(runner, machine, system)
     return Hardware(
-        cpu_model=cpu_name or platform.processor() or machine,
+        cpu_model=cpu_name or windows_processor() or platform.processor() or machine,
         cpu_cores=os.cpu_count() or cpu_threads or 1,
         architecture=machine,
         ram_total_gb=total,

@@ -1,84 +1,42 @@
 # Tracer
 
-When a data pipeline breaks, Tracer works out what failed first, why it failed and what to change. It then hands you a report to approve or reject. It only reads your data and never changes anything on its own.
+Tracer investigates data pipeline failures and gives you an evidence-backed report. You review the suggested fix before anyone acts on it.
 
-## Get started
+## Try the demo
 
-You need [uv](https://docs.astral.sh/uv/), Node.js 22 and PostgreSQL 16 or 17, plus about 8 GB of RAM and 15 GB of disk space.
-
-**1. Start the app.** Run this from the project folder:
+Install [uv](https://docs.astral.sh/uv/), Node.js 22, and PostgreSQL 16 or 17. From this folder, run:
 
 ```bash
 uv run --frozen --python 3.12 start.py
 ```
 
-The first run takes a while because it downloads everything it needs. You don't have to set up a database. Run it as a normal user, not as root.
+1. Open [Tracer](http://127.0.0.1:8080) and sign in with the credentials printed in your terminal.
+2. Choose **Run a recorded case** and start **Renamed field with an agreed meaning**. The result takes a few seconds.
+3. To see Tracer notice a failure by itself, type `break rename_field booking-api` at the `lab>` prompt, then open the new incident.
+4. In the incident, open **Change**, then **Code**, to read the whole file, edit the suggested fix and test your version on made-up rows.
+5. Download any reports you want to keep, then type `quit` to stop the demo.
 
-**2. Open it.** Go to http://127.0.0.1:8080 and sign in with the username and password shown in your terminal.
+## How it works
 
-**3. Break something.** The app starts with a small, healthy parcel delivery system. At the `lab>` prompt in your terminal, type:
+1. **Notice.** An alert arrives, or Tracer sees a run fail or arrive late.
+2. **Collect.** It reads logs, runs, schemas, deployments and code through a read-only gateway.
+3. **Explain.** Fixed rules test each possible cause against those records and drop the ones that don't fit. An AI model, if you use one, helps choose what to read next and adds risks to the advice.
+4. **Suggest.** It proposes a small edit only when the records support one, and tries it on made-up rows first. Otherwise it says what is missing.
+5. **Decide.** You approve, reject or ask for more. Tracer records the decision and changes nothing itself.
 
-```text
-break rename_field booking-api
-```
-
-This renames a field that a later step still depends on.
-
-**4. See what Tracer found.** An incident appears in the browser within a few seconds. Open it to see what broke, the evidence and the suggested fix, then approve it, reject it or ask for more investigation.
-
-**5. Stop the app.** Type `quit` at the `lab>` prompt. This also deletes the temporary database, so download any reports you want first.
-
-## Prefer Docker?
-
-Start Docker, then run one of these instead. The other steps stay the same.
-
-On Windows:
-
-```powershell
-.\Demo-Tracer.cmd
-```
-
-On macOS or Linux:
+## Use your own exports
 
 ```bash
-bash verify-tracer.sh --demo
+uv run --frozen --python 3.12 start.py --bundle path/to/exports
 ```
 
-## Try it on your own incident
+Reports go to `runs/local/`. See the [Guide](docs/GUIDE.md) for Docker, supported formats, and local models, and the [Design](docs/DESIGN.md) for how an investigation works. To install it for an organisation, start with [Running Tracer in an organisation](docs/enterprise/README.md).
 
-Put your logs, run history and other exports in a folder, then run:
+## Other ways to start
 
-```bash
-uv run --frozen --python 3.12 start.py --bundle path/to/folder
-```
-
-The report is saved in `runs/local/`. To see an example first, use `eval/cases/golden_documented` as the folder.
-
-## Use a local AI model
-
-Tracer runs on rules alone by default. To add a model that runs on your own machine, install [Ollama](https://ollama.com), then run:
-
-```bash
-ollama pull qwen3:8b-q4_K_M
-```
-
-```bash
-uv run --frozen --python 3.12 start.py --model
-```
-
-If you have Docker and Make, `make up CPU=1` starts the full app with a smaller model. Sign in with `reviewer` / `change-me-now`.
-
-## If something goes wrong
-
-- **It can't find PostgreSQL:** set `PG_BIN` to the PostgreSQL `bin` folder.
-- **A port is in use:** free ports 8080 and 8081.
-- **The model is slow:** leave out `--model`. The rules still produce a full report.
-
-## Good to know
-
-Tracer reads exported files and does not connect to a live cloud project yet. All the sample data is made up.
-
-## Read more
-
-- [Guide](docs/GUIDE.md): file formats, reports, settings and credits
-- [Design](docs/DESIGN.md): how it works, how it stays safe and how well it does
+| Where | Command |
+| --- | --- |
+| Windows, as an installed app | [Tracer for Windows](desktop/app/README.md) |
+| Windows demo | `.\Demo-Tracer.cmd` |
+| Linux or macOS demo | `bash verify-tracer.sh --demo` |
+| Docker without a graphics card | `make up CPU=1` |

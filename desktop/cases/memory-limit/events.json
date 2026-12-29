@@ -1,0 +1,3336 @@
+[
+ {
+  "seq": 1,
+  "ts": "2026-12-29T09:12:13.391300+00:00",
+  "stage": "observe",
+  "type": "stage_started",
+  "payload": {
+   "question": "What fired, and is it real?"
+  }
+ },
+ {
+  "seq": 2,
+  "ts": "2026-12-29T09:12:13.399073+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Which alerts fired for this scope?",
+   "capability": "alert.get",
+   "parameters": {
+    "resource": "alert stream"
+   },
+   "next_step_reason": "Collect the original alert list."
+  }
+ },
+ {
+  "seq": 3,
+  "ts": "2026-12-29T09:12:13.446890+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "alert.get",
+   "parameters": {
+    "resource": "alert stream",
+    "cache_hit": false
+   },
+   "duration_ms": 2,
+   "evidence_ids": [
+    "E1",
+    "E2"
+   ]
+  }
+ },
+ {
+  "seq": 4,
+  "ts": "2026-12-29T09:12:13.462895+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What is, and how critical is, basalt-fleet-board?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   }
+  }
+ },
+ {
+  "seq": 5,
+  "ts": "2026-12-29T09:12:13.485378+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E3"
+   ]
+  }
+ },
+ {
+  "seq": 6,
+  "ts": "2026-12-29T09:12:13.487603+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What freshness and metric samples exist for basalt-fleet-board?",
+   "capability": "metrics.query",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   }
+  }
+ },
+ {
+  "seq": 7,
+  "ts": "2026-12-29T09:12:13.503248+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "metrics.query",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E4",
+    "E5"
+   ]
+  }
+ },
+ {
+  "seq": 8,
+  "ts": "2026-12-29T09:12:13.505183+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What delivery policy applies to basalt-fleet-board?",
+   "capability": "policy.get",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   }
+  }
+ },
+ {
+  "seq": 9,
+  "ts": "2026-12-29T09:12:13.528324+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "policy.get",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": false
+   },
+   "duration_ms": 1,
+   "evidence_ids": [
+    "E6",
+    "E7"
+   ]
+  }
+ },
+ {
+  "seq": 10,
+  "ts": "2026-12-29T09:12:13.533197+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds basalt-fleet-board?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 11,
+  "ts": "2026-12-29T09:12:13.561120+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": false
+   },
+   "duration_ms": 1,
+   "evidence_ids": [
+    "E8",
+    "E9"
+   ]
+  }
+ },
+ {
+  "seq": 12,
+  "ts": "2026-12-29T09:12:13.563147+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Did basalt_push_readings succeed for the affected batch?",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_push_readings"
+   },
+   "next_step_reason": "Stop a branch where the output is proven healthy for the same batch."
+  }
+ },
+ {
+  "seq": 13,
+  "ts": "2026-12-29T09:12:13.617760+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_push_readings",
+    "cache_hit": false
+   },
+   "duration_ms": 1,
+   "evidence_ids": [
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+   ]
+  }
+ },
+ {
+  "seq": 14,
+  "ts": "2026-12-29T09:12:13.619982+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds basalt_push_readings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_push_readings"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 15,
+  "ts": "2026-12-29T09:12:13.655239+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_push_readings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E8",
+    "E14",
+    "E15"
+   ]
+  }
+ },
+ {
+  "seq": 16,
+  "ts": "2026-12-29T09:12:13.658213+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Did basalt_shape_readings succeed for the affected batch?",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_shape_readings"
+   },
+   "next_step_reason": "Stop a branch where the output is proven healthy for the same batch."
+  }
+ },
+ {
+  "seq": 17,
+  "ts": "2026-12-29T09:12:13.732200+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_shape_readings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+   ]
+  }
+ },
+ {
+  "seq": 18,
+  "ts": "2026-12-29T09:12:13.737804+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds basalt_shape_readings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_shape_readings"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 19,
+  "ts": "2026-12-29T09:12:13.763920+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_shape_readings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E14",
+    "E21"
+   ]
+  }
+ },
+ {
+  "seq": 20,
+  "ts": "2026-12-29T09:12:13.765688+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds basalt_sensor_feed?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 21,
+  "ts": "2026-12-29T09:12:13.789793+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E21",
+    "E22"
+   ]
+  }
+ },
+ {
+  "seq": 22,
+  "ts": "2026-12-29T09:12:13.791677+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "What feeds basalt-sensor-hub?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-sensor-hub"
+   },
+   "next_step_reason": "Walk verified dependencies upstream from the alerting asset."
+  }
+ },
+ {
+  "seq": 23,
+  "ts": "2026-12-29T09:12:13.803321+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-sensor-hub",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E22"
+   ]
+  }
+ },
+ {
+  "seq": 24,
+  "ts": "2026-12-29T09:12:13.805404+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "question": "Is the profile of basalt_sensor_feed healthy?",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   },
+   "next_step_reason": "Check available profiles for missing partitions, duplicates or distribution change."
+  }
+ },
+ {
+  "seq": 25,
+  "ts": "2026-12-29T09:12:13.827988+00:00",
+  "stage": "observe",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E23",
+    "E24"
+   ]
+  }
+ },
+ {
+  "seq": 26,
+  "ts": "2026-12-29T09:12:13.830537+00:00",
+  "stage": "observe",
+  "type": "check_selected",
+  "payload": {
+   "detail": {
+    "excluded": []
+   },
+   "question": "Which alerts share verified dependencies?"
+  }
+ },
+ {
+  "seq": 27,
+  "ts": "2026-12-29T09:12:13.832072+00:00",
+  "stage": "observe",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "verdict": "REAL"
+   },
+   "next_step_reason": "Verdict REAL: verified policy violation: 15 min past the deadline for the 2026-12-14T09:00:00Z batch (D1)"
+  }
+ },
+ {
+  "seq": 28,
+  "ts": "2026-12-29T09:12:13.834797+00:00",
+  "stage": "observe",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 29,
+  "ts": "2026-12-29T09:12:13.839934+00:00",
+  "stage": "investigate",
+  "type": "stage_started",
+  "payload": {
+   "question": "Which mechanism explains the failure?"
+  }
+ },
+ {
+  "seq": 30,
+  "ts": "2026-12-29T09:12:13.846081+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Has a similar incident been closed before?",
+   "capability": "incidents.search",
+   "parameters": {
+    "resource": "alert stream"
+   },
+   "next_step_reason": "A past incident can suggest what to check; it never counts as evidence of this cause."
+  }
+ },
+ {
+  "seq": 31,
+  "ts": "2026-12-29T09:12:13.860393+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "incidents.search",
+   "parameters": {
+    "resource": "alert stream",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 32,
+  "ts": "2026-12-29T09:12:13.862311+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "What else changed on the platform before the failure?",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "alert stream"
+   }
+  }
+ },
+ {
+  "seq": 33,
+  "ts": "2026-12-29T09:12:13.889629+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "alert stream",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E25"
+   ]
+  }
+ },
+ {
+  "seq": 34,
+  "ts": "2026-12-29T09:12:13.892577+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "generic",
+    "mechanism": "unexplained_failure",
+    "failure_class": "other"
+   },
+   "outcome": "open",
+   "question": "The failure is real but none of the catalogued mechanisms explains it. It is described in plain language and the missing evidence is listed.",
+   "hypothesis_id": "H1"
+  }
+ },
+ {
+  "seq": 35,
+  "ts": "2026-12-29T09:12:13.894397+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "source_unavailable_or_incomplete",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The source dependency kept failing or throttling and the input for the batch is incomplete.",
+   "hypothesis_id": "H2"
+  }
+ },
+ {
+  "seq": 36,
+  "ts": "2026-12-29T09:12:13.896118+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "dependency_errors_left_input_incomplete",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The dependency returned errors for this batch before the run failed and the input is incomplete. The records do not show whether the failed calls were made good.",
+   "hypothesis_id": "H3"
+  }
+ },
+ {
+  "seq": 37,
+  "ts": "2026-12-29T09:12:13.897840+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "source_unavailable_then_recovered",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The source dependency throttled or was unavailable for a while, and a later retry succeeded, so the failure cleared without intervention.",
+   "hypothesis_id": "H4"
+  }
+ },
+ {
+  "seq": 38,
+  "ts": "2026-12-29T09:12:13.899702+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "request_refused_before_input_arrived",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The dependency refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so the input never arrived in full.",
+   "hypothesis_id": "H5"
+  }
+ },
+ {
+  "seq": 39,
+  "ts": "2026-12-29T09:12:13.901502+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "request_refused_by_dependency",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The dependency answered and refused the request itself, for example because an endpoint, version or parameter is no longer accepted, so retrying cannot succeed.",
+   "hypothesis_id": "H6"
+  }
+ },
+ {
+  "seq": 40,
+  "ts": "2026-12-29T09:12:13.906079+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "dependency_throttled_or_down",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The failing component reports that the dependency throttled its requests.",
+   "hypothesis_id": "H7"
+  }
+ },
+ {
+  "seq": 41,
+  "ts": "2026-12-29T09:12:13.907974+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:api_dependency",
+    "mechanism": "dependency_reported_unavailable",
+    "failure_class": "api_dependency"
+   },
+   "outcome": "open",
+   "question": "The failing component reports that the dependency was unavailable or did not reply.",
+   "hypothesis_id": "H8"
+  }
+ },
+ {
+  "seq": 42,
+  "ts": "2026-12-29T09:12:13.913412+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "entitlement_missing_or_revoked",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The failing operation was denied by authorisation, and an identity or entitlement change preceded it.",
+   "hypothesis_id": "H9"
+  }
+ },
+ {
+  "seq": 43,
+  "ts": "2026-12-29T09:12:13.918262+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "connection_path_broken",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The request never reached authorisation because the connection or name resolution failed.",
+   "hypothesis_id": "H10"
+  }
+ },
+ {
+  "seq": 44,
+  "ts": "2026-12-29T09:12:13.920173+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "access_missing_without_recorded_change",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The identity lacks the access the operation needs, and no recorded change removed it.",
+   "hypothesis_id": "H11"
+  }
+ },
+ {
+  "seq": 45,
+  "ts": "2026-12-29T09:12:13.921776+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "credential_replaced_by_change",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The credential was rejected after a configuration change replaced or altered it.",
+   "hypothesis_id": "H12"
+  }
+ },
+ {
+  "seq": 46,
+  "ts": "2026-12-29T09:12:13.923420+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "credential_rejected",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The service rejected the credential itself, because it expired, was revoked or was replaced.",
+   "hypothesis_id": "H13"
+  }
+ },
+ {
+  "seq": 47,
+  "ts": "2026-12-29T09:12:13.930152+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:auth_permissions",
+    "mechanism": "certificate_rejected",
+    "failure_class": "auth_permissions"
+   },
+   "outcome": "open",
+   "question": "The connection was refused because a certificate expired or could not be verified.",
+   "hypothesis_id": "H14"
+  }
+ },
+ {
+  "seq": 48,
+  "ts": "2026-12-29T09:12:13.931832+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "upstream_input_never_completed",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "A required upstream partition never arrived or arrived incomplete, so the dependent task could not run on a full input.",
+   "hypothesis_id": "H15"
+  }
+ },
+ {
+  "seq": 49,
+  "ts": "2026-12-29T09:12:13.933365+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "downstream_step_failed_after_upstream_success",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "Every upstream task succeeded, and the request with which the last step delivers the result to its consumer got no reply.",
+   "hypothesis_id": "H16"
+  }
+ },
+ {
+  "seq": 50,
+  "ts": "2026-12-29T09:12:13.936493+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "expected_input_never_arrived",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The run expected for the batch never started because its input batch was never delivered.",
+   "hypothesis_id": "H17"
+  }
+ },
+ {
+  "seq": 51,
+  "ts": "2026-12-29T09:12:13.937993+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "scheduled_run_stopped_by_change",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "A recorded change paused, disabled or moved the job, so the run that was due did not start.",
+   "hypothesis_id": "H18"
+  }
+ },
+ {
+  "seq": 52,
+  "ts": "2026-12-29T09:12:13.939555+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "scheduled_run_never_started",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The run that was due did not start, and nothing that was read says why.",
+   "hypothesis_id": "H19"
+  }
+ },
+ {
+  "seq": 53,
+  "ts": "2026-12-29T09:12:13.941038+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "upstream_rescheduled_past_consumer",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "An upstream task was moved to a later time, so the consumer ran before its input was ready.",
+   "hypothesis_id": "H20"
+  }
+ },
+ {
+  "seq": 54,
+  "ts": "2026-12-29T09:12:13.943807+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "input_not_ready_when_run_started",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The consumer started before its upstream task had finished the batch.",
+   "hypothesis_id": "H21"
+  }
+ },
+ {
+  "seq": 55,
+  "ts": "2026-12-29T09:12:13.945540+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "conflicting_concurrent_work",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The task lost a lock or serialisation conflict with other work on the same data.",
+   "hypothesis_id": "H22"
+  }
+ },
+ {
+  "seq": 56,
+  "ts": "2026-12-29T09:12:13.947200+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:data_pipeline",
+    "mechanism": "referenced_object_absent",
+    "failure_class": "data_pipeline"
+   },
+   "outcome": "open",
+   "question": "The task needed a table, file or object that did not exist when it ran.",
+   "hypothesis_id": "H23"
+  }
+ },
+ {
+  "seq": 57,
+  "ts": "2026-12-29T09:12:13.948789+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:framework_defect",
+    "mechanism": "runtime_or_code_defect",
+    "failure_class": "framework_defect"
+   },
+   "outcome": "open",
+   "question": "The failure carries an application stack trace and a runtime or dependency version changed while the code stayed the same, or the code itself changed.",
+   "hypothesis_id": "H24"
+  }
+ },
+ {
+  "seq": 58,
+  "ts": "2026-12-29T09:12:13.950551+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:framework_defect",
+    "mechanism": "code_release_introduced_failure",
+    "failure_class": "framework_defect"
+   },
+   "outcome": "open",
+   "question": "The application raised an exception and a code release had reached it after the last healthy run.",
+   "hypothesis_id": "H25"
+  }
+ },
+ {
+  "seq": 59,
+  "ts": "2026-12-29T09:12:13.952078+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "configuration_regression",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "A configuration or infrastructure change reached the affected workload before the first failure.",
+   "hypothesis_id": "H26"
+  }
+ },
+ {
+  "seq": 60,
+  "ts": "2026-12-29T09:12:13.953739+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "resource_limit_reached",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The workload exhausted memory, disk or compute.",
+   "hypothesis_id": "H27"
+  }
+ },
+ {
+  "seq": 61,
+  "ts": "2026-12-29T09:12:13.955380+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "input_growth_exhausted_resources",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before.",
+   "hypothesis_id": "H28"
+  }
+ },
+ {
+  "seq": 62,
+  "ts": "2026-12-29T09:12:13.956840+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "input_growth_exceeded_time_limit",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The input grew far beyond its usual size, and the workload ran past a time limit that had been enough before.",
+   "hypothesis_id": "H29"
+  }
+ },
+ {
+  "seq": 63,
+  "ts": "2026-12-29T09:12:13.962156+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "time_limit_reached",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The workload ran past the time limit set for it.",
+   "hypothesis_id": "H30"
+  }
+ },
+ {
+  "seq": 64,
+  "ts": "2026-12-29T09:12:13.963785+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:infra_config",
+    "mechanism": "worker_stopped_before_completion",
+    "failure_class": "infra_config"
+   },
+   "outcome": "open",
+   "question": "The worker running the task was stopped or lost contact before the task finished.",
+   "hypothesis_id": "H31"
+  }
+ },
+ {
+  "seq": 65,
+  "ts": "2026-12-29T09:12:13.965339+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "field_changed_at_source_reader_unchanged",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A field the reader depends on was removed or renamed at the source, and the reader code that ran in the failing batch still references it.",
+   "hypothesis_id": "H32"
+  }
+ },
+ {
+  "seq": 66,
+  "ts": "2026-12-29T09:12:13.966854+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "field_type_changed_at_source",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A field changed its data type at the source, and the unchanged reader still treats it as the old type.",
+   "hypothesis_id": "H33"
+  }
+ },
+ {
+  "seq": 67,
+  "ts": "2026-12-29T09:12:13.968365+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "required_field_became_optional",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A field that had to be present became optional at the source, and the output still requires it.",
+   "hypothesis_id": "H34"
+  }
+ },
+ {
+  "seq": 68,
+  "ts": "2026-12-29T09:12:13.969854+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "added_field_made_name_ambiguous",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "A second input of the query gained a column whose name the query uses without saying which input it means.",
+   "hypothesis_id": "H35"
+  }
+ },
+ {
+  "seq": 69,
+  "ts": "2026-12-29T09:12:13.971418+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "added_field_passed_into_output",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "The input gained a column, and the reader selects every column, so its output no longer fits the table it writes to.",
+   "hypothesis_id": "H36"
+  }
+ },
+ {
+  "seq": 70,
+  "ts": "2026-12-29T09:12:13.972887+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:schema_contract",
+    "mechanism": "arriving_data_does_not_fit_table",
+    "failure_class": "schema_contract"
+   },
+   "outcome": "open",
+   "question": "The table refused what arrived, because its columns or their types are not the declared ones.",
+   "hypothesis_id": "H37"
+  }
+ },
+ {
+  "seq": 71,
+  "ts": "2026-12-29T09:12:13.974390+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "expression_or_join_defect",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The failing query references a name that exists in the actual input, or joins on keys that are not unique, so the defect is in the transformation itself.",
+   "hypothesis_id": "H38"
+  }
+ },
+ {
+  "seq": 72,
+  "ts": "2026-12-29T09:12:13.975856+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "reader_references_absent_name",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "A changed reader query references a field that the unchanged input never had, so the defect was introduced in the transformation code.",
+   "hypothesis_id": "H39"
+  }
+ },
+ {
+  "seq": 73,
+  "ts": "2026-12-29T09:12:13.977409+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "duplicate_keys_upstream",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "Duplicate keys already exist in the upstream input, which multiplies rows in a join.",
+   "hypothesis_id": "H40"
+  }
+ },
+ {
+  "seq": 74,
+  "ts": "2026-12-29T09:12:13.979014+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "query_change_introduced_failure",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The warehouse rejected the query, and a release had changed the query after the last healthy run.",
+   "hypothesis_id": "H41"
+  }
+ },
+ {
+  "seq": 75,
+  "ts": "2026-12-29T09:12:13.980505+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "query_error_in_unchanged_code",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The warehouse rejected the query although its code did not change, so the data now reaches a case the query does not handle.",
+   "hypothesis_id": "H42"
+  }
+ },
+ {
+  "seq": 76,
+  "ts": "2026-12-29T09:12:13.982012+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "query_change_altered_output",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The output became abnormal while the input stayed normal, and a release had changed the transformation.",
+   "hypothesis_id": "H43"
+  }
+ },
+ {
+  "seq": 77,
+  "ts": "2026-12-29T09:12:13.986072+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "commit_altered_output",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The output became abnormal while the input stayed normal, and a commit had changed the transformation; no record says which revision ran.",
+   "hypothesis_id": "H44"
+  }
+ },
+ {
+  "seq": 78,
+  "ts": "2026-12-29T09:12:13.987671+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_opened",
+  "payload": {
+   "detail": {
+    "source": "playbook:sql_transformation",
+    "mechanism": "key_not_unique_in_statement",
+    "failure_class": "sql_transformation"
+   },
+   "outcome": "open",
+   "question": "The statement found more than one row for a key it requires to be unique.",
+   "hypothesis_id": "H45"
+  }
+ },
+ {
+  "seq": 79,
+  "ts": "2026-12-29T09:12:14.042994+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does contract.get on basalt_sensor_feed settle the open hypotheses?",
+   "capability": "contract.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 80,
+  "ts": "2026-12-29T09:12:14.052546+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "contract.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 81,
+  "ts": "2026-12-29T09:12:14.054588+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does deploy.get on basalt-sensor-hub settle the open hypotheses?",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "basalt-sensor-hub"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 82,
+  "ts": "2026-12-29T09:12:14.077561+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "deploy.get",
+   "parameters": {
+    "resource": "basalt-sensor-hub",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E26"
+   ]
+  }
+ },
+ {
+  "seq": 83,
+  "ts": "2026-12-29T09:12:14.079553+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does logs.query on basalt-sensor-hub settle the open hypotheses?",
+   "capability": "logs.query",
+   "parameters": {
+    "resource": "basalt-sensor-hub"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 84,
+  "ts": "2026-12-29T09:12:14.126225+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "logs.query",
+   "parameters": {
+    "resource": "basalt-sensor-hub",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E27",
+    "E28"
+   ]
+  }
+ },
+ {
+  "seq": 85,
+  "ts": "2026-12-29T09:12:14.128206+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does quota.get on basalt-sensor-hub settle the open hypotheses?",
+   "capability": "quota.get",
+   "parameters": {
+    "resource": "basalt-sensor-hub"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 86,
+  "ts": "2026-12-29T09:12:14.139538+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "unsupported",
+   "capability": "quota.get",
+   "parameters": {
+    "resource": "basalt-sensor-hub",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 87,
+  "ts": "2026-12-29T09:12:14.141424+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does service_health.list on basalt-sensor-hub settle the open hypotheses?",
+   "capability": "service_health.list",
+   "parameters": {
+    "resource": "basalt-sensor-hub"
+   },
+   "next_step_reason": "baseline evidence for comparing the failing and healthy execution"
+  }
+ },
+ {
+  "seq": 88,
+  "ts": "2026-12-29T09:12:14.149598+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "service_health.list",
+   "parameters": {
+    "resource": "basalt-sensor-hub",
+    "cache_hit": false
+   },
+   "duration_ms": 6,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 89,
+  "ts": "2026-12-29T09:12:14.154104+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does warehouse.job.get on bjob-0900-stage settle the open hypotheses?",
+   "capability": "warehouse.job.get",
+   "parameters": {
+    "resource": "bjob-0900-stage"
+   },
+   "hypothesis_id": "H32",
+   "next_step_reason": "resolves the execution or source identity needed to interpret later evidence"
+  }
+ },
+ {
+  "seq": 90,
+  "ts": "2026-12-29T09:12:14.162814+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "warehouse.job.get",
+   "parameters": {
+    "resource": "bjob-0900-stage",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 91,
+  "ts": "2026-12-29T09:12:14.170153+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: No catalogued mechanism explains the established failure: the records rule every one of them out.",
+    "mechanism": "unexplained_failure"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H1",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 92,
+  "ts": "2026-12-29T09:12:14.171800+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "source_unavailable_or_incomplete"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E24",
+    "E28"
+   ],
+   "hypothesis_id": "H2",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 93,
+  "ts": "2026-12-29T09:12:14.173496+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "dependency_errors_left_input_incomplete"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E24",
+    "E28"
+   ],
+   "hypothesis_id": "H3",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 94,
+  "ts": "2026-12-29T09:12:14.175216+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The latest attempt of the failing component for the affected batch failed.",
+    "mechanism": "source_unavailable_then_recovered"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E28",
+    "E20"
+   ],
+   "hypothesis_id": "H4",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 95,
+  "ts": "2026-12-29T09:12:14.176819+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "request_refused_before_input_arrived"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E24",
+    "E27",
+    "E28"
+   ],
+   "hypothesis_id": "H5",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 96,
+  "ts": "2026-12-29T09:12:14.178378+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "mechanism": "request_refused_by_dependency"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E28"
+   ],
+   "hypothesis_id": "H6",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 97,
+  "ts": "2026-12-29T09:12:14.180026+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "mechanism": "dependency_throttled_or_down"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E20",
+    "E28"
+   ],
+   "hypothesis_id": "H7",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 98,
+  "ts": "2026-12-29T09:12:14.181645+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The last failed call was tried again, and that same request succeeded.",
+    "mechanism": "dependency_reported_unavailable"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E27",
+    "E20",
+    "E28"
+   ],
+   "hypothesis_id": "H8",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 99,
+  "ts": "2026-12-29T09:12:14.183518+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing operation was denied by authorisation. (Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch)",
+    "mechanism": "entitlement_missing_or_revoked"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H9",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 100,
+  "ts": "2026-12-29T09:12:14.185519+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing operation reports a connection or name-resolution failure. (Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch)",
+    "mechanism": "connection_path_broken"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H10",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 101,
+  "ts": "2026-12-29T09:12:14.190087+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing operation was denied by authorisation. (Out of memory: worker killed (OOM) at the 2Gi limit while shaping the batch)",
+    "mechanism": "access_missing_without_recorded_change"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H11",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 102,
+  "ts": "2026-12-29T09:12:14.191772+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an expired, revoked or invalid credential. (the error text reports something else)",
+    "mechanism": "credential_replaced_by_change"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E25"
+   ],
+   "hypothesis_id": "H12",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 103,
+  "ts": "2026-12-29T09:12:14.193342+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an expired, revoked or invalid credential. (the error text reports something else)",
+    "mechanism": "credential_rejected"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H13",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 104,
+  "ts": "2026-12-29T09:12:14.195056+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports a certificate that was not accepted. (the error text reports something else)",
+    "mechanism": "certificate_rejected"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H14",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 105,
+  "ts": "2026-12-29T09:12:14.196680+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "upstream_input_never_completed"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E24"
+   ],
+   "hypothesis_id": "H15",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 106,
+  "ts": "2026-12-29T09:12:14.198256+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "mechanism": "downstream_step_failed_after_upstream_success"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E13"
+   ],
+   "hypothesis_id": "H16",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 107,
+  "ts": "2026-12-29T09:12:14.199868+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The input batch was sealed complete and passed its count check.",
+    "mechanism": "expected_input_never_arrived"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E24"
+   ],
+   "hypothesis_id": "H17",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 108,
+  "ts": "2026-12-29T09:12:14.201402+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The run expected for the affected batch did not start within its cadence and grace. (a run for the affected batch is recorded)",
+    "mechanism": "scheduled_run_stopped_by_change"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H18",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 109,
+  "ts": "2026-12-29T09:12:14.202931+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The run expected for the affected batch did not start within its cadence and grace. (a run for the affected batch is recorded)",
+    "mechanism": "scheduled_run_never_started"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H19",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 110,
+  "ts": "2026-12-29T09:12:14.204436+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "mechanism": "upstream_rescheduled_past_consumer"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E13"
+   ],
+   "hypothesis_id": "H20",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 111,
+  "ts": "2026-12-29T09:12:14.205983+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: A dependent task was skipped because the failing component failed.",
+    "mechanism": "input_not_ready_when_run_started"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E13"
+   ],
+   "hypothesis_id": "H21",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 112,
+  "ts": "2026-12-29T09:12:14.207591+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports a lock conflict with other work. (the error text reports something else)",
+    "mechanism": "conflicting_concurrent_work"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H22",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 113,
+  "ts": "2026-12-29T09:12:14.209084+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure names a table, file or object that was not found. (the error text reports something else)",
+    "mechanism": "referenced_object_absent"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H23",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 114,
+  "ts": "2026-12-29T09:12:14.214131+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+    "mechanism": "runtime_or_code_defect"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H24",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 115,
+  "ts": "2026-12-29T09:12:14.215800+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure carries a stack trace or exception from application code.",
+    "mechanism": "code_release_introduced_failure"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H25",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 116,
+  "ts": "2026-12-29T09:12:14.217337+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "every expected observation holds and no contradicting observation was seen",
+    "mechanism": "configuration_regression"
+   },
+   "outcome": "supported",
+   "evidence_ids": [
+    "E20",
+    "E25"
+   ],
+   "hypothesis_id": "H26",
+   "status_change": "open -> supported"
+  }
+ },
+ {
+  "seq": 117,
+  "ts": "2026-12-29T09:12:14.219155+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "explained by the more specific mechanism H26, which satisfies more discriminating observations",
+    "mechanism": "resource_limit_reached"
+   },
+   "outcome": "weakened",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H27",
+   "status_change": "open -> weakened"
+  }
+ },
+ {
+  "seq": 118,
+  "ts": "2026-12-29T09:12:14.220771+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "input_growth_exhausted_resources"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H28",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 119,
+  "ts": "2026-12-29T09:12:14.222579+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
+    "mechanism": "input_growth_exceeded_time_limit"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H29",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 120,
+  "ts": "2026-12-29T09:12:14.224409+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the work ran past its time limit. (the error text reports something else)",
+    "mechanism": "time_limit_reached"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H30",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 121,
+  "ts": "2026-12-29T09:12:14.226303+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "contradicted by observation: The failure reports exhausted memory, disk or compute.",
+    "mechanism": "worker_stopped_before_completion"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H31",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 122,
+  "ts": "2026-12-29T09:12:14.227996+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "field_changed_at_source_reader_unchanged"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H32",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 123,
+  "ts": "2026-12-29T09:12:14.229589+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "mechanism": "field_type_changed_at_source"
+   },
+   "outcome": "open",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H33",
+   "status_change": "open -> open"
+  }
+ },
+ {
+  "seq": 124,
+  "ts": "2026-12-29T09:12:14.231169+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "expected observation not seen: The failure reports a null in a field that must have a value.",
+    "mechanism": "required_field_became_optional"
+   },
+   "outcome": "weakened",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H34",
+   "status_change": "open -> weakened"
+  }
+ },
+ {
+  "seq": 125,
+  "ts": "2026-12-29T09:12:14.232651+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: One input gained a column whose name another input of the same query already had, and the query does not say which it means. (the error text reports something else)",
+    "mechanism": "added_field_made_name_ambiguous"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H35",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 126,
+  "ts": "2026-12-29T09:12:14.238106+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "mechanism": "added_field_passed_into_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H36",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 127,
+  "ts": "2026-12-29T09:12:14.239763+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "mechanism": "arriving_data_does_not_fit_table"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H37",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 128,
+  "ts": "2026-12-29T09:12:14.241492+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing run used a different reader code revision from the healthy run. (revisions rev-bam-8 and rev-bam-8)",
+    "mechanism": "reader_references_absent_name"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H39",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 129,
+  "ts": "2026-12-29T09:12:14.243009+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
+    "mechanism": "query_change_introduced_failure"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H41",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 130,
+  "ts": "2026-12-29T09:12:14.244532+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports an error in the query itself. (the error text reports something else)",
+    "mechanism": "query_error_in_unchanged_code"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H42",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 131,
+  "ts": "2026-12-29T09:12:14.245914+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A code release reached the failing workload after the last healthy run. (both runs used the same code revision)",
+    "mechanism": "query_change_altered_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H43",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 132,
+  "ts": "2026-12-29T09:12:14.247326+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A commit changed the code of the failing workload after the last healthy run; which revision ran is not recorded. (no commit to the code of the workload is recorded in the window)",
+    "mechanism": "commit_altered_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E25",
+    "E26"
+   ],
+   "hypothesis_id": "H44",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 133,
+  "ts": "2026-12-29T09:12:14.248750+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports duplicate rows for a key that must be unique. (the error text reports something else)",
+    "mechanism": "key_not_unique_in_statement"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H45",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 134,
+  "ts": "2026-12-29T09:12:14.253995+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "checks_run": 6
+   }
+  }
+ },
+ {
+  "seq": 135,
+  "ts": "2026-12-29T09:12:14.262331+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 136,
+  "ts": "2026-12-29T09:12:14.270516+00:00",
+  "stage": "investigate",
+  "type": "stage_started",
+  "payload": {
+   "question": "Which mechanism explains the failure?"
+  }
+ },
+ {
+  "seq": 137,
+  "ts": "2026-12-29T09:12:14.296230+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does data.profile.get on basalt_sensor_feed settle the open hypotheses?",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   },
+   "hypothesis_id": "H28",
+   "next_step_reason": "separates 11 open hypothesis pairs at read cost rank 2, source available or untested"
+  }
+ },
+ {
+  "seq": 138,
+  "ts": "2026-12-29T09:12:14.314370+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "data.profile.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E23",
+    "E24"
+   ]
+  }
+ },
+ {
+  "seq": 139,
+  "ts": "2026-12-29T09:12:14.316353+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does metrics.query on basalt_sensor_feed settle the open hypotheses?",
+   "capability": "metrics.query",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   },
+   "hypothesis_id": "H28",
+   "next_step_reason": "separates 6 open hypothesis pairs at read cost rank 1, source available or untested"
+  }
+ },
+ {
+  "seq": 140,
+  "ts": "2026-12-29T09:12:14.323887+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "empty",
+   "capability": "metrics.query",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": []
+  }
+ },
+ {
+  "seq": 141,
+  "ts": "2026-12-29T09:12:14.325741+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does runs.list on basalt_shape_readings settle the open hypotheses?",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_shape_readings"
+   },
+   "hypothesis_id": "H27",
+   "next_step_reason": "resolves the execution or source identity needed to interpret later evidence"
+  }
+ },
+ {
+  "seq": 142,
+  "ts": "2026-12-29T09:12:14.337453+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_shape_readings",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+   ]
+  }
+ },
+ {
+  "seq": 143,
+  "ts": "2026-12-29T09:12:14.339239+00:00",
+  "stage": "investigate",
+  "type": "check_selected",
+  "payload": {
+   "question": "Does warehouse.schema.get on basalt_sensor_feed settle the open hypotheses?",
+   "capability": "warehouse.schema.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   },
+   "hypothesis_id": "H32",
+   "next_step_reason": "separates 18 open hypothesis pairs at read cost rank 2, source available or untested"
+  }
+ },
+ {
+  "seq": 144,
+  "ts": "2026-12-29T09:12:14.370752+00:00",
+  "stage": "investigate",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "warehouse.schema.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E29",
+    "E30"
+   ]
+  }
+ },
+ {
+  "seq": 145,
+  "ts": "2026-12-29T09:12:14.375199+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A field present in the healthy input is absent from the failing input. (removed [], added [])",
+    "mechanism": "field_changed_at_source_reader_unchanged"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20",
+    "E29",
+    "E30"
+   ],
+   "hypothesis_id": "H32",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 146,
+  "ts": "2026-12-29T09:12:14.376821+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A field of the input has a different data type at the failure than at the healthy run. (type changes: none)",
+    "mechanism": "field_type_changed_at_source"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E19",
+    "E20",
+    "E29",
+    "E30"
+   ],
+   "hypothesis_id": "H33",
+   "status_change": "open -> rejected"
+  }
+ },
+ {
+  "seq": 147,
+  "ts": "2026-12-29T09:12:14.382106+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: A field of the input that was required at the healthy run allows nulls at the failure. (now optional: none)",
+    "mechanism": "required_field_became_optional"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E29",
+    "E30"
+   ],
+   "hypothesis_id": "H34",
+   "status_change": "weakened -> rejected"
+  }
+ },
+ {
+  "seq": 148,
+  "ts": "2026-12-29T09:12:14.383776+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failure reports that the columns of what arrived are not those of the table it is written to. (the error text reports something else)",
+    "mechanism": "added_field_passed_into_output"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E20",
+    "E29",
+    "E30"
+   ],
+   "hypothesis_id": "H36",
+   "status_change": "rejected -> rejected"
+  }
+ },
+ {
+  "seq": 149,
+  "ts": "2026-12-29T09:12:14.385336+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "defining observation not seen: The failing run used a different reader code revision from the healthy run. (revisions rev-bam-8 and rev-bam-8)",
+    "mechanism": "reader_references_absent_name"
+   },
+   "outcome": "rejected",
+   "evidence_ids": [
+    "E29",
+    "E30",
+    "E19",
+    "E20"
+   ],
+   "hypothesis_id": "H39",
+   "status_change": "rejected -> rejected"
+  }
+ },
+ {
+  "seq": 150,
+  "ts": "2026-12-29T09:12:14.386969+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "checks_run": 10
+   }
+  }
+ },
+ {
+  "seq": 151,
+  "ts": "2026-12-29T09:12:14.390108+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "investigate",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 152,
+  "ts": "2026-12-29T09:12:14.398111+00:00",
+  "stage": "investigate",
+  "type": "stage_started",
+  "payload": {
+   "question": "Which mechanism explains the failure?"
+  }
+ },
+ {
+  "seq": 153,
+  "ts": "2026-12-29T09:12:14.408741+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "input_growth_exhausted_resources"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [
+    "E20"
+   ],
+   "hypothesis_id": "H28",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 154,
+  "ts": "2026-12-29T09:12:14.410375+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "expression_or_join_defect"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [],
+   "hypothesis_id": "H38",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 155,
+  "ts": "2026-12-29T09:12:14.411972+00:00",
+  "stage": "investigate",
+  "type": "hypothesis_updated",
+  "payload": {
+   "detail": {
+    "reason": "the records that would settle it are not among those available to read",
+    "mechanism": "duplicate_keys_upstream"
+   },
+   "outcome": "unresolved",
+   "evidence_ids": [],
+   "hypothesis_id": "H40",
+   "status_change": "open -> unresolved"
+  }
+ },
+ {
+  "seq": 156,
+  "ts": "2026-12-29T09:12:14.413573+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "diagnose",
+    "checks_run": 10
+   }
+  }
+ },
+ {
+  "seq": 157,
+  "ts": "2026-12-29T09:12:14.418219+00:00",
+  "stage": "investigate",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "diagnose",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 158,
+  "ts": "2026-12-29T09:12:14.430049+00:00",
+  "stage": "diagnose",
+  "type": "stage_started",
+  "payload": {
+   "question": "What is the cause, and what does it affect?"
+  }
+ },
+ {
+  "seq": 159,
+  "ts": "2026-12-29T09:12:14.448608+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes basalt-fleet-board?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   }
+  }
+ },
+ {
+  "seq": 160,
+  "ts": "2026-12-29T09:12:14.461656+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E8",
+    "E9"
+   ]
+  }
+ },
+ {
+  "seq": 161,
+  "ts": "2026-12-29T09:12:14.463633+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes basalt-telemetry-dump?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-telemetry-dump"
+   }
+  }
+ },
+ {
+  "seq": 162,
+  "ts": "2026-12-29T09:12:14.487314+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt-telemetry-dump",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E15",
+    "E31"
+   ]
+  }
+ },
+ {
+  "seq": 163,
+  "ts": "2026-12-29T09:12:14.490102+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes basalt_push_readings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_push_readings"
+   }
+  }
+ },
+ {
+  "seq": 164,
+  "ts": "2026-12-29T09:12:14.499802+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_push_readings",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E8",
+    "E14",
+    "E15"
+   ]
+  }
+ },
+ {
+  "seq": 165,
+  "ts": "2026-12-29T09:12:14.501512+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "What consumes basalt_shape_readings?",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_shape_readings"
+   }
+  }
+ },
+ {
+  "seq": 166,
+  "ts": "2026-12-29T09:12:14.518209+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "lineage.list",
+   "parameters": {
+    "resource": "basalt_shape_readings",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E14",
+    "E21"
+   ]
+  }
+ },
+ {
+  "seq": 167,
+  "ts": "2026-12-29T09:12:14.527953+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "How critical is basalt-fleet-board?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   }
+  }
+ },
+ {
+  "seq": 168,
+  "ts": "2026-12-29T09:12:14.542054+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E3"
+   ]
+  }
+ },
+ {
+  "seq": 169,
+  "ts": "2026-12-29T09:12:14.543893+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "How critical is basalt-telemetry-dump?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-telemetry-dump"
+   }
+  }
+ },
+ {
+  "seq": 170,
+  "ts": "2026-12-29T09:12:14.564799+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-telemetry-dump",
+    "cache_hit": false
+   },
+   "duration_ms": 2,
+   "evidence_ids": [
+    "E32"
+   ]
+  }
+ },
+ {
+  "seq": 171,
+  "ts": "2026-12-29T09:12:14.581292+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Who owns basalt-sensor-hub?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-sensor-hub"
+   }
+  }
+ },
+ {
+  "seq": 172,
+  "ts": "2026-12-29T09:12:14.602031+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-sensor-hub",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E33"
+   ]
+  }
+ },
+ {
+  "seq": 173,
+  "ts": "2026-12-29T09:12:14.603678+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Who owns basalt_sensor_feed?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed"
+   }
+  }
+ },
+ {
+  "seq": 174,
+  "ts": "2026-12-29T09:12:14.615077+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt_sensor_feed",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E34"
+   ]
+  }
+ },
+ {
+  "seq": 175,
+  "ts": "2026-12-29T09:12:14.616562+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Who owns basalt_shape_readings?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt_shape_readings"
+   }
+  }
+ },
+ {
+  "seq": 176,
+  "ts": "2026-12-29T09:12:14.631002+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt_shape_readings",
+    "cache_hit": false
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E35"
+   ]
+  }
+ },
+ {
+  "seq": 177,
+  "ts": "2026-12-29T09:12:14.632889+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "Which steps run in basalt_readings_chain?",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_readings_chain"
+   }
+  }
+ },
+ {
+  "seq": 178,
+  "ts": "2026-12-29T09:12:14.696331+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "runs.list",
+   "parameters": {
+    "resource": "basalt_readings_chain",
+    "cache_hit": false
+   },
+   "duration_ms": 1,
+   "evidence_ids": [
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+   ]
+  }
+ },
+ {
+  "seq": 179,
+  "ts": "2026-12-29T09:12:14.710149+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "How critical is basalt-fleet-board?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-fleet-board"
+   }
+  }
+ },
+ {
+  "seq": 180,
+  "ts": "2026-12-29T09:12:14.722605+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-fleet-board",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E3"
+   ]
+  }
+ },
+ {
+  "seq": 181,
+  "ts": "2026-12-29T09:12:14.724409+00:00",
+  "stage": "diagnose",
+  "type": "check_selected",
+  "payload": {
+   "question": "How critical is basalt-telemetry-dump?",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-telemetry-dump"
+   }
+  }
+ },
+ {
+  "seq": 182,
+  "ts": "2026-12-29T09:12:14.738374+00:00",
+  "stage": "diagnose",
+  "type": "read_completed",
+  "payload": {
+   "detail": {
+    "scope_exclusions": []
+   },
+   "outcome": "ok",
+   "capability": "asset.get",
+   "parameters": {
+    "resource": "basalt-telemetry-dump",
+    "cache_hit": true
+   },
+   "duration_ms": 0,
+   "evidence_ids": [
+    "E32"
+   ]
+  }
+ },
+ {
+  "seq": 183,
+  "ts": "2026-12-29T09:12:14.749696+00:00",
+  "stage": "diagnose",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "recommend",
+    "grade": "Medium",
+    "claims": 6
+   }
+  }
+ },
+ {
+  "seq": 184,
+  "ts": "2026-12-29T09:12:14.754696+00:00",
+  "stage": "diagnose",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "recommend",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 185,
+  "ts": "2026-12-29T09:12:14.766387+00:00",
+  "stage": "recommend",
+  "type": "stage_started",
+  "payload": {
+   "question": "What should the reviewer do next?"
+  }
+ },
+ {
+  "seq": 186,
+  "ts": "2026-12-29T09:12:14.772364+00:00",
+  "stage": "recommend",
+  "type": "check_replayed",
+  "payload": {
+   "detail": {
+    "rule": "One trial run of basalt_shape_readings succeeds with the change before the change goes live.",
+    "summary": "This check would have caught it at 08:50 UTC, 12 minutes before the failure."
+   },
+   "outcome": "trial",
+   "question": "Which check would have caught this earlier?",
+   "evidence_ids": [
+    "E25",
+    "E20"
+   ]
+  }
+ },
+ {
+  "seq": 187,
+  "ts": "2026-12-29T09:12:14.774617+00:00",
+  "stage": "recommend",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "status": "proposed_not_applied",
+    "response_type": "config_change"
+   }
+  }
+ },
+ {
+  "seq": 188,
+  "ts": "2026-12-29T09:12:14.778811+00:00",
+  "stage": "recommend",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "prepare",
+    "degraded": false
+   }
+  }
+ },
+ {
+  "seq": 189,
+  "ts": "2026-12-29T09:12:14.790247+00:00",
+  "stage": "prepare",
+  "type": "stage_started",
+  "payload": {
+   "question": "Is the package complete and safe to publish?"
+  }
+ },
+ {
+  "seq": 190,
+  "ts": "2026-12-29T09:12:14.816938+00:00",
+  "stage": "prepare",
+  "type": "challenge_assessed",
+  "payload": {
+   "detail": {
+    "reason": null,
+    "scenarios": [
+     {
+      "id": "S1",
+      "excluded": [
+       "E25"
+      ],
+      "proposal": "withheld",
+      "diagnosis": "cause_needs_evidence",
+      "remaining": [
+       "D1",
+       "E2",
+       "E5",
+       "E6",
+       "E7",
+       "E20"
+      ],
+      "reason_codes": [
+       "cause_supported:supported->unknown",
+       "value_recorded:supported->unknown",
+       "change_linked:supported->unknown",
+       "resource_identified:supported->unknown",
+       "state_previous_healthy_value:supported->unknown",
+       "cause:Medium->Low"
+      ]
+     },
+     {
+      "id": "S2",
+      "excluded": [
+       "E5"
+      ],
+      "proposal": "still_supported",
+      "diagnosis": "cause_supported",
+      "remaining": [
+       "E19",
+       "E20",
+       "E25"
+      ],
+      "reason_codes": [
+       "nothing_changed"
+      ]
+     },
+     {
+      "id": "S3",
+      "excluded": [
+       "E26"
+      ],
+      "proposal": "still_supported",
+      "diagnosis": "cause_supported",
+      "remaining": [
+       "D1",
+       "E2",
+       "E5",
+       "E6",
+       "E7",
+       "E19",
+       "E20",
+       "E25"
+      ],
+      "reason_codes": [
+       "nothing_changed"
+      ]
+     }
+    ]
+   },
+   "outcome": "available",
+   "question": "Which sources does the change depend on?",
+   "duration_ms": 21,
+   "evidence_ids": [
+    "E25",
+    "E5",
+    "E26"
+   ]
+  }
+ },
+ {
+  "seq": 191,
+  "ts": "2026-12-29T09:12:14.917683+00:00",
+  "stage": "prepare",
+  "type": "conclusion",
+  "payload": {
+   "detail": {
+    "limits": [
+     "silent-failure baseline for basalt_sensor_feed: only 1 comparable points, need 7"
+    ],
+    "severity": "S2",
+    "confidence": "Medium",
+    "root_cause": "The error matches the changed setting: the new value 2Gi of worker_memory_limit appears in the failure. basalt_shape_readings reported: \u201cOut of memory: worker killed (OOM) at the 2Gi limit while shaping the batch\u201d. Change dep-4510 set worker_memory_limit on basalt_readings_chain from 8Gi to 2Gi, 10 minutes before the failing run started.",
+    "failure_class": "infra_config",
+    "open_questions": [
+     "Could another cause fit (H28)? The input grew far beyond its usual size, and the workload ran out of a resource that had been enough before. It stays unresolved: the records that would settle it are not among those available to read."
+    ],
+    "recommendation": "proposed_not_applied",
+    "severity_reason": "a critical consumer misses its deadline",
+    "missing_evidence": [
+     "silent-failure baseline for basalt_sensor_feed: only 1 comparable points, need 7"
+    ],
+    "confidence_reasons": [
+     "rival H28 is unresolved"
+    ],
+    "first_failing_component": "basalt_shape_readings"
+   },
+   "outcome": "REAL",
+   "question": "What does the investigation conclude, and how sure is it?",
+   "evidence_ids": [
+    "D1",
+    "E2",
+    "E5",
+    "E6",
+    "E7",
+    "E20",
+    "E25"
+   ]
+  }
+ },
+ {
+  "seq": 192,
+  "ts": "2026-12-29T09:12:14.919857+00:00",
+  "stage": "prepare",
+  "type": "package_published",
+  "payload": {
+   "detail": {
+    "revision": 1,
+    "fingerprint": "8f8c5519d09620423302e8b1d2d01b971f7907ec4e8a8a1fb0805d6e05f0bcf7"
+   }
+  }
+ },
+ {
+  "seq": 193,
+  "ts": "2026-12-29T09:12:14.923780+00:00",
+  "stage": "prepare",
+  "type": "stage_completed",
+  "payload": {
+   "detail": {
+    "next": "done",
+    "degraded": false
+   }
+  }
+ }
+]

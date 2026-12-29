@@ -100,8 +100,10 @@ def gather_candidates(
     informs: dict[str, set[str]] = {}
     templates: dict[str, CandidateCheck] = {}
     waiting: list[str] = []
+    contested = {h.related_to for h in hypotheses if h.relation == "competes"}
     for hypothesis in hypotheses:
-        if hypothesis.status in {HypothesisStatus.rejected, HypothesisStatus.supported}:
+        settled = hypothesis.status in {HypothesisStatus.rejected, HypothesisStatus.supported}
+        if settled and hypothesis.hypothesis_id not in contested:
             continue
         playbook_id = hypothesis.source.split(":", 1)[-1]
         playbook = playbooks.get(playbook_id)
@@ -142,10 +144,12 @@ def gather_candidates(
 
 def separation(check: CandidateCheck, hypotheses: list[Hypothesis]) -> int:
     resolved = facts_resolved_by(check.capability, check.role)
+    contested = {h.related_to for h in hypotheses if h.relation == "competes"}
     live = [
         h
         for h in hypotheses
-        if h.status in {HypothesisStatus.open, HypothesisStatus.unresolved, HypothesisStatus.weakened}
+        if h.hypothesis_id in contested
+        or h.status in {HypothesisStatus.open, HypothesisStatus.unresolved, HypothesisStatus.weakened}
     ]
 
     def stance(h: Hypothesis) -> tuple[int, ...]:
@@ -157,14 +161,33 @@ def separation(check: CandidateCheck, hypotheses: list[Hypothesis]) -> int:
     return sum(1 for a, b in combinations(live, 2) if stance(a) != stance(b))
 
 
-def rank_checks(candidates: list[CandidateCheck], hypotheses: list[Hypothesis]) -> list[CandidateCheck]:
+def check_reason(
+    check: CandidateCheck, hypotheses: list[Hypothesis], unavailable: set[tuple[str, str]]
+) -> str:
+    if check.identity_resolving:
+        return "resolves the execution or source identity needed to interpret later evidence"
+    pairs = separation(check, hypotheses)
+    coverage = (
+        "source previously unavailable"
+        if (check.capability, check.handle.display_name) in unavailable
+        else "source available or untested"
+    )
+    return f"separates {pairs} open hypothesis pairs at read cost rank {check.size_rank}, {coverage}"
+
+
+def rank_checks(
+    candidates: list[CandidateCheck],
+    hypotheses: list[Hypothesis],
+    unavailable: set[tuple[str, str]] | None = None,
+) -> list[CandidateCheck]:
+    missing = unavailable or set()
     return sorted(
         candidates,
         key=lambda c: (
             not c.identity_resolving,
+            (c.capability, c.handle.display_name) in missing,
             -separation(c, hypotheses),
             c.size_rank,
-            1,
             c.capability,
             c.handle.display_name,
         ),

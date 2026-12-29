@@ -44,9 +44,9 @@ function Phases({ download, test }: { download: Phase; test: Phase }) {
         const Icon = PHASE_ICON[phase];
         return (
           <li key={label} className={styles[`phase_${phase}`]}>
-            <Icon size={18} aria-hidden="true" className={phase === "running" ? styles.spin : undefined} />
+            <Icon size={18} aria-hidden="true" className={phase === "running" ? "spin" : undefined} />
             <span>{label}</span>
-            <span className={styles.hidden}>: {PHASE_TEXT[phase]}</span>
+            <span className="unseen">: {PHASE_TEXT[phase]}</span>
           </li>
         );
       })}
@@ -180,7 +180,7 @@ export function PrepareStep({ name, entry, installed, offline, downloads, verifi
           )}
           {verification.error ? <Notice kind="error" title="The test could not run">{verification.error}</Notice> : <VerifyChecklist job={verification.job} explain={false} />}
           {result && (
-            <dl className={styles.facts}>
+            <dl className="facts">
               <div><dt>Speed</dt><dd>{result.tokens_per_second ? `${result.tokens_per_second} tokens/s` : "not measured"}</dd></div>
               <div><dt>Digest</dt><dd>{result.digest ? shortDigest(result.digest) : "none"}</dd></div>
               <div><dt>Ollama</dt><dd>{result.ollama_version ?? "unknown"}</dd></div>

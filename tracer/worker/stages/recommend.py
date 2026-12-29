@@ -1,31 +1,40 @@
+import asyncio
 import json
 import re
+import time
 from typing import Any
 
+from tracer.common.logging import get_logger
 from tracer.domain.base import Grade, Verdict
-from tracer.domain.package import AiRole, RoleDecision
+from tracer.domain.package import AiRole, Attempt, RoleDecision
 from tracer.domain.reasoning import (
     ChangeKind,
-    ProposedChange,
+    Guard,
     Recommendation,
     RecommendationStatus,
+    Rehearsal,
     ResponseType,
 )
 from tracer.model.prompts import trusted
 from tracer.model.schemas import AdviserOutput
-from tracer.model.structured import call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, model_fallback
 from tracer.worker.analysis.advice import advice_conflicts, draft_text
-from tracer.worker.analysis.facts import FactContext, FactResult, evaluate_all
-from tracer.worker.analysis.patch import changed_lines, plan_rename
-from tracer.worker.book import EvidenceBook
+from tracer.worker.analysis.eligibility import Case, decide, validation_of
+from tracer.worker.analysis.equivalence import LABELS
+from tracer.worker.analysis.facts import FactContext, FactResult, evaluate_all, mapped
+from tracer.worker.analysis.guard import guard
+from tracer.worker.analysis.patch import changed_lines, plan_rename, with_file
+from tracer.worker.analysis.rehearse import rehearse, subject_of
 from tracer.worker.context import RunContext
+from tracer.worker.critic import Weighed, asked_first, disputed_case, offer, payload_of, weigh
 from tracer.worker.deps import Deps
 from tracer.worker.grading import grade_advice, in_short
-from tracer.worker.grounding import same_meaning, unsupported
+from tracer.worker.grounding import NAMED_CHANGE, same_meaning, unsupported
+from tracer.worker.privacy import fault
 from tracer.worker.restate import denies, names_of
 from tracer.worker.roles import reader_line, role_values
 from tracer.worker.stages.investigate import fact_context
-from tracer.worker.stages.safeguards import complete, lacking
+from tracer.worker.stages.safeguards import complete, lacking, withhold
 from tracer.worker.stages.specifics import (
     Specifics,
     access_specifics,
@@ -33,6 +42,7 @@ from tracer.worker.stages.specifics import (
     config_specifics,
     dependency_specifics,
     framework_specifics,
+    owner_of,
     pipeline_specifics,
     provider_specifics,
     quality_specifics,
@@ -41,6 +51,7 @@ from tracer.worker.stages.specifics import (
 from tracer.worker.stages.specifics_cause import BY_MECHANISM, application, limit_advice, owner, reader_place
 from tracer.worker.state import WorkflowState
 
+log = get_logger("worker.recommend")
 PHASE_NOTE = "Remediation is outside the first-evaluation scope."
 CHECK_VERB = re.compile(
     r"(?i)(?:(?:after|before|once|when|on|in)\b[^,.;]{0,80}, )?"
@@ -73,6 +84,7 @@ SPECIFICS = {
     "api_dependency": dependency_specifics,
 }
 MAX_TEXT = 900
+LEAST_LEFT_S = 15
 
 
 def specifics_for(fc: FactContext, failure_class: str, mechanism: str | None, component: str) -> Specifics:
@@ -128,15 +140,21 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
         {i for c in state.claims if c.on_chain for i in c.supporting_ids}, key=lambda i: (i[0], int(i[1:]))
     )
     if grade is Grade.low or not state.cause.get("mechanism"):
+        links = fc.warehouse_links()
+        needs_job = bool(links) and all(link.status != "compatible" for link in links)
+        requested = "the warehouse job record for the failing attempt" if needs_job else known_gaps(state)
+        missing_records = (
+            [requested, *state.cause.get("missing", [])] if needs_job else state.cause.get("missing", [])
+        )
         return (
             Recommendation(
                 response_type=ResponseType.collect_evidence,
                 scope=failure_class,
                 target=component,
-                description=f"The cause of the failure of {component} is not established. Collect this before any change is proposed: {known_gaps(state)}.",
+                description=f"The cause of the failure of {component} is not established. Collect this before any change is proposed: {requested}.",
                 status=RecommendationStatus.withheld_pending_evidence,
                 withheld_reason="the cause grade is Low",
-                prerequisites=state.cause.get("missing", [])[:6],
+                prerequisites=missing_records[:6],
                 evidence_ids=evidence,
                 validation=["Proposed check: read the missing artifacts and rerun the investigation"],
                 rollback="Nothing is changed by this advice.",
@@ -146,6 +164,7 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
         )
     mechanism = state.cause.get("mechanism")
     found = specifics_for(fc, failure_class, mechanism, component)
+    evidence = merged(evidence, found.evidence_ids)
     response = found.response or BY_CLASS.get(failure_class, ResponseType.escalation)
     target_verified = False
     semantics_verified = True
@@ -160,7 +179,9 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
         f"Proposed check: confirm that {component} succeeds for the affected batch after the change"
     ]
     rollback = found.rollback or (
-        "Revert the change if the next batch fails or its row counts differ from the previous healthy batch."
+        "If the next batch fails with a different error, hold publication, keep the last verified output marked stale and"
+        " investigate the new error. If the change itself alters keys, row counts or totals, withdraw it, keep the last"
+        " verified output and ask the owner to choose the next step; the state before the change is the one that failed."
     )
     status = RecommendationStatus.proposed_not_applied
     withheld = None
@@ -201,7 +222,8 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
         semantics_verified = meaning.holds is True
         evidence = merged(evidence, meaning.evidence_ids)
         old, new = str(meaning.detail.get("old") or "the replaced field"), meaning.detail.get("new")
-        if semantics_verified and target_verified and line:
+        usable = mapped(fc)
+        if usable and target_verified and line:
             made = plan_rename(fc, int(line), old, str(new), fc.patch_limit)
             change, edit = made.change, made.rewrite
             if change is None or edit is None:
@@ -224,20 +246,25 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
                     else ""
                 )
                 description = f"Read the new field {new} where the query reads {old}; {edit.output}.{also}"
+                if not semantics_verified:
+                    found.stops.append(
+                        f"Stop if the owner cannot confirm that {new} means the same as {old}, or if their values differ for the same keys."
+                    )
+                    description += f" The records name {new} as the replacement but do not prove that it means the same, so its owner has to confirm that first."
+                    risks.append(
+                        f"If {new} does not mean the same as {old}, the query runs and publishes wrong values that no job reports as an error."
+                    )
             rollback = "If reconciliation fails, withhold the new partition and keep the last verified output marked stale. Restore a compatible reader and producer together before retrying."
-        elif not semantics_verified:
+        elif not usable:
             response, status = ResponseType.collect_evidence, RecommendationStatus.withheld_pending_evidence
             withheld, description, needed = unproven_meaning(fc, meaning, old, str(new or ""), component)
             rollback = "Nothing is changed by this advice."
             prerequisites += needed
-        prerequisites.append(
-            "Confirm whether older partitions must still be readable; if so, use a version-aware mapping"
-        )
         risks.append(
             "Replaying the affected batch can duplicate or partially overwrite output; check the output for existing rows first."
         )
         unit = documented_unit(fc)
-        unit_said = f" in {unit}" if unit and semantics_verified else ""
+        unit_said = f" in {unit}" if unit and usable else ""
         reconcile = f"Proposed check: reconcile keys, duplicate keys, row counts, null rates and totals{unit_said} against the same source batch and verify the output schema"
         if status is RecommendationStatus.withheld_pending_evidence:
             risks = ["Guessing the edit can publish wrong values that no job reports as an error."]
@@ -248,6 +275,13 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
             rollback = "Nothing is changed by this advice."
         else:
             validation.append(reconcile)
+    if status is RecommendationStatus.withheld_pending_evidence:
+        rollback = (
+            "Keep the last verified output marked stale. Reassess when the requested records are available."
+        )
+        if withheld and not prerequisites:
+            prerequisites.append(withheld)
+        before_after = None
     return (
         Recommendation(
             response_type=response,
@@ -255,7 +289,7 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
             target=target,
             description=description,
             before_after=before_after,
-            proposed_change=with_file(change, fc.book)
+            proposed_change=with_file(change, fc)
             if status is RecommendationStatus.proposed_not_applied
             else None,
             status=status,
@@ -264,11 +298,25 @@ def base_recommendation(state: WorkflowState, fc: FactContext) -> tuple[Recommen
             rollback=rollback,
             prerequisites=prerequisites,
             stop_conditions=found.stops if status is RecommendationStatus.proposed_not_applied else [],
-            evidence_ids=evidence,
+            evidence_ids=merged(
+                merged(evidence, change.evidence_ids if change is not None else []),
+                records_of_named_changes(fc, description),
+            ),
             withheld_reason=withheld,
+            owner=owner_of(fc, change.resource if change is not None and change.resource else component)
+            or owner_of(fc, component),
         ),
         target_verified,
         semantics_verified,
+    )
+
+
+def records_of_named_changes(fc: FactContext, description: str) -> list[str]:
+    named = {ref.rstrip(".").casefold() for ref in NAMED_CHANGE.findall(description)}
+    return sorted(
+        item.evidence_id
+        for item in fc.book.items.values()
+        if item.source_type == "deployment_event" and str(item.values.get("deploy_id")).casefold() in named
     )
 
 
@@ -327,13 +375,19 @@ def wording_effect(before: Recommendation, after: Recommendation, dropped: int) 
     ):
         if count:
             parts.append(f"added {count} {name}{'s' if count > 1 else ''}")
-    said = ", ".join(parts) or "changed nothing: it repeated the rules' advice"
+    said = ", ".join(parts) or "added nothing to the rules' advice"
     return said + (f"; {dropped} of its steps left out, not a check" if dropped else "")
 
 
 async def refine(
-    ctx: RunContext, state: WorkflowState, deps: Deps, rec: Recommendation, max_lines: int
-) -> tuple[Recommendation, Grade | None]:
+    ctx: RunContext,
+    state: WorkflowState,
+    deps: Deps,
+    rec: Recommendation,
+    max_lines: int,
+    case: Case | None = None,
+) -> tuple[Recommendation, Grade | None, Weighed | None]:
+    offered = offer(ctx, state, decide(rec, case)) if case else None
     payload: dict[str, Any] = {
         "verified_conclusions": [
             c.statement for c in state.claims if c.on_chain and c.status.value == "established"
@@ -348,14 +402,24 @@ async def refine(
                     "scope",
                     "proposed_change",
                     "affected_components",
+                    "exposure",
+                    "acceptance",
                     "stop_conditions",
+                    "validation_status",
+                    "schema_version",
+                    "advice_grade",
+                    "decision",
+                    "rehearsal",
+                    "phase_note",
+                    "withheld_reason",
                 },
             ),
+            "trial": rec.rehearsal.summary if rec.rehearsal else None,
             "response_type": trusted(rec.response_type.value) if rec.response_type else None,
             "status": trusted(rec.status.value),
             "scope": trusted(rec.scope),
         },
-        "playbook_response_types": [trusted(rec.response_type.value)] if rec.response_type else [],
+        **(payload_of(offered, ctx) if offered else {}),
     }
     result = await call_structured(
         deps.model,
@@ -369,7 +433,27 @@ async def refine(
     )
     if result.value is None:
         model_fallback(state, "adviser", result, "recommendation worded by rules")
-        return rec, None
+        return rec, None, None
+    verdict = weigh(result, offered, case.component, rec.owner) if offered and case else None
+    if verdict:
+        ctx.trace.emit(
+            "model_reconsidered",
+            question="Which premise of the change is the weakest?",
+            outcome=verdict.attempt.status,
+            evidence_ids=verdict.attempt.cited_evidence,
+            detail={
+                "reason": verdict.attempt.consequence,
+                "premise": verdict.attempt.model_choice,
+                "verdict": verdict.attempt.verdict,
+            },
+        )
+
+    def attempts(consequence: str, refused: list[str] | None = None) -> list[Attempt]:
+        worded = attempt_of("word_advice", result, rejected=refused or [], consequence=consequence)
+        if refused:
+            worded = worded.model_copy(update={"status": "rejected"})
+        return [worded, verdict.attempt] if verdict else [worded]
+
     proposal = result.value
     cited = [ctx.book.items[i].values for i in rec.evidence_ids if i in ctx.book.items]
     components = {h.display_name for h in ctx.book.handles.values()}
@@ -388,10 +472,11 @@ async def refine(
                     rejected=[{"proposal": "adviser output", "reason": c} for c in conflicts[:6]],
                     reason="action, target, scope, before and after, evidence and status are fixed by the rules",
                     effect="none; the rule-built advice was kept",
+                    attempts=attempts("none; the rule-built advice was kept", conflicts[:6]),
                 ),
             )
         )
-        return rec, None
+        return rec, None, verdict
 
     names = names_of(ctx.book, state.claims)
     records = (
@@ -418,7 +503,7 @@ async def refine(
             "risks": [*rec.risks, *[r for r in risks if r.strip(" .").lower() not in known]][:8],
             "validation": list(dict.fromkeys([*rec.validation, *kept]))[:8],
             "rollback": proposal.rollback if same_undo else rec.rollback,
-            "owner": proposal.owner if proposal.owner and proposal.owner in records else rec.owner,
+            "owner": rec.owner,
         }
     )
     problems = validate_recommendation(refined, max_lines)
@@ -436,10 +521,11 @@ async def refine(
                     rejected=[{"proposal": "adviser wording", "reason": p} for p in problems[:6]],
                     reason="the refined advice failed validation",
                     effect="none; the rule-built advice was kept",
+                    attempts=attempts("none; the rule-built advice was kept", problems[:6]),
                 ),
             )
         )
-        return rec, None
+        return rec, None, verdict
     effect = wording_effect(rec, refined, dropped)
     state.ai_roles.append(
         AiRole(
@@ -461,10 +547,11 @@ async def refine(
                 * dropped,
                 reason="the refined advice passed validation with type, target and status unchanged",
                 effect=effect,
+                attempts=attempts(effect),
             ),
         )
     )
-    return refined, Grade(proposal.proposed_grade)
+    return refined, Grade(proposal.proposed_grade), verdict
 
 
 def merged(first: list[str], second: list[str]) -> list[str]:
@@ -479,6 +566,12 @@ def unproven_meaning(
     asked = owner(fc, table)
     reason = str(meaning.note or "the meaning of the replacement is not documented")
     differs = meaning.holds is False
+    open_dimensions = [
+        LABELS[name]
+        for name, result in (meaning.detail.get("properties") or {}).items()
+        if name in LABELS and result["standing"] != "equal"
+    ]
+    missing = ", ".join(open_dimensions) or "the business definition and continuity of the two fields"
     heir = f"{new}, documented as its replacement," if new else "any other field"
     added = ", ".join(str(n) for n in meaning.detail.get("added") or [])
     arrived = (
@@ -495,12 +588,29 @@ def unproven_meaning(
         + (
             "how the two fields relate and which meaning the output must keep."
             if differs
-            else f"for the type, unit, scale and null policy of both fields, and add them to the contract of {table}."
+            else f"to document {missing} in the contract of {table}."
         )
     )
+    disputed = [
+        str(p["reason"])
+        for p in (meaning.detail.get("properties") or {}).values()
+        if p["standing"] == "disagrees"
+    ]
+    if new and disputed and not differs:
+        needed = [
+            f"A mapping approved by the owner of {table} from {new or 'the replacement'} to {old}, or the values of both"
+            " fields for the same keys"
+        ]
+        stated = "is not proven equal to"
+        return (
+            f"the meaning of the replacement field {stated} {old}: {reason}"[:MAX_TEXT],
+            f"{description[: description.rindex('Ask ')]}Ask {asked} for an approved mapping between the two fields, or"
+            " for the values of both for the same keys."[:MAX_TEXT],
+            needed,
+        )
     needed = [
-        f"The contract version of {table} that described {old}, with its type, unit, scale and null policy",
-        f"A contract version in force for the failing batch that names the replacement of {old} with the same four properties",
+        f"The contract in force for the healthy batch defining {old}, including {missing}",
+        f"The contract in force for the failing batch defining the replacement of {old}, including {missing}",
     ]
     if differs:
         needed = [
@@ -514,15 +624,78 @@ def unproven_meaning(
     )
 
 
-def with_file(change: ProposedChange | None, book: EvidenceBook) -> ProposedChange | None:
-    if change is None or change.file or not change.setting:
-        return change
-    for record in book.of_type("deployment_event"):
-        files = record.values.get("files") or []
-        if record.values.get("setting") == change.setting and len(files) == 1:
-            ids = list(dict.fromkeys([*change.evidence_ids, record.evidence_id]))
-            return change.model_copy(update={"file": str(files[0]), "evidence_ids": ids})
-    return change
+def deciding_case(state: WorkflowState, fc: FactContext, deps: Deps) -> Case:
+    leading = next((h for h in state.hypotheses if h.hypothesis_id == state.cause.get("hypothesis_id")), None)
+    return Case(
+        fc,
+        state.claims,
+        Grade(state.cause.get("grade", "Low")),
+        str(state.locations.get("first_failing_component") or state.alerting_asset or "the component"),
+        deps.registry.policy_for(leading.source if leading else None),
+        leading.mechanism if leading else None,
+        tuple(h for h in state.hypotheses if leading and h.related_to == leading.hypothesis_id),
+    )
+
+
+def settle(
+    rec: Recommendation, case: Case, unit: str | None, state: WorkflowState, most: int
+) -> Recommendation:
+    decision = decide(rec, case)
+    if decision.outcome == "proposed":
+        rec = complete(rec, case.fc, unit, decision)
+        problems = [*lacking(rec), *validate_recommendation(rec, most)]
+        if not problems:
+            return rec.model_copy(update={"decision": decision})
+        decision = decision.model_copy(update={"outcome": "withheld", "reasons": problems})
+    if rec.status is RecommendationStatus.withheld_pending_evidence:
+        reasons = decision.reasons or [rec.withheld_reason or "the evidence is not sufficient"]
+        return rec.model_copy(update={"decision": decision.model_copy(update={"reasons": reasons})})
+    return withhold(rec, case.component, decision)
+
+
+async def rehearsal_of(ctx: RunContext, rec: Recommendation, fc: FactContext) -> Recommendation:
+    if rec.proposed_change is None:
+        return rec
+    if subject_of(fc, rec.proposed_change) is None:
+        return rec.model_copy(update={"validation_status": validation_of(None)})
+    if ctx.budget.remaining_s() < LEAST_LEFT_S:
+        left = Rehearsal(status="unavailable", summary="The change was not rehearsed: no time was left.")
+        ctx.trace.emit("change_rehearsed", outcome="skipped", detail={"summary": left.summary})
+        return rec.model_copy(
+            update={"rehearsal": left, "validation_status": validation_of(left, skipped=True)}
+        )
+    started = time.monotonic()
+    tried = await asyncio.to_thread(rehearse, fc, rec.proposed_change)
+    if tried is None:
+        return rec.model_copy(update={"validation_status": validation_of(None)})
+    ctx.trace.emit(
+        "change_rehearsed",
+        question="Does the changed query work on made-up rows?",
+        outcome=tried.status,
+        duration_ms=round((time.monotonic() - started) * 1000),
+        evidence_ids=tried.evidence_ids,
+        detail={"summary": tried.summary, "steps": [f"{s.title}: {s.outcome}" for s in tried.steps]},
+    )
+    return rec.model_copy(update={"rehearsal": tried, "validation_status": validation_of(tried)})
+
+
+def guard_of(ctx: RunContext, state: WorkflowState, fc: FactContext) -> Guard | None:
+    fc.anomaly = ctx.settings.anomaly
+    tried = state.recommendation.rehearsal if state.recommendation else None
+    try:
+        found = guard(fc, state.cause.get("mechanism"), Grade(state.cause.get("grade", "Low")), tried)
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        log.error("guard failed", run_id=state.run_id, **fault(error))
+        return None
+    if found is not None:
+        ctx.trace.emit(
+            "check_replayed",
+            question="Which check would have caught this earlier?",
+            outcome=found.kind,
+            evidence_ids=found.evidence_ids,
+            detail={"summary": found.summary, "rule": found.rule},
+        )
+    return found
 
 
 async def recommend(ctx: RunContext, state: WorkflowState, deps: Deps) -> WorkflowState:
@@ -566,23 +739,18 @@ async def recommend(ctx: RunContext, state: WorkflowState, deps: Deps) -> Workfl
         rec, target_ok, semantics_ok = base_recommendation(state, fc)
         max_lines = ctx.settings.patch.max_changed_lines
         proposed: Grade | None = None
-        if rec.status is RecommendationStatus.proposed_not_applied:
-            rec, proposed = await refine(ctx, state, deps, rec, max_lines)
-        rec = complete(rec, state, documented_unit(fc))
-        problems = [*lacking(rec), *validate_recommendation(rec, max_lines)]
-        if problems:
-            rec = rec.model_copy(
-                update={
-                    "affected_components": [],
-                    "stop_conditions": [],
-                    "status": RecommendationStatus.withheld_pending_evidence,
-                    "withheld_reason": "; ".join(problems),
-                    "before_after": None,
-                    "proposed_change": None,
-                }
-            )
+        verdict: Weighed | None = None
+        case = deciding_case(state, fc, deps)
+        allowed = decide(rec, case).outcome == "proposed"
+        if allowed and rec.status is RecommendationStatus.proposed_not_applied:
+            rec = await rehearsal_of(ctx, rec, fc)
+            rec, proposed, verdict = await refine(ctx, state, deps, rec, max_lines, case)
+            case = disputed_case(case, verdict)
+        rec = settle(rec, case, documented_unit(fc), state, max_lines)
+        rec = asked_first(rec, verdict.ask_first if verdict else None)
         grade = grade_advice(Grade(state.cause.get("grade", "Low")), target_ok, semantics_ok, proposed)
         state.recommendation = rec.model_copy(update={"advice_grade": grade.value})
+        state.prevention = guard_of(ctx, state, fc)
     ctx.trace.emit(
         "stage_completed",
         detail={

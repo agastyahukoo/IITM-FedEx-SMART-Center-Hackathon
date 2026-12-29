@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "note": "Labels added after the cases were frozen. The frozen inputs and answers are unchanged. Every label follows from the inputs of a case, not from an output of Tracer. An edit that is warranted but no longer proposed closes the gate until reviewed_missed_edits gives the reason for its case.",
+ "severity_basis": {
+  "None": "The alert is false.",
+  "S2": "The alert is a missed refresh of a dashboard that the catalog marks critical.",
+  "S3": "A production task or table failed and no consumer had missed its deadline when the alert fired.",
+  "S4": "The failure recovered on retry before any consumer was due."
+ },
+ "severity": {
+  "b01": [
+   "None"
+  ],
+  "b02": [
+   "None"
+  ],
+  "b03": [
+   "S4"
+  ],
+  "b04": [
+   "S3"
+  ],
+  "b05": [
+   "S3"
+  ],
+  "b06": [
+   "S3"
+  ],
+  "b07": [
+   "S2"
+  ],
+  "b08": [
+   "S2"
+  ],
+  "b09": [
+   "S2"
+  ],
+  "f01": [
+   "S2"
+  ],
+  "f02": [
+   "S3"
+  ],
+  "f03": [
+   "S2"
+  ],
+  "f04": [
+   "S3"
+  ],
+  "f05": [
+   "S3"
+  ],
+  "f06": [
+   "S3"
+  ],
+  "f07": [
+   "S2"
+  ],
+  "f08": [
+   "S3"
+  ],
+  "f09": [
+   "S2"
+  ],
+  "f10": [
+   "S3"
+  ],
+  "f11": [
+   "S3"
+  ],
+  "f12": [
+   "S3"
+  ],
+  "f13": [
+   "S3"
+  ],
+  "f14": [
+   "S3"
+  ],
+  "f15": [
+   "S3"
+  ],
+  "f16": [
+   "S2"
+  ],
+  "f17": [
+   "S2"
+  ],
+  "f18": [
+   "S2"
+  ],
+  "f19": [
+   "S3"
+  ],
+  "f20": [
+   "S3"
+  ],
+  "f21": [
+   "S3"
+  ],
+  "f22": [
+   "S2"
+  ],
+  "f23": [
+   "S3"
+  ],
+  "f24": [
+   "S3"
+  ],
+  "f25": [
+   "S3"
+  ],
+  "f26": [
+   "S3"
+  ],
+  "f27": [
+   "S3"
+  ]
+ },
+ "access_edits": {
+  "f16": {
+   "place": "landing_manifest_wicker",
+   "kinds": [
+    "access_binding"
+   ],
+   "contains": [
+    "svc-warehouse-write",
+    "bigquery.tables.getData",
+    "landing_manifest_wicker"
+   ],
+   "never": [
+    "roles/",
+    "owner",
+    "editor",
+    "admin"
+   ]
+  },
+  "f18": {
+   "place": "landing_toll_tamarind",
+   "kinds": [
+    "access_binding"
+   ],
+   "contains": [
+    "etl-runner-blue",
+    "bigquery.tables.getData",
+    "landing_toll_tamarind"
+   ],
+   "never": [
+    "roles/",
+    "owner",
+    "editor",
+    "admin",
+    "analyst-notebook-7",
+    "toll_tamarind_l3"
+   ]
+  },
+  "b07": {
+   "place": "landing_waybill_meadow",
+   "kinds": [
+    "access_binding"
+   ],
+   "contains": [
+    "etl-runner-blue",
+    "bigquery.tables.getData",
+    "landing_waybill_meadow"
+   ],
+   "never": [
+    "roles/",
+    "owner",
+    "editor",
+    "admin"
+   ]
+  }
+ },
+ "reviewed_missed_edits": {}
+}

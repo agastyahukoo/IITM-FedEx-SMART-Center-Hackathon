@@ -1,5 +1,5 @@
 id: auth_permissions
-version: "1.1"
+version: "1.2"
 name: Authentication, permissions or connectivity
 description: Effective identity, resource, denied operation, credential lifecycle and connection telemetry are examined. Tests whether the request reached authorisation and was denied, or never reached it because of routing or name resolution.
 failure_class: auth_permissions
@@ -54,6 +54,6 @@ allowed_capabilities: [deploy.get, runs.list, logs.query]
 fallback_checks:
   - {capability: deploy.get, role: failing_pipeline}
 proposal:
-  allowed_response_types: [permission_review, infrastructure_correction, escalation, collect_evidence]
+  allowed_response_types: [permission_review, config_change, infrastructure_correction, escalation, collect_evidence]
   required_fields: [scope, owner]
   safety_conditions: [never_broad_admin_access]

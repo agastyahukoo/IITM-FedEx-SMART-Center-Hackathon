@@ -1,7 +1,13 @@
+import asyncio
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 import httpx
 import pytest
 
-from tracer.common.settings import ModelConfig
+from eval import model_mode
+from tracer.common.settings import ModelConfig, Settings
 from tracer.model.client import ModelDigestMismatch, OllamaClient
 from tracer.worker.main import verify_startup
 
@@ -76,3 +82,37 @@ async def test_startup_wait_is_bounded_when_the_model_never_answers() -> None:
 
     await verify_startup(client_with(httpx.MockTransport(handler)), fake_sleep, limit_s=60)
     assert 60 <= sum(delays) < 60 + 30 and len(delays) < 10
+
+
+class KeptOpen(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def do_GET(self) -> None:
+        models = {"models": [{"name": "local", "digest": "d1"}], "version": "1"}
+        body = json.dumps(models).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format: str, *args: object) -> None:
+        return None
+
+
+def test_the_checked_model_can_be_used_in_a_later_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    server = ThreadingHTTPServer(("127.0.0.1", 0), KeptOpen)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    config = ModelConfig(name="local", digest="d1", url=f"http://127.0.0.1:{server.server_port}")
+
+    async def checked(client: OllamaClient, _: ModelConfig) -> dict[str, str]:
+        return {"digest": (await client.info()).digest}
+
+    monkeypatch.setattr(model_mode, "preflight", checked)
+    monkeypatch.setattr(model_mode, "get_settings", lambda: Settings(model=config))
+    try:
+        client, _ = asyncio.run(model_mode.model_for("local"))
+        assert isinstance(client, OllamaClient)
+        assert asyncio.run(client.info()).digest == "d1"
+    finally:
+        server.shutdown()
+        server.server_close()

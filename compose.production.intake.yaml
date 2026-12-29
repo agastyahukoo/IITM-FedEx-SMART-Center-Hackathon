@@ -1,0 +1,7 @@
+services:
+  api:
+    environment:
+      TRACER_INTAKE__REGISTRY: /etc/tracer/intake.toml
+    volumes:
+      - ${INTAKE_REGISTRY:?name the registry of signed intake channels}:/etc/tracer/intake.toml:ro
+      - ${INTAKE_SECRETS_DIR:?name the folder with the signing secrets of the channels}:/run/intake:ro

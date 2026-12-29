@@ -1,0 +1,33 @@
+name: authorised smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Name of one source in the registry of the protected environment
+        required: true
+permissions:
+  contents: read
+jobs:
+  connector:
+    name: Read one sandbox source once
+    runs-on: ubuntu-latest
+    environment: connector-sandbox
+    concurrency: connector-sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install "uv==0.11.32"
+      - run: uv sync --frozen --no-dev
+      - name: Read the source and print counts only
+        env:
+          REGISTRY: ${{ secrets.CONNECTOR_REGISTRY }}
+          CREDENTIAL: ${{ secrets.CONNECTOR_CREDENTIAL }}
+          SOURCE: ${{ inputs.source }}
+          TRACER_CONNECTORS__DIRECT_EGRESS: "true"
+        run: |
+          umask 077
+          folder=$(mktemp -d)
+          trap 'rm -rf "$folder"' EXIT
+          printf '%s' "$CREDENTIAL" > "$folder/credential"
+          printf '%s' "$REGISTRY" | sed "s#CREDENTIAL_FILE#$folder/credential#g" > "$folder/sources.toml"
+          uv run python -m tracer.gateway.connectors --registry "$folder/sources.toml" check
+          uv run python -m tracer.gateway.connectors --registry "$folder/sources.toml" smoke --source "$SOURCE" --authorised

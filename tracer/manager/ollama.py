@@ -1,9 +1,14 @@
 import json
+import ssl
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Any
 
 import httpx
+
+from tracer.model.client import only_json, remote_host, with_schema
+
+NOT_RUNNING = "Ollama is not running."
 
 
 class OllamaError(Exception):
@@ -19,6 +24,15 @@ class InstalledModel:
     family: str | None
     parameter_size: str | None
     quantisation: str | None
+    remote: str | None = None
+
+
+def unreachable(error: Exception) -> str:
+    if isinstance(error, httpx.ConnectError):
+        return NOT_RUNNING
+    if isinstance(error, httpx.TimeoutException):
+        return "Ollama did not answer in time. It may be loading a model."
+    return friendly(error)
 
 
 def friendly(error: object) -> str:
@@ -39,9 +53,14 @@ def friendly(error: object) -> str:
 
 
 class OllamaAdmin:
-    def __init__(self, base_url: str, transport: httpx.AsyncBaseTransport | None = None) -> None:
+    def __init__(
+        self,
+        base_url: str,
+        transport: httpx.AsyncBaseTransport | None = None,
+        verify: ssl.SSLContext | bool = True,
+    ) -> None:
         self.client = httpx.AsyncClient(
-            base_url=base_url, transport=transport, timeout=httpx.Timeout(15, read=None)
+            base_url=base_url, transport=transport, verify=verify, timeout=httpx.Timeout(15, read=None)
         )
 
     async def get_json(self, path: str) -> dict[str, Any]:
@@ -49,7 +68,7 @@ class OllamaAdmin:
             response = await self.client.get(path, timeout=10)
             response.raise_for_status()
         except httpx.HTTPError as error:
-            raise OllamaError(friendly(error)) from error
+            raise OllamaError(unreachable(error)) from error
         data: dict[str, Any] = response.json()
         return data
 
@@ -72,6 +91,7 @@ class OllamaAdmin:
                     family=details.get("family"),
                     parameter_size=details.get("parameter_size"),
                     quantisation=details.get("quantization_level"),
+                    remote=remote_host(item),
                 )
             )
         return found
@@ -101,11 +121,21 @@ class OllamaAdmin:
                             raise OllamaError(friendly(event["error"]))
                         yield event
         except httpx.HTTPError as error:
-            raise OllamaError(friendly(error)) from error
+            raise OllamaError(unreachable(error)) from error
 
     async def chat(
-        self, name: str, messages: list[dict[str, str]], schema: dict[str, Any] | None, timeout_s: float
+        self,
+        name: str,
+        messages: list[dict[str, str]],
+        schema: dict[str, Any] | None,
+        timeout_s: float,
+        remote: bool = False,
     ) -> dict[str, Any]:
+        if schema is not None and remote:
+            messages = [
+                {**m, "content": with_schema(m["content"], schema)} if m["role"] == "system" else m
+                for m in messages
+            ]
         body: dict[str, Any] = {
             "model": name,
             "stream": False,
@@ -113,12 +143,14 @@ class OllamaAdmin:
             "messages": messages,
             "options": {"seed": 42, "temperature": 0.2, "num_ctx": 8192, "num_predict": 700},
         }
-        if schema is not None:
+        if schema is not None and not remote:
             body["format"] = schema
         try:
             response = await self.client.post("/api/chat", json=body, timeout=timeout_s)
             response.raise_for_status()
         except httpx.HTTPError as error:
-            raise OllamaError(friendly(error)) from error
+            raise OllamaError(unreachable(error)) from error
         data: dict[str, Any] = response.json()
+        if remote and schema is not None and isinstance(data.get("message"), dict):
+            data["message"]["content"] = only_json(str(data["message"].get("content", "")))
         return data

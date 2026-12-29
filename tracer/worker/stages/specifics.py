@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -32,6 +33,7 @@ class Specifics:
     response: ResponseType | None = None
     change: ProposedChange | None = None
     stops: list[str] = field(default_factory=list)
+    evidence_ids: list[str] = field(default_factory=list)
 
 
 def latest(records: list[Evidence]) -> Evidence | None:
@@ -97,12 +99,18 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
     supporting = [fc.book.items[i] for i in result.evidence_ids if i in matches and matches[i]["supports"]]
     change = latest_unique(supporting) if result.holds else None
     excluded = excluded_text(fc, matches)
+    excluded_ids = [
+        i
+        for i, match in matches.items()
+        if i in fc.book.items and any(d["state"] == "contradicted" for d in match["dimensions"].values())
+    ]
     if result.holds and change is None:
         refs = ", ".join(change_ref(c) for c in supporting)
         return Specifics(
             f"Access to {where}{operation} was denied when {component} ran{actor}. The changes {refs} were recorded at the same time and differ, so the records do not show which binding to restore.",
             validation=[f"Proposed check: read the audit log entries for {refs} to establish their order"],
             missing=f"the order of the simultaneous changes {refs}",
+            evidence_ids=[c.evidence_id for c in supporting],
         )
     open_ = [
         fc.book.items[i]
@@ -129,12 +137,12 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
         if gaps == ["effect"]:
             binding = f"{values.get('permission')}{on} for {values.get('identity')}"
             return Specifics(
-                f"Access to {where}{operation} was denied when {component} ran{actor}. Change {change_ref(candidate)} removed {binding} and fits the denial in identity, resource and permission. It is not confirmed, because {reasons[0]}; a permission change can take minutes to reach a running service. If the audit log shows it took effect between the two runs, restore that one binding.",
+                f"Access to {where}{operation} was denied when {component} ran{actor}. Change {change_ref(candidate)} removed {binding} and fits the denial in identity, resource and permission. It is not confirmed, because {reasons[0]}; a permission change can take minutes to reach a running service. If the audit log shows that it took effect between the two runs, that one binding is the change to review.",
                 [f"Confirm with the owner that change {change_ref(candidate)} was not intended"],
                 ["A broader role or scope would widen access beyond what the failure shows."],
                 [f"Proposed check: read {n}" for n in needed],
-                f"Remove the binding {binding} again if the owner did intend the removal.",
                 missing="; ".join(needed),
+                evidence_ids=[candidate.evidence_id],
             )
         return Specifics(
             f"Access to {where}{operation} was denied when {component} ran{actor}. "
@@ -146,6 +154,7 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
             + " is read.",
             validation=[f"Proposed check: read {n}" for n in needed],
             missing="; ".join(needed),
+            evidence_ids=[candidate.evidence_id, *excluded_ids],
         )
     if change is None:
         return Specifics(
@@ -156,6 +165,7 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
                 f"Proposed check: read the access audit log for {where} between the last healthy run and the failure"
             ],
             missing=f"no recorded entitlement change matches the denied access to {where}; the audit log for {where} is needed",
+            evidence_ids=excluded_ids,
         )
     values = change.values
     identity, permission, resource = values.get("identity"), values.get("permission"), values.get("resource")
@@ -182,6 +192,25 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
         ],
         f"Remove the binding {permission}{on} from {identity} again if the owner did not intend the restoration.",
         change=binding_back(change),
+    )
+
+
+def measured(fc: FactContext) -> str:
+    text = fc.error_text()
+    what = exhausted(text)
+    if what != "resource":
+        return f"the {what} use"
+    return (
+        "the run time" if re.search(r"(?i)time[d ]?[- ]?(?:out|limit)|deadline", text) else "the resource use"
+    )
+
+
+def kept_apart(component: str, state: str, measure: str, owner: str, unsafe: str | None) -> str:
+    known = f" {unsafe}, so it is not a safe fallback." if unsafe else ""
+    return (
+        f"If {component} fails with a different error, keep {state}, hold publication, keep the last verified output marked"
+        f" stale and investigate the new error. If the change itself raises {measure} beyond what {owner} accepts, stop the"
+        f" limited rollout and ask {owner} to choose a safe value; no record that was read sets that limit.{known}"
     )
 
 
@@ -235,7 +264,13 @@ def config_specifics(fc: FactContext, component: str) -> Specifics:
         [
             f"Proposed check: confirm {setting} on {target} is {previous if previous is not None else 'at the earlier revision'} and that {component} succeeds for the affected batch"
         ],
-        f"Set {setting} on {target} to {current if current is not None else 'the current value'} again if the next batch fails for another reason.",
+        kept_apart(
+            component,
+            f"{setting} at {previous if previous is not None else 'the restored value'}",
+            f"{measured(fc)} or the cost of {component}",
+            str(owner_of(fc, str(target)) or owner_of(fc, component) or f"the owner of {component}"),
+            f"{current} is the value that preceded this failure" if current is not None else None,
+        ),
         change=setting_back(change),
     )
 
@@ -318,7 +353,13 @@ def framework_specifics(fc: FactContext, component: str) -> Specifics:
                 f"Proposed check: search the code of {component} for other calls that {name} {now} no longer accepts",
             ],
             risks=[f"Staying on {name} {before} also leaves out the fixes made since then."],
-            rollback=f"Return {name} to {now} if the batch still fails with {before}.",
+            rollback=kept_apart(
+                component,
+                f"{name} at {before}",
+                f"the results or the cost of {component}",
+                owner_of(fc, component) or f"the owner of {component}",
+                f"{component} failed with {name} {now}",
+            ),
             change=setting_back(change),
         )
     previous = values.get("previous_revision")
@@ -329,6 +370,7 @@ def framework_specifics(fc: FactContext, component: str) -> Specifics:
             f"Proposed check: confirm {component} succeeds for the affected batch with the pinned version"
         ],
         change=version_back(change),
+        evidence_ids=[change.evidence_id],
     )
 
 
@@ -356,6 +398,7 @@ def quality_specifics(fc: FactContext, component: str) -> Specifics:
             validation=[
                 f"Proposed check: confirm the keys of {table} are unique for the batch after reconciliation"
             ],
+            evidence_ids=[manifest.evidence_id],
         )
     flagged = [
         d
@@ -389,6 +432,7 @@ def quality_specifics(fc: FactContext, component: str) -> Specifics:
             missing=f"no failed step or rejected check shows that the values are wrong and not a real change; the owner of {sender} has to confirm it"
             if fc.failing_run() is None
             else None,
+            evidence_ids=[flagged[-1].derivation_id, *([causes[-1].record.evidence_id] if causes else [])],
         )
     return Specifics(
         f"The source profile of {table} is not shown as abnormal in the records.",

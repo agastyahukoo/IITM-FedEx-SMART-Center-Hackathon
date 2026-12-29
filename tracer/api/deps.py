@@ -1,19 +1,20 @@
 import hashlib
 import math
-import os
+import re
 import secrets
 import time
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import timedelta
 from typing import Annotated
 
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Cookie, Depends, Header, HTTPException, Request
 from itsdangerous import BadSignature, URLSafeSerializer
 from sqlalchemy import Engine, text
 
+from tracer.common.secret_files import secret_from_environment
 from tracer.common.settings import AuthConfig, Settings
 from tracer.common.timeutil import utcnow
 
@@ -21,6 +22,7 @@ SESSION_COOKIE = "tracer_session"
 DEFAULT_PASSWORD = "change-me-now"
 SECRETS = ("session_secret", "webhook_secret", "gateway_token", "internal_token")
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,39}$")
 BOOTSTRAP = (("TRACER_DEMO_REVIEWER", "reviewer"), ("TRACER_ADMIN", "admin"))
 SEEN_EVERY_S = 30
 IP_FACTOR = 4
@@ -38,6 +40,8 @@ class Principal:
     role: str
     csrf_secret: str
     default_password: bool = False
+    federated: bool = False
+    session_token: str = field(default="", repr=False, compare=False)
 
 
 class LoginLimiter:
@@ -73,7 +77,7 @@ def is_loopback(host: str | None) -> bool:
 def bootstrap_accounts() -> list[tuple[str, str, str]]:
     accounts = []
     for variable, role in BOOTSTRAP:
-        value = os.environ.get(variable, "")
+        value = secret_from_environment(variable)
         if ":" in value:
             username, password = value.split(":", 1)
             accounts.append((username, password, role))
@@ -89,7 +93,7 @@ def uses_default_password(engine: Engine, username: str) -> bool:
         return False
     try:
         return hasher.verify(row[0], DEFAULT_PASSWORD)
-    except VerifyMismatchError:
+    except (VerificationError, InvalidHashError):
         return False
 
 
@@ -98,7 +102,8 @@ def bootstrap(engine: Engine, settings: Settings) -> set[str]:
     for username, password, role in accounts:
         ensure_reviewer(engine, username, password, role)
     defaults = {username for username, _, _ in accounts if uses_default_password(engine, username)}
-    if defaults and not is_loopback(settings.auth.bind):
+    production = settings.deployment == "production"
+    if defaults and (production or not is_loopback(settings.auth.bind)):
         raise UnsafeDefaults(
             f"refusing to start: {', '.join(sorted(defaults))} still use the default password"
             f" and the API is reachable on {settings.auth.bind}; set new passwords or bind to 127.0.0.1"
@@ -109,11 +114,19 @@ def bootstrap(engine: Engine, settings: Settings) -> set[str]:
         if getattr(settings, name).get_secret_value()
         == type(settings).model_fields[name].get_default().get_secret_value()
     ]
-    if built_in and not is_loopback(settings.auth.bind):
+    if built_in and not production and not is_loopback(settings.auth.bind):
         raise UnsafeDefaults(
             f"refusing to start: {', '.join(built_in)} still use the built-in development value"
             f" and the API is reachable on {settings.auth.bind}; set new secrets or bind to 127.0.0.1"
         )
+    if production:
+        with engine.connect() as connection:
+            enforced = connection.scalar(text("select tracer_enforced()"))
+        if not enforced:
+            raise UnsafeDefaults(
+                "refusing to start: project access is not enforced; apply an access map with"
+                " python -m tracer.db.tenant_access"
+            )
     return defaults
 
 
@@ -137,7 +150,7 @@ def token_digest(token: str) -> str:
 
 
 def csrf_serializer(settings: Settings) -> URLSafeSerializer:
-    return URLSafeSerializer(settings.session_secret.get_secret_value(), salt="csrf")
+    return URLSafeSerializer(settings.accepted("session_secret")[::-1], salt="csrf")
 
 
 def issue_csrf(settings: Settings, principal: Principal) -> str:
@@ -158,17 +171,38 @@ def ensure_reviewer(engine: Engine, username: str, password: str, role: str = "r
             )
 
 
+def has_accounts(engine: Engine) -> bool:
+    with engine.connect() as connection:
+        return connection.execute(text("select 1 from reviewers limit 1")).first() is not None
+
+
+def create_first_admin(engine: Engine, username: str, password: str) -> bool:
+    with engine.begin() as connection:
+        connection.execute(text("select pg_advisory_xact_lock(7270118)"))
+        created = connection.execute(
+            text(
+                "insert into reviewers (reviewer_id, username, password_hash, role)"
+                " select :i, :u, :p, 'admin' where not exists (select 1 from reviewers)"
+            ),
+            {"i": f"rv_{secrets.token_hex(6)}", "u": username, "p": hasher.hash(password)},
+        )
+    return bool(created.rowcount)
+
+
 def authenticate(engine: Engine, username: str, password: str) -> Principal | None:
     with engine.connect() as connection:
         row = connection.execute(
-            text("select reviewer_id, password_hash, role from reviewers where username = :u"),
+            text(
+                "select reviewer_id, password_hash, role from reviewers"
+                " where username = :u and disabled_at is null"
+            ),
             {"u": username},
         ).first()
     if row is None:
         return None
     try:
         hasher.verify(row[1], password)
-    except VerifyMismatchError:
+    except (VerificationError, InvalidHashError):
         return None
     return Principal(row[0], username, row[2], "")
 
@@ -209,8 +243,10 @@ def current_principal(
         row = connection.execute(
             text(
                 "select r.reviewer_id, r.username, r.role, s.csrf_secret, s.default_password,"
-                " s.last_seen_at < now() - make_interval(secs => :every) from sessions s"
+                " s.last_seen_at < now() - make_interval(secs => :every),"
+                " exists (select 1 from identities i where i.reviewer_id = r.reviewer_id) from sessions s"
                 " join reviewers r using (reviewer_id) where s.token_hash = :t and s.expires_at > now()"
+                " and r.disabled_at is null"
                 " and s.last_seen_at > now() - make_interval(mins => :idle)"
             ),
             {"t": digest, "idle": settings.auth.idle_minutes, "every": SEEN_EVERY_S},
@@ -223,7 +259,7 @@ def current_principal(
             )
     if row is None:
         raise HTTPException(status_code=401, detail="session expired")
-    return Principal(row[0], row[1], row[2], row[3], row[4])
+    return Principal(row[0], row[1], row[2], row[3], row[4], row[6], session)
 
 
 def require_csrf(

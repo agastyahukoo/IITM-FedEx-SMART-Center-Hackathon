@@ -1,0 +1,124 @@
+html {
+  color-scheme: dark;
+  background: #1f1f1f;
+  color: #ececec;
+  font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+}
+header {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  height: 38px;
+  border-bottom: 1px solid #353535;
+  background: #181818;
+  user-select: none;
+}
+header button {
+  display: grid;
+  width: 46px;
+  border: 0;
+  background: none;
+  color: #bdbdbd;
+  place-items: center;
+}
+header button:hover {
+  background: #383838;
+  color: #ececec;
+}
+header button:last-child:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+header svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+main {
+  width: min(90vw, 560px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  text-align: center;
+}
+h1 {
+  margin: 14px 0 26px;
+  font-size: 28px;
+  font-weight: 600;
+}
+p {
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
+}
+.line {
+  overflow: hidden;
+  width: 300px;
+  height: 3px;
+  margin: auto;
+  border-radius: 2px;
+  background: #383838;
+}
+.line i {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: 2px;
+  background: #e4e4e4;
+  animation: along 1.4s ease-in-out infinite;
+}
+.wrong .line {
+  display: none;
+}
+pre {
+  max-height: 220px;
+  margin: 18px 0 4px;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid #353535;
+  border-radius: 7px;
+  background: #1a1a1a;
+  color: #bdbdbd;
+  font: 13px/1.6 Consolas, monospace;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+main button {
+  height: 36px;
+  margin: 16px 4px 0;
+  padding: 0 16px;
+  border: 1px solid #4b4b4b;
+  border-radius: 5px;
+  background: #2f2f2f;
+  color: #ececec;
+  font: inherit;
+  font-size: 15px;
+}
+main button:hover {
+  background: #383838;
+}
+button:focus-visible {
+  outline: 2px solid #e4e4e4;
+  outline-offset: 1px;
+}
+@keyframes along {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line i {
+    width: 100%;
+    animation: none;
+  }
+}

@@ -5,6 +5,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from tracer.manager.ollama import OllamaAdmin, OllamaError
+from tracer.model.client import ModelClient, ModelUnavailable
 from tracer.model.schemas import DiagnosticianOutput
 
 SYSTEM = (
@@ -57,6 +58,30 @@ def speed_of(response: dict[str, Any]) -> float | None:
     return float(round(tokens / (nanoseconds / 1e9), 1))
 
 
+async def verify_online(client: ModelClient, name: str, digest: str, timeout_s: float) -> Verification:
+    result = Verification(name, digest, None)
+    try:
+        reply = await client.complete(SYSTEM, USER, DiagnosticianOutput.model_json_schema(), 1400, timeout_s)
+    except ModelUnavailable as error:
+        result.checks.append(Check("responds", "Responds to a prompt", False, str(error)))
+        return result
+    answered = bool(reply.text.strip())
+    said = "It answered." if answered else "It returned an empty answer."
+    result.checks.append(Check("responds", "Responds to a prompt", answered, said))
+    try:
+        DiagnosticianOutput.model_validate_json(reply.text)
+        passed, detail = True, "The answer matched Tracer's schema."
+    except ValidationError as error:
+        passed = False
+        detail = f"The answer did not match the schema: {error.error_count()} problem(s)."
+    result.checks.append(Check("structured", "Returns valid structured output", passed, detail))
+    if passed and reply.output_tokens and reply.seconds > 0:
+        result.tokens_per_second = round(reply.output_tokens / reply.seconds, 1)
+    detail = "The provider manages the version. Tracer records the name of the model with every result."
+    result.checks.append(Check("digest", "The model is named in every result", True, detail))
+    return result
+
+
 async def verify_model(ollama: OllamaAdmin, name: str, timeout_s: float) -> Verification:
     installed = {m.name: m for m in await ollama.installed()}
     found = installed.get(name)
@@ -87,6 +112,7 @@ async def verify_model(ollama: OllamaAdmin, name: str, timeout_s: float) -> Veri
             [{"role": "system", "content": SYSTEM}, {"role": "user", "content": USER}],
             DiagnosticianOutput.model_json_schema(),
             timeout_s,
+            remote=found.remote is not None,
         )
         content = str(reply.get("message", {}).get("content", ""))
         DiagnosticianOutput.model_validate_json(content)

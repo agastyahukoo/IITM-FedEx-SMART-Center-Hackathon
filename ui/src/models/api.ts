@@ -4,9 +4,11 @@ import type {
   ActiveState,
   BrowseItem,
   Catalogue,
+  Connections,
   Download,
   Hardware,
   InstalledModel,
+  OnlineModel,
   ServiceStatus,
   SetupState,
   SetupStatus,
@@ -18,6 +20,13 @@ const post = (body?: unknown): RequestInit => ({
   body: body === undefined ? undefined : JSON.stringify(body),
 });
 
+const CHANGED = "tracer-model-changed";
+
+export function onModelChange(heard: () => void): () => void {
+  window.addEventListener(CHANGED, heard);
+  return () => window.removeEventListener(CHANGED, heard);
+}
+
 export const modelsApi = {
   setupStatus: () => call<SetupStatus>("/setup/status"),
   setupState: () => call<SetupState>("/setup/state"),
@@ -25,7 +34,7 @@ export const modelsApi = {
     call<SetupState>("/setup/state", { method: "PUT", body: JSON.stringify({ step, model_name: modelName }) }),
   createReviewer: (username: string, password: string) =>
     call<{ username: string }>("/setup/reviewer", post({ username, password })),
-  completeSetup: () => call<SetupState>("/setup/complete", post()),
+  completeSetup: (rulesOnly = false) => call<SetupState>("/setup/complete", post({ rules_only: rulesOnly })),
   active: () => call<ActiveState>("/models/active"),
   status: () => call<ServiceStatus>("/models/status"),
   hardware: () => call<Hardware>("/models/hardware"),
@@ -34,16 +43,30 @@ export const modelsApi = {
   downloads: () => call<Download[]>("/models/downloads"),
   startDownload: (name: string) => call<Download>("/models/downloads", post({ name })),
   cancelDownload: (id: string) => call<Download>(`/models/downloads/${id}/cancel`, post()),
-  startVerification: (name: string) => call<VerificationJob>("/models/verifications", post({ name })),
+  startVerification: (name: string, provider?: string) => call<VerificationJob>("/models/verifications", post({ name, provider })),
   verification: (id: string) => call<VerificationJob>(`/models/verifications/${id}`),
-  activate: (name: string) => call<{ active: ActiveProfile }>("/models/active", post({ name })),
+  activate: async (name: string, provider?: string) => {
+    const done = await call<{ active: ActiveProfile }>("/models/active", post({ name, provider }));
+    window.dispatchEvent(new Event(CHANGED));
+    return done;
+  },
+  startEngine: () => call<{ ollama_state: string }>("/models/ollama/start", post()),
+  connections: () => call<Connections>("/models/connections"),
+  allow: (id: string, allowed: boolean) => call<Connections>(`/models/connections/${id}`, { method: "PUT", body: JSON.stringify({ allowed }) }),
+  saveKey: (id: string, key: string) => call<Connections>(`/models/connections/${id}/key`, { method: "PUT", body: JSON.stringify({ key }) }),
+  forgetKey: (id: string) => call<Connections>(`/models/connections/${id}/key`, { method: "DELETE" }),
+  online: (id: string) => call<{ models: OnlineModel[] }>(`/models/online/${id}/models`),
   remove: (name: string) =>
     call<{ deleted: string }>(`/models/installed?name=${encodeURIComponent(name)}`, { method: "DELETE" }),
   browse: (source: string, query: string) =>
     call<{ items: BrowseItem[] }>(`/models/browse?source=${source}&q=${encodeURIComponent(query)}`),
   variants: (source: string, ref: string) =>
     call<{ items: BrowseItem[] }>(`/models/browse/variants?source=${source}&ref=${encodeURIComponent(ref)}`),
-  runSample: () => call<{ incident_id: string }>("/bundles/golden/runs", post()),
+  runSample: async () => {
+    const cases = await call<{ bundle_handle: string; label: string }[]>("/bundles");
+    const sample = cases.find((c) => c.label === "golden") ?? cases.find((c) => c.label.includes("agreed")) ?? cases[0];
+    return sample ? (await call<{ incident_id: string }>(`/bundles/${encodeURIComponent(sample.bundle_handle)}/runs`, post())).incident_id : null;
+  },
 };
 
 export function problemText(error: unknown, fallback = "Something went wrong. Please try again."): string {

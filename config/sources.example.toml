@@ -1,0 +1,107 @@
+[[sources]]
+name = "airflow-orders"
+provider = "airflow"
+project = "orders"
+environment = "production"
+base_url = "https://airflow.example.com"
+stale_after_min = 1440
+credential = { kind = "token", file = "/run/secrets/airflow_token" }
+resources = { dags = ["daily_orders_refresh"] }
+
+[[sources]]
+name = "bigquery-orders"
+provider = "bigquery"
+project = "orders"
+environment = "production"
+base_url = "https://bigquery.googleapis.com"
+credential = { kind = "google_service_account", file = "/run/secrets/google_reader.json" }
+resources = { cloud_project = "example-analytics", datasets = ["sales"] }
+
+[[sources]]
+name = "logging-orders"
+provider = "cloud_logging"
+project = "orders"
+environment = "production"
+base_url = "https://logging.googleapis.com"
+credential = { kind = "google_service_account", file = "/run/secrets/google_reader.json" }
+resources = { cloud_project = "example-analytics", logs = ["run.googleapis.com/stderr"] }
+
+[[sources]]
+name = "github-orders"
+provider = "github"
+project = "orders"
+environment = "production"
+base_url = "https://api.github.com"
+credential = { kind = "github_app", app_id = "12345", installation_id = 67890, file = "/run/secrets/github_app.pem" }
+resources = { repositories = ["example/analytics"], environment = "production" }
+
+[[sources]]
+name = "gitlab-orders"
+provider = "gitlab"
+project = "orders"
+environment = "production"
+base_url = "https://gitlab.example.com"
+enabled = false
+credential = { kind = "token", file = "/run/secrets/gitlab_token" }
+resources = { repositories = ["example/analytics"], environment = "production" }
+
+[[sources]]
+name = "dbt-orders"
+provider = "dbt"
+project = "orders"
+environment = "production"
+base_url = "https://example.us1.dbt.com"
+enabled = false
+credential = { kind = "token", file = "/run/secrets/dbt_token" }
+resources = { account_id = 77, jobs = [5], repository = "analytics" }
+
+[[sources]]
+name = "databricks-orders"
+provider = "databricks"
+project = "orders"
+environment = "production"
+base_url = "https://example.cloud.databricks.com"
+enabled = false
+credential = { kind = "client_credentials", client_id = "example-client", file = "/run/secrets/databricks_secret" }
+resources = { jobs = [11], tables = ["main.sales.orders"] }
+
+[[sources]]
+name = "snowflake-orders"
+provider = "snowflake"
+project = "orders"
+environment = "production"
+base_url = "https://example-orders.snowflakecomputing.com"
+enabled = false
+credential = { kind = "token", file = "/run/secrets/snowflake_token" }
+resources = { schemas = ["SHOP.SALES"] }
+
+[[sources]]
+name = "pagerduty-orders"
+provider = "pagerduty"
+project = "orders"
+environment = "production"
+base_url = "https://api.pagerduty.com"
+web_url = "https://example.pagerduty.com"
+enabled = false
+credential = { kind = "token", file = "/run/secrets/pagerduty_token" }
+resources = { services = ["PORDERS"] }
+
+[[sources]]
+name = "jira-orders"
+provider = "jira"
+project = "orders"
+environment = "production"
+base_url = "https://example.atlassian.net"
+enabled = false
+credential = { kind = "basic", username = "reader", file = "/run/secrets/jira_token" }
+resources = { projects = ["DATA"], change_types = ["Change"], runbook_label = "approved-runbook" }
+
+[[sources]]
+name = "servicenow-orders"
+provider = "servicenow"
+project = "orders"
+environment = "production"
+base_url = "https://example.service-now.com"
+enabled = false
+credential = { kind = "client_credentials", client_id = "example-client", file = "/run/secrets/servicenow_secret" }
+resources = { groups = ["00000000000000000000000000000001"], knowledge_bases = ["00000000000000000000000000000003"] }

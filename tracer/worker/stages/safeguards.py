@@ -1,10 +1,15 @@
 from tracer.domain.reasoning import (
     AffectedComponent,
     ChangeKind,
+    PremiseStage,
+    ProposalDecision,
     Recommendation,
     RecommendationStatus,
     ResponseType,
 )
+from tracer.worker.analysis.acceptance import acceptance
+from tracer.worker.analysis.exposure import exposure
+from tracer.worker.analysis.facts import FactContext
 from tracer.worker.state import WorkflowState
 
 REACH = {
@@ -108,14 +113,78 @@ def stop_conditions(rec: Recommendation, component: str, unit: str | None) -> li
     return stops
 
 
-def complete(rec: Recommendation, state: WorkflowState, unit: str | None) -> Recommendation:
+def to_confirm(decision: ProposalDecision, already: list[str]) -> list[str]:
+    asked = [p.needed for p in decision.premises if p.stage is PremiseStage.before_applying and p.needed]
+    return [a for a in dict.fromkeys(asked) if a not in already]
+
+
+def lowered(text: str) -> str:
+    return text[:1].lower() + text[1:]
+
+
+def listed(lines: list[int]) -> str:
+    return ", ".join(str(n) for n in lines[:6])
+
+
+def withhold(rec: Recommendation, component: str, decision: ProposalDecision) -> Recommendation:
+    blocked = [p for p in decision.premises if p.blocks]
+    needed = list(dict.fromkeys(p.needed for p in blocked if p.needed))
+    asks = f" This would settle it: {'; '.join(lowered(n) for n in needed[:3])}." if needed else ""
+    scope = decision.scope
+    place = (scope.file or scope.setting or scope.resource) if scope else None
+    where = (
+        f", line{'s' if len(scope.lines) > 1 else ''} {listed(scope.lines)}" if scope and scope.lines else ""
+    )
+    version = f" in revision {scope.revision}" if scope and scope.file and scope.revision else ""
+    look = f" The place for its owner to look at is {place}{where}{version}." if place else ""
+    return rec.model_copy(
+        update={
+            "response_type": ResponseType.collect_evidence,
+            "status": RecommendationStatus.withheld_pending_evidence,
+            "target": component,
+            "description": f"No change to {component} is proposed, because {'; '.join(decision.reasons[:3])}.{asks}{look}",
+            "withheld_reason": "; ".join(decision.reasons),
+            "before_after": None,
+            "proposed_change": None,
+            "affected_components": [],
+            "exposure": None,
+            "acceptance": [],
+            "stop_conditions": [],
+            "assumptions": [],
+            "prerequisites": needed,
+            "risks": [
+                "Acting before this is settled can change values or access that no job reports as wrong."
+            ],
+            "validation": [f"Proposed check: obtain {lowered(n)}" for n in needed]
+            or ["Proposed check: read the missing records and rerun the investigation"],
+            "rollback": "Nothing is changed by this advice.",
+            "decision": decision.model_copy(update={"outcome": "withheld"}),
+        }
+    )
+
+
+def complete(
+    rec: Recommendation, fc: FactContext, unit: str | None, decision: ProposalDecision
+) -> Recommendation:
     if rec.status is not RecommendationStatus.proposed_not_applied:
         return rec
+    state = fc.state
     component = str(state.locations.get("first_failing_component") or state.alerting_asset or "the component")
+    steps = rec.prerequisites or first_steps(rec, component)
+    if rec.response_type in {ResponseType.wait_and_recheck, ResponseType.data_reconciliation}:
+        steps = [
+            *steps,
+            f"Before retrying, {rec.owner or f'the owner of {component}'} verifies the affected batch key, "
+            "checks for partial writes, and confirms that repeating the operation cannot duplicate published output",
+        ]
     return rec.model_copy(
         update={
             "affected_components": affected_components(state, component),
-            "prerequisites": rec.prerequisites or first_steps(rec, component),
+            "exposure": exposure(fc.book, state, rec.proposed_change, component)
+            if rec.proposed_change
+            else None,
+            "acceptance": acceptance(fc, rec, component),
+            "prerequisites": [*steps, *to_confirm(decision, steps)],
             "stop_conditions": [*rec.stop_conditions, *stop_conditions(rec, component, unit)],
         }
     )

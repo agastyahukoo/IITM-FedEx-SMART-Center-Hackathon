@@ -93,7 +93,8 @@ async def test_scope_denials_before_any_source_access(
             calls.append(query)
             return AdapterResult(SourceOutcome.ok)
 
-    golden.service.adapters[golden.bundle_handle] = Spy()
+    golden.service.adapters.drop(golden.bundle_handle)
+    golden.service.adapter_factory = lambda _: Spy()
     payload: dict[str, Any] = {
         "incident_id": golden.incident_id,
         "run_id": golden.run_id,

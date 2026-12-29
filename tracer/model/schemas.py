@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.json_schema import SkipJsonSchema
@@ -9,6 +9,7 @@ class Strict(BaseModel):
 
 
 class ProposedCheck(Strict):
+    key: str | None = None
     capability: str
     resource: str
 
@@ -26,6 +27,13 @@ class PlannedHypothesis(Strict):
 class PlannerOutput(Strict):
     check_order: list[str] = Field(default_factory=list, max_length=8)
     hypotheses: list[PlannedHypothesis] = Field(default_factory=list, max_length=2)
+
+
+class SecondDecision(Strict):
+    rival: str = Field(max_length=12)
+    cited_evidence: list[str] = Field(min_length=1, max_length=4)
+    check: str = Field(max_length=12)
+    disproved_by: str = Field(max_length=80)
 
 
 class ModelClaim(Strict):
@@ -48,8 +56,6 @@ class DiagnosticianOutput(Strict):
 
 
 class NarrativeSentence(Strict):
-    """The model is asked for claims in an order. A text of its own is optional, not asked for, and checked."""
-
     cites: list[str] = Field(
         default_factory=list,
         max_length=8,
@@ -63,27 +69,39 @@ class NarratorOutput(Strict):
     sentences: list[NarrativeSentence] = Field(min_length=1, max_length=8)
 
 
+def ask_for_the_weakest(schema: dict[str, Any]) -> None:
+    schema["required"] = [*schema.get("required", []), "weakest_premise", "weakest_reason"]
+
+
 class AdviserOutput(Strict):
-    response_type: Literal[
-        "code_change",
-        "config_change",
-        "permission_review",
-        "infrastructure_correction",
-        "data_reconciliation",
-        "wait_and_recheck",
-        "escalation",
-        "collect_evidence",
-        "monitor_review",
-    ]
-    scope: str
-    target: str
-    description: str
-    before_after: str | None = None
+    model_config = ConfigDict(extra="forbid", json_schema_extra=ask_for_the_weakest)
+
     risks: list[str] = Field(default_factory=list, max_length=6)
     validation: list[str] = Field(default_factory=list, max_length=8)
-    rollback: str
-    assumptions: list[str] = Field(default_factory=list, max_length=6)
-    prerequisites: list[str] = Field(default_factory=list, max_length=6)
-    owner: str | None = None
-    evidence_ids: list[str] = Field(default_factory=list)
     proposed_grade: Literal["High", "Medium", "Low"]
+    weakest_premise: str | None = Field(default=None, max_length=12)
+    weakest_reason: Literal["a_record_conflicts", "a_record_is_missing", "none"] = "none"
+    weakest_evidence_ids: list[str] = Field(default_factory=list, max_length=4)
+    response_type: SkipJsonSchema[
+        Literal[
+            "code_change",
+            "config_change",
+            "permission_review",
+            "infrastructure_correction",
+            "data_reconciliation",
+            "wait_and_recheck",
+            "escalation",
+            "collect_evidence",
+            "monitor_review",
+        ]
+        | None
+    ] = None
+    scope: SkipJsonSchema[str | None] = None
+    target: SkipJsonSchema[str | None] = None
+    description: SkipJsonSchema[str] = ""
+    before_after: SkipJsonSchema[str | None] = None
+    rollback: SkipJsonSchema[str] = ""
+    assumptions: SkipJsonSchema[list[str]] = Field(default_factory=list, max_length=6)
+    prerequisites: SkipJsonSchema[list[str]] = Field(default_factory=list, max_length=6)
+    owner: SkipJsonSchema[str | None] = None
+    evidence_ids: SkipJsonSchema[list[str]] = Field(default_factory=list)

@@ -28,6 +28,7 @@ NATIVE_FILES = {
     "service_health.json",
     "quota.json",
     "history.json",
+    "references.json",
 }
 LEVELS = r"TRACE|DEBUG|INFO|NOTICE|WARN(?:ING)?|ERROR|SEVERE|CRITICAL|FATAL|ALERT|EMERG(?:ENCY)?"
 LOG_LINE = re.compile(
@@ -312,7 +313,9 @@ def bigquery_jobs(rows: list[dict[str, Any]], source: str, into: Collected, airf
                 "task": task,
                 "state": status,
                 "created_at": created,
+                "started_at": timestamp(pick(row, "start_time", "startTime")),
                 "ended_at": ended,
+                **{key: row[key] for key in ("environment", "project") if key in row},
                 "error": {"reason": reason, "message": message, "location": error.get("location")}
                 if status == "FAILED"
                 else None,

@@ -1,5 +1,55 @@
 {
   "$defs": {
+    "AcceptanceCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "if_not": {
+          "title": "If Not",
+          "type": "string"
+        },
+        "known": {
+          "default": true,
+          "title": "Known",
+          "type": "boolean"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "before",
+            "after"
+          ],
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "question",
+        "expected",
+        "if_not"
+      ],
+      "title": "AcceptanceCheck",
+      "type": "object"
+    },
     "AffectedComponent": {
       "additionalProperties": false,
       "properties": {
@@ -127,6 +177,283 @@
       "title": "AiRole",
       "type": "object"
     },
+    "Attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "calls": {
+          "default": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "cited_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cited Evidence",
+          "type": "array"
+        },
+        "consequence": {
+          "default": "none",
+          "title": "Consequence",
+          "type": "string"
+        },
+        "default_choice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Choice"
+        },
+        "disproved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disproved By"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "latency_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency S"
+        },
+        "model_choice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Choice"
+        },
+        "model_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Digest"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Sha256"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "purpose": {
+          "enum": [
+            "order_checks",
+            "separate_rivals",
+            "add_claims",
+            "word_advice",
+            "weakest_premise",
+            "order_summary"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "rejected": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rejected",
+          "type": "array"
+        },
+        "returned_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Returned Evidence",
+          "type": "array"
+        },
+        "rival": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rival"
+        },
+        "rule_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Rank"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "used",
+            "rejected",
+            "unavailable",
+            "timed_out",
+            "disabled",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trigger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger"
+        },
+        "trigger_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Trigger Evidence",
+          "type": "array"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verdict"
+        }
+      },
+      "required": [
+        "number",
+        "purpose",
+        "status"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "BriefPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "BriefPoint",
+      "type": "object"
+    },
     "CausalLink": {
       "additionalProperties": false,
       "properties": {
@@ -181,6 +508,192 @@
       "title": "CausalLink",
       "type": "object"
     },
+    "Challenge": {
+      "additionalProperties": false,
+      "properties": {
+        "cause_grade": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grade"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "mechanism": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mechanism"
+        },
+        "model_calls": {
+          "default": 0,
+          "title": "Model Calls",
+          "type": "integer"
+        },
+        "policy_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy Version"
+        },
+        "premises_checked": {
+          "default": 0,
+          "title": "Premises Checked",
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "runtime_ms": {
+          "default": 0,
+          "title": "Runtime Ms",
+          "type": "number"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/Scenario"
+          },
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_reads": {
+          "default": 0,
+          "title": "Source Reads",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Challenge",
+      "type": "object"
+    },
+    "ChangeExposure": {
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/ExposedAsset"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "reached": {
+          "title": "Reached",
+          "type": "integer"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "starts_at": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Starts At",
+          "type": "array"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "unknown": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown",
+          "type": "array"
+        }
+      },
+      "required": [
+        "target",
+        "starts_at",
+        "assets",
+        "reached"
+      ],
+      "title": "ChangeExposure",
+      "type": "object"
+    },
     "ChangeKind": {
       "enum": [
         "code_patch",
@@ -190,6 +703,91 @@
       ],
       "title": "ChangeKind",
       "type": "string"
+    },
+    "ChangeScope": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "kind": {
+          "$ref": "#/$defs/ChangeKind"
+        },
+        "lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "setting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setting"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ChangeScope",
+      "type": "object"
     },
     "Claim": {
       "additionalProperties": false,
@@ -376,9 +974,229 @@
       "title": "ClaimStatus",
       "type": "string"
     },
+    "ConnectedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "newest_record_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Newest Record At"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "records": {
+          "default": 0,
+          "title": "Records",
+          "type": "integer"
+        },
+        "requests": {
+          "default": 0,
+          "title": "Requests",
+          "type": "integer"
+        },
+        "retries": {
+          "default": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stale": {
+          "default": false,
+          "title": "Stale",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "provider",
+        "outcome",
+        "observed_at"
+      ],
+      "title": "ConnectedSource",
+      "type": "object"
+    },
+    "DecisionBrief": {
+      "additionalProperties": false,
+      "properties": {
+        "advice_confidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Advice Confidence"
+        },
+        "blocker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BriefPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "cause_confidence": {
+          "title": "Cause Confidence",
+          "type": "string"
+        },
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "consequence": {
+          "$ref": "#/$defs/BriefPoint"
+        },
+        "decisive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisiveRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objection": {
+          "$ref": "#/$defs/BriefPoint"
+        },
+        "proposed": {
+          "title": "Proposed",
+          "type": "boolean"
+        },
+        "response": {
+          "title": "Response",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "consequence",
+        "cause",
+        "response",
+        "proposed",
+        "cause_confidence",
+        "objection"
+      ],
+      "title": "DecisionBrief",
+      "type": "object"
+    },
+    "DecisionSubject": {
+      "additionalProperties": false,
+      "properties": {
+        "approve_label": {
+          "title": "Approve Label",
+          "type": "string"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recommendation",
+            "assessment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "approve_label",
+        "revision",
+        "fingerprint"
+      ],
+      "title": "DecisionSubject",
+      "type": "object"
+    },
+    "DecisiveRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "text",
+        "why"
+      ],
+      "title": "DecisiveRecord",
+      "type": "object"
+    },
     "Dependencies": {
       "additionalProperties": false,
-      "description": "What the first failing component reads from, what reads from it, and how the failure travelled.",
       "properties": {
         "centre": {
           "anyOf": [
@@ -999,6 +1817,105 @@
       "title": "EvidenceSection",
       "type": "object"
     },
+    "ExcludedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "derivation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Derivation Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "origins": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Origins",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "origins",
+        "evidence_ids"
+      ],
+      "title": "ExcludedSource",
+      "type": "object"
+    },
+    "ExposedAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_type": {
+          "title": "Asset Type",
+          "type": "string"
+        },
+        "criticality": {
+          "default": "unknown",
+          "title": "Criticality",
+          "type": "string"
+        },
+        "distance": {
+          "default": 0,
+          "title": "Distance",
+          "type": "integer"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "hurt",
+            "at_risk",
+            "healthy",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "asset_type",
+        "state",
+        "effect"
+      ],
+      "title": "ExposedAsset",
+      "type": "object"
+    },
     "Grade": {
       "enum": [
         "High",
@@ -1053,6 +1970,134 @@
         "grouping_reason"
       ],
       "title": "GroupedAlert",
+      "type": "object"
+    },
+    "Guard": {
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "title": "Before",
+          "type": "string"
+        },
+        "caught_at": {
+          "format": "date-time",
+          "title": "Caught At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "false_alarms": {
+          "default": 0,
+          "title": "False Alarms",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "schema",
+            "metric",
+            "quota",
+            "access",
+            "completeness",
+            "trial",
+            "query"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lead_minutes": {
+          "title": "Lead Minutes",
+          "type": "number"
+        },
+        "limits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "quiet": {
+          "title": "Quiet",
+          "type": "integer"
+        },
+        "readings": {
+          "items": {
+            "$ref": "#/$defs/GuardReading"
+          },
+          "title": "Readings",
+          "type": "array"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "runs": {
+          "title": "Runs",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rule",
+        "runs",
+        "summary",
+        "caught_at",
+        "lead_minutes",
+        "before",
+        "quiet",
+        "readings"
+      ],
+      "title": "Guard",
+      "type": "object"
+    },
+    "GuardReading": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "fires": {
+          "title": "Fires",
+          "type": "boolean"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "time": {
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "label",
+        "fires"
+      ],
+      "title": "GuardReading",
       "type": "object"
     },
     "Hypothesis": {
@@ -1151,10 +2196,45 @@
           "title": "Mechanism",
           "type": "string"
         },
+        "related_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Related To"
+        },
+        "relation": {
+          "default": "none",
+          "enum": [
+            "none",
+            "refined",
+            "competes",
+            "independent"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
         "schema_version": {
           "default": "1.0",
           "title": "Schema Version",
           "type": "string"
+        },
+        "separating_check": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Separating Check"
         },
         "source": {
           "default": "generic",
@@ -1232,6 +2312,18 @@
           ],
           "default": null,
           "title": "Follow Up Answer"
+        },
+        "follow_up_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Follow Up Basis"
         },
         "follow_up_question": {
           "anyOf": [
@@ -1441,6 +2533,13 @@
           ],
           "default": null,
           "title": "Snapshot"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/ConnectedSource"
+          },
+          "title": "Sources",
+          "type": "array"
         }
       },
       "title": "InputSource",
@@ -1583,7 +2682,6 @@
     },
     "Knowledge": {
       "additionalProperties": false,
-      "description": "Findings the records confirm, readings that go beyond them, and records that were or were not available.",
       "properties": {
         "assumed": {
           "items": {
@@ -1854,6 +2952,13 @@
         "locations": {
           "$ref": "#/$defs/Locations"
         },
+        "other_alerts": {
+          "items": {
+            "$ref": "#/$defs/GroupedAlert"
+          },
+          "title": "Other Alerts",
+          "type": "array"
+        },
         "policy": {
           "additionalProperties": true,
           "title": "Policy",
@@ -1867,6 +2972,13 @@
           "default": "1.0",
           "title": "Schema Version",
           "type": "string"
+        },
+        "separate_issues": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "title": "Separate Issues",
+          "type": "array"
         },
         "severity": {
           "$ref": "#/$defs/SeverityResult"
@@ -1902,6 +3014,160 @@
       ],
       "title": "Observation",
       "type": "object"
+    },
+    "Operation": {
+      "enum": [
+        "rename_field",
+        "cast_field",
+        "guard_division",
+        "qualify_name",
+        "leave_out_field",
+        "restore_lines",
+        "restore_setting",
+        "restore_binding",
+        "restore_version"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "Premise": {
+      "additionalProperties": false,
+      "properties": {
+        "conflicting_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicting Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "finding": {
+          "default": "",
+          "title": "Finding",
+          "type": "string"
+        },
+        "needed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Needed"
+        },
+        "premise_id": {
+          "title": "Premise Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/PremiseResult"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/PremiseStage",
+          "default": "before_proposing"
+        }
+      },
+      "required": [
+        "premise_id",
+        "question",
+        "result"
+      ],
+      "title": "Premise",
+      "type": "object"
+    },
+    "PremiseChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "$ref": "#/$defs/PremiseResult"
+        },
+        "before": {
+          "$ref": "#/$defs/PremiseResult"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "finding": {
+          "title": "Finding",
+          "type": "string"
+        },
+        "needed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Needed"
+        },
+        "premise_id": {
+          "title": "Premise Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "premise_id",
+        "question",
+        "before",
+        "after",
+        "finding"
+      ],
+      "title": "PremiseChange",
+      "type": "object"
+    },
+    "PremiseResult": {
+      "enum": [
+        "supported",
+        "contradicted",
+        "unknown",
+        "unavailable",
+        "skipped",
+        "inapplicable"
+      ],
+      "title": "PremiseResult",
+      "type": "string"
+    },
+    "PremiseStage": {
+      "enum": [
+        "before_proposing",
+        "before_applying"
+      ],
+      "title": "PremiseStage",
+      "type": "string"
     },
     "PropagationStep": {
       "additionalProperties": false,
@@ -1952,9 +3218,66 @@
       "title": "PropagationStep",
       "type": "object"
     },
+    "ProposalDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "proposed",
+            "withheld"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "playbook": {
+          "title": "Playbook",
+          "type": "string"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "premises": {
+          "items": {
+            "$ref": "#/$defs/Premise"
+          },
+          "title": "Premises",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChangeScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "policy_version",
+        "playbook",
+        "outcome"
+      ],
+      "title": "ProposalDecision",
+      "type": "object"
+    },
     "ProposedChange": {
       "additionalProperties": false,
-      "description": "The change itself, for a person to review and apply. Tracer has no way to apply it.",
       "properties": {
         "basis": {
           "title": "Basis",
@@ -2003,6 +3326,17 @@
           ],
           "default": null,
           "title": "Line"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Operation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "repository": {
           "anyOf": [
@@ -2069,6 +3403,13 @@
     "Recommendation": {
       "additionalProperties": false,
       "properties": {
+        "acceptance": {
+          "items": {
+            "$ref": "#/$defs/AcceptanceCheck"
+          },
+          "title": "Acceptance",
+          "type": "array"
+        },
         "advice_grade": {
           "anyOf": [
             {
@@ -2107,6 +3448,17 @@
           "default": null,
           "title": "Before After"
         },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProposalDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "description": {
           "default": "",
           "title": "Description",
@@ -2118,6 +3470,17 @@
           },
           "title": "Evidence Ids",
           "type": "array"
+        },
+        "exposure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChangeExposure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "owner": {
           "anyOf": [
@@ -2154,6 +3517,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/ProposedChange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rehearsal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rehearsal"
             },
             {
               "type": "null"
@@ -2234,6 +3608,17 @@
           "title": "Validation",
           "type": "array"
         },
+        "validation_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValidationStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "withheld_reason": {
           "anyOf": [
             {
@@ -2259,6 +3644,146 @@
       "title": "RecommendationStatus",
       "type": "string"
     },
+    "Rehearsal": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "recorded_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded Error"
+        },
+        "reproduced": {
+          "default": false,
+          "title": "Reproduced",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "runs",
+            "fails",
+            "differs",
+            "not_reproduced",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/RehearsalStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "summary"
+      ],
+      "title": "Rehearsal",
+      "type": "object"
+    },
+    "RehearsalStep": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "ran": {
+          "title": "Ran",
+          "type": "boolean"
+        },
+        "rows": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rows"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "step": {
+          "enum": [
+            "before",
+            "now",
+            "changed"
+          ],
+          "title": "Step",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "title",
+        "ran",
+        "outcome"
+      ],
+      "title": "RehearsalStep",
+      "type": "object"
+    },
     "ResponseType": {
       "enum": [
         "code_change",
@@ -2277,6 +3802,17 @@
     "ReviewSection": {
       "additionalProperties": false,
       "properties": {
+        "brief": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionBrief"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "decided_at": {
           "anyOf": [
             {
@@ -2307,6 +3843,11 @@
           "default": null,
           "title": "Follow Up Run Id"
         },
+        "outcome": {
+          "default": "Awaiting review",
+          "title": "Outcome",
+          "type": "string"
+        },
         "question": {
           "anyOf": [
             {
@@ -2330,6 +3871,18 @@
           ],
           "default": null,
           "title": "Reason"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution"
         },
         "review_required": {
           "const": true,
@@ -2365,6 +3918,17 @@
           "default": "1.0",
           "title": "Schema Version",
           "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionSubject"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "title": "ReviewSection",
@@ -2378,6 +3942,13 @@
             "type": "string"
           },
           "title": "Accepted",
+          "type": "array"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/Attempt"
+          },
+          "title": "Attempts",
           "type": "array"
         },
         "checks": {
@@ -2460,6 +4031,13 @@
             "type": "string"
           },
           "title": "Selected Evidence",
+          "type": "array"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/$defs/Suggestion"
+          },
+          "title": "Suggestions",
           "type": "array"
         }
       },
@@ -2638,6 +4216,115 @@
       "title": "RunDeclaration",
       "type": "object"
     },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "cause_grade": {
+          "$ref": "#/$defs/Grade"
+        },
+        "changed_premises": {
+          "items": {
+            "$ref": "#/$defs/PremiseChange"
+          },
+          "title": "Changed Premises",
+          "type": "array"
+        },
+        "diagnosis": {
+          "enum": [
+            "cause_supported",
+            "cause_needs_evidence",
+            "outside_scope"
+          ],
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "excluded": {
+          "$ref": "#/$defs/ExcludedSource"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "kept_statements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kept Statements",
+          "type": "array"
+        },
+        "lost_statements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lost Statements",
+          "type": "array"
+        },
+        "proposal": {
+          "enum": [
+            "still_supported",
+            "withheld",
+            "cannot_assess"
+          ],
+          "title": "Proposal",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "remaining_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Remaining Ids",
+          "type": "array"
+        },
+        "request": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request"
+        },
+        "role": {
+          "enum": [
+            "change_proof",
+            "diagnosis_proof",
+            "control"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "role",
+        "excluded",
+        "diagnosis",
+        "cause_grade",
+        "proposal",
+        "explanation"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
     "Severity": {
       "enum": [
         "S1",
@@ -2652,7 +4339,6 @@
     },
     "SeverityFactor": {
       "additionalProperties": false,
-      "description": "One thing that severity depends on: what the records say about it, and whether it makes matters worse.",
       "properties": {
         "evidence_ids": {
           "items": {
@@ -2780,6 +4466,102 @@
       "title": "Statement",
       "type": "object"
     },
+    "Suggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "title": "Capability",
+          "type": "string"
+        },
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "outcome": {
+          "default": "skipped",
+          "enum": [
+            "cited",
+            "returned",
+            "executed",
+            "already_read",
+            "skipped"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resource": {
+          "title": "Resource",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "rule_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Rank"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "default": "order",
+          "enum": [
+            "order",
+            "mechanism"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "check",
+        "capability",
+        "resource"
+      ],
+      "title": "Suggestion",
+      "type": "object"
+    },
     "TimeInterval": {
       "additionalProperties": false,
       "properties": {
@@ -2861,6 +4643,65 @@
       "title": "TimelineEntry",
       "type": "object"
     },
+    "ValidationStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "const": "rehearsal",
+          "default": "rehearsal",
+          "title": "Check",
+          "type": "string"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "finding": {
+          "title": "Finding",
+          "type": "string"
+        },
+        "needed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Needed"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "passed",
+            "failed",
+            "unavailable",
+            "skipped",
+            "inapplicable"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "required",
+        "complete",
+        "finding"
+      ],
+      "title": "ValidationStatus",
+      "type": "object"
+    },
     "Verdict": {
       "enum": [
         "REAL",
@@ -2886,6 +4727,17 @@
     "ai_contribution": {
       "$ref": "#/$defs/AiContribution"
     },
+    "challenge": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Challenge"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "diagnosis": {
       "$ref": "#/$defs/Diagnosis"
     },
@@ -2908,6 +4760,17 @@
     },
     "observation": {
       "$ref": "#/$defs/Observation"
+    },
+    "prevention": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Guard"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "recommendation": {
       "$ref": "#/$defs/Recommendation"

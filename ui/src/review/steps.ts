@@ -58,7 +58,7 @@ export function describe(event: TraceEvent): Step {
           )
         : step("Proposal refused", `${words(detail.rejected_planner_proposal)}: ${reason}`);
     case "model_call":
-      return step("Ask the local model", `${words(p.question)} ${pretty(words(p.outcome))}`.trim());
+      return step("Ask the model", `${words(p.question)} ${pretty(words(p.outcome))}`.trim());
     case "claim_rejected":
     case "claim_removed":
       return step("Reject a claim", `${words(detail.claim_id)} ${pretty(words(detail.relation))}`, "warn");
@@ -68,11 +68,21 @@ export function describe(event: TraceEvent): Step {
       return step("Budget reached", words(detail.limit), "warn");
     case "degraded":
       return step("Continue without a part", reason, "warn");
+    case "run_stopped":
+      return step("Stop the investigation", reason, "warn");
     case "conclusion":
       return step(
         "Conclude",
         `${pretty(words(p.outcome))}. ${words(detail.root_cause)} Confidence ${words(detail.confidence)}, severity ${words(detail.severity)}.`,
       );
+    case "change_rehearsed":
+      return step("Rehearse the change", words(detail.summary) || pretty(words(p.outcome)));
+    case "check_replayed":
+      return step("Replay an earlier check", words(detail.summary));
+    case "challenge_assessed":
+      return p.outcome === "available"
+        ? step("Challenge the change", `Weighed again without ${ids.length} of the records already read`)
+        : step("Challenge the change", `Not available: ${reason || "no change is proposed"}`);
     case "package_published":
       return step("Hand over for review", `Revision ${words(detail.revision)} waits for a person's decision`);
     default:

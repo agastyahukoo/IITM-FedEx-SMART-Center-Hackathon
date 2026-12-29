@@ -1,0 +1,53 @@
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.panel > header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.panel > header > div {
+  min-width: 0;
+}
+.panel h2 {
+  overflow-wrap: anywhere;
+}
+.panel code {
+  color: var(--ink-faint);
+  font-size: 0.857rem;
+  overflow-wrap: anywhere;
+}
+.fit {
+  display: grid;
+  gap: 12px;
+  padding: 13px 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.panel dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+.panel dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.panel dt {
+  color: var(--ink-faint);
+}
+.panel dd {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.panel dd svg {
+  vertical-align: -1px;
+}

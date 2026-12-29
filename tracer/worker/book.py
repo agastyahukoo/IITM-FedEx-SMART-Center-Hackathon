@@ -1,3 +1,4 @@
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
@@ -8,12 +9,33 @@ from tracer.db.records import row_to_evidence
 from tracer.domain.cases import HandleView
 from tracer.domain.evidence import Derivation, Evidence
 
+EXCLUSION = re.compile(r"scope excluded (\d+) record\(s\): (.+)")
+
 
 @dataclass
 class EvidenceBook:
     items: dict[str, Evidence] = field(default_factory=dict)
     handles: dict[str, HandleView] = field(default_factory=dict)
     derivations: dict[str, Derivation] = field(default_factory=dict)
+    excluded: dict[tuple[str, str], int] = field(default_factory=dict)
+
+    def note_exclusions(self, capability: str, notes: list[str]) -> None:
+        for note in notes:
+            if found := EXCLUSION.fullmatch(note):
+                key = (capability, found[2])
+                self.excluded[key] = max(int(found[1]), self.excluded.get(key, 0))
+
+    def left_out(self, capability: str) -> str | None:
+        told = [
+            f"{count} {'names' if count == 1 else 'name'} no {reason.split()[0]} in a source that mixes them"
+            if reason.endswith("in a mixed source")
+            else f"{count} {'belongs' if count == 1 else 'belong'} to another {reason.split()[0]}"
+            if "differs" in reason
+            else f"{count} {'has' if count == 1 else 'have'} a scope that could not be verified"
+            for (name, reason), count in sorted(self.excluded.items())
+            if name == capability
+        ]
+        return ", ".join(told) or None
 
     def add(self, evidence: Evidence) -> None:
         self.items[evidence.evidence_id] = evidence
@@ -103,7 +125,7 @@ def reads_of(engine: Engine, run_id: str) -> list[dict[str, Any]]:
         rows = connection.execute(
             text(
                 "select a.capability, h.display_name, a.outcome from attempts a"
-                " join resource_handles h on h.handle = a.resource_handle where a.run_id = :r"
+                " join resource_handles h on h.handle = a.resource_handle where a.outcome <> 'unused' and a.run_id = :r"
                 " order by a.created_at, a.attempt_id"
             ),
             {"r": run_id},

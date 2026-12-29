@@ -2,16 +2,30 @@ import asyncio
 import contextlib
 import json
 import logging
+import signal
+import time
 from collections.abc import Awaitable, Callable
 
 import structlog
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import InterfaceError, OperationalError, SQLAlchemyError
 
 from tracer.common.logging import configure_logging
+from tracer.common.production import require_ready
 from tracer.common.settings import Settings, get_settings
 from tracer.common.timeutil import utcnow
+from tracer.common.transport import client_tls
+from tracer.db.access import as_run, gateway_scope
 from tracer.db.engine import worker_engine
-from tracer.db.queue import ClaimedRun, LeaseLost, claim_run, close_run, commit_stage, renew_lease
+from tracer.db.queue import (
+    LEASE_SECONDS,
+    ClaimedRun,
+    LeaseLost,
+    close_run,
+    commit_stage,
+    release_run,
+    renew_lease,
+)
 from tracer.domain.cases import BudgetState
 from tracer.model.client import (
     DisabledModelClient,
@@ -28,14 +42,15 @@ from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.gateway_client import GatewayClient, HttpGatewayClient
 from tracer.worker.graph import GraphState, build_graph
+from tracer.worker.privacy import fault
 from tracer.worker.profiles import ModelRouter
+from tracer.worker.slots import Slots
 from tracer.worker.state import WorkflowState
 from tracer.worker.trace import TraceWriter
 
 STARTUP_FIRST_DELAY_S = 2.0
 STARTUP_MAX_DELAY_S = 30.0
 HEARTBEAT_S = 30
-POLL_S = 2
 log = structlog.get_logger()
 
 
@@ -73,17 +88,34 @@ def make_context(settings: Settings, engine: Engine, gateway: GatewayClient, run
     )
 
 
-async def heartbeat(engine: Engine, run: ClaimedRun, work: asyncio.Task[None]) -> None:
+async def heartbeat(
+    engine: Engine, run: ClaimedRun, work: asyncio.Task[None], lease_s: int = LEASE_SECONDS
+) -> None:
+    pause = min(HEARTBEAT_S, lease_s / 3)
+    renewed = time.monotonic()
     while not work.done():
-        await asyncio.sleep(HEARTBEAT_S)
+        await asyncio.sleep(pause)
         try:
-            renew_lease(engine, run.run_id, run.lease_token)
+            await asyncio.to_thread(renew_lease, engine, run.run_id, run.lease_token, lease_s)
+            renewed = time.monotonic()
         except LeaseLost:
             work.cancel()
             return
+        except SQLAlchemyError as error:
+            log.warning("lease not renewed", run_id=run.run_id, error=type(error).__name__)
+            if time.monotonic() - renewed > lease_s - pause:
+                work.cancel()
+                return
 
 
 async def execute(
+    settings: Settings, engine: Engine, gateway: GatewayClient, deps: Deps, run: ClaimedRun
+) -> None:
+    with gateway_scope(run.run_id, run.lease_token):
+        await execute_scoped(settings, as_run(engine, run.run_id, run.lease_token), gateway, deps, run)
+
+
+async def execute_scoped(
     settings: Settings, engine: Engine, gateway: GatewayClient, deps: Deps, run: ClaimedRun
 ) -> None:
     with engine.connect() as connection:
@@ -121,6 +153,16 @@ async def execute(
     await graph.ainvoke(GraphState(state))
 
 
+def set_aside(engine: Engine, run: ClaimedRun, counted: bool) -> None:
+    try:
+        freed = release_run(engine, run.run_id, run.lease_token, counted)
+    except SQLAlchemyError as error:
+        log.warning("run waits for its lease to end", run_id=run.run_id, error=type(error).__name__)
+        return
+    if freed:
+        log.info("run returned to the queue", run_id=run.run_id, stage=run.last_complete_stage)
+
+
 def finish(engine: Engine, run: ClaimedRun, status: str) -> None:
     incident_status = "awaiting_review" if status == "completed" else "failed"
     close_run(engine, run.run_id, run.lease_token, status, incident_status)
@@ -130,17 +172,27 @@ async def process(
     settings: Settings, engine: Engine, gateway: GatewayClient, deps: Deps, run: ClaimedRun
 ) -> None:
     work = asyncio.create_task(execute(settings, engine, gateway, deps, run))
-    beat = asyncio.create_task(heartbeat(engine, run, work))
+    beat = asyncio.create_task(heartbeat(engine, run, work, settings.worker.lease_s))
     try:
         await work
     except asyncio.CancelledError:
-        log.warning("lease lost, abandoning run", run_id=run.run_id)
-        return
+        current = asyncio.current_task()
+        if current is None or not current.cancelling():
+            log.warning("lease lost, abandoning run", run_id=run.run_id)
+            return
+        set_aside(engine, run, counted=False)
+        raise
     except LeaseLost:
         log.warning("lease lost, abandoning run", run_id=run.run_id)
         return
-    except Exception:
-        log.exception("run failed", run_id=run.run_id)
+    except (OperationalError, InterfaceError) as error:
+        log.warning(
+            "database connection lost, run will resume", run_id=run.run_id, error=type(error).__name__
+        )
+        set_aside(engine, run, counted=True)
+        return
+    except Exception as error:
+        log.error("run failed", run_id=run.run_id, **fault(error))
         finish(engine, run, "failed")
         return
     finally:
@@ -183,22 +235,39 @@ async def verify_startup(
 async def serve(settings: Settings) -> None:
     engine = worker_engine(settings)
     registry = PlaybookRegistry.load(settings.playbooks_dir)
+    model_slots = asyncio.Semaphore(settings.model.in_flight)
     configured = settings.model.enabled and bool(settings.model.digest)
-    model: ModelClient = OllamaClient(settings.model) if configured else DisabledModelClient()
+    model: ModelClient = (
+        OllamaClient(settings.model, verify=client_tls(settings), slots=model_slots)
+        if configured
+        else DisabledModelClient()
+    )
     await verify_startup(model, limit_s=settings.model.startup_wait_s)
     deps = Deps(registry, model, PromptLibrary(settings.prompts_dir))
-    router = ModelRouter(settings, engine)
+    router = ModelRouter(settings, engine, slots=model_slots)
     gateway = HttpGatewayClient(settings)
-    log.info("worker started", playbooks=len(registry.playbooks))
-    while True:
-        run = claim_run(engine)
-        if run is None:
-            await asyncio.sleep(POLL_S)
-            continue
-        await process(settings, engine, gateway, await router.deps_for(deps, run.run_id), run)
+
+    async def investigate(run: ClaimedRun) -> None:
+        with gateway_scope(run.run_id, run.lease_token):
+            selected = await router.deps_for(deps, run.run_id)
+        await process(settings, engine, gateway, selected, run)
+
+    slots = Slots(settings.worker, engine, investigate)
+    loop = asyncio.get_running_loop()
+    for name in (signal.SIGTERM, signal.SIGINT):
+        try:
+            loop.add_signal_handler(name, slots.stop)
+        except NotImplementedError:
+            signal.signal(name, lambda *_: loop.call_soon_threadsafe(slots.stop))
+    log.info("worker started", playbooks=len(registry.playbooks), slots=settings.worker.slots)
+    await slots.serve()
+    await gateway.close()
+    log.info("worker stopped", finished=slots.finished)
 
 
 def run() -> None:
-    configure_logging()
+    settings = get_settings()
+    configure_logging(settings)
+    require_ready(settings, "worker")
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    asyncio.run(serve(get_settings()))
+    asyncio.run(serve(settings))

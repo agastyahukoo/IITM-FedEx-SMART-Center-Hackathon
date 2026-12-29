@@ -26,7 +26,8 @@
      "type": "integer",
      "unit": "USD cents",
      "nullable": false,
-     "replaces": "net_cents"
+     "replaces": "net_cents",
+     "equivalent_to": "net_cents"
     }
    ],
    "migration_note": "net_cents was renamed to net_amount_minor. Same unit (USD cents), same scale and null policy. The old name is no longer emitted."

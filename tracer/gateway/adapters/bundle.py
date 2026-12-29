@@ -1,5 +1,6 @@
 import json
 import re
+import threading
 import tomllib
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -9,8 +10,10 @@ from typing import Any
 from tracer.common.timeutil import original_offset, parse_ts
 from tracer.domain.base import SourceOutcome
 from tracer.gateway.adapters.base import AdapterResult, Discovery, RawRecord, ReadQuery
+from tracer.gateway.adapters.rows import BrokenLayout, RowIndex, field_of, index_rows
 from tracer.gateway.adapters.tidy import Shapes, tidy
 from tracer.gateway.sanitise.collapse import collapse
+from tracer.gateway.scope import SCOPE_FIELDS, SourceScope
 
 BLOCKED_NAME = re.compile(
     r"(?i)answer|solution|ground[\s_-]?truth"
@@ -20,10 +23,22 @@ BLOCKED_NAME = re.compile(
 )
 ARCHIVE_SUFFIXES = {".zip", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".rar"}
 MAX_FILE_BYTES = 8 * 1024 * 1024
+MAX_COLLECTED_BYTES = 128 * 1024 * 1024
 MAX_EACH = 10
 SUPPORTED_SCHEMAS = ("tracer-bundle/1",)
+PROVENANCE = "sources.json"
+MEMBERS = 50
+POOR = {
+    "denied": SourceOutcome.denied,
+    "timeout": SourceOutcome.timeout,
+    "unavailable": SourceOutcome.unavailable,
+    "partial": SourceOutcome.partial,
+    "pagination_incomplete": SourceOutcome.pagination_incomplete,
+}
+PARTLY = {SourceOutcome.partial, SourceOutcome.pagination_incomplete}
 
 
+KINDS_OF_WORK = ("pipeline", "task")
 KINDS = {
     "table": ("view", "materialized view", "file", "object", "bucket", "topic", "stream", "dataset", "feed"),
     "task": ("job", "operator", "step", "transform"),
@@ -66,23 +81,10 @@ def load_mappings(directory: Path) -> dict[str, Mapping]:
     return loaded
 
 
-def record_of(line: str) -> Any:
-    try:
-        return json.loads(line)
-    except json.JSONDecodeError:
-        return None
+get_path = field_of
 
 
-def get_path(record: Any, path: str) -> Any:
-    current = record
-    for part in path.split("."):
-        if not isinstance(current, dict) or part not in current:
-            return None
-        current = current[part]
-    return current
-
-
-def safe_file(root: Path, relative: str) -> Path:
+def safe_file(root: Path, relative: str, max_bytes: int = MAX_FILE_BYTES) -> Path:
     if BLOCKED_NAME.search(relative) or Path(relative).suffix.lower() in ARCHIVE_SUFFIXES:
         raise BundleError(f"rejected file name {relative!r}")
     candidate = root / relative
@@ -96,7 +98,7 @@ def safe_file(root: Path, relative: str) -> Path:
         raise BundleError(f"path escapes bundle: {relative!r}")
     if not resolved.is_file():
         raise FileNotFoundError(relative)
-    if resolved.stat().st_size > MAX_FILE_BYTES:
+    if resolved.stat().st_size > max_bytes:
         raise BundleError(f"file too large: {relative!r}")
     return resolved
 
@@ -108,13 +110,63 @@ def read_text_strict(path: Path) -> str:
         raise BundleError(f"unsupported encoding in {path.name}") from error
 
 
+@dataclass(frozen=True)
+class Provenance:
+    files: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
+    repo: dict[str, dict[str, Any]] = field(default_factory=dict)
+    capabilities: dict[str, dict[str, str]] = field(default_factory=dict)
+
+    @classmethod
+    def load(cls, root: Path) -> "Provenance":
+        try:
+            data = json.loads(read_text_strict(safe_file(root, PROVENANCE, MAX_COLLECTED_BYTES)))
+            return cls(data["files"], data["repo"], data["capabilities"])
+        except FileNotFoundError:
+            return cls()
+        except (KeyError, TypeError, ValueError) as error:
+            raise BundleError(f"unreadable record of the connected sources: {error}") from error
+
+    def place(self, file: str, index: int) -> dict[str, Any] | None:
+        return self.files.get(file, {}).get(str(index))
+
+    def judge(self, capability: str, result: AdapterResult) -> AdapterResult:
+        served = self.capabilities.get(capability, {})
+        poor = {name: POOR[said] for name, said in sorted(served.items()) if said in POOR}
+        result.notes.extend(
+            f"{name}: {'read only in part' if said in PARTLY else f'not read, {said.value}'}"
+            for name, said in poor.items()
+        )
+        if not poor:
+            if served and result.outcome is SourceOutcome.unsupported:
+                result.outcome = SourceOutcome.empty
+        elif result.records:
+            if result.outcome is SourceOutcome.ok:
+                result.outcome = SourceOutcome.partial
+        elif result.outcome in {SourceOutcome.empty, SourceOutcome.unsupported}:
+            result.outcome = next((s for s in poor.values() if s not in PARTLY), SourceOutcome.partial)
+        return result
+
+
 class BundleAdapter:
-    def __init__(self, root: Path, mappings: dict[str, Mapping], max_record_bytes: int = 65536) -> None:
+    def __init__(
+        self,
+        root: Path,
+        mappings: dict[str, Mapping],
+        max_record_bytes: int = 65536,
+        aliases: dict[str, dict[str, str]] | None = None,
+        collected: bool = False,
+    ) -> None:
         self.root = root
+        self.provenance = Provenance.load(root) if collected else Provenance()
+        self.max_file_bytes = MAX_COLLECTED_BYTES if collected else MAX_FILE_BYTES
+        self.indexes: dict[str, RowIndex] = {}
+        self.indexing = threading.Lock()
         self.mappings = mappings
         self.max_record_bytes = max_record_bytes
         self.notes: list[str] = []
         self.manifest = self.load_manifest()
+        self.aliases = aliases or {}
+        self.scope = SourceScope.bind(self.manifest, self.aliases)
         self.mapping = self.mappings.get(self.manifest.get("schema", ""))
         self.catalog_types: dict[str, str] | None = None
         self.workload_types: dict[str, str] | None = None
@@ -129,6 +181,9 @@ class BundleAdapter:
         return data
 
     def read(self, query: ReadQuery) -> AdapterResult:
+        return self.provenance.judge(query.capability, self.read_files(query))
+
+    def read_files(self, query: ReadQuery) -> AdapterResult:
         if self.mapping is None:
             return AdapterResult(
                 SourceOutcome.unsupported,
@@ -136,7 +191,12 @@ class BundleAdapter:
             )
         if query.capability in self.mapping.repo.get("capabilities", []):
             return self.read_repo(query)
-        sources = [s for s in self.mapping.sources if query.capability in s["capabilities"]]
+        sources = [
+            s
+            for s in self.mapping.sources
+            if query.capability in s["capabilities"]
+            and not (s.get("optional") and not (self.root / s["file"]).is_file())
+        ]
         if not sources:
             return AdapterResult(
                 SourceOutcome.unsupported, notes=[f"no source type maps to {query.capability}"]
@@ -163,7 +223,9 @@ class BundleAdapter:
         elif merged.records:
             merged.records.sort(key=lambda r: (r.event_time is None, r.event_time, r.locator.get("index", 0)))
             merged.outcome = (
-                SourceOutcome.partial if any("rejected" in n for n in merged.notes) else SourceOutcome.ok
+                SourceOutcome.partial
+                if any("rejected" in n or n.startswith("scope excluded ") for n in merged.notes)
+                else SourceOutcome.ok
             )
             if merged.truncated:
                 merged.outcome = SourceOutcome.pagination_incomplete
@@ -171,22 +233,33 @@ class BundleAdapter:
             merged.outcome = SourceOutcome.unavailable
         return merged
 
-    def load_records(self, source: dict[str, Any]) -> list[Any]:
-        path = safe_file(self.root, source["file"])
-        text = read_text_strict(path)
-        if source.get("format") == "jsonl":
-            return [record_of(line) for line in text.splitlines() if line.strip()]
-        data = json.loads(text)
-        key = source.get("records")
-        if key is None:
-            return list(data) if isinstance(data, list) else []
-        if not isinstance(data, dict) or key not in data:
-            raise BundleError(f"{source['file']}: expected top-level key {key!r}")
-        return list(data[key]) if isinstance(data[key], list) else []
+    def index_of(self, source: dict[str, Any]) -> RowIndex:
+        with self.indexing:
+            if source["name"] not in self.indexes:
+                path = safe_file(self.root, source["file"], self.max_file_bytes)
+                try:
+                    self.indexes[source["name"]] = index_rows(
+                        path,
+                        read_text_strict(path),
+                        source.get("records"),
+                        source.get("format") == "jsonl",
+                        {*source["match"], *(KINDS_OF_WORK if source["source_type"] == "task_run" else ())},
+                        lambda rows: self.scope.mixed_dimensions(rows, self.aliases),
+                    )
+                except BrokenLayout as error:
+                    raise BundleError(f"{source['file']}: {error}") from error
+            return self.indexes[source["name"]]
+
+    def chosen(self, source: dict[str, Any], index: RowIndex, names: set[Any], query: ReadQuery) -> list[int]:
+        wanted = source["match"]
+        if query.identity.get("type") == "alert_scope":
+            every = source["name"] == "alerts" or not wanted or source.get("whole_platform")
+            return list(range(index.count)) if every else []
+        return index.named(wanted, names)
 
     def read_source(self, source: dict[str, Any], query: ReadQuery) -> AdapterResult:
         try:
-            rows = self.load_records(source)
+            index = self.index_of(source)
         except FileNotFoundError:
             return AdapterResult(
                 SourceOutcome.unsupported, notes=[f"{source['file']} is not present in the bundle"]
@@ -196,31 +269,41 @@ class BundleAdapter:
         notes: list[str] = []
         records: list[RawRecord] = []
         names = {query.identity.get("name")} if query.identity.get("name") else set()
-        for index, row in enumerate(rows):
+        one_run = query.capability == "runs.get" and query.identity.get("type") != "alert_scope"
+        run_id = query.parameters.get("run_id") if one_run else None
+        chosen = self.chosen(source, index, names, query)
+        excluded: dict[str, int] = {}
+        for number, row in index.rows(sorted({*chosen, *index.broken})):
             if not isinstance(row, dict):
-                notes.append(f"{source['file']} record {index} rejected: not an object")
+                notes.append(f"{source['file']} record {number} rejected: not an object")
+                continue
+            if run_id is not None and row.get("run_id") != run_id:
+                continue
+            if reason := self.scope.exclusion(row, self.aliases, index.mixed):
+                excluded[reason] = excluded.get(reason, 0) + 1
                 continue
             if len(json.dumps(row)) > self.max_record_bytes:
-                notes.append(f"{source['file']} record {index} rejected: oversized")
+                notes.append(f"{source['file']} record {number} rejected: oversized")
                 continue
             if source["source_type"] == "alert" and isinstance(row.get("resource"), str):
                 row = {**row, "resource": {"name": row["resource"], "type": "unknown"}}
             elif source["source_type"] == "alert" and not isinstance(row.get("resource"), dict | None):
                 row = {k: v for k, v in row.items() if k != "resource"}
                 notes.append(
-                    f"{source['file']} record {index}: its resource is not readable and was left out"
+                    f"{source['file']} record {number}: its resource is not readable and was left out"
                 )
-            if not self.matches(source, row, names, query):
-                continue
             tidied, said = tidy(
-                source, row, self.mapping.shapes if self.mapping else {}, f"{source['file']} record {index}"
+                source, row, self.mapping.shapes if self.mapping else {}, f"{source['file']} record {number}"
             )
             notes += said
             if tidied is None:
                 continue
-            record = self.to_raw(source, tidied, index, query, notes)
+            record = self.to_raw(source, tidied, number, query, notes)
             if record is not None:
                 records.append(record)
+        notes.extend(
+            f"scope excluded {count} record(s): {reason}" for reason, count in sorted(excluded.items())
+        )
         held = self.in_force(source, records, query)
         records = [*held, *self.filter_window(records, query)]
         records.sort(key=lambda r: (r.event_time is None, r.event_time, r.locator["index"]))
@@ -240,22 +323,6 @@ class BundleAdapter:
             bytes_read=sum(len(json.dumps(r.fields)) for r in page),
         )
 
-    def matches(self, source: dict[str, Any], row: dict[str, Any], names: set[Any], query: ReadQuery) -> bool:
-        wanted = source["match"]
-        if query.identity.get("type") == "alert_scope" and source["name"] == "alerts":
-            return True
-        if query.identity.get("type") == "alert_scope":
-            return not wanted or bool(source.get("whole_platform"))
-        if not wanted:
-            return False
-        if query.capability == "runs.get" and "run_id" in query.parameters:
-            return row.get("run_id") == query.parameters["run_id"] and self.named(row, wanted, names)
-        return self.named(row, wanted, names)
-
-    @staticmethod
-    def named(row: dict[str, Any], fields: list[str], names: set[Any]) -> bool:
-        return any(isinstance(said := get_path(row, f), str) and said in names for f in fields)
-
     def to_raw(
         self, source: dict[str, Any], row: dict[str, Any], index: int, query: ReadQuery, notes: list[str]
     ) -> RawRecord | None:
@@ -274,11 +341,27 @@ class BundleAdapter:
             origin_key = origin or render_template(source["origin_key"], row)
         except KeyError:
             origin_key = f"{source['name']}:{index}"
+        scoped = {
+            key: getattr(self.scope, key) for key in SCOPE_FIELDS if getattr(self.scope, key) is not None
+        }
+        values = {
+            key: value
+            for key, value in scoped.items()
+            if key in row or source["source_type"] in {"alert", "task_run", "warehouse_job", "past_incident"}
+        }
+        place = self.provenance.place(source["file"], index)
         return RawRecord(
             source_type=source["source_type"],
-            locator={"file": source["file"], "index": index},
-            fields=row,
-            allow=source["allow"],
+            locator={
+                "file": source["file"],
+                "index": index,
+                "scope": scoped,
+                "inherited_scope": sorted(key for key in scoped if row.get(key) is None),
+                **({"source": place} if place else {}),
+            },
+            locator_key=same_record(place, str(origin_key)) if place else None,
+            fields=row | values,
+            allow=list(dict.fromkeys([*source["allow"], *values])),
             text_fields=source.get("text_fields", []),
             origin_key=str(origin_key),
             event_time=event_time,
@@ -359,7 +442,12 @@ class BundleAdapter:
             collapsed.append(
                 RawRecord(
                     source_type=first.source_type,
-                    locator={"file": source["file"], "index": group.indices[0], "indices": group.indices},
+                    locator={
+                        "file": source["file"],
+                        "index": group.indices[0],
+                        "indices": group.indices,
+                        **self.members(source["file"], group.indices),
+                    },
                     fields=merged,
                     allow=[
                         *spec["keys"],
@@ -384,10 +472,18 @@ class BundleAdapter:
             )
         return collapsed
 
+    def members(self, file: str, indices: list[int]) -> dict[str, Any]:
+        places = [p for i in indices if (p := self.provenance.place(file, i))]
+        if not places:
+            return {}
+        return {"source": places[0], "sources": [str(p.get("id")) for p in places[:MEMBERS]]}
+
     def catalog(self) -> dict[str, str]:
         if self.catalog_types is None:
             try:
-                rows = json.loads(read_text_strict(safe_file(self.root, "catalog.json"))).get("assets", [])
+                rows = json.loads(
+                    read_text_strict(safe_file(self.root, "catalog.json", self.max_file_bytes))
+                ).get("assets", [])
                 self.catalog_types = {
                     a["name"]: asset_kind(a["type"])
                     for a in rows
@@ -406,13 +502,16 @@ class BundleAdapter:
                 if source["source_type"] != "task_run":
                     continue
                 try:
-                    rows = self.load_records(source)
+                    index = self.index_of(source)
                 except (FileNotFoundError, BundleError, json.JSONDecodeError):
                     continue
-                for row in rows:
-                    for kind in ("pipeline", "task"):
-                        if isinstance(row, dict) and isinstance(row.get(kind), str):
-                            known.setdefault(row[kind], kind)
+                named = [
+                    (held[0], order, name)
+                    for order, kind in enumerate(KINDS_OF_WORK)
+                    for name, held in index.values.get(kind, {}).items()
+                ]
+                for _, order, name in sorted(named):
+                    known.setdefault(name, KINDS_OF_WORK[order])
             self.workload_types = known
         return self.workload_types
 
@@ -484,7 +583,12 @@ class BundleAdapter:
         numbered = {str(number): lines[number - 1] for number in range(start, end + 1)}
         record = RawRecord(
             source_type=str(self.mapping.repo["source_type"]) if self.mapping else "repo_file",
-            locator={"file": relative, "lines": [start, end]},
+            locator={
+                "file": relative,
+                "lines": [start, end],
+                **({"source": place} if (place := self.provenance.repo.get(relative)) else {}),
+            },
+            locator_key=same_record(place, f"{start}-{end}") if place else None,
             fields={
                 "repo": repo,
                 "path": path,
@@ -499,6 +603,11 @@ class BundleAdapter:
             injection_profile="code",
         )
         return AdapterResult(SourceOutcome.ok, records=[record], bytes_read=len(text))
+
+
+def same_record(place: dict[str, Any], mark: str) -> dict[str, Any]:
+    names = ("connector", "provider", "operation", "resource", "id", "revision")
+    return {name: place.get(name) for name in names} | {"record": mark}
 
 
 PLACEHOLDER = re.compile(r"\{([^{}]+)\}")

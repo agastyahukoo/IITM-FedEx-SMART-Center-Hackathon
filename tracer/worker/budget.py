@@ -6,6 +6,9 @@ from tracer.common.settings import BudgetConfig
 from tracer.domain.cases import BudgetState
 
 ROLES = ("planner", "diagnostician", "adviser", "narrator")
+LATER_INPUT = 3000
+LATER_OUTPUT = 500
+LEAST_WAIT_S = 30.0
 
 
 @dataclass
@@ -18,6 +21,7 @@ class BudgetManager:
     model_seconds: float = 0.0
     limits_hit: list[str] = field(default_factory=list)
     repairs: int = 0
+    thinking_tokens: int = 0
     source_calls_by_capability: dict[str, int] = field(default_factory=dict)
     inactive: set[str] = field(default_factory=set)
     cpu_started: float = field(default_factory=time.process_time)
@@ -63,7 +67,7 @@ class BudgetManager:
         if self.state.input_tokens_used + estimated_input > self.config.input_tokens:
             self.note("input token budget would be exceeded")
             return False
-        if self.state.output_tokens_used + reserved_output > self.config.output_tokens:
+        if self.written() + reserved_output > self.config.output_tokens:
             self.note("output token budget would be exceeded")
             return False
         return True
@@ -81,7 +85,23 @@ class BudgetManager:
             self.source_calls_by_capability.get(capability, 0) + attempts
         )
 
+    def spare_call(self, role: str, input_tokens: int, output_tokens: int) -> bool:
+        later = [r for r in ROLES[ROLES.index(role) + 1 :] if r not in self.inactive]
+        calls = self.config.model_calls - self.state.model_calls_used
+        share = self.config.input_tokens - self.state.input_tokens_used - input_tokens
+        spoken = self.config.output_tokens - self.written() - output_tokens
+        return (
+            calls > len(later)
+            and share >= LATER_INPUT * len(later)
+            and spoken >= LATER_OUTPUT * len(later)
+            and self.role_wait(role) >= LEAST_WAIT_S
+        )
+
+    def written(self) -> int:
+        return self.state.output_tokens_used - self.thinking_tokens
+
     def role_wait(self, role: str) -> float:
+        role = role.removesuffix("_second")
         later = [r for r in ROLES[ROLES.index(role) + 1 :] if r not in self.inactive] if role in ROLES else []
         kept = sum(self.config.role_wait_s.get(r, 0) for r in later)
         available = self.remaining_s() - self.config.reserve_s - kept
@@ -97,8 +117,15 @@ class BudgetManager:
             self.repairs += 1
 
     def record_model(
-        self, input_tokens: int | None, output_tokens: int | None, estimate: int, seconds: float, repair: bool
+        self,
+        input_tokens: int | None,
+        output_tokens: int | None,
+        estimate: int,
+        seconds: float,
+        repair: bool,
+        thinking: int = 0,
     ) -> None:
+        self.thinking_tokens += min(thinking, output_tokens or 0)
         self.state.model_calls_completed += 1
         if input_tokens is None or output_tokens is None:
             self.state.token_counts_estimated += 1

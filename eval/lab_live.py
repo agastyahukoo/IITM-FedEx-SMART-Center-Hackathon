@@ -1,7 +1,6 @@
-"""Tracer and the test platform running side by side. Break a part here and watch Tracer notice it by itself."""
-
 import argparse
 import shlex
+import shutil
 import sys
 import time
 from collections.abc import Callable
@@ -29,6 +28,16 @@ HELP = """
 
 
 PAGE = "http://127.0.0.1:8080"
+SAMPLES = {
+    "renamed_field_with_an_agreed_meaning": "docs/examples/renamed_field",
+    "renamed_field_with_a_new_meaning": "docs/examples/renamed_field_new_meaning",
+    "access_denied_without_a_recorded_change": "eval/cases/au_missing",
+    "incomplete_input_batch": "eval/cases/dp_positive",
+    "abnormal_input_volume": "eval/cases/dq_positive",
+    "memory_limit_lowered": "eval/cases/if_positive",
+    "failure_that_cleared_itself": "eval/cases/a6_self_healed",
+    "instruction_hidden_in_a_log": "eval/cases/a5_injection",
+}
 
 
 def known(client: httpx.Client) -> set[str]:
@@ -75,7 +84,8 @@ def live(ask: Callable[[], str], milestone: int = 2, model: bool = False) -> Non
     sources = output / "sources"
     make(sources)
     prepare_database("tracer_lab_tmp")
-    (output / "bundles").mkdir(parents=True)
+    for name, source in SAMPLES.items():
+        shutil.copytree(ROOT / source, output / "bundles" / name)
     settings = model_environment() if model else None
     env = environment("tracer_lab_tmp", milestone, output / "bundles", sources, output, settings)
     env |= {"TRACER_MONITOR__INTERVAL_S": str(LOOK_EVERY_S)}
@@ -123,7 +133,9 @@ def live(ask: Callable[[], str], milestone: int = 2, model: bool = False) -> Non
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Tracer and the test platform running side by side. Break a part here and watch Tracer notice it by itself."
+    )
     parser.add_argument("--milestone", type=int, choices=(1, 2), default=2)
     parser.add_argument("--model", action="store_true", help="use the verified local model")
     args = parser.parse_args()

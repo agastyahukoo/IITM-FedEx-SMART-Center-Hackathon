@@ -1,31 +1,25 @@
-import * as Switch from "@radix-ui/react-switch";
 import { ArrowLeft, Search, ShieldAlert } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "../components/Button";
 import { Notice } from "../components/Notice";
 import { Spinner } from "../components/Spinner";
+import { Toggle } from "../components/Toggle";
 import { modelsApi, problemText } from "./api";
-import type { BrowseItem, Download, InstalledModel } from "./types";
-import { ModelCard } from "./ModelCard";
-import { fromBrowse, type CardModel } from "./view";
+import type { BrowseItem, InstalledModel } from "./types";
+import { ModelRow, type RowActions } from "./ModelRow";
+import { fromBrowse } from "./view";
+import list from "./ModelRow.module.css";
 import styles from "./BrowsePanel.module.css";
 
 interface Props {
   offline: boolean;
   installed: InstalledModel[];
-  download: Download | null;
-  downloadBusy: boolean;
-  onDownload: (model: CardModel) => void;
-  onCancel: () => void;
-  onTest: (model: CardModel) => void;
-  onActivate: (model: CardModel) => void;
-  onDelete: (model: CardModel) => void;
-  readOnly: boolean;
+  actions: RowActions;
 }
 
 type Source = "ollama" | "huggingface";
 
-export function BrowsePanel({ offline, installed, download, downloadBusy, onDownload, onCancel, onTest, onActivate, onDelete, readOnly }: Props) {
+export function BrowsePanel({ offline, installed, actions }: Props) {
   const [advanced, setAdvanced] = useState(false);
   const [source, setSource] = useState<Source>("ollama");
   const [query, setQuery] = useState("");
@@ -69,16 +63,14 @@ export function BrowsePanel({ offline, installed, download, downloadBusy, onDown
   return (
     <div className={styles.panel}>
       <div className={styles.toggle}>
-        <Switch.Root id="advanced" className={styles.switch} checked={advanced} onCheckedChange={setAdvanced}>
-          <Switch.Thumb className={styles.thumb} />
-        </Switch.Root>
+        <Toggle id="advanced" checked={advanced} onChange={setAdvanced} />
         <label htmlFor="advanced">
           <strong>Advanced</strong>
           <span>Search the public Ollama library and Hugging Face for any model.</span>
         </label>
       </div>
       {!advanced && (
-        <p className={styles.hint}>Turn on Advanced to search beyond Tracer's curated list. Curated models are on the Recommended tab.</p>
+        <p className="muted">Turn on Advanced to search beyond Tracer's curated list. Curated models are on the Recommended tab.</p>
       )}
       {advanced && offline && (
         <Notice kind="offline" title="Browsing is off">
@@ -91,14 +83,13 @@ export function BrowsePanel({ offline, installed, download, downloadBusy, onDown
             Models found here have not been reviewed. Check the licence on the model page, and test every model before using it.
           </Notice>
           <form className={styles.search} onSubmit={(event) => void search(event)} role="search">
-            <div className={styles.segment} role="radiogroup" aria-label="Where to search">
+            <div className="segment" role="radiogroup" aria-label="Where to search">
               {(["ollama", "huggingface"] as const).map((value) => (
                 <button
                   key={value}
                   type="button"
                   role="radio"
                   aria-checked={source === value}
-                  className={source === value ? styles.on : ""}
                   onClick={() => setSource(value)}
                 >
                   {value === "ollama" ? "Ollama library" : "Hugging Face"}
@@ -120,7 +111,7 @@ export function BrowsePanel({ offline, installed, download, downloadBusy, onDown
           {problem && <Notice kind="error" title="Something went wrong">{problem}</Notice>}
           {loading && <Spinner label="Looking…" />}
           {!chosen && results && results.length === 0 && !loading && (
-            <p className={styles.hint}>Nothing matched that search.</p>
+            <p className="muted">Nothing matched that search.</p>
           )}
           {!chosen && results && results.length > 0 && (
             <ul className={styles.results} aria-label="Search results">
@@ -141,27 +132,15 @@ export function BrowsePanel({ offline, installed, download, downloadBusy, onDown
                 Back to results
               </Button>
               <h3>{chosen.title}</h3>
-              {variants && variants.length === 0 && <p className={styles.hint}>No downloadable versions with a known size were found.</p>}
-              <div className={styles.grid}>
-                {variants?.map((variant) => {
-                  const card = fromBrowse(variant, installed);
-                  return (
-                    <ModelCard
-                      key={card.key}
-                      model={card}
-                      download={download?.name === card.name ? download : null}
-                      readOnly={readOnly}
-                      downloadBlocked={null}
-                      busy={downloadBusy}
-                      onDownload={onDownload}
-                      onCancel={onCancel}
-                      onTest={onTest}
-                      onActivate={onActivate}
-                      onDelete={onDelete}
-                    />
-                  );
-                })}
-              </div>
+              {variants && variants.length === 0 && <p className="muted">No downloadable versions with a known size were found.</p>}
+              {variants && variants.length > 0 && (
+                <div className={list.list}>
+                  {variants.map((variant) => {
+                    const row = fromBrowse(variant, installed);
+                    return <ModelRow key={row.key} model={row} {...actions} />;
+                  })}
+                </div>
+              )}
             </div>
           )}
         </>

@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import Engine
 
 from eval.inprocess import Engines, Runner, settings_for
+from tracer.domain.reasoning import RecommendationStatus
 from tracer.playbooks.registry import PlaybookError, PlaybookRegistry
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,7 +82,9 @@ def test_a_playbook_without_a_defining_fact_cannot_raise_certainty(
     stock, extended = packages["stock"], packages["with_lease"]
     assert extended["observation"]["verdict"] == stock["observation"]["verdict"] == "REAL"
     assert extended["diagnosis"]["cause_grade"] != "High"
-    assert extended["recommendation"]["status"] != "proposed"
+    advice = extended["recommendation"]
+    assert advice["status"] != RecommendationStatus.proposed_not_applied.value
+    assert advice["proposed_change"] is None and advice["before_after"] is None
     assert extended["diagnosis"]["initiating_event"] in (None, {}, [])
 
 

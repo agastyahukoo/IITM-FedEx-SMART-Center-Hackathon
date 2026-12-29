@@ -1,5 +1,3 @@
-"""Start the platform healthy, or break it. The truth is kept apart from the records the agent may read."""
-
 import argparse
 import json
 import random
@@ -60,12 +58,15 @@ def make(
     fault = random.Random(seed).choice(alarming) if name == "surprise" else FAULTS.get(str(name))
     truth = build(sources / PROJECT, seed, datetime.now(UTC), fault, component, hide)
     TRUTH.parent.mkdir(parents=True, exist_ok=True)
-    TRUTH.write_text(json.dumps(truth, indent=1) + "\n")
+    TRUTH.write_text(json.dumps(truth, indent=1) + "\n", newline="\n")
     return truth
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="testplatform.lab", description=__doc__)
+    parser = argparse.ArgumentParser(
+        prog="testplatform.lab",
+        description="Start the platform healthy, or break it. The truth is kept apart from the records the agent may read.",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="show every fault and the components it can strike")
     commands.add_parser("truth", help="show what was really broken")

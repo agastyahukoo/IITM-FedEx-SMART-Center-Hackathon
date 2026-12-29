@@ -64,6 +64,13 @@ def test_missing_tool_means_no_gpu() -> None:
     assert read_gpus(missing, "x86_64", "Linux")[0] == "none"
 
 
+def test_a_tool_that_may_not_be_run_means_no_gpu() -> None:
+    def denied(argv: list[str]) -> Completed:
+        raise PermissionError
+
+    assert read_gpus(denied, "AMD64", "Windows")[0] == "none"
+
+
 def test_apple_silicon_and_arm_are_reported_clearly() -> None:
     def missing(argv: list[str]) -> Completed:
         raise FileNotFoundError

@@ -7,12 +7,18 @@ import { chromium, type Browser, type BrowserContext, type Page } from "playwrig
 import { startFakeServer, type FakeServer } from "./fake-server.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const PORT = 4179;
+const PORT = Number(process.env["E2E_PORT"] ?? 4179);
 const BASE = `http://127.0.0.1:${PORT}`;
 const QWEN8 = "qwen3:8b-q4_K_M";
 const QWEN4 = "qwen3:4b-q4_K_M";
 const LLAMA = "llama3.1:8b-instruct-q4_K_M";
 const shots = process.env["SHOTS"] ? join(here, "..", "..", "runs", "screens") : null;
+
+const GOLDEN = JSON.parse(readFileSync(join(here, "golden-package.json"), "utf8")) as {
+  identity: { incident_id: string };
+  review: { subject: { text: string }; brief: { component: string; objection: { text: string }; decisive: { evidence_id: string } } };
+  challenge: { scenarios: { role: string; explanation: string; proposal: "withheld" | "still_supported" | "cannot_assess" }[] };
+};
 
 let fake: FakeServer;
 let browser: Browser;
@@ -23,8 +29,17 @@ async function reset(options: Record<string, unknown> = {}): Promise<void> {
   await fetch(`${BASE}/__reset`, { method: "POST", body: JSON.stringify(options) });
 }
 
-async function state(): Promise<{ installed: string[]; active: string | null; reviewers: string[]; setup: { step: number; completed: boolean } }> {
-  return (await fetch(`${BASE}/__state`)).json() as Promise<{ installed: string[]; active: string | null; reviewers: string[]; setup: { step: number; completed: boolean } }>;
+interface State {
+  installed: string[];
+  active: string | null;
+  reviewers: string[];
+  setup: { step: number; completed: boolean };
+  writes: number;
+  decided: { decision_state: string; question: string | null; reason: string | null } | null;
+}
+
+async function state(): Promise<State> {
+  return (await fetch(`${BASE}/__state`)).json() as Promise<State>;
 }
 
 async function shot(name: string): Promise<void> {
@@ -70,6 +85,35 @@ async function signIn(user: string, password: string): Promise<void> {
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
+const GROUP: Record<string, string> = { Code: "Change", "Risks & checks": "Change", Evidence: "Investigation", Timeline: "Investigation", Hypotheses: "Investigation" };
+
+const section = (name: string) => page.getByRole("navigation", { name: GROUP[name] ? `${GROUP[name]} views` : "Investigation sections" }).getByRole("link", { name, exact: true });
+
+async function openSection(name: string): Promise<void> {
+  if (GROUP[name]) await page.getByRole("navigation", { name: "Investigation sections" }).getByRole("link", { name: GROUP[name], exact: true }).click();
+  await section(name).click();
+  await page.waitForFunction((title) => Array.from(document.querySelectorAll(".detail nav [aria-current=page], .sections [aria-current=page]")).some((link) => link.textContent === title), name);
+}
+
+const cited = () => page.locator(".summary .why .refs button");
+
+async function showRecords(): Promise<void> {
+  await page.locator(".summary .why .refs .count").click();
+}
+
+const sideways = (): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+const dialogs = (): Promise<string[]> =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll("[role=dialog]")).map((d) => `${d.querySelector("h2")?.textContent ?? ""}${d.closest("[aria-hidden=true]") ? " (hidden)" : ""}`),
+  );
+
+async function openGolden(user: string, password: string): Promise<void> {
+  await page.goto(`${BASE}/#/incidents/${GOLDEN.identity.incident_id}`);
+  await signIn(user, password);
+  await page.getByRole("region", { name: "Summary of the incident" }).waitFor();
+}
+
 async function open(viewport = { width: 1366, height: 768 }): Promise<void> {
   context = await browser.newContext({ viewport, deviceScaleFactor: shots ? 2 : 1, reducedMotion: shots ? "reduce" : "no-preference" });
   page = await context.newPage();
@@ -98,7 +142,93 @@ afterEach(async () => {
   await context?.close();
 });
 
+describe("Tracer's own window", () => {
+  const asked = () => page.evaluate(() => (window as unknown as { asked: string[] }).asked.splice(0));
+  const told = (detail: object) => page.evaluate((d) => window.dispatchEvent(new CustomEvent("tracer-window", { detail: d })), detail);
+
+  it("draws no title bar in a browser", async () => {
+    await page.goto(BASE);
+    await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+    assert.equal(await page.getByRole("button", { name: "Minimise" }).count(), 0);
+  });
+
+  it("puts the menus and window buttons in one bar that stays on top", async () => {
+    await page.addInitScript(() => {
+      const seen: string[] = [];
+      Object.assign(window, { tracerWindow: true, asked: seen, open: (address: string) => void seen.push(address) });
+    });
+    await page.goto(BASE);
+    await page.getByLabel("Username").waitFor();
+    await page.mouse.click(300, 12);
+    assert.deepEqual(await asked(), ["/window/drag"], "the space above the logo moves the window before sign-in");
+    await signIn("rita", "rita-pass");
+    await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
+    await told({ maximised: false });
+    for (const name of ["Minimise", "Maximise", "Close"]) await page.getByRole("button", { name, exact: true }).click();
+    assert.deepEqual(await asked(), ["/window/minimise", "/window/maximise", "/window/close"]);
+    await told({ maximised: true });
+    await page.getByRole("button", { name: "Restore" }).waitFor();
+
+    const bar = page.locator("#window header");
+    const box = (await bar.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + 15);
+    assert.deepEqual(await asked(), ["/window/drag"]);
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + 15);
+    assert.deepEqual(await asked(), ["/window/drag", "/window/maximise"]);
+
+    await page.getByRole("button", { name: "File" }).click();
+    await page.getByRole("menuitem", { name: "Add a folder of exports…" }).click();
+    await page.getByRole("button", { name: "Demo" }).click();
+    await page.getByRole("menuitem", { name: "Break the demo parcel hub" }).click();
+    assert.deepEqual(await asked(), ["/window/import", "/window/break"]);
+
+    await told({ text: "The demo parcel hub runs normally again.", kind: "info" });
+    await page.getByText("runs normally again").waitFor();
+    await shot("window");
+    await checkContrast();
+    await page.getByRole("button", { name: "Dismiss message" }).click();
+    assert.equal(await page.getByText("runs normally again").count(), 0);
+
+    assert.equal(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight), true);
+    const rail = (await page.locator(".rail").boundingBox())!;
+    assert.equal(rail.y, 0, "the sidebar reaches the top of the window");
+    assert.equal(box.x, rail.width, "the bar starts where the sidebar ends");
+    assert.equal((await page.locator("#main").boundingBox())!.y, box.height);
+    await page.mouse.click(rail.width - 20, 20);
+    assert.deepEqual(await asked(), ["/window/drag"], "the top of the sidebar moves the window too");
+  });
+});
+
 describe("first-run onboarding", () => {
+  it("creates the first account only from the address that Tracer's own window opens", async () => {
+    const setupToken = "only-the-window-knows-this";
+    await reset({ setupToken, noEngine: true });
+    await page.goto(BASE);
+    await page.getByText("Open Tracer from its own window").waitFor();
+    assert.equal(await page.getByRole("textbox").count(), 0);
+    await page.goto(`${BASE}/#/start/${setupToken}`);
+    await page.reload();
+    await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+    await checkContrast();
+    const create = page.getByRole("button", { name: "Create account" });
+    await page.getByLabel("Password", { exact: true }).fill("my admin pass");
+    await page.getByLabel("Repeat the password").fill("my admin pass");
+    await create.click();
+    await page.getByRole("alert").getByText("must not contain the username").waitFor();
+    await page.getByLabel("Password", { exact: true }).fill("correct horse 9");
+    await create.click();
+    await page.getByRole("alert").getByText("do not match").waitFor();
+    await page.getByLabel("Repeat the password").fill("correct horse 9");
+    await create.click();
+    await page.getByRole("heading", { name: "Check this computer" }).waitFor();
+    assert.doesNotMatch(page.url(), new RegExp(setupToken));
+    await page.getByText("An AI model is optional").waitFor();
+    await page.getByRole("button", { name: "Check again" }).waitFor();
+    await checkContrast();
+    await page.getByRole("button", { name: "Set up without a model" }).click();
+    await page.getByRole("heading", { name: "Create the first reviewer" }).waitFor();
+  });
+
   it("walks an administrator through the four steps to the sample incident", async () => {
     await page.goto(BASE);
     await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
@@ -268,7 +398,6 @@ describe("first-run onboarding", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.type("admin-pass");
     await page.keyboard.press("Enter");
-    const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     await page.getByText("Step 1 of 4 · Hardware").waitFor();
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Check this computer");
@@ -293,6 +422,27 @@ describe("first-run onboarding", () => {
     await page.getByRole("heading", { name: "Create the first reviewer" }).waitFor();
     assert.ok((await sideways()) <= 0, "reviewer step scrolls sideways");
     await shot("narrow-4-reviewer");
+  });
+
+  it("finishes without a model when the administrator chooses rules only", async () => {
+    await page.goto(BASE);
+    await signIn("admin", "admin-pass");
+    await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
+    await page.getByRole("button", { name: "Set up without a model" }).click();
+    await page.getByLabel("Reviewer username").fill("maya");
+    await page.getByLabel("Password", { exact: true }).fill("a long enough password");
+    await page.getByLabel("Repeat the password").fill("a long enough password");
+    await page.getByRole("button", { name: "Create reviewer" }).click();
+    await page.getByRole("heading", { name: "Setup is complete" }).waitFor();
+    await page.getByText("Rules only").waitFor();
+    await checkContrast();
+    await shot("4c-rules-only");
+    await page.getByRole("button", { name: "Run the sample incident" }).click();
+    await page.getByRole("heading", { name: "Investigating" }).waitFor();
+    const seen = await state();
+    assert.equal(seen.setup.completed, true);
+    assert.equal(seen.active, null);
+    assert.deepEqual(seen.installed, []);
   });
 
   it("disables downloads and says why when offline", async () => {
@@ -333,7 +483,8 @@ describe("model manager", () => {
     assert.equal((await state()).active, QWEN4);
     await shot("manager-switched");
 
-    await page.getByRole("article", { name: "Qwen3 8B" }).getByRole("button", { name: "Delete Qwen3 8B" }).click();
+    await page.getByRole("button", { name: "Qwen3 8B", exact: true }).click();
+    await page.getByRole("complementary", { name: "About Qwen3 8B" }).getByRole("button", { name: "Delete Qwen3 8B" }).click();
     await page.getByRole("alertdialog").getByText("Delete Qwen3 8B?").waitFor();
     await shot("manager-delete");
     await page.getByRole("button", { name: "Delete model" }).click();
@@ -428,6 +579,109 @@ describe("model manager", () => {
   });
 });
 
+describe("the model engine and online services", () => {
+  const seeded = { completed: true, installed: [QWEN8], active: QWEN8 };
+
+  it("offers Ollama when it is missing and starts it when it is only stopped", async () => {
+    await reset({ completed: true, noEngine: true });
+    await page.goto(`${BASE}/#/models`);
+    await signIn("admin", "admin-pass");
+    const engine = page.getByRole("region", { name: "Model engine" });
+    await engine.getByText("Not installed").waitFor();
+    assert.equal(await engine.getByRole("link", { name: "Get Ollama" }).getAttribute("href"), "https://example.org/ollama");
+    assert.equal(await page.getByRole("alert").count(), 0, "a missing engine is a step to take, not an error");
+    await page.getByRole("tab", { name: "Recommended" }).click();
+    assert.equal(await page.getByRole("button", { name: "Needs Ollama" }).first().isDisabled(), true);
+    await checkContrast();
+    await shot("engine-missing");
+    await reset({ ...seeded, stoppedEngine: true });
+    await page.reload();
+    await engine.getByText("Not running", { exact: true }).waitFor();
+    await engine.getByRole("button", { name: "Start Ollama" }).click();
+    await engine.getByText("Running", { exact: true }).waitFor();
+    await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
+  });
+
+  it("waits for a model service that starts after the page", async () => {
+    await reset({ lateRequests: 12 });
+    await page.goto(BASE);
+    await signIn("admin", "admin-pass");
+    await page.getByText("Checking this computer…").waitFor();
+    assert.equal(await page.getByRole("alert").count(), 0);
+    await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
+    await reset({ ...seeded, lateRequests: 12 });
+    await page.goto(`${BASE}/#/models`);
+    await page.reload();
+    await page.getByRole("region", { name: "Model engine" }).getByText("Running", { exact: true }).waitFor();
+    await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
+    assert.equal(await page.getByRole("alert").count(), 0);
+  });
+
+  it("connects an online service only with a key and a clear agreement", async () => {
+    await reset(seeded);
+    await page.goto(`${BASE}/#/models`);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("tab", { name: "Online" }).click();
+    await page.getByRole("list", { name: "Online services" }).getByRole("button", { name: /OpenAI/ }).click();
+    await page.getByRole("list", { name: "Online services" }).getByRole("button", { name: /^Claude/ }).click();
+    const service = page.getByRole("region", { name: "Claude" });
+    const connect = service.getByRole("button", { name: "Connect" });
+    await service.getByLabel("API key").fill("short");
+    assert.equal(await connect.isDisabled(), true);
+    await service.getByRole("checkbox", { name: /send masked evidence.*api\.anthropic\.com/ }).check();
+    await checkContrast();
+    await shot("online-connect");
+    await connect.click();
+    await service.getByText("does not look like a complete key").waitFor();
+    await service.getByLabel("API key").fill("sk-example-000000000000000000004f2a");
+    await connect.click();
+    await service.getByText("4f2a").waitFor();
+    assert.equal(await page.getByText("sk-example").count(), 0);
+    await service.getByRole("article", { name: "Claude Opus 5.6" }).getByRole("button", { name: "Test model" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Set active" }).click();
+    await page.getByText("claude-opus-5-6 is now the active model").waitFor();
+    await page.getByRole("region", { name: "Active model" }).getByText("Masked evidence of new investigations is sent to api.anthropic.com.").waitFor();
+    await checkContrast();
+    await shot("online-active");
+    await page.getByRole("button", { name: /Active model claude-opus-5-6/ }).click();
+    await page.getByRole("menu").getByText("Online, Claude").waitFor();
+    await page.keyboard.press("Escape");
+    await service.getByRole("button", { name: "Disconnect" }).click();
+    await service.getByLabel("API key").waitFor();
+  });
+
+  it("lists every allowed connection in the settings and lets an administrator stop one", async () => {
+    await reset({ ...seeded, connected: ["openai"] });
+    await page.goto(BASE);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("link", { name: "Settings", exact: true }).click();
+    await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Connections" }).click();
+    const list = page.getByRole("list", { name: "Allowed connections" });
+    for (const host of ["registry.ollama.ai", "huggingface.co", "api.anthropic.com", "api.openai.com"]) await list.getByText(host, { exact: true }).waitFor();
+    assert.equal(await list.getByRole("switch", { name: "Allow Claude" }).isDisabled(), true);
+    const openai = list.getByRole("switch", { name: "Allow OpenAI" });
+    assert.equal(await openai.getAttribute("aria-checked"), "true");
+    await openai.click();
+    await page.getByText("OpenAI: stopped by admin").waitFor();
+    assert.equal(await openai.getAttribute("aria-checked"), "false");
+    await list.getByRole("switch", { name: "Allow Model downloads" }).click();
+    await page.getByText("Model downloads: stopped by admin").waitFor();
+    await checkContrast();
+    await shot("connections");
+    await page.goto(`${BASE}/#/models`);
+    await page.getByRole("tab", { name: "Recommended" }).click();
+    await page.getByRole("button", { name: "Downloads off" }).first().waitFor();
+  });
+
+  it("keeps the connections away from a reviewer", async () => {
+    await reset(seeded);
+    await page.goto(`${BASE}/#/account/connections`);
+    await signIn("rita", "rita-pass");
+    await page.getByRole("heading", { name: "Change your password" }).waitFor();
+    assert.equal(await page.getByRole("link", { name: "Connections" }).count(), 0);
+  });
+});
+
 describe("incident review", () => {
   const seeded = { completed: true, installed: [QWEN8, QWEN4], active: QWEN8 };
 
@@ -440,9 +694,9 @@ describe("incident review", () => {
     const first = golden.diagnosis.narrative[0]?.cites[0] ?? "";
     const claim = golden.diagnosis.claims.find((c) => c.claim_id === first);
     assert.ok(claim);
-    await page.goto(`${BASE}/#/incidents/${golden.identity.incident_id}`);
+    await page.goto(`${BASE}/#/incidents/${golden.identity.incident_id}/usage`);
     await signIn("rita", "rita-pass");
-    await page.getByRole("heading", { name: "Summary" }).waitFor();
+    await page.getByRole("heading", { name: "Written summary" }).waitFor();
     await page.getByRole("button", { name: "Evidence " + first }).first().click();
     const drawer = page.getByRole("dialog");
     await drawer.getByRole("heading", { name: "Claim " + first }).waitFor();
@@ -467,24 +721,264 @@ describe("incident review", () => {
     const golden = JSON.parse(readFileSync(join(here, "golden-package.json"), "utf8")) as {
       identity: { incident_id: string };
       evidence: { records: { evidence_id: string; source_type: string }[] };
-      recommendation: { prerequisites: string[]; stop_conditions: string[]; affected_components: { name: string }[] };
+      recommendation: {
+        prerequisites: string[];
+        stop_conditions: string[];
+        affected_components: { name: string }[];
+        rehearsal: { summary: string; assumptions: string[] };
+      };
+      prevention: { summary: string };
     };
     const advice = golden.recommendation;
     assert.ok(advice.stop_conditions.length > 1 && advice.affected_components.length > 1);
     await page.goto(`${BASE}/#/incidents/${golden.identity.incident_id}`);
     await signIn("rita", "rita-pass");
-    const cited = page.locator("section.overview .why .refs button");
-    await cited.first().waitFor();
-    const chips = await cited.allInnerTexts();
+    await showRecords();
+    const chips = await cited().allInnerTexts();
     const shown = new Map(golden.evidence.records.map((r) => [r.evidence_id, r.source_type]));
     assert.ok(chips.length > 3 && chips.every((c) => !["alert", "freshness_sample"].includes(shown.get(c) ?? "") && !c.startsWith("D")), chips.join());
     assert.ok(chips.some((c) => shown.get(c) === "schema_snapshot"), chips.join());
-    await page.getByRole("button", { name: "Review risks and checks" }).click();
-    for (const title of ["Affected components", "Risks", "Validation plan · not executed", "Stop conditions", "Rollback"])
+    await page.getByRole("button", { name: "Risks and checks" }).click();
+    for (const title of ["Look at before acting", "Look at after acting", "Would receive the change", "Risks", "Validation plan · not executed", "Stop conditions", "Rollback", "Catch it next time"])
       await page.getByRole("heading", { name: title }).waitFor();
     for (const line of [...advice.stop_conditions, ...advice.prerequisites]) await page.getByText(line).first().waitFor();
     for (const one of advice.affected_components) await page.getByText(one.name).first().waitFor();
+    const tried = page.getByRole("region", { name: "Rehearsal of the change" });
+    await tried.getByText(advice.rehearsal.summary).waitFor();
+    assert.equal(await tried.locator("ol > li").count(), 3);
+    assert.equal(await tried.locator("li.stopped").count(), 1);
+    await tried.getByText("What this does and does not show").click();
+    for (const line of advice.rehearsal.assumptions) await tried.getByText(line).waitFor();
+    const check = page.getByRole("region", { name: "Catch it next time" });
+    await check.getByText(golden.prevention.summary).waitFor();
+    assert.equal(await check.locator("li.fires").count(), 1);
     await checkContrast();
+    await shot("proposal");
+  });
+
+  it("leads with the component, the consequence and one link to the deciding record", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const { brief } = GOLDEN.review;
+    await page.getByRole("heading", { level: 1, name: brief.component }).waitFor();
+    const summary = page.getByRole("region", { name: "Summary of the incident" });
+    const key = page.getByLabel("Key facts");
+    await page.locator(".marks").getByText("Real incident").waitFor();
+    for (const label of ["Delay", "Impact", "Cause confidence", "Advice confidence"]) await key.getByText(label, { exact: true }).waitFor();
+    for (const label of ["Strongest objection", "Settle first"]) await summary.getByText(label, { exact: true }).waitFor();
+    await summary.getByText(brief.objection.text).waitFor();
+    assert.equal(await summary.locator("figure").count(), 1, "the change stands beside the cause");
+    await checkContrast();
+    await shot("decision");
+    await summary.getByRole("button", { name: /Open the deciding record/ }).click();
+    await page.getByRole("dialog").getByRole("heading", { name: `Evidence ${brief.decisive.evidence_id}` }).waitFor();
+    await page.keyboard.press("Escape");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok((await sideways()) <= 0, "the decision scrolls sideways on a narrow screen");
+    await shot("decision");
+  });
+
+  it("puts the whole decision in the first view of a laptop screen", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const height = page.viewportSize()?.height ?? 0;
+    const bar = await page.getByRole("button", { name: "Approve recommendation" }).boundingBox();
+    assert.ok(bar && bar.y + bar.height <= height, "the decision is out of view");
+    for (const item of [
+      page.getByRole("heading", { level: 1 }),
+      page.locator(".marks .sev"),
+      page.getByLabel("Key facts"),
+      page.getByRole("heading", { name: "Why it failed" }),
+      page.getByRole("heading", { name: "Before you decide" }),
+      page.locator(".summary .diff .add").first(),
+    ]) {
+      const box = await item.boundingBox();
+      assert.ok(box && box.y >= 0 && box.y + box.height <= bar.y, `${await item.innerText()} is below the first view`);
+    }
+  });
+
+  it("keeps every section on its own address, readable and inside the page", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const id = GOLDEN.identity.incident_id;
+    const sizes = [{ width: 1366, height: 768 }, { width: 683, height: 384 }, { width: 390, height: 844 }];
+    for (const name of ["Overview", "Code", "Risks & checks", "Impact", "Timeline", "Hypotheses", "Evidence", "AI & activity"]) {
+      await openSection(name);
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        assert.ok((await sideways()) <= 0, `${name} scrolls sideways at ${size.width}px`);
+      }
+      await checkContrast();
+      await page.setViewportSize(sizes[0]!);
+      await shot(`section-${name.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`);
+    }
+    await page.goto(`${BASE}/#/incidents/${id}/evidence`);
+    await page.reload();
+    await page.getByRole("heading", { name: "Source records" }).waitFor();
+    assert.equal(await section("Evidence").getAttribute("aria-current"), "page");
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector(".sections [aria-current=page]")?.textContent === "AI & activity");
+  });
+
+  it("lets an engineer edit and test a draft without changing the proposal", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    await page.getByRole("button", { name: "Open the code" }).click();
+    const editor = page.getByRole("textbox", { name: /orders_stage\.sql, editable draft/ });
+    await editor.waitFor();
+    await page.locator(".cm-changedLine", { hasText: "src.net_amount_minor as net_cents" }).waitFor();
+    await page.getByText("Tracer's proposal, not applied").waitFor();
+    await page.getByRole("button", { name: "Test on made-up rows" }).click();
+    await page.getByText("Same output as before the failure").waitFor();
+    await editor.press("Control+End");
+    await editor.pressSequentially("\nlimit limit");
+    await page.getByText("Your draft", { exact: true }).waitFor();
+    await page.getByText("You have edited the draft since this test. Test it again.").waitFor();
+    await openSection("Evidence");
+    await openSection("Code");
+    await page.getByText("limit limit").waitFor();
+    const saved = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Save patch" }).click();
+    const patch = readFileSync(await (await saved).path(), "utf8");
+    assert.match(patch, /^--- a\/models\/orders_stage\.sql\n\+\+\+ b\/models\/orders_stage\.sql\n@@ -13,9 \+13,10 @@/);
+    assert.match(patch, /\+limit limit\n/);
+    await checkContrast();
+    await shot("code");
+    await page.getByRole("button", { name: "Reset" }).click();
+    await page.getByText("Tracer's proposal, not applied").waitFor();
+    assert.equal(await page.getByText("limit limit").count(), 0);
+    await page.getByRole("button", { name: "As it failed" }).click();
+    await page.getByText("Failed here: Unrecognized name: net_cents at [16:12]").waitFor();
+    assert.equal(await page.getByRole("textbox", { name: /as it failed, read only/ }).getAttribute("aria-readonly"), "true");
+    await page.getByRole("button", { name: /Data contract ct-orders-214/ }).click();
+    await page.getByRole("textbox", { name: "Data contract, read only" }).waitFor();
+    await page.getByRole("button", { name: "Approve recommendation" }).waitFor();
+  });
+
+  it("names the claims that use a record and returns focus to the citation", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    await showRecords();
+    const cite = cited().first();
+    const id = (await cite.innerText()).trim();
+    await cite.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.getByRole("dialog");
+    await drawer.getByRole("heading", { name: `Evidence ${id}` }).waitFor();
+    for (const field of ["Source", "Event time"]) await drawer.getByText(field, { exact: true }).waitFor();
+    await drawer.getByText("Observed", { exact: true }).waitFor();
+    await drawer.getByRole("heading", { name: "Used by" }).waitFor();
+    await drawer.getByRole("button", { name: /^Evidence C\d/ }).first().click();
+    await drawer.getByRole("heading", { name: /^Claim C\d/ }).waitFor();
+    await page.keyboard.press("Escape");
+    await drawer.waitFor({ state: "hidden" });
+    assert.equal(await cite.evaluate((node) => node === document.activeElement), true, "focus returns to the citation");
+  });
+
+  it("shows what the rules would choose beside what the model chose", async () => {
+    await reset({ ...seeded, modelled: true });
+    await page.goto(`${BASE}/#/incidents/${GOLDEN.identity.incident_id}/usage`);
+    await signIn("rita", "rita-pass");
+    const asked = page.locator("article.asked");
+    await asked.first().waitFor();
+    for (const label of ["Rules would choose", "Model chose", "Record returned", "What changed"]) await asked.first().getByText(label, { exact: true }).waitFor();
+    await asked.last().getByText("Fell back because", { exact: true }).waitFor();
+    await asked.last().getByText("Rejected output", { exact: true }).waitFor();
+    await checkContrast();
+    await shot("model-attempts");
+  });
+
+  it("challenges the fix from the keyboard and leaves the official decision alone", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const before = await page.getByRole("region", { name: "Summary of the incident" }).innerText();
+    const opener = page.getByRole("button", { name: "Challenge this fix" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    const bench = page.getByRole("dialog", { name: "Challenge this fix" });
+    const official = bench.getByRole("region", { name: "Original decision, official" });
+    const hypothetical = bench.getByRole("region", { name: "Without this source, hypothetical" });
+    await official.waitFor();
+    const officialText = await official.innerText();
+    await bench.getByRole("radio").first().focus();
+    for (const scenario of GOLDEN.challenge.scenarios) {
+      await bench.getByRole("status").filter({ hasText: scenario.explanation.slice(0, 60) }).waitFor();
+      await hypothetical.getByText({ withheld: "Change withheld", still_supported: "Change still proposed", cannot_assess: "Change could not be assessed" }[scenario.proposal]).waitFor();
+      assert.equal(await official.innerText(), officialText, "the original side moved");
+      await checkContrast();
+      await shot(`challenge-${scenario.role}`);
+      await page.keyboard.press("ArrowDown");
+    }
+    for (const forbidden of [/approve/i, /reject/i, /request/i, /report/i, /json/i]) assert.equal(await bench.getByRole("button", { name: forbidden }).count(), 0);
+    await bench.getByText(/0 source reads and 0 model calls/).waitFor();
+    await bench.getByRole("button", { name: /^Evidence E/ }).first().click();
+    await page.getByRole("heading", { name: /^Evidence E/ }).waitFor();
+    assert.equal((await dialogs()).length, 2, "the record opens above the comparison");
+    await page.keyboard.press("Escape");
+    for (let tries = 0; tries < 20 && (await dialogs()).length > 1; tries += 1) await page.waitForTimeout(50);
+    assert.deepEqual(await dialogs(), ["Challenge this fix"], "Escape closes the record only");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok((await sideways()) <= 0, "the comparison scrolls sideways on a narrow screen");
+    await shot("challenge");
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await bench.getByRole("button", { name: "Return to original" }).click();
+    await bench.waitFor({ state: "hidden" });
+    assert.equal(await page.getByRole("region", { name: "Summary of the incident" }).innerText(), before);
+    assert.equal(await opener.evaluate((node) => node === document.activeElement), true, "focus returns to the button");
+    const seen = await state();
+    assert.equal(seen.writes, 0);
+    assert.equal(seen.decided, null);
+  });
+
+  for (const [button, note, outcome, saved] of [
+    ["Approve recommendation", "", "Recommendation approved", "approved"],
+    ["Reject", "The owner has already reverted it", "Recommendation rejected", "rejected"],
+    ["Request more evidence", "Which revision ran in the failing batch?", "More evidence requested", "more_requested"],
+  ] as const) {
+    it(`records “${button}” once and says what it means`, async () => {
+      await reset(seeded);
+      await openGolden("rita", "rita-pass");
+      await page.getByRole("button", { name: button, exact: true }).click();
+      const dialog = page.getByRole("dialog");
+      await dialog.getByText(GOLDEN.review.subject.text).waitFor();
+      const confirm = dialog.getByRole("button", { name: "Confirm decision" });
+      if (note) {
+        assert.equal(await confirm.isDisabled(), true);
+        await dialog.getByRole("textbox").fill(note);
+      }
+      await checkContrast();
+      await shot(`review-${saved}`);
+      await confirm.click();
+      await page.getByText(outcome).first().waitFor();
+      if (saved === "approved") await page.getByText("does not confirm that the incident is resolved").waitFor();
+      assert.equal(await page.getByRole("button", { name: button, exact: true }).count(), 0, "a decision is final");
+      const seen = await state();
+      assert.equal(seen.writes, 1);
+      assert.equal(seen.decided?.decision_state, saved);
+    });
+  }
+
+  it("closes the decision dialog without recording anything and returns focus", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const reject = page.getByRole("button", { name: "Reject", exact: true });
+    await reject.focus();
+    await page.keyboard.press("Enter");
+    await page.getByRole("dialog").getByRole("textbox").waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByRole("dialog").waitFor({ state: "hidden" });
+    assert.equal(await reject.evaluate((node) => node === document.activeElement), true);
+    assert.equal((await state()).writes, 0);
+  });
+
+  it("explains a decision that someone else made first", async () => {
+    await reset({ ...seeded, takenByOther: true });
+    await openGolden("rita", "rita-pass");
+    await page.getByRole("button", { name: "Approve recommendation" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Confirm decision" }).click();
+    await page.getByRole("alert").filter({ hasText: "Your decision was not recorded" }).waitFor();
+    await page.getByText("Recommendation rejected").first().waitFor();
+    await shot("review-taken");
   });
 });
 
@@ -508,6 +1002,37 @@ describe("starting and following an investigation", () => {
     await page.getByText("runs.list on stage_orders returned 2 records").waitFor();
   });
 
+  it("guides a first visit from a recorded case to a decision", async () => {
+    await reset(seeded);
+    await page.goto(BASE);
+    await signIn("rita", "rita-pass");
+    const guide = page.getByRole("region", { name: "Get started" });
+    await guide.getByRole("heading", { name: "Record your decision" }).waitFor();
+    await checkContrast();
+    await shot("first-visit");
+    await page.getByRole("link", { name: "Run a recorded case" }).click();
+    await page.getByRole("heading", { name: "Recorded cases" }).waitFor();
+    await page.getByLabel("Search cases").fill("quota");
+    await page.getByText("Warehouse quota reached").waitFor();
+    assert.equal(await page.getByText("Renamed field, documented").count(), 0);
+    await page.getByLabel("Search cases").fill("");
+    await checkContrast();
+    await shot("recorded-cases");
+    await page.getByRole("button", { name: "Investigate Renamed field, documented" }).click();
+    await page.getByRole("heading", { name: "Investigating" }).waitFor();
+    await page.goto(`${BASE}/#/incidents/${GOLDEN.identity.incident_id}`);
+    await showRecords();
+    await cited().first().click();
+    await page.keyboard.press("Escape");
+    await page.getByRole("link", { name: "Incidents" }).first().click();
+    await guide.getByText("Check the evidence (done)").waitFor();
+    await guide.getByRole("button", { name: "Hide getting started" }).click();
+    assert.equal(await guide.count(), 0);
+    await page.reload();
+    await page.getByRole("heading", { name: "No incidents yet" }).waitFor();
+    assert.equal(await guide.count(), 0, "it stays hidden");
+  });
+
   it("shows how the failure travelled, what is known and every step", async () => {
     await reset(seeded);
     const golden = JSON.parse(readFileSync(join(here, "golden-package.json"), "utf8")) as {
@@ -517,14 +1042,16 @@ describe("starting and following an investigation", () => {
     };
     await page.goto(`${BASE}/#/incidents/${golden.identity.incident_id}`);
     await signIn("rita", "rita-pass");
-    await page.getByRole("heading", { name: "Confirmed by the records" }).waitFor();
-    for (const factor of golden.observation.severity.factors) await page.getByText(factor.finding).first().waitFor();
-    await page.getByRole("button", { name: "Impact", exact: true }).click();
+    await page.getByText("What is known, what is uncertain").click();
+    await page.getByText(/statements confirmed by the records/).click();
+    await page.getByRole("heading", { name: "Evidence that is missing" }).waitFor();
+    await openSection("Impact");
     await page.getByRole("heading", { name: "How the failure travelled" }).waitFor();
+    for (const factor of golden.observation.severity.factors) await page.getByText(factor.finding.replace(/T(\d\d:\d\d):\d\dZ/g, " $1 UTC")).first().waitFor();
     for (const passed of golden.investigation.dependencies.propagation) await page.getByText(passed.component).first().waitFor();
     await checkContrast();
     await shot("propagation");
-    await page.getByRole("button", { name: "Steps", exact: true }).click();
+    await openSection("AI & activity");
     await page.getByText("4 of 4 steps").waitFor();
     await page.getByText("reads like an instruction").waitFor();
     await page.getByRole("button", { name: "Hypotheses", exact: true }).last().click();
@@ -547,6 +1074,37 @@ describe("sign-in and account", () => {
     await page.getByText("Demo reviewer: rita / rita-pass").waitFor();
     await checkContrast();
     await shot("login-demo-hint");
+  });
+
+  it("signs in through the identity provider and hides the password forms", async () => {
+    await reset({ ...seeded, sso: "sso", ssoRefused: "unknown" });
+    await page.goto(BASE);
+    const link = page.getByRole("link", { name: "Continue with Example SSO" });
+    await link.waitFor();
+    assert.equal(await page.getByLabel("Password").count(), 0);
+    await checkContrast();
+    await link.click();
+    await page.getByText("it has no Tracer account").waitFor();
+    await checkContrast();
+    await shot("login-sso-unknown");
+    await reset({ ...seeded, sso: "sso" });
+    await page.goto(BASE);
+    await link.click();
+    await page.getByRole("link", { name: "Account settings for rita" }).click();
+    await page.getByText("identity provider manages this account").waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Change your password" }).count(), 0);
+    await checkContrast();
+    await shot("account-sso");
+  });
+
+  it("offers both ways to sign in when a local account stays available", async () => {
+    await reset({ ...seeded, sso: "both" });
+    await page.goto(BASE);
+    await page.getByRole("link", { name: "Continue with Example SSO" }).waitFor();
+    await checkContrast();
+    await shot("login-both");
+    await signIn("rita", "rita-pass");
+    await page.getByRole("link", { name: "Account settings for rita" }).waitFor();
   });
 
   it("says when sign-in is rate limited", async () => {
@@ -632,4 +1190,15 @@ describe("evaluation lock", () => {
     }
     assert.equal((await state()).active, QWEN8);
   });
+});
+
+it("loads older incidents from the inbox cursor without replacing the first page", async () => {
+  await reset({ inbox: true, completed: true });
+  await page.goto(BASE);
+  await signIn("rita", "rita-pass");
+  await page.getByText("Recent incident", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Load more" }).click();
+  await page.getByText("Older critical incident", { exact: true }).waitFor();
+  assert.equal(await page.getByText("Recent incident", { exact: true }).count(), 1);
+  assert.equal(await page.getByRole("button", { name: "Load more" }).count(), 0);
 });

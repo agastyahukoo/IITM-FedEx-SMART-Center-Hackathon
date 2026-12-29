@@ -1,0 +1,42 @@
+{
+ "jobs": [
+  {
+   "job_id": "zjob-0900-stage",
+   "task": "zephyr_stage_orders",
+   "state": "FAILED",
+   "created_at": "2026-12-14T09:00:25Z",
+   "ended_at": "2026-12-14T09:02:00Z",
+   "error": {
+    "reason": "invalidQuery",
+    "message": "Unrecognized name: net_cents at [16:12]",
+    "line": 16,
+    "column": 12,
+    "field": "net_cents"
+   },
+   "query_file": {
+    "repo": "zephyr-finance-models",
+    "path": "models/orders_stage.sql",
+    "revision": "rev-zfm-77"
+   },
+   "referenced_tables": [
+    "zephyr_raw_orders"
+   ]
+  },
+  {
+   "job_id": "zjob-0830-stage",
+   "task": "zephyr_stage_orders",
+   "state": "DONE",
+   "created_at": "2026-12-14T08:30:25Z",
+   "ended_at": "2026-12-14T08:30:50Z",
+   "error": null,
+   "query_file": {
+    "repo": "zephyr-finance-models",
+    "path": "models/orders_stage.sql",
+    "revision": "rev-zfm-77"
+   },
+   "referenced_tables": [
+    "zephyr_raw_orders"
+   ]
+  }
+ ]
+}

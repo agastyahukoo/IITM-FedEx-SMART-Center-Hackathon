@@ -1,4 +1,5 @@
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
@@ -10,6 +11,64 @@ from tracer.gateway.catalog import CAPABILITIES, SENSITIVE_PARAMETER_KEYS
 BASELINES = frozenset({"metrics.query", "runs.list"})
 FORBIDDEN_VALUE = re.compile(r"(?i)(://|\\|\.\./|^/|\bprojects?/|[;|&$`])")
 SAFE_PARAMETER = re.compile(r"^[A-Za-z0-9._:\-]{1,64}$")
+
+
+SCOPE_FIELDS = ("project", "environment")
+UNKNOWN_SCOPE = {"", "unknown", "none", "null", "unspecified"}
+
+
+def scope_name(value: object, aliases: dict[str, str]) -> str | None:
+    if not isinstance(value, str):
+        return None
+    name = value.strip().casefold()
+    target = aliases.get(name, name).strip().casefold()
+    return None if target in UNKNOWN_SCOPE else target
+
+
+@dataclass(frozen=True)
+class SourceScope:
+    project: str | None = None
+    environment: str | None = None
+
+    @classmethod
+    def bind(cls, values: dict[str, Any], aliases: dict[str, dict[str, str]]) -> "SourceScope":
+        return cls(*(scope_name(values.get(key), aliases.get(key, {})) for key in SCOPE_FIELDS))
+
+    def mixed_dimensions(
+        self, rows: Iterable[dict[str, Any]], aliases: dict[str, dict[str, str]]
+    ) -> set[str]:
+        return {
+            key
+            for row in rows
+            for key in SCOPE_FIELDS
+            if (declared := scope_name(row.get(key), aliases.get(key, {}))) is not None
+            and declared != getattr(self, key)
+        }
+
+    def exclusion(
+        self, values: dict[str, Any], aliases: dict[str, dict[str, str]], mixed: set[str] | None = None
+    ) -> str | None:
+        for key in SCOPE_FIELDS:
+            trusted = getattr(self, key)
+            raw = values.get(key)
+            if raw is None:
+                if mixed and key in mixed:
+                    return f"{key} missing in a mixed source"
+                continue
+            declared = scope_name(raw, aliases.get(key, {}))
+            if (
+                trusted is None
+                and declared is None
+                and isinstance(raw, str)
+                and raw.strip().casefold() in UNKNOWN_SCOPE
+                and (not mixed or key not in mixed)
+            ):
+                continue
+            if trusted is None or declared is None:
+                return f"{key} could not be verified"
+            if declared != trusted:
+                return f"{key} differs from the mounted source scope"
+        return None
 
 
 class PolicyDenied(Exception):

@@ -1,0 +1,56 @@
+.engine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.engine > div:nth-child(2) {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.engine h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+}
+.engine small {
+  font-size: 0.929rem;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+.engine p {
+  color: var(--ink-muted);
+  font-size: 0.929rem;
+}
+.engine h2 span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-muted);
+  font-size: 0.929rem;
+  font-weight: 500;
+}
+.engine h2 span::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  content: "";
+}
+.engine h2 .running {
+  color: var(--good);
+}
+.engine h2 .running::before {
+  background: var(--good);
+}
+.engine h2 :is(.starting, .stopped, .missing) {
+  color: var(--warn);
+}
+.engine h2 :is(.starting, .stopped, .missing)::before {
+  background: var(--warn);
+}

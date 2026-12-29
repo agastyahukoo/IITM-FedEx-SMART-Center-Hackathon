@@ -1,5 +1,6 @@
 import sqlite3
 from collections.abc import Callable
+from contextlib import closing
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
@@ -64,7 +65,10 @@ def rename_field(p: Platform, at: datetime, service: str) -> None:
             "asset": LOADS[API_TASK[service]][1],
             "version": NEXT_RELEASE[service],
             "effective": stamp(at - timedelta(minutes=9)),
-            "fields": [{"name": new, "replaces": old, "nullable": False, **UNITS.get(service, {})}],
+            "fields": [
+                {"name": new, "replaces": old, "nullable": False, **UNITS.get(service, {})}
+                | ({"equivalent_to": old} if service in UNITS else {})
+            ],
             "migration_note": NOTES[service].format(old=old, new=new),
         },
     )
@@ -192,7 +196,7 @@ def lower_limit(p: Platform, at: datetime, task: str) -> None:
 
 
 def full_storage(p: Platform, at: datetime, _: str) -> None:
-    with sqlite3.connect(p.database) as db:
+    with closing(sqlite3.connect(p.database)) as db:
         used = db.execute("pragma page_count").fetchone()[0]
         free = db.execute("pragma freelist_count").fetchone()[0]
     p.settings.storage_pages = used - free + 1

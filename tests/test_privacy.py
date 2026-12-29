@@ -10,7 +10,7 @@ from tracer.gateway.sanitise.aliases import MemoryAliasStore
 from tracer.gateway.sanitise.credentials import mask_credentials
 from tracer.gateway.sanitise.pii import mask_free_text_pii, mask_pattern_pii
 from tracer.gateway.sanitise.pipeline import Sanitiser
-from tracer.worker.stages.prepare import screen, unsafe
+from tracer.worker.privacy import screen, unsafe
 
 
 def fresh(n: int = 10) -> str:

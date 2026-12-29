@@ -13,7 +13,8 @@ import networkx as nx
 from tracer.common.readings import timestamp
 from tracer.common.settings import Settings
 from tracer.common.timeutil import iso, parse_ts
-from tracer.gateway.collect import stage
+from tracer.gateway.collect import environment_of, stage
+from tracer.gateway.scope import SourceScope, scope_name
 from tracer.ingest.convert import convert
 from tracer.worker.analysis.anomaly import detect, materiality_of
 from tracer.worker.analysis.errors import read_error
@@ -265,9 +266,30 @@ class Look:
     groups: list[list[Finding]]
 
 
-def look(root: Path, settings: Settings, now: datetime) -> Look:
+def look(root: Path, settings: Settings, now: datetime, project: str | None = None) -> Look:
     with tempfile.TemporaryDirectory(prefix="tracer-watch-") as work:
-        snap = copied(root, settings, Path(work))
+        folder = Path(work)
+        snap = copied(root, settings, folder)
+        manifest = json.loads((folder / "bundle" / "manifest.json").read_text())
+        aliases = {
+            "project": settings.gateway.project_aliases,
+            "environment": settings.gateway.environment_aliases,
+        }
+        configured = settings.live.source_environments.get(project or "")
+        mounted = folder / "copy" / "manifest.json"
+        recorded = json.loads(mounted.read_text()) if mounted.is_file() else {}
+        scope = SourceScope(
+            scope_name(project or manifest.get("project"), aliases["project"]),
+            scope_name(
+                environment_of(folder / "bundle", configured or recorded.get("environment")),
+                aliases["environment"],
+            ),
+        )
+        files = {}
+        for name, rows in snap.files.items():
+            mixed = scope.mixed_dimensions(rows, aliases)
+            files[name] = [row for row in rows if scope.exclusion(row, aliases, mixed) is None]
+        snap = Snapshot(files, snap.seen)
 
     clock = now if now - snap.seen < timedelta(hours=settings.monitor.recent_h) else snap.seen
     findings = [
@@ -276,6 +298,6 @@ def look(root: Path, settings: Settings, now: datetime) -> Look:
         *unusual_measurements(snap, settings),
         *failing_calls(snap, settings),
     ]
-    named = Counter(str(r["environment"]) for r in snap.rows("pipeline_runs.runs") if r.get("environment"))
-    environment = named.most_common(1)[0][0] if named else "unknown"
-    return Look(environment, max(snap.seen, clock), grouped(findings, snap.rows("lineage.edges")))
+    return Look(
+        scope.environment or "unknown", max(snap.seen, clock), grouped(findings, snap.rows("lineage.edges"))
+    )

@@ -84,14 +84,15 @@ class Store:
         family: str | None,
         licence: str | None,
         user: str,
+        provider: str = "ollama",
     ) -> dict[str, Any]:
         profile_id = f"prof_{secrets.token_hex(6)}"
         with self.engine.begin() as connection:
             connection.execute(
                 text(
                     "insert into model_profiles (profile_id, model_name, digest, ollama_version, verification_id,"
-                    " family, licence, tokens_per_second, verified_at, created_by) values (:p, :n, :d, :v, :i, :f,"
-                    " :l, :t, :a, :u)"
+                    " family, licence, tokens_per_second, verified_at, created_by, provider) values (:p, :n, :d, :v,"
+                    " :i, :f, :l, :t, :a, :u, :w)"
                 ),
                 {
                     "p": profile_id,
@@ -104,6 +105,7 @@ class Store:
                     "t": verification["tokens_per_second"],
                     "a": verification["verified_at"],
                     "u": user,
+                    "w": provider,
                 },
             )
             connection.execute(
@@ -122,7 +124,7 @@ class Store:
             row = connection.execute(
                 text(
                     "select p.profile_id, p.model_name, p.digest, p.ollama_version, p.tokens_per_second,"
-                    " p.verified_at, p.family, p.licence, a.updated_at from active_model a"
+                    " p.verified_at, p.family, p.licence, a.updated_at, p.provider from active_model a"
                     " join model_profiles p using (profile_id)"
                 )
             ).first()
@@ -138,4 +140,5 @@ class Store:
             "family": row[6],
             "licence": row[7],
             "activated_at": iso(row[8]),
+            "provider": row[9],
         }

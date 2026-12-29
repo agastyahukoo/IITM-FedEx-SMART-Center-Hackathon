@@ -15,7 +15,7 @@ export function VerifyChecklist({ job, explain = true }: { job: VerificationJob 
           const state = !result ? "running" : row.passed ? "passed" : ran ? "failed" : "skipped";
           return (
             <li key={row.check_id} className={`${styles.row} ${styles[state]}`}>
-              {state === "running" && <Loader2 size={20} className={styles.spin} aria-hidden="true" />}
+              {state === "running" && <Loader2 size={20} className={"spin"} aria-hidden="true" />}
               {state === "passed" && <CheckCircle2 size={20} aria-hidden="true" />}
               {state === "failed" && <XCircle size={20} aria-hidden="true" />}
               {state === "skipped" && <MinusCircle size={20} aria-hidden="true" />}
@@ -31,12 +31,12 @@ export function VerifyChecklist({ job, explain = true }: { job: VerificationJob 
         })}
       </ul>
       {explain && result && !result.passed && (
-        <p className={styles.explain} role="alert" data-check={firstFailure}>
+        <p className="callout" role="alert" data-check={firstFailure}>
           {plainFailure(result)}
         </p>
       )}
       {job?.state === "error" && (
-        <p className={styles.explain} role="alert">
+        <p className="callout" role="alert">
           {job.error ?? "The test could not be completed."}
         </p>
       )}

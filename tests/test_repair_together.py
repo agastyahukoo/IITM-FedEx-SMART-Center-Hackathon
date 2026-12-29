@@ -47,6 +47,8 @@ def everything(files: Files) -> None:
         },
     ]
 
+    for release in files["deployments.json"]["deployments"]:
+        release["environment"] = "production"
     files["deployments.json"]["deployments"].append(
         {
             "deploy_id": "dep-9001",

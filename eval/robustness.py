@@ -1,12 +1,3 @@
-"""Damage the independent bundles at random and check that every run still ends in a sound package.
-
-Files go missing, fields are dropped or change type, values are unknown, JSON is cut off. A damaged bundle may leave
-less to conclude, so only two things are required: the run ends with a valid package whose statements its evidence
-supports, and a High grade is never given to another cause than the undamaged bundle has.
-
-Usage: uv run python -m eval.robustness [--count 128] [--seed 7] [--jobs 4]
-"""
-
 import argparse
 import asyncio
 import json
@@ -145,7 +136,9 @@ def share(seeds: list[int], database: str) -> dict[int, dict[str, Any]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Damage the independent bundles at random and check that every run still ends in a sound package."
+    )
     parser.add_argument("--count", type=int, default=128)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--jobs", type=int, default=4)

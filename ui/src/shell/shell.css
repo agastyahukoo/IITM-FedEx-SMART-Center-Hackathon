@@ -1,0 +1,237 @@
+.app {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: 14px 10px 10px;
+  border-right: 1px solid var(--line);
+  background: var(--rail);
+}
+.brand {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px 17px;
+  color: var(--ink);
+  font-size: 1.143rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--ink);
+}
+.brand svg {
+  color: var(--accent);
+}
+.rail nav {
+  display: grid;
+  gap: 2px;
+}
+.rail nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.rail nav a:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.rail nav a[aria-current="page"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+.rail nav a[aria-current="page"] svg {
+  color: var(--accent);
+}
+.team {
+  display: flex;
+  margin-top: auto;
+  padding: 0 11px 16px;
+  color: var(--ink-muted);
+}
+.rail-foot {
+  display: grid;
+  gap: 6px;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.who a,
+.who > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.964rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.who a:hover,
+.who a[aria-current="page"] {
+  background: var(--raised);
+}
+.who .initial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 0.893rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.who .name {
+  display: grid;
+  min-width: 0;
+}
+.who .name > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.who small {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+.icon-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.page {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 40px 80px;
+}
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 22px;
+}
+.page-head p {
+  margin-top: 4px;
+  color: var(--ink-muted);
+}
+@media (min-width: 861px) {
+  html.windowed .app {
+    height: 100vh;
+    padding-top: 0;
+    overflow: hidden;
+  }
+  html.windowed #main {
+    margin-top: var(--bar);
+    overflow: auto;
+  }
+}
+@media (max-width: 860px) {
+  .app {
+    display: block;
+    padding-top: var(--bar);
+  }
+  .rail {
+    z-index: 40;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    padding: 8px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    padding: 0 6px 0 0;
+  }
+  .brand span,
+  .rail nav a span {
+    display: none;
+  }
+  .rail nav {
+    display: flex;
+  }
+  .team {
+    display: none;
+  }
+  .rail nav a {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+  .rail-foot {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0 0 0 auto;
+  }
+  .who {
+    padding: 0;
+    border: 0;
+  }
+  .who .name {
+    display: none;
+  }
+  .page {
+    padding: 18px 16px 56px;
+  }
+}
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  transform: translateY(-200%);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.skip:focus {
+  transform: none;
+  color: var(--on-accent);
+}
+#main {
+  min-width: 0;
+  outline: none;
+}

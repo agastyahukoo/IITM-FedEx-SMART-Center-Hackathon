@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "reader",
+  "description": "The one window may ask whether a live address is configured and open it",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-live-configured", "allow-open-live"]
+}

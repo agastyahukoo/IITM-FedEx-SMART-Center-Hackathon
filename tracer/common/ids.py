@@ -19,3 +19,7 @@ def new_handle() -> str:
 
 def new_attempt_id() -> str:
     return f"att_{new_ulid()}"
+
+
+def new_hold_id() -> str:
+    return f"hold_{new_ulid()}"

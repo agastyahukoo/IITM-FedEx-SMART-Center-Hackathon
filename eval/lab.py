@@ -1,9 +1,3 @@
-"""Break every part of the test platform, let the scheduled check notice it, and compare the diagnosis with the truth.
-
-No alert is sent: the agent has to notice, choose what to read, and explain. The truth is read only here, after
-the package is finished.
-"""
-
 import argparse
 import asyncio
 import hashlib
@@ -185,7 +179,9 @@ def totals(rows: Iterable[dict[str, Any]]) -> dict[str, str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Break every part of the test platform, let the scheduled check notice it, and compare the diagnosis with the truth."
+    )
     parser.add_argument("--seeds", type=int, default=1, help="how many times each fault strikes each part")
     parser.add_argument("--first-seed", type=int, default=200)
     parser.add_argument("--jobs", type=int, default=4)

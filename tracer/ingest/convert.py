@@ -67,6 +67,12 @@ from tracer.ingest.generic import generic
 from tracer.ingest.opening import decoded, opened
 from tracer.ingest.reshape import plain
 from tracer.ingest.told import failed_names, known_names, subject
+from tracer.ingest.warehouses import (
+    databricks_lineage,
+    snowflake_queries,
+    snowflake_tasks,
+    warehouse_kind,
+)
 
 TEXT_SUFFIXES = {".log", ".txt", ".out", ".err", ".diff", ".patch", ".tf", ""}
 CONSUMER = re.compile(r"(?i)(?:^|[\W_])(?:dashboard|report|board|looker|tableau)s?(?:$|[\W_])")
@@ -137,6 +143,7 @@ def is_native(path: Path, text: str) -> bool:
 @dataclass
 class Held:
     root: Path
+    queries: list[tuple[str, list[dict[str, Any]]]] = field(default_factory=list)
     deferred: list[tuple[Path, list[dict[str, Any]]]] = field(default_factory=list)
     plain: dict[str, str] = field(default_factory=dict)
     unread: dict[str, list[str]] = field(default_factory=dict)
@@ -190,11 +197,17 @@ def read_file(path: Path, relative: str, text: str, into: Collected, held: Held)
     if rows and is_openlineage(rows):
         openlineage(rows, relative, into)
         return
-    kind = kind_of_rows(rows) if rows else None
+    kind = (warehouse_kind(rows) or kind_of_rows(rows)) if rows else None
     if kind == "cloud_logging" and rows:
         cloud_logging(audit_changes(rows, relative, into), relative, into)
     elif kind == "airflow" and rows:
         airflow(rows, relative, into)
+    elif kind == "snowflake_tasks" and rows:
+        snowflake_tasks(rows, relative, into)
+    elif kind == "databricks_lineage" and rows:
+        databricks_lineage(rows, relative, into)
+    elif kind == "snowflake_queries" and rows:
+        held.queries.append((relative, rows))
     elif kind == "bigquery_jobs" and rows:
         held.deferred.append((path, rows))
     elif rows is None and COMMIT.search(text):
@@ -244,6 +257,8 @@ def collect(root: Path) -> Collected:
             )
         for run in into.runs[known:]:
             run["read_from"] = relative
+    for relative, rows in held.queries:
+        snowflake_queries(rows, relative, into)
     settle_runs(into)
     airflow_tasks = {r["task"] for r in into.runs}
     for path, rows in deferred:
@@ -267,21 +282,25 @@ def collect(root: Path) -> Collected:
     settle_assets(into)
     settle_batches(into)
     settle_measures(into)
+    settle_jobs(into)
+    return into
+
+
+def settle_jobs(into: Collected) -> None:
     for run in into.runs:
         if run.get("warehouse_job_id") or not run.get("started_at"):
             continue
-        end = run.get("ended_at") or run["started_at"]
-        run["warehouse_job_id"] = next(
-            (
-                j["job_id"]
-                for j in into.jobs
-                if j["task"] == run["task"]
-                and j["created_at"]
-                and run["started_at"] <= j["created_at"] <= end
-            ),
-            None,
-        )
-    return into
+        started, ended = parse_ts(run["started_at"]), parse_ts(run.get("ended_at") or run["started_at"])
+        matching_jobs = {
+            j["job_id"]
+            for j in into.jobs
+            if j["task"] == run["task"]
+            and j.get("created_at")
+            and started <= parse_ts(j["created_at"]) <= ended
+            and all(j.get(key) is None or j.get(key) == run.get(key) for key in ("project", "environment"))
+        }
+        if len(matching_jobs) == 1:
+            run["warehouse_job_id"] = matching_jobs.pop()
 
 
 def written(text: str, path: Path, into: Collected, plain_files: dict[str, str]) -> None:
@@ -355,6 +374,7 @@ def settle_runs(into: Collected) -> None:
                 if k["task"] == run["task"]
                 and k["status"] == run["status"]
                 and k["attempt"] == run["attempt"]
+                and all(k.get(key) == run.get(key) for key in ("project", "environment", "batch", "backfill"))
                 and k["read_from"] != run["read_from"]
                 and k.get("started_at")
                 and run.get("started_at")
@@ -676,9 +696,9 @@ def latest(stamps: list[str]) -> str:
 
 def write_json(path: Path, key: str, rows: list[Any]) -> None:
     if path.suffix == ".jsonl":
-        path.write_text("".join(json.dumps(row, default=str) + "\n" for row in rows))
+        path.write_text("".join(json.dumps(row, default=str) + "\n" for row in rows), newline="\n")
         return
-    path.write_text(json.dumps({key: rows} if key else rows, indent=1, default=str) + "\n")
+    path.write_text(json.dumps({key: rows} if key else rows, indent=1, default=str) + "\n", newline="\n")
 
 
 def convert(
@@ -760,7 +780,7 @@ def convert(
     for name, text in into.code.items():
         code_path = target / "repo" / name
         code_path.parent.mkdir(parents=True, exist_ok=True)
-        code_path.write_text(text)
+        code_path.write_text(text, newline="\n")
     environments = {str(a["environment"]) for a in alerts if a.get("environment") not in (None, "unknown")}
     manifest = {
         "schema": SUPPORTED_SCHEMAS[0],
@@ -771,5 +791,5 @@ def convert(
         "primary_alert": alerts[-1].get("alert_id") if alerts else None,
         "import_notes": into.notes,
     }
-    (target / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    (target / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", newline="\n")
     return manifest

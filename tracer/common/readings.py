@@ -26,6 +26,9 @@ OUTCOMES = frozenset(
 )
 
 
+SPACED_OFFSET = re.compile(r"(?<=\d)\s+(?=[+-]\d{2}:?\d{2}$)")
+
+
 def timestamp(value: Any) -> str | None:
     if value in (None, ""):
         return None
@@ -36,6 +39,7 @@ def timestamp(value: Any) -> str | None:
         except (OverflowError, OSError, ValueError):
             return None
     text = str(value).strip().replace(" UTC", "+00:00")
+    text = SPACED_OFFSET.sub("", text)
     if re.fullmatch(r"1\d{9}(?:\.\d+)?|1\d{12}", text):
         return timestamp(float(text))
     try:

@@ -78,3 +78,40 @@ async def test_each_level2_decision_on_its_own_copy_leaves_the_fix_unapplied_and
     assert "applied" not in statuses
     assert linked == (1 if decision == "request_more" else 0)
     assert digest(SOURCE) == before
+
+
+async def test_an_edited_file_is_tried_for_an_editor_and_nothing_is_stored(
+    tmp_path: Path, client: TestClient, migrator_engine: Engine, gateway_db: Engine, worker_db: Engine
+) -> None:
+    before = digest(SOURCE)
+    content = await published(tmp_path, migrator_engine, gateway_db, worker_db)
+    incident = content["identity"]["incident_id"]
+    url = f"/api/v1/incidents/{incident}/packages/1/trial"
+    change = content["recommendation"]["proposed_change"]
+    code = next(e for e in content["evidence"]["records"] if e["source_type"] == "repo_file")
+    lines = sorted(code["values"]["lines"].items(), key=lambda pair: int(pair[0]))
+    edits = [line for line in change["diff"].splitlines() if not line.startswith(("---", "+++"))]
+    was, now = (next(line[1:] for line in edits if line.startswith(sign)) for sign in "-+")
+    draft = "\n".join(line for _, line in lines).replace(was, now)
+    sent = {"evidence_id": code["evidence_id"], "text": draft}
+    assert client.post(url, json=sent).status_code == 401
+    csrf = login(client)
+    assert client.post(url, json=sent).status_code == 403
+
+    def stored() -> list[int]:
+        with migrator_engine.connect() as connection:
+            return [
+                connection.execute(text(f"select count(*) from {table}")).scalar_one()
+                for table in ("packages", "runs", "review_events")
+            ]
+
+    held, shown = stored(), client.get(f"/api/v1/incidents/{incident}/packages/1").json()
+    answer = client.post(url, json=sent, headers=csrf)
+    assert answer.status_code == 200, answer.text
+    assert answer.json()["status"] == "confirmed", answer.text
+    missing = client.post(url.replace("packages/1/", "packages/9/"), json=sent, headers=csrf)
+    assert missing.status_code == 404
+    assert client.post(url, json={**sent, "text": "x" * 200_001}, headers=csrf).status_code == 422
+    assert stored() == held
+    assert client.get(f"/api/v1/incidents/{incident}/packages/1").json() == shown
+    assert digest(SOURCE) == before

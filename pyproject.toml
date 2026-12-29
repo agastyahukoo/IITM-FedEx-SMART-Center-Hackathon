@@ -28,6 +28,12 @@ dependencies = [
   "jinja2",
   "python-multipart",
   "en-core-web-lg",
+  "duckdb>=2.0.1",
+  "authlib>=1.10.0",
+  "joserfc",
+  "httpx2>=2.18.1",
+  "anthropic>=1",
+  "cryptography>=50.0.2",
 ]
 
 [dependency-groups]
