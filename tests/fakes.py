@@ -35,6 +35,8 @@ ROLE_MARKERS = {
     "write small claims": "diagnostician",
     "review the draft advice": "adviser",
     "choose and order the validated claims": "narrator",
+    "could not establish a cause": "lead",
+    "answer the engineer's question": "answer",
     "did not match the schema": "repair",
 }
 

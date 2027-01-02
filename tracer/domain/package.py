@@ -35,7 +35,13 @@ class Suggestion(TracerModel):
 class Attempt(TracerModel):
     number: int
     purpose: Literal[
-        "order_checks", "separate_rivals", "add_claims", "word_advice", "weakest_premise", "order_summary"
+        "order_checks",
+        "separate_rivals",
+        "add_claims",
+        "word_advice",
+        "weakest_premise",
+        "order_summary",
+        "suggest_leads",
     ]
     status: Literal["used", "rejected", "unavailable", "timed_out", "disabled", "skipped"]
     trigger: str | None = None
@@ -76,7 +82,7 @@ class RoleDecision(TracerModel):
 
 
 class AiRole(TracerModel):
-    role: Literal["planner", "diagnostician", "adviser", "narrator"]
+    role: Literal["planner", "diagnostician", "adviser", "narrator", "lead"]
     status: Literal["used", "rejected", "unavailable", "timed_out", "disabled", "skipped", "off"]
     summary: str
     accepted: int = 0
@@ -281,6 +287,15 @@ class CausalLink(TracerModel):
     reversing_evidence: str = ""
 
 
+class Lead(TracerModel):
+    """Something the model thinks is worth checking. No rule confirmed it."""
+
+    explanation: str
+    reason: str
+    check: str
+    evidence_ids: list[str]
+
+
 class Diagnosis(TracerModel):
     symptom: str
     initiating_event: str | None = None
@@ -298,6 +313,7 @@ class Diagnosis(TracerModel):
     leading_mechanism: str | None = None
     leading_standing: Literal["established", "supported", "suspected", "weak", "none"] = "none"
     narrative: list[NarrativeLine] = Field(default_factory=list)
+    leads: list[Lead] = Field(default_factory=list)
 
 
 class EvidenceSection(TracerModel):

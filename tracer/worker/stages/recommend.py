@@ -17,7 +17,7 @@ from tracer.domain.reasoning import (
 )
 from tracer.model.prompts import trusted
 from tracer.model.schemas import AdviserOutput
-from tracer.model.structured import attempt_of, call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, left_to_rules, model_fallback
 from tracer.worker.analysis.advice import advice_conflicts, draft_text
 from tracer.worker.analysis.eligibility import Case, decide, validation_of
 from tracer.worker.analysis.equivalence import LABELS
@@ -387,6 +387,10 @@ async def refine(
     max_lines: int,
     case: Case | None = None,
 ) -> tuple[Recommendation, Grade | None, Weighed | None]:
+    if left_to_rules(
+        deps.model, ctx.settings.model.use, state, "adviser", "not asked: the rules worded the advice"
+    ):
+        return rec, None, None
     offered = offer(ctx, state, decide(rec, case)) if case else None
     payload: dict[str, Any] = {
         "verified_conclusions": [

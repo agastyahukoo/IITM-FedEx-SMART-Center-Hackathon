@@ -6,7 +6,7 @@ from pydantic import Field
 from tracer.domain.base import TracerModel, Verdict
 from tracer.domain.cases import HandleView
 from tracer.domain.package import AiRole, ImpactItem, LoopEntry, TimelineEntry
-from tracer.domain.reasoning import Claim, Guard, Hypothesis, Recommendation
+from tracer.domain.reasoning import Claim, Guard, Hypothesis, HypothesisStatus, Recommendation
 
 
 class WorkflowState(TracerModel):
@@ -77,6 +77,10 @@ class WorkflowState(TracerModel):
         self.degraded = True
         if reason not in self.degraded_reasons:
             self.degraded_reasons.append(reason)
+
+    def rules_know(self) -> bool:
+        """Whether the rules already hold a supported explanation."""
+        return any(h.status is HypothesisStatus.supported for h in self.hypotheses)
 
     def diagnosable(self) -> bool:
         if self.verdict is None:

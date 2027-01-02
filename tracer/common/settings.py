@@ -64,6 +64,7 @@ class ModelConfig(BaseModel):
     num_ctx: int = 8192
     thinking: bool = False
     enabled: bool = True
+    use: Literal["full", "focused"] = "full"
     startup_wait_s: float = 180.0
     in_flight: int = Field(default=1, ge=1, le=64)
 
@@ -72,6 +73,27 @@ class OnlineConfig(BaseModel):
     available: bool = False
     effort: Literal["low", "medium", "high"] = "low"
     thinking_tokens: int = Field(default=6000, ge=0, le=60000)
+
+
+class ServersConfig(BaseModel):
+    """Model servers that people run themselves, such as llama.cpp and vLLM."""
+
+    addresses: list[str] = []
+    custom: bool = False
+    key: SecretStr = SecretStr("")
+
+
+class EgressConfig(BaseModel):
+    """Domains Tracer may reach. Entries here are fixed; with `editable`, Settings can add more."""
+
+    allowed: list[str] = []
+    listed: str = ""
+    editable: bool = True
+
+    @property
+    def fixed(self) -> list[str]:
+        """Both spellings: a JSON list, and the comma-separated text the proxy container also reads."""
+        return [*self.allowed, *self.listed.replace(",", " ").split()]
 
 
 class WorkerConfig(BaseModel):
@@ -93,6 +115,7 @@ class ManagerConfig(BaseModel):
     model_dir: Path = Path("/root/.ollama")
     search_proxy: str = ""
     start_ollama: bool = False
+    agents: bool = False
     verify_timeout_s: float = 240
     pull_idle_timeout_s: float = 120
 
@@ -107,7 +130,13 @@ class BudgetConfig(BaseModel):
     input_tokens: int = 24000
     output_tokens: int = 4000
     returns: int = 2
-    role_wait_s: dict[str, float] = {"planner": 120, "diagnostician": 240, "adviser": 150, "narrator": 120}
+    role_wait_s: dict[str, float] = {
+        "planner": 120,
+        "diagnostician": 240,
+        "adviser": 150,
+        "lead": 150,
+        "narrator": 120,
+    }
 
 
 class TraversalConfig(BaseModel):
@@ -236,6 +265,8 @@ class Settings(BaseSettings):
     monitor: MonitorConfig = MonitorConfig()
     model: ModelConfig = ModelConfig()
     online: OnlineConfig = OnlineConfig()
+    servers: ServersConfig = ServersConfig()
+    egress: EgressConfig = EgressConfig()
     worker: WorkerConfig = WorkerConfig()
     manager: ManagerConfig = ManagerConfig()
     budget: BudgetConfig = BudgetConfig()

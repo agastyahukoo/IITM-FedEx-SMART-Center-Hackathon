@@ -81,7 +81,10 @@ def test_an_investigation_starts_one_fixed_process() -> None:
         "tracer/rehearsal/run.py",
         "tracer/manager/probe.py",
         "tracer/manager/local.py",
+        "tracer/manager/agents.py",
     }
+    assistants = (ROOT / "tracer/manager/agents.py").read_text()
+    assert "create_subprocess_shell" not in assistants and "shell=" not in assistants
     starter = (ROOT / "tracer/manager/local.py").read_text()
     assert (
         starter.count("self.launch(") == 1 and '[str(program), "serve"]' in starter and "shell" not in starter

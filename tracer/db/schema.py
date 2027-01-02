@@ -19,7 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.schema import Computed
 
-REVISION = "0010"
+REVISION = "0011"
 metadata = MetaData()
 TS = DateTime(timezone=True)
 
@@ -371,6 +371,7 @@ sessions = Table(
     Column("expires_at", TS, nullable=False),
     Column("last_seen_at", TS, nullable=False, server_default=text("now()")),
     Column("default_password", Boolean, nullable=False, server_default=text("false")),
+    Column("label", String),
     ForeignKeyConstraint(["reviewer_id"], ["reviewers.reviewer_id"]),
 )
 
@@ -436,6 +437,77 @@ connection_events = Table(
     Column("action", String, nullable=False),
     Column("actor", String, nullable=False),
     Column("created_at", TS, nullable=False, server_default=text("now()")),
+)
+
+allowed_domains = Table(
+    "allowed_domains",
+    metadata,
+    Column("domain", String, primary_key=True),
+    Column("note", String, nullable=False, server_default=""),
+    Column("added_by", String, nullable=False),
+    Column("added_at", TS, nullable=False, server_default=text("now()")),
+)
+
+model_servers = Table(
+    "model_servers",
+    metadata,
+    Column("server_id", String, primary_key=True),
+    Column("address", String, nullable=False),
+    Column("label", String, nullable=False, server_default=""),
+    Column("sealed_key", String),
+    Column("key_hint", String),
+    Column("added_by", String, nullable=False),
+    Column("added_at", TS, nullable=False, server_default=text("now()")),
+)
+
+notify_channels = Table(
+    "notify_channels",
+    metadata,
+    Column("channel_id", String, primary_key=True),
+    Column("kind", String, nullable=False),
+    Column("label", String, nullable=False),
+    Column("host", String, nullable=False),
+    Column("sealed_address", String, nullable=False),
+    Column("sealed_secret", String),
+    Column("project_scope", String),
+    Column("when_to_send", String, nullable=False, server_default="incidents"),
+    Column("with_detail", Boolean, nullable=False, server_default=text("false")),
+    Column("added_by", String, nullable=False),
+    Column("added_at", TS, nullable=False, server_default=text("now()")),
+)
+
+notices = Table(
+    "notices",
+    metadata,
+    Column("notice_id", BigInteger, Identity(), primary_key=True),
+    Column("channel_id", String, nullable=False),
+    Column("run_id", String),
+    Column("incident_id", String),
+    Column("body", JSONB, nullable=False),
+    Column("status", String, nullable=False, server_default="waiting"),
+    Column("attempts", Integer, nullable=False, server_default="0"),
+    Column("due_at", TS, nullable=False, server_default=text("now()")),
+    Column("problem", String),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    Column("sent_at", TS),
+    ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"], ondelete="CASCADE"),
+    ForeignKeyConstraint(["channel_id"], ["notify_channels.channel_id"], ondelete="CASCADE"),
+    Index("notices_waiting", "status", "due_at"),
+    UniqueConstraint("channel_id", "run_id"),
+)
+
+questions = Table(
+    "questions",
+    metadata,
+    Column("question_id", String, primary_key=True),
+    Column("incident_id", String, nullable=False),
+    Column("revision", Integer, nullable=False),
+    Column("asked_by", String, nullable=False),
+    Column("question", Text, nullable=False),
+    Column("answer", JSONB, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=text("now()")),
+    ForeignKeyConstraint(["incident_id"], ["incidents.incident_id"], ondelete="CASCADE"),
+    Index("questions_by_incident", "incident_id", "created_at"),
 )
 
 setup_state = Table(

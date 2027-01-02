@@ -54,11 +54,32 @@ class ReviewerIn(BaseModel):
 
 class NameIn(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,200}$")
-    provider: str = Field(default="ollama", pattern=r"^[a-z_]{3,20}$")
+    provider: str = Field(default="ollama", pattern=r"^[a-z0-9_]{3,20}$")
 
 
 class AllowIn(BaseModel):
     allowed: bool
+
+
+class DomainIn(BaseModel):
+    domain: str = Field(min_length=1, max_length=300)
+    note: str = Field(default="", max_length=200)
+
+
+class ServerIn(BaseModel):
+    address: str = Field(min_length=1, max_length=300)
+    label: str = Field(default="", max_length=60)
+    key: SecretStr = Field(default=SecretStr(""), max_length=400)
+
+
+class ChannelIn(BaseModel):
+    kind: str = Field(pattern="^(?:slack|teams|webhook)$")
+    address: SecretStr = Field(max_length=2000)
+    label: str = Field(default="", max_length=60)
+    project: str | None = Field(default=None, max_length=200)
+    when: str = Field(default="incidents", pattern="^(?:incidents|all)$")
+    detail: bool = False
+    allow_domain: bool = False
 
 
 class KeyIn(BaseModel):
@@ -213,7 +234,7 @@ async def forward(request: Request, method: str, path: str, principal: Principal
 
 READ_ROUTES = (
     *("status", "hardware", "catalogue", "installed", "active", "downloads", "fit"),
-    *("connections", "online"),
+    *("connections", "online", "servers", "agents", "network", "notifications"),
 )
 
 
@@ -253,6 +274,7 @@ async def stream_events(path: str, request: Request, principal: Principal) -> Re
     )
 
 
+Managed = [Depends(require_admin)]
 Locked = [Depends(require_admin), Depends(require_unlocked)]
 Remote = [Depends(require_admin), Depends(require_unlocked), Depends(require_online)]
 
@@ -287,6 +309,53 @@ async def save_connection_key(
 @router.delete("/models/connections/{connection_id}/key", dependencies=Locked)
 async def forget_connection_key(connection_id: str, request: Request, principal: Admin) -> Response:
     return await forward(request, "DELETE", connection_path(connection_id, "/key"), principal)
+
+
+@router.post("/models/servers", dependencies=Locked)
+async def add_server(body: ServerIn, request: Request, principal: Admin) -> Response:
+    held = body.model_dump(exclude={"key"}) | {"key": body.key.get_secret_value()}
+    return await forward(request, "POST", "/servers", principal, json=held)
+
+
+@router.delete("/models/servers/{server_id}", dependencies=Locked)
+async def remove_server(server_id: str, request: Request, principal: Admin) -> Response:
+    if not re.fullmatch(r"srv_[0-9a-f]{10}", server_id):
+        raise HTTPException(status_code=404, detail="unknown model server")
+    return await forward(request, "DELETE", f"/servers/{server_id}", principal)
+
+
+@router.post("/models/network", dependencies=Locked)
+async def allow_domain(body: DomainIn, request: Request, principal: Admin) -> Response:
+    return await forward(request, "POST", "/network", principal, json=body.model_dump())
+
+
+@router.delete("/models/network", dependencies=Locked)
+async def stop_domain(
+    domain: Annotated[str, Query(max_length=300)], request: Request, principal: Admin
+) -> Response:
+    return await forward(request, "DELETE", "/network", principal, params={"domain": domain})
+
+
+def channel_path(channel_id: str, more: str = "") -> str:
+    if not re.fullmatch(r"ntf_[0-9a-f]{12}", channel_id):
+        raise HTTPException(status_code=404, detail="unknown notification channel")
+    return f"/notifications/{channel_id}{more}"
+
+
+@router.post("/models/notifications", dependencies=Managed)
+async def add_channel(body: ChannelIn, request: Request, principal: Admin) -> Response:
+    held = body.model_dump(exclude={"address"}) | {"address": body.address.get_secret_value()}
+    return await forward(request, "POST", "/notifications", principal, json=held)
+
+
+@router.post("/models/notifications/{channel_id}/test", dependencies=Managed)
+async def test_channel(channel_id: str, request: Request, principal: Admin) -> Response:
+    return await forward(request, "POST", channel_path(channel_id, "/test"), principal)
+
+
+@router.delete("/models/notifications/{channel_id}", dependencies=Managed)
+async def remove_channel(channel_id: str, request: Request, principal: Admin) -> Response:
+    return await forward(request, "DELETE", channel_path(channel_id), principal)
 
 
 @router.post("/models/downloads", dependencies=Remote)

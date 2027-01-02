@@ -6,7 +6,7 @@ import shutil
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import httpx
 import structlog
@@ -15,24 +15,29 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy import Engine
 
-from tracer.common.connections import BY_ID, ONLINE, ConnectionStore, NotAllowed
+from tracer.common.connections import AGENT_IDS, BY_ID, ONLINE, ConnectionStore, NotAllowed
+from tracer.common.egress import HostRefused, NotADomain
 from tracer.common.logging import configure_logging
 from tracer.common.production import require_ready
 from tracer.common.sealing import SealError
+from tracer.common.servers import BadAddress, Server, ServerStore, is_server
 from tracer.common.settings import Settings, get_settings
 from tracer.common.transport import client_tls, serve
 from tracer.db.engine import models_engine
+from tracer.manager.agents import AGENTS, Agent, AgentClient
 from tracer.manager.browse import BrowseError, Browser
 from tracer.manager.catalog import CatalogEntry, load_catalog
 from tracer.manager.downloads import TERMINAL, DownloadManager
 from tracer.manager.fit import assess, headline, kv_for_size, recommend, score
 from tracer.manager.local import LocalOllama
+from tracer.manager.notify import BadChannel, Notifier
 from tracer.manager.ollama import InstalledModel, OllamaAdmin, OllamaError
 from tracer.manager.probe import Disk, Runner, probe, run_command
 from tracer.manager.store import Store
-from tracer.manager.verify import Verification, verify_model, verify_online
-from tracer.model.client import ModelUnavailable
+from tracer.manager.verify import Verification, verify_model, verify_online, verify_server
+from tracer.model.client import ModelClient, ModelTimeout, ModelUnavailable, OllamaClient
 from tracer.model.online import OnlineClient, digest_of, online_client
+from tracer.model.server import LABELS, ServerClient
 
 MODEL_NAME = r"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,200}$"
 STREAM_TICK_S = 0.25
@@ -41,7 +46,7 @@ UNTESTED = "the model must pass verification before it can be activated"
 log = structlog.get_logger()
 
 
-PROVIDER = f"^(?:ollama|{'|'.join(ONLINE)})$"
+PROVIDER = f"^(?:ollama|srv_[0-9a-f]{{10}}|{'|'.join((*ONLINE, *AGENT_IDS))})$"
 KEY = re.compile(r"[\x21-\x7e]{16,400}")
 
 
@@ -58,6 +63,39 @@ class KeyIn(BaseModel):
     key: SecretStr
 
 
+class DomainIn(BaseModel):
+    domain: str = Field(min_length=1, max_length=300)
+    note: str = Field(default="", max_length=200)
+
+
+class ServerIn(BaseModel):
+    address: str = Field(min_length=1, max_length=300)
+    label: str = Field(default="", max_length=60)
+    key: SecretStr = SecretStr("")
+
+
+class ChannelIn(BaseModel):
+    kind: Literal["slack", "teams", "webhook"]
+    address: SecretStr = Field(max_length=2000)
+    label: str = Field(default="", max_length=60)
+    project: str | None = Field(default=None, max_length=200)
+    when: Literal["incidents", "all"] = "incidents"
+    detail: bool = False
+    allow_domain: bool = False
+
+
+class CompleteIn(BaseModel):
+    """A question for one assistant, or for the active model when none is named."""
+
+    provider: str | None = Field(default=None, pattern=f"^(?:{'|'.join(AGENT_IDS)})$")
+    name: str = Field(default="active", pattern=MODEL_NAME)
+    system: str = Field(max_length=100_000)
+    user: str = Field(max_length=400_000)
+    answer_schema: dict[str, Any]
+    max_output_tokens: int = Field(ge=1, le=20_000)
+    timeout_s: float = Field(ge=1, le=900)
+
+
 class Services:
     def __init__(
         self,
@@ -69,6 +107,7 @@ class Services:
         disk: Disk = shutil.disk_usage,
         local: LocalOllama | None = None,
         transports: dict[str, Any] | None = None,
+        agents: dict[str, Agent] | None = None,
     ) -> None:
         self.settings = settings
         self.store = Store(engine)
@@ -82,6 +121,39 @@ class Services:
         self.connections = ConnectionStore(engine, settings)
         self.local = local or LocalOllama(settings.manager.ollama_url, settings.manager.start_ollama)
         self.transports = transports or {}
+        self.servers = ServerStore(engine, settings)
+        self.notifier = Notifier(engine, settings, self.transports.get("notices"))
+        self.agents = agents or {name: Agent(kind) for name, kind in AGENTS.items()}
+
+    def server(self, server: Server, name: str = "") -> ServerClient:
+        key = self.servers.key(server)
+        transport = self.transports.get("server")
+        return ServerClient(server, name, key, self.settings.model, transport, client_tls(self.settings))
+
+    def agent(self, provider: str) -> Agent:
+        """The installed assistant, once an administrator has agreed that evidence may go to its company."""
+        self.connections.require(provider)
+        return self.agents[provider]
+
+    def active_client(self) -> ModelClient:
+        """The model an administrator chose, or the pinned one where the settings are locked."""
+        pinned = self.settings.model
+        if self.settings.locked and pinned.enabled and pinned.digest:
+            config = pinned.model_copy(update={"url": self.settings.manager.ollama_url})
+            return OllamaClient(config, self.transports.get("ollama"), client_tls(self.settings))
+        active = self.store.active()
+        if active is None or self.settings.locked or not pinned.enabled:
+            raise ModelUnavailable("No model is active.")
+        provider, name = active["provider"], active["name"]
+        if is_server(provider):
+            return self.server(self.servers.get(provider), name)
+        if provider in AGENT_IDS:
+            return AgentClient(self.agent(provider), name)
+        if provider != "ollama":
+            return self.online(provider, name)
+        chosen = {"name": name, "digest": active["digest"], "url": self.settings.manager.ollama_url}
+        config = self.settings.model.model_copy(update=chosen)
+        return OllamaClient(config, self.transports.get("ollama"), client_tls(self.settings))
 
     def online(self, provider: str, name: str) -> OnlineClient:
         key = self.connections.key(provider)
@@ -188,9 +260,29 @@ def entry_json(entry: CatalogEntry, fit: Any, installed: set[str], active: str |
     }
 
 
+async def activate_server(svc: Services, body: NameIn, user: str) -> dict[str, Any]:
+    try:
+        info = await svc.server(svc.servers.get(body.provider), body.name).info()
+    except HostRefused as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except ModelUnavailable as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
+    verification = svc.store.latest_passed(body.name, info.digest)
+    if verification is None:
+        raise HTTPException(status_code=409, detail=UNTESTED)
+    return {
+        "active": svc.store.activate(
+            body.name, info.digest, verification, None, None, user, provider=body.provider
+        )
+    }
+
+
 def activate_online(svc: Services, body: NameIn, user: str) -> dict[str, Any]:
     try:
-        svc.connections.key(body.provider)
+        if body.provider in AGENT_IDS:
+            svc.connections.require(body.provider)
+        else:
+            svc.connections.key(body.provider)
     except NotAllowed as error:
         raise HTTPException(status_code=409, detail=str(error)) from error
     digest = digest_of(body.provider)
@@ -222,21 +314,25 @@ def create_app(
     disk: Disk = shutil.disk_usage,
     local: LocalOllama | None = None,
     transports: dict[str, Any] | None = None,
+    agents: dict[str, Agent] | None = None,
 ) -> FastAPI:
     require_ready(settings, "models")
 
     @asynccontextmanager
     async def life(app: FastAPI) -> AsyncIterator[None]:
-        starting = asyncio.create_task(asyncio.to_thread(start_if_needed, app.state.services))
+        svc: Services = app.state.services
+        sending = asyncio.create_task(svc.notifier.keep_sending())
+        if settings.manager.start_ollama:
+            await asyncio.to_thread(start_if_needed, svc)
         yield
-        await starting
+        sending.cancel()
 
     app = FastAPI(
         title="tracer-models",
         docs_url=None,
         redoc_url=None,
         dependencies=[Depends(authorised)],
-        lifespan=life if settings.manager.start_ollama else None,
+        lifespan=life,
     )
     app.state.services = Services(
         settings,
@@ -247,6 +343,7 @@ def create_app(
         disk,
         local,
         transports,
+        agents,
     )
 
     @app.get("/status")
@@ -264,6 +361,8 @@ def create_app(
             "can_start_ollama": not reachable and svc.local.program() is not None,
             "install_page": svc.local.install_page() if svc.local.managed else None,
             "online_available": svc.settings.online.available and not svc.settings.offline,
+            "agents_available": svc.settings.manager.agents and not svc.settings.offline,
+            "custom_servers": svc.settings.servers.custom,
         }
 
     @app.post("/ollama/start", dependencies=[Depends(mutable)])
@@ -330,6 +429,175 @@ def create_app(
                 for model in found
             ]
         }
+
+    async def described(
+        svc: Services, server: Server, verified: dict[tuple[str, str], Any], active: Any
+    ) -> dict[str, Any]:
+        """A server, what it is and what it holds, or why it cannot be used right now."""
+        held: dict[str, Any] = {
+            "server_id": server.server_id,
+            "address": server.address,
+            "label": server.label or server.host,
+            "configured": server.configured,
+            "key_hint": server.key_hint,
+            "outside": server.outside,
+            "kind": None,
+            "version": None,
+            "state": "unreachable",
+            "problem": None,
+            "models": [],
+        }
+        try:
+            found = await svc.server(svc.servers.get(server.server_id)).look()
+        except (HostRefused, ModelUnavailable) as error:
+            return held | {"problem": str(error)}
+        using = active["name"] if active and active["provider"] == server.server_id else None
+        return held | {
+            "kind": found.kind,
+            "label": server.label or LABELS[found.kind],
+            "version": found.version,
+            "state": "loading" if found.loading else "running",
+            "models": [
+                {
+                    "name": m.name,
+                    "display": m.name,
+                    "provider": server.server_id,
+                    "context": m.context,
+                    "verification": verified.get((m.name, m.fingerprint)),
+                    "active": m.name == using,
+                }
+                for m in found.models
+            ],
+        }
+
+    @app.get("/servers")
+    async def servers(svc: Svc) -> dict[str, Any]:
+        active, verified = svc.store.active(), svc.store.verifications()
+        found = await asyncio.gather(*(described(svc, s, verified, active) for s in svc.servers.listing()))
+        return {"servers": found, "custom": svc.settings.servers.custom}
+
+    @app.post("/servers", dependencies=[Depends(mutable)])
+    async def add_server(body: ServerIn, svc: Svc, user: User) -> dict[str, Any]:
+        key = body.key.get_secret_value().strip()
+        try:
+            added = svc.servers.add(body.address, body.label, key, user)
+        except BadAddress as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+        except (HostRefused, SealError) as error:
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        return {"server_id": added.server_id, **(await servers(svc))}
+
+    @app.delete("/servers/{server_id}", dependencies=[Depends(mutable)])
+    async def remove_server(server_id: str, svc: Svc, user: User) -> dict[str, Any]:
+        active = svc.store.active()
+        if active and active["provider"] == server_id:
+            raise HTTPException(status_code=409, detail="Tracer is using a model on this server")
+        if not svc.servers.remove(server_id, user):
+            raise HTTPException(status_code=404, detail="unknown model server")
+        return await servers(svc)
+
+    @app.get("/agents")
+    async def agents_found(svc: Svc) -> dict[str, Any]:
+        if not svc.settings.manager.agents:
+            return {"agents": []}
+        states = await asyncio.gather(*(agent.state() for agent in svc.agents.values()))
+        active, verified = svc.store.active(), svc.store.verifications()
+        for state in states:
+            provider = state["provider"]
+            state["allowed"] = svc.connections.allowed(provider)
+            state["models"] = [
+                {
+                    "name": name,
+                    "display": display,
+                    "provider": provider,
+                    "verification": verified.get((name, digest_of(provider))),
+                    "active": bool(active and active["provider"] == provider and active["name"] == name),
+                }
+                for name, display in AGENTS[provider].models
+            ]
+        return {"agents": states}
+
+    @app.post("/complete")
+    async def complete(body: CompleteIn, svc: Svc) -> dict[str, Any]:
+        """Put one question to an assistant that only this service may start, or to the active model."""
+        try:
+            client = (
+                AgentClient(svc.agent(body.provider), body.name) if body.provider else svc.active_client()
+            )
+            result = await client.complete(
+                body.system, body.user, body.answer_schema, body.max_output_tokens, body.timeout_s
+            )
+        except (NotAllowed, HostRefused) as error:
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        except ModelTimeout as error:
+            raise HTTPException(status_code=504, detail=str(error)) from error
+        except ModelUnavailable as error:
+            raise HTTPException(status_code=502, detail=str(error)) from error
+        return vars(result)
+
+    def network(svc: Services) -> dict[str, Any]:
+        return {
+            "domains": [d.to_json() for d in svc.servers.domains.listing()],
+            "editable": svc.settings.egress.editable and not svc.settings.locked,
+            "offline": svc.settings.offline,
+        }
+
+    @app.get("/network")
+    async def read_network(svc: Svc) -> dict[str, Any]:
+        return network(svc)
+
+    @app.post("/network", dependencies=[Depends(mutable)])
+    async def allow_domain(body: DomainIn, svc: Svc, user: User) -> dict[str, Any]:
+        try:
+            added = svc.servers.domains.add(body.domain, body.note, user)
+        except NotADomain as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+        except HostRefused as error:
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        return {"added": added, **network(svc)}
+
+    @app.delete("/network", dependencies=[Depends(mutable)])
+    async def stop_domain(
+        domain: Annotated[str, Query(max_length=300)], svc: Svc, user: User
+    ) -> dict[str, Any]:
+        if not svc.servers.domains.remove(domain, user):
+            raise HTTPException(status_code=404, detail="this domain is not on the list")
+        return network(svc)
+
+    @app.get("/notifications")
+    async def notifications(svc: Svc) -> dict[str, Any]:
+        return {"channels": svc.notifier.listing()}
+
+    @app.post("/notifications")
+    async def add_channel(body: ChannelIn, svc: Svc, user: User) -> dict[str, Any]:
+        try:
+            added = svc.notifier.add(
+                body.kind,
+                body.address.get_secret_value(),
+                user,
+                body.label,
+                body.project,
+                body.when,
+                body.detail,
+                body.allow_domain,
+            )
+        except (BadChannel, NotADomain) as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+        except (HostRefused, SealError) as error:
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        return {**added, "channels": svc.notifier.listing()}
+
+    @app.post("/notifications/{channel_id}/test")
+    async def test_channel(channel_id: str, svc: Svc) -> dict[str, Any]:
+        if not svc.notifier.try_out(channel_id):
+            raise HTTPException(status_code=404, detail="unknown notification channel")
+        return {"channels": svc.notifier.listing()}
+
+    @app.delete("/notifications/{channel_id}")
+    async def remove_channel(channel_id: str, svc: Svc, user: User) -> dict[str, Any]:
+        if not svc.notifier.remove(channel_id, user):
+            raise HTTPException(status_code=404, detail="unknown notification channel")
+        return {"channels": svc.notifier.listing()}
 
     @app.get("/hardware")
     async def hardware(svc: Svc) -> dict[str, Any]:
@@ -484,6 +752,12 @@ def create_app(
 
     async def tested(svc: Services, name: str, provider: str) -> Verification:
         limit = svc.settings.manager.verify_timeout_s
+        if is_server(provider):
+            client = svc.server(svc.servers.get(provider), name)
+            return await verify_server(client, name, svc.settings.model.num_ctx, limit)
+        if provider in AGENT_IDS:
+            agent = AgentClient(svc.agent(provider), name)
+            return await verify_online(agent, name, digest_of(provider), limit)
         if provider != "ollama":
             return await verify_online(svc.online(provider, name), name, digest_of(provider), limit)
         await allowed_away(svc, name)
@@ -498,7 +772,7 @@ def create_app(
         job = svc.verifications[job_id]
         try:
             result = await tested(svc, body.name, body.provider)
-        except (OllamaError, NotAllowed) as error:
+        except (OllamaError, NotAllowed, HostRefused) as error:
             job.update(state="error", error=str(error))
             return
         if result.digest:
@@ -521,6 +795,8 @@ def create_app(
 
     @app.post("/active", dependencies=[Depends(mutable)])
     async def activate(body: NameIn, svc: Svc, user: User) -> dict[str, Any]:
+        if is_server(body.provider):
+            return await activate_server(svc, body, user)
         if body.provider != "ollama":
             return activate_online(svc, body, user)
         try:

@@ -34,6 +34,8 @@ SERVICES = {
     "worker": "tracer.worker.main",
 }
 SERVICE = "import sys; from {} import run; sys.stdin.readline() and run()"
+# Where llama.cpp, vLLM and LM Studio listen unless they are told otherwise
+MODEL_SERVERS = ["http://127.0.0.1:8080", "http://127.0.0.1:8000", "http://127.0.0.1:1234"]
 RESTARTS = 3
 LOG_BYTES = 5_000_000
 READY_S = 240
@@ -104,6 +106,21 @@ def free_ports(count: int) -> list[int]:
     finally:
         for one in held:
             one.close()
+
+
+def usual_port(data: Path, free: int) -> int:
+    """Keep the address of the app the same, so that assistants set up to read Tracer still find it."""
+    path = data / "port"
+    try:
+        held = int(path.read_text(encoding="ascii"))
+        with socket.socket() as probe:
+            if 1024 <= held <= 65535:
+                probe.bind(("127.0.0.1", held))
+                return held
+    except (OSError, ValueError):
+        pass
+    path.write_text(str(free), encoding="ascii")
+    return free
 
 
 def keys_of(data: Path) -> dict[str, str]:
@@ -194,7 +211,8 @@ class App:
         shorten(self.logs)
         self.keys = keys_of(data)
         self.setup_token = secrets.token_urlsafe(32)
-        database, self.api, gateway, models = free_ports(4)
+        database, free, gateway, models = free_ports(4)
+        self.api = usual_port(data, free)
         self.database = Database(
             plain(binaries), plain(data), plain(self.logs), database, self.keys["PASSWORD_MIGRATOR"]
         )
@@ -239,7 +257,10 @@ class App:
                 "TRACER_MANAGER__CATALOG_PATH": str(ROOT / "config/model_catalog.toml"),
                 "TRACER_MANAGER__MODEL_DIR": str(Path.home() / ".ollama"),
                 "TRACER_MANAGER__START_OLLAMA": "true",
+                "TRACER_MANAGER__AGENTS": "true",
                 "TRACER_ONLINE__AVAILABLE": "true",
+                "TRACER_SERVERS__ADDRESSES": json.dumps(MODEL_SERVERS),
+                "TRACER_SERVERS__CUSTOM": "true",
                 "TRACER_MODEL__URL": ollama,
                 "TRACER_MODEL__ENABLED": "true",
                 "TRACER_MODEL__DIGEST": "",

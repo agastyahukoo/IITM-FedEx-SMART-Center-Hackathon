@@ -32,6 +32,7 @@ OUTPUT_RESERVE = {
     "diagnostician": 1400,
     "adviser": 1200,
     "narrator": 900,
+    "lead": 1100,
     "repair": 1200,
 }
 
@@ -208,6 +209,7 @@ PURPOSE = {
     "diagnostician": "add_claims",
     "adviser": "word_advice",
     "narrator": "order_summary",
+    "lead": "suggest_leads",
 }
 
 
@@ -227,3 +229,17 @@ def model_fallback(state: WorkflowState, role: Any, result: StructuredResult[Any
             ),
         )
     )
+
+
+def focused(client: ModelClient, use: str) -> bool:
+    """In focused use the model is only asked where the rules leave something open, which keeps runs fast."""
+    return use == "focused" and not isinstance(client, DisabledModelClient)
+
+
+def left_to_rules(client: ModelClient, use: str, state: WorkflowState, role: Any, why: str) -> bool:
+    if not focused(client, use):
+        return False
+    state.ai_roles.append(
+        AiRole(role=role, status="skipped", summary=why, decision=RoleDecision(reason=why, effect="none"))
+    )
+    return True

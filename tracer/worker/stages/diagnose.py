@@ -10,7 +10,7 @@ from tracer.domain.reasoning import Claim, ClaimKind, Hypothesis, HypothesisStat
 from tracer.gateway.catalog import ASSET_TYPES
 from tracer.model.prompts import trusted
 from tracer.model.schemas import DiagnosticianOutput
-from tracer.model.structured import attempt_of, call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, left_to_rules, model_fallback
 from tracer.worker.analysis.consumption import confirms, consumed_at, earlier_failure
 from tracer.worker.analysis.facts import (
     CHANGE_FACTS,
@@ -895,6 +895,14 @@ def evidence_for_model(ctx: RunContext, builder: ClaimBuilder) -> list[Evidence]
 async def model_claims(
     ctx: RunContext, state: WorkflowState, deps: Deps, builder: ClaimBuilder
 ) -> GradeProposal | None:
+    if not any(r.role == "planner" for r in state.ai_roles):
+        left_to_rules(
+            deps.model, ctx.settings.model.use, state, "planner", "not asked: the fixed checks were enough"
+        )
+    if left_to_rules(
+        deps.model, ctx.settings.model.use, state, "diagnostician", "not asked: the rules stated the claims"
+    ):
+        return None
     payload = {
         "verdict": trusted(state.verdict.value) if state.verdict else None,
         "leading": {"id": builder.leading.hypothesis_id, "mechanism": trusted(builder.leading.mechanism)}

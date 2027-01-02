@@ -1,0 +1,82 @@
+services:
+  api:
+    environment:
+      TRACER_MANAGER__URL: https://models:8090
+    networks: [control]
+
+  models:
+    image: ${TRACER_IMAGE:?name the image of this release by digest}
+    command: ["tracer-models"]
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    group_add: ["${SECRETS_GID:?run tools/production_init.py first}"]
+    pids_limit: 256
+    mem_limit: 1g
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    environment:
+      TRACER_DEPLOYMENT: production
+      TRACER_MODE: live
+      TRACER_TRANSPORT__MODE: tls
+      TRACER_TRANSPORT__AUTHORITY: /run/secrets/authority
+      TRACER_TRANSPORT__CERTIFICATE: /run/secrets/models_certificate
+      TRACER_TRANSPORT__KEY: /run/secrets/models_key
+      TRACER_DB__MODELS_URL_FILE: /run/secrets/models_url
+      TRACER_INTERNAL_TOKEN_FILE: /run/secrets/internal_token
+      TRACER_CONNECTION_KEY_FILE: /run/secrets/connection_key
+      TRACER_AUTH__PUBLIC_URL: ${PUBLIC_URL:?the https address reviewers open}
+      TRACER_MANAGER__LISTEN: 0.0.0.0
+      TRACER_MANAGER__OLLAMA_URL: https://model:11443
+      TRACER_MANAGER__SEARCH_PROXY: http://notify-proxy:8888
+      TRACER_MODEL__ENABLED: ${MODEL_ENABLED:-true}
+      TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
+      TRACER_MODEL__DIGEST: ${MODEL_DIGEST:-}
+      TRACER_EGRESS__ALLOWED: ${NOTIFY_DOMAINS:?hosts that receive notifications, as a JSON list}
+      TRACER_EGRESS__EDITABLE: "false"
+      TRACER_EVAL_LOCK: "true"
+      TRACER_OFFLINE: "true"
+    secrets: [authority, models_url, internal_token, connection_key, models_certificate, models_key]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [db_models, control, questions, notify]
+
+  model:
+    networks: [questions]
+
+  postgres:
+    networks: [db_models]
+
+  notify-proxy:
+    image: ${PROXY_IMAGE:?name the proxy image by digest}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+    volumes:
+      - ${NOTIFY_ALLOWLIST:?one line per host that receives notifications}:/etc/tinyproxy/allowlist.txt:ro
+    networks: [notify, egress]
+
+networks:
+  db_models:
+    internal: true
+  control:
+    internal: true
+  questions:
+    internal: true
+  notify:
+    internal: true
+  egress:
+
+secrets:
+  models_url:
+    file: ${SECRETS_DIR}/models_url
+  connection_key:
+    file: ${SECRETS_DIR}/connection_key
+  models_certificate:
+    file: ${SECRETS_DIR}/models.crt
+  models_key:
+    file: ${SECRETS_DIR}/models.key

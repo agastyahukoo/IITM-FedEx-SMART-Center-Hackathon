@@ -42,6 +42,16 @@ def said_of(item: dict[str, Any]) -> str:
     return f"{item['text']}{cited(item.get('evidence_ids') or [])}"
 
 
+def lead_lines(leads: list[dict[str, Any]]) -> list[str]:
+    if not leads:
+        return []
+    listed = [
+        f"- {k['explanation']} {k['reason']} To check: {k['check']} ({', '.join(k['evidence_ids'])})"
+        for k in leads
+    ]
+    return ["", "## Leads to check", "Suggested by the model. None of them is confirmed.", *listed]
+
+
 def brief_lines(review: dict[str, Any]) -> list[str]:
     brief = review["brief"]
     advice = brief["advice_confidence"] or ("not assessed" if brief["proposed"] else "nothing proposed")
@@ -344,6 +354,7 @@ def render_markdown(package: dict[str, Any]) -> str:
         "## How sure",
         f"Cause grade: **{d['cause_grade']}**; failure class: {d['failure_class']}. {' · '.join(d['grade_reasons'][:2])}",
         *([f"Still open: {open_items[0]}"] if open_items else []),
+        *lead_lines(d.get("leads") or []),
         "",
         "## Evidence chain",
         *[f"{line['text']} ({', '.join(line['cites'])})" for line in d.get("narrative", [])],

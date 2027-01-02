@@ -45,6 +45,7 @@ from tracer.worker.challenge import challenge, unavailable
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.grounding import NAMED_CHANGE
+from tracer.worker.leads import suggest_leads
 from tracer.worker.narrative import narrate, rule_narrative, settled
 from tracer.worker.privacy import fault, screen, withheld_in
 from tracer.worker.relations import dependencies_of, knowledge_of, settled_severity
@@ -536,6 +537,7 @@ async def prepare(
         for i in state.locations.get("trigger_evidence_ids", [])
         if i in ctx.book.items or i in ctx.book.derivations
     ]
+    diagnosis.leads = await suggest_leads(ctx, state, deps)
     diagnosis.narrative = await narrate(ctx, state, deps, statement, signal)
 
     if not settled(diagnosis.narrative, diagnosis.claims, grade, statement, ctx.book):

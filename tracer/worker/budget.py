@@ -5,7 +5,8 @@ from dataclasses import dataclass, field
 from tracer.common.settings import BudgetConfig
 from tracer.domain.cases import BudgetState
 
-ROLES = ("planner", "diagnostician", "adviser", "narrator")
+ROLES = ("planner", "diagnostician", "adviser", "lead", "narrator")
+ONLY_IF_TIME = {"lead"}
 LATER_INPUT = 3000
 LATER_OUTPUT = 500
 LEAST_WAIT_S = 30.0
@@ -86,7 +87,7 @@ class BudgetManager:
         )
 
     def spare_call(self, role: str, input_tokens: int, output_tokens: int) -> bool:
-        later = [r for r in ROLES[ROLES.index(role) + 1 :] if r not in self.inactive]
+        later = self.after(role)
         calls = self.config.model_calls - self.state.model_calls_used
         share = self.config.input_tokens - self.state.input_tokens_used - input_tokens
         spoken = self.config.output_tokens - self.written() - output_tokens
@@ -100,9 +101,14 @@ class BudgetManager:
     def written(self) -> int:
         return self.state.output_tokens_used - self.thinking_tokens
 
+    def after(self, role: str) -> list[str]:
+        """The roles that still have a share coming. Leads are an extra, so nothing is held back for them."""
+        rest = ROLES[ROLES.index(role) + 1 :]
+        return [r for r in rest if r not in self.inactive and r not in ONLY_IF_TIME]
+
     def role_wait(self, role: str) -> float:
         role = role.removesuffix("_second")
-        later = [r for r in ROLES[ROLES.index(role) + 1 :] if r not in self.inactive] if role in ROLES else []
+        later = self.after(role) if role in ROLES else []
         kept = sum(self.config.role_wait_s.get(r, 0) for r in later)
         available = self.remaining_s() - self.config.reserve_s - kept
         return min(self.config.role_wait_s.get(role, available), available)

@@ -30,6 +30,7 @@ class ModelResult:
     seconds: float
     waited: float = 0.0
     thinking_tokens: int = 0
+    speed: float | None = None
 
 
 @dataclass

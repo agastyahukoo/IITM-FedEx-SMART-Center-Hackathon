@@ -42,6 +42,9 @@ figure pre{margin:0;border-radius:0;padding:.5rem 0}figure span{display:block;pa
 <h2>How sure</h2>
 <p><strong>{{p.diagnosis.cause_grade}} confidence.</strong> {{ p.diagnosis.grade_reasons[:2]|join(' · ') }}</p>
 {% if p.diagnosis.missing_checks or p.diagnosis.open_questions %}<p>Still open · {{ (p.diagnosis.missing_checks + p.diagnosis.open_questions)[0] }}</p>{% endif %}
+{% if p.diagnosis.leads %}<h2>Leads to check</h2>
+<p><small>Suggested by the model. None of them is confirmed.</small></p>
+<ul>{% for k in p.diagnosis.leads %}<li><strong>{{ k.explanation }}</strong> {{ k.reason }} {% for e in k.evidence_ids %}<a href="#{{ e }}">{{ e }}</a> {% endfor %}<br>To check: {{ k.check }}</li>{% endfor %}</ul>{% endif %}
 {% if p.investigation.history_hints %}<p>Similar past incident · {{ p.investigation.history_hints[0].incident_id }}, {{ p.investigation.history_hints[0].summary }} {% if p.investigation.history_hints[0].evidence_id %}<a href="#{{ p.investigation.history_hints[0].evidence_id }}">{{ p.investigation.history_hints[0].evidence_id }}</a>{% endif %}</p>{% endif %}
 </article>
 <details open><summary>How the failure unfolded</summary>

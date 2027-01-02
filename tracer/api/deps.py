@@ -246,13 +246,16 @@ def current_principal(
                 " s.last_seen_at < now() - make_interval(secs => :every),"
                 " exists (select 1 from identities i where i.reviewer_id = r.reviewer_id) from sessions s"
                 " join reviewers r using (reviewer_id) where s.token_hash = :t and s.expires_at > now()"
+                " and s.label is null"
                 " and r.disabled_at is null"
                 " and s.last_seen_at > now() - make_interval(mins => :idle)"
             ),
             {"t": digest, "idle": settings.auth.idle_minutes, "every": SEEN_EVERY_S},
         ).first()
         if row is None:
-            connection.execute(text("delete from sessions where token_hash = :t"), {"t": digest})
+            connection.execute(
+                text("delete from sessions where token_hash = :t and label is null"), {"t": digest}
+            )
         elif row[5]:
             connection.execute(
                 text("update sessions set last_seen_at = now() where token_hash = :t"), {"t": digest}

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-TEMPLATES = ("planner", "diagnostician", "adviser", "narrator", "repair")
+TEMPLATES = ("planner", "diagnostician", "adviser", "narrator", "lead", "answer", "repair")
 SECOND = "\n\n--- second decision ---\n"
 VERSION = re.compile(r"^version: (\S+)\n", re.MULTILINE)
 

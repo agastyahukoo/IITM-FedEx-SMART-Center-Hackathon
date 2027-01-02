@@ -112,6 +112,10 @@ def new_terms(text: str, draft: str) -> list[str]:
     return found
 
 
+def sentences_of(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+
+
 def unsupported(text: str, haystack: str) -> str | None:
     words, numbers = vocabulary(haystack)
     lowered = haystack.lower()

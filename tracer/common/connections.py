@@ -18,6 +18,7 @@ class Connection:
     allowed: bool = False
     keyed: bool = False
     key_url: str = ""
+    agent: bool = False
 
 
 CONNECTIONS = (
@@ -56,6 +57,22 @@ CONNECTIONS = (
         key_url="https://platform.openai.com/api-keys",
     ),
     Connection(
+        "claude_code",
+        "Claude Code",
+        ("api.anthropic.com",),
+        "Answers with the Claude Code you have installed, using its own sign-in.",
+        "Masked evidence and findings of each new investigation.",
+        agent=True,
+    ),
+    Connection(
+        "codex",
+        "Codex",
+        ("chatgpt.com", "api.openai.com"),
+        "Answers with the Codex you have installed, using its own sign-in.",
+        "Masked evidence and findings of each new investigation.",
+        agent=True,
+    ),
+    Connection(
         "ollama_cloud",
         "Ollama Cloud",
         ("ollama.com",),
@@ -67,6 +84,7 @@ CONNECTIONS = (
 )
 BY_ID = {c.connection_id: c for c in CONNECTIONS}
 ONLINE = tuple(c.connection_id for c in CONNECTIONS if c.keyed)
+AGENT_IDS = tuple(c.connection_id for c in CONNECTIONS if c.agent)
 
 
 class NotAllowed(Exception):
@@ -94,8 +112,11 @@ class ConnectionStore:
     def blocked(self, connection_id: str) -> str:
         if self.settings.offline:
             return "This system is in offline mode, so every outside connection is off."
-        if BY_ID[connection_id].keyed and self.settings.locked:
+        item = BY_ID[connection_id]
+        if (item.keyed or item.agent) and self.settings.locked:
             return "The model is pinned for evaluation, so online models are off."
+        if item.agent and not self.settings.manager.agents:
+            return f"{item.label} can only be used when Tracer runs as an app on your own computer."
         if BY_ID[connection_id].keyed and not self.settings.online.available:
             return "Online models are not part of this installation."
         return ""
@@ -138,6 +159,7 @@ class ConnectionStore:
                     "purpose": item.purpose,
                     "sends": item.sends,
                     "needs_key": item.keyed,
+                    "agent": item.agent,
                     "key_url": item.key_url or None,
                     "key_hint": row.get("key_hint"),
                     "allowed": not blocked and bool(row.get("allowed", item.allowed)),
@@ -198,7 +220,7 @@ class ConnectionStore:
         return [
             {
                 "connection_id": row[0],
-                "label": BY_ID[row[0]].label if row[0] in BY_ID else row[0],
+                "label": BY_ID[row[0]].label if row[0] in BY_ID else "Network access",
                 "action": row[1],
                 "actor": row[2],
                 "at": iso(row[3]),

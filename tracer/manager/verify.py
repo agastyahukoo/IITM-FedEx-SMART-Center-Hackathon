@@ -7,6 +7,7 @@ from pydantic import ValidationError
 from tracer.manager.ollama import OllamaAdmin, OllamaError
 from tracer.model.client import ModelClient, ModelUnavailable
 from tracer.model.schemas import DiagnosticianOutput
+from tracer.model.server import LABELS, ServerClient
 
 SYSTEM = (
     "You are a read-only investigation assistant. You cannot change any system. "
@@ -58,7 +59,55 @@ def speed_of(response: dict[str, Any]) -> float | None:
     return float(round(tokens / (nanoseconds / 1e9), 1))
 
 
-async def verify_online(client: ModelClient, name: str, digest: str, timeout_s: float) -> Verification:
+NAMED = Check(
+    "digest",
+    "The model is named in every result",
+    True,
+    "The provider manages the version. Tracer records the name of the model with every result.",
+)
+
+
+async def verify_server(client: ServerClient, name: str, room: int, timeout_s: float) -> Verification:
+    """Test a model on a server someone runs: that it is there, takes in a whole prompt and keeps to the schema."""
+    try:
+        found, model = await client.served()
+    except ModelUnavailable as error:
+        gone = Verification(name, "", None)
+        gone.checks.append(Check("installed", "The server holds the model", False, str(error)))
+        return gone
+    version = " ".join(filter(None, (LABELS[found.kind], found.version)))
+    recorded = Check(
+        "digest",
+        "The model is recognised again",
+        True,
+        "Tracer keeps a fingerprint of the model and asks for a new test when the server holds another one.",
+    )
+    result = await verify_online(client, name, model.fingerprint, timeout_s, recorded)
+    result.ollama_version = version
+    if model.context is not None:
+        enough = model.context >= room
+        detail = (
+            f"It takes in {model.context:,} tokens at a time."
+            if enough
+            else advice(found.kind, model.context, room)
+        )
+        result.checks.append(Check("room", "Has room for an investigation", enough, detail))
+    return result
+
+
+def advice(kind: str, held: int, room: int) -> str:
+    """The option that gives a server more room, in its own words."""
+    said = f"It takes in only {held:,} tokens at a time, and Tracer needs {room:,}."
+    if kind == "llamacpp":
+        return f"{said} Start llama-server with --ctx-size {room * 2} --parallel 2, which is {room:,} for each slot."
+    if kind == "vllm":
+        return f"{said} Start vLLM with --max-model-len {room} or more."
+    return f"{said} Raise the context length in the server's settings."
+
+
+async def verify_online(
+    client: ModelClient, name: str, digest: str, timeout_s: float, recorded: Check = NAMED
+) -> Verification:
     result = Verification(name, digest, None)
     try:
         reply = await client.complete(SYSTEM, USER, DiagnosticianOutput.model_json_schema(), 1400, timeout_s)
@@ -75,10 +124,11 @@ async def verify_online(client: ModelClient, name: str, digest: str, timeout_s: 
         passed = False
         detail = f"The answer did not match the schema: {error.error_count()} problem(s)."
     result.checks.append(Check("structured", "Returns valid structured output", passed, detail))
-    if passed and reply.output_tokens and reply.seconds > 0:
+    if passed and reply.speed:
+        result.tokens_per_second = round(reply.speed, 1)
+    elif passed and reply.output_tokens and reply.seconds > 0:
         result.tokens_per_second = round(reply.output_tokens / reply.seconds, 1)
-    detail = "The provider manages the version. Tracer records the name of the model with every result."
-    result.checks.append(Check("digest", "The model is named in every result", True, detail))
+    result.checks.append(recorded)
     return result
 
 

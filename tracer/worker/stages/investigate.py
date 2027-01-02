@@ -12,7 +12,7 @@ from tracer.domain.reasoning import Hypothesis, HypothesisStatus
 from tracer.gateway.catalog import CAPABILITIES
 from tracer.model.prompts import trusted
 from tracer.model.schemas import PlannerOutput, ProposedCheck
-from tracer.model.structured import attempt_of, call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, focused, left_to_rules, model_fallback
 from tracer.playbooks.schema import Check
 from tracer.worker.analysis.comparison import DIFF_KEYS, MATCH_KEYS, Comparison, TaskRun, select_comparison
 from tracer.worker.analysis.facts import FACTS, FactContext, outage
@@ -32,6 +32,7 @@ from tracer.worker.state import WorkflowState
 ROUND_SIZE = 4
 LONG_WINDOW = timedelta(days=45)
 FIRST_ROUND_EXTRAS = 1
+MOST_NAMED = 14
 PLANNER_CHECKS = 12
 ATTRIBUTES = (*MATCH_KEYS, *DIFF_KEYS)
 
@@ -454,6 +455,14 @@ def bind_check(
 async def consult_planner(
     ctx: RunContext, state: WorkflowState, deps: Deps, fc: FactContext, ranked: list[CandidateCheck]
 ) -> list[CandidateCheck]:
+    if state.rules_know() and left_to_rules(
+        deps.model,
+        ctx.settings.model.use,
+        state,
+        "planner",
+        "not asked: the rules already had a supported explanation",
+    ):
+        return ranked
     permitted = {f"K{n}": c for n, c in enumerate(ranked[:PLANNER_CHECKS], 1)}
     standing = [h for h in state.hypotheses if h.status is not HypothesisStatus.rejected]
     payload = {
@@ -474,7 +483,7 @@ async def consult_planner(
                 "capability": trusted(c.capability),
                 "resource": c.handle.display_name,
                 "informs": trusted(
-                    " ".join(h.hypothesis_id for h in standing if h.hypothesis_id in c.informs)
+                    " ".join([h.hypothesis_id for h in standing if h.hypothesis_id in c.informs][:MOST_NAMED])
                 ),
             }
             for key, c in list(permitted.items())[:PLANNER_CHECKS]
@@ -702,9 +711,12 @@ async def run_round(ctx: RunContext, state: WorkflowState, deps: Deps) -> bool:
         ranked.sort(key=relevance, reverse=True)
     facts = known_facts(state, fc)
     second = None
-    if not any(r.role == "planner" for r in state.ai_roles):
+    asked = any(r.role == "planner" for r in state.ai_roles)
+    # Where every check will be read within two rounds, asking for an order costs time and changes nothing.
+    order_matters = bool(state.checks_done) and len(ranked) > 2 * ROUND_SIZE
+    if not asked and (order_matters or not focused(deps.model, ctx.settings.model.use)):
         ranked = await consult_planner(ctx, state, deps, fc, ranked)
-    elif (second := await reconsider(ctx, state, deps, facts, ranked)) is not None:
+    elif asked and (second := await reconsider(ctx, state, deps, facts, ranked)) is not None:
         if (known := next((s for s in state.model_checks if s["key"] == second.key), None)) is None:
             ranks = {c.key: n for n, c in enumerate(ranked, 1)}
             state.model_checks.append(known := suggestion(second, "order", ranks))

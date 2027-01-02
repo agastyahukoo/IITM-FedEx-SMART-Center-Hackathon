@@ -7,7 +7,7 @@ from tracer.domain.package import AiRole, NarrativeLine, RoleDecision
 from tracer.domain.reasoning import Claim
 from tracer.model.prompts import trusted
 from tracer.model.schemas import NarrativeSentence, NarratorOutput
-from tracer.model.structured import attempt_of, call_structured, model_fallback
+from tracer.model.structured import attempt_of, call_structured, left_to_rules, model_fallback
 from tracer.worker.book import EvidenceBook
 from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
@@ -137,6 +137,10 @@ async def narrate(
         state.ai_roles.append(
             AiRole(role="narrator", status="skipped", summary="no validated claims to summarise")
         )
+        return fallback
+    if left_to_rules(
+        deps.model, ctx.settings.model.use, state, "narrator", "not asked: the rules wrote the summary"
+    ):
         return fallback
     payload: dict[str, Any] = {
         "grade": trusted(grade.value),

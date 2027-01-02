@@ -19,6 +19,7 @@ URLS = {
     "api_url": "app_api",
     "worker_url": "app_worker",
     "gateway_url": "app_gateway",
+    "models_url": "app_models",
     "retention_url": "app_retention",
 }
 TOKENS = (
@@ -28,6 +29,7 @@ TOKENS = (
     "internal_token",
     "metrics_token",
     "scim_token",
+    "connection_key",
 )
 IMAGES = {
     "TRACER_IMAGE": "tracer-app",
@@ -37,7 +39,7 @@ IMAGES = {
     "MODEL_FRONT_IMAGE": "tracer-model-front",
     "PROXY_IMAGE": "tracer-proxy",
 }
-CERTIFICATES = ("postgres", "gateway", "api", "model")
+CERTIFICATES = ("postgres", "gateway", "api", "model", "models")
 DAYS = "397"
 
 

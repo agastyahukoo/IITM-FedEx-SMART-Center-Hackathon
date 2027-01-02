@@ -55,6 +55,27 @@ class DiagnosticianOutput(Strict):
     doubt_evidence_ids: list[str] = Field(default_factory=list, max_length=4)
 
 
+class SuggestedLead(Strict):
+    explanation: str = Field(min_length=8, max_length=300)
+    reason: str = Field(min_length=8, max_length=400)
+    supporting_ids: list[str] = Field(min_length=1, max_length=5)
+    check: str = Field(min_length=8, max_length=300)
+
+
+class LeadOutput(Strict):
+    leads: list[SuggestedLead] = Field(default_factory=list, max_length=3)
+
+
+class AnswerSentence(Strict):
+    text: str = Field(min_length=2, max_length=400)
+    cites: list[str] = Field(min_length=1, max_length=6)
+
+
+class AnswerOutput(Strict):
+    sentences: list[AnswerSentence] = Field(default_factory=list, max_length=5)
+    missing: str | None = Field(default=None, max_length=240)
+
+
 class NarrativeSentence(Strict):
     cites: list[str] = Field(
         default_factory=list,

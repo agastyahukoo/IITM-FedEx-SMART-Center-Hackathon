@@ -14,7 +14,7 @@ from tests.helpers import ROOT
 BASE = yaml.safe_load((ROOT / "compose.production.yaml").read_text())
 OVERLAYS = {
     name: yaml.safe_load((ROOT / f"compose.production.{name}.yaml").read_text())
-    for name in ("sources", "sso", "intake")
+    for name in ("sources", "sso", "intake", "notify")
 }
 SERVICES: dict[str, dict[str, Any]] = BASE["services"]
 RUNNING = {name: s for name, s in SERVICES.items() if name != "model-prep"}
@@ -89,13 +89,14 @@ def test_only_the_named_proxies_can_leave_the_deployment() -> None:
     open_networks = {name for name, spec in whole["networks"].items() if not (spec or {}).get("internal")}
     assert open_networks == {"edge", "egress", "setup"}
     leaving = {n for n, s in whole["services"].items() if set(s.get("networks", [])) & open_networks}
-    assert leaving == {"ingress", "sources-proxy", "identity-proxy", "model-prep"}
+    assert leaving == {"ingress", "sources-proxy", "identity-proxy", "notify-proxy", "model-prep"}
     proxied = {
         n: {v for v in s["environment"].values() if "proxy:" in str(v)}
         for n, s in whole["services"].items()
         if s.get("environment")
     }
     assert proxied["gateway"] == {"http://sources-proxy:8888"}
+    assert proxied["models"] == {"http://notify-proxy:8888"}
     assert proxied["api"] == {"http://identity-proxy:8888"} and not proxied["worker"]
 
 
@@ -107,7 +108,7 @@ def test_the_probe_plan_matches_the_isolation_policy() -> None:
     reach = {source: {host for (host, _), ok in checks.items() if ok} for source, checks in plan.items()}
     assert reach["worker"] == {"postgres", "gateway", "model"}
     assert reach["gateway"] == {"postgres", "worker", "sources-proxy"} - {"worker"}
-    assert reach["api"] == {"postgres", "ingress", "identity-proxy"}
+    assert reach["api"] == {"postgres", "ingress", "identity-proxy", "models"}
     assert all(plan[name][OUTSIDE] is False for name in ("api", "worker", "gateway"))
 
 
@@ -181,4 +182,4 @@ def test_the_settings_file_answers_every_question_of_the_profile(tmp_path: Path)
 def test_every_optional_file_only_adds_read_only_mounts() -> None:
     assert {p.name.split(".")[2] for p in ROOT.glob("compose.production.*.yaml")} == {*OVERLAYS, "gpu"}
     mounts = [v for o in OVERLAYS.values() for s in o["services"].values() for v in s.get("volumes", [])]
-    assert len(mounts) == 6 and all(m.endswith(":ro") and ":?" in m for m in mounts)
+    assert len(mounts) == 7 and all(m.endswith(":ro") and ":?" in m for m in mounts)

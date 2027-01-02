@@ -141,7 +141,8 @@
             "planner",
             "diagnostician",
             "adviser",
-            "narrator"
+            "narrator",
+            "lead"
           ],
           "title": "Role",
           "type": "string"
@@ -328,7 +329,8 @@
             "add_claims",
             "word_advice",
             "weakest_premise",
-            "order_summary"
+            "order_summary",
+            "suggest_leads"
           ],
           "title": "Purpose",
           "type": "string"
@@ -1411,6 +1413,13 @@
           ],
           "title": "Leading Standing",
           "type": "string"
+        },
+        "leads": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads",
+          "type": "array"
         },
         "missing_checks": {
           "items": {
@@ -2725,6 +2734,44 @@
         }
       },
       "title": "Knowledge",
+      "type": "object"
+    },
+    "Lead": {
+      "additionalProperties": false,
+      "description": "Something the model thinks is worth checking. No rule confirmed it.",
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "explanation",
+        "reason",
+        "check",
+        "evidence_ids"
+      ],
+      "title": "Lead",
       "type": "object"
     },
     "Locations": {

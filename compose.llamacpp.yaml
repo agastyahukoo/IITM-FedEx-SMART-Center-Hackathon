@@ -1,0 +1,30 @@
+# llama.cpp: runs a GGUF model on the processor and system memory. No graphics card is needed.
+#   MODELS_DIR=./models LLAMACPP_MODEL=qwen3-8b-q4_k_m.gguf \
+#   docker compose -f compose.yaml -f compose.cpu.yaml -f compose.llamacpp.yaml up -d
+services:
+  llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:32ba20005892c83df1b9f609a27b5ccf58aa45e2f7539694a95c7dc971548461
+    restart: unless-stopped
+    command:
+      - --model
+      - /models/${LLAMACPP_MODEL:?name the GGUF file in MODELS_DIR}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --ctx-size
+      - "${LLAMACPP_CONTEXT:-16384}"
+      - --parallel
+      - "${LLAMACPP_PARALLEL:-1}"
+      - --jinja
+    volumes:
+      - ${MODELS_DIR:?name the folder that holds the GGUF file}:/models:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [model, modelctl]
+  worker:
+    environment:
+      TRACER_SERVERS__ADDRESSES: '["http://llamacpp:8080"]'
+  models:
+    environment:
+      TRACER_SERVERS__ADDRESSES: '["http://llamacpp:8080"]'

@@ -119,6 +119,9 @@ services:
       TRACER_MANAGER__LISTEN: 0.0.0.0
       TRACER_MANAGER__MODEL_DIR: /ollama-volume
       TRACER_MANAGER__SEARCH_PROXY: http://proxy:8888
+      TRACER_CONNECTION_KEY: ${CONNECTION_KEY:-dev-connection-key}
+      TRACER_EGRESS__LISTED: ${ALLOWED_DOMAINS:-}
+      TRACER_EGRESS__EDITABLE: "false"
       TRACER_MODEL__NAME: ${MODEL_NAME:-qwen3:8b-q4_K_M}
       TRACER_MODEL__DIGEST: ${MODEL_DIGEST:-}
       TRACER_EVAL_LOCK: ${EVAL_LOCK:-true}
@@ -140,6 +143,8 @@ services:
     build: docker/proxy
     image: tracer-proxy:local
     restart: unless-stopped
+    environment:
+      ALLOWED_DOMAINS: ${ALLOWED_DOMAINS:-}
     networks: [fetch, egress]
 
   ollama:

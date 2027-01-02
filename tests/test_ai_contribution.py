@@ -289,7 +289,15 @@ def test_narrative_validator_rejects_each_kind_of_bad_sentence() -> None:
 
 def test_prompts_are_versioned_and_hashed() -> None:
     library = PromptLibrary(ROOT / "prompts")
-    assert set(library.versions()) == {"planner", "diagnostician", "adviser", "narrator", "repair"}
+    assert set(library.versions()) == {
+        "planner",
+        "diagnostician",
+        "adviser",
+        "narrator",
+        "repair",
+        "lead",
+        "answer",
+    }
     assert "unversioned" not in library.versions().values()
     assert all(re.fullmatch(r"[0-9a-f]{64}", h) for h in library.hashes().values())
     assert not any(p.body.startswith("version:") for p in library.prompts.values())

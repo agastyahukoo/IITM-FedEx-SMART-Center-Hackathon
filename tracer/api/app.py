@@ -14,7 +14,9 @@ from sqlalchemy import Engine
 from tracer.api.channels import load_channels
 from tracer.api.deps import LoginLimiter, bootstrap
 from tracer.api.intake import raise_findings
+from tracer.api.mcp import router as mcp_router
 from tracer.api.oidc import OidcClient
+from tracer.api.questions import router as questions_router
 from tracer.api.routes_auth import SSO_PATH
 from tracer.api.routes_auth import router as auth_router
 from tracer.api.routes_core import router as core_router
@@ -24,6 +26,7 @@ from tracer.api.routes_operations import router as operations_router
 from tracer.api.routes_packages import router as package_router
 from tracer.api.routes_scim import ScimProblem, problem_response
 from tracer.api.routes_scim import router as scim_router
+from tracer.api.tokens import router as tokens_router
 from tracer.common.logging import configure_logging, get_logger
 from tracer.common.production import require_ready
 from tracer.common.settings import Settings, get_settings
@@ -82,6 +85,9 @@ def create_app(
     app.include_router(core_router, prefix="/api/v1")
     app.include_router(intake_router, prefix="/api/v1")
     app.include_router(package_router, prefix="/api/v1")
+    app.include_router(questions_router, prefix="/api/v1")
+    app.include_router(tokens_router, prefix="/api/v1")
+    app.include_router(mcp_router, prefix="/api/v1")
     app.include_router(models_router, prefix="/api/v1")
     app.include_router(operations_router, prefix="/api/v1")
     app.include_router(scim_router)

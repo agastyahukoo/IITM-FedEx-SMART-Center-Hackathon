@@ -260,7 +260,7 @@ def online_client(
 
 
 class Queued:
-    def __init__(self, client: OnlineClient, slots: asyncio.Semaphore) -> None:
+    def __init__(self, client: ModelClient, slots: asyncio.Semaphore) -> None:
         self.client = client
         self.slots = slots
 
@@ -284,5 +284,5 @@ class Queued:
         return await self.client.info()
 
 
-def queued(client: OnlineClient, slots: asyncio.Semaphore) -> ModelClient:
+def queued(client: ModelClient, slots: asyncio.Semaphore) -> ModelClient:
     return Queued(client, slots)

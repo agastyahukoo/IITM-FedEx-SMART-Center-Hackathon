@@ -9,6 +9,8 @@ from sqlalchemy import Engine, create_engine, text
 
 from tests.repair_kit import Lab
 
+os.environ.setdefault("TRACER_MODEL__USE", "full")
+
 
 def password(user: str) -> str:
     return os.environ.get(f"TRACER_PASSWORD_{user.upper()}", user)

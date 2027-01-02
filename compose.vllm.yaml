@@ -1,0 +1,43 @@
+# vLLM: serves a model from an NVIDIA graphics card, and keeps several investigations moving at once.
+#   VLLM_MODEL=Qwen/Qwen3-8B-AWQ docker compose -f compose.yaml -f compose.vllm.yaml up -d
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2
+    restart: unless-stopped
+    command:
+      - --model
+      - ${VLLM_MODEL:-Qwen/Qwen3-8B-AWQ}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --max-model-len
+      - "${VLLM_CONTEXT:-16384}"
+      - --gpu-memory-utilization
+      - "${VLLM_MEMORY_SHARE:-0.85}"
+    environment:
+      HF_HOME: /models
+      HTTPS_PROXY: http://proxy:8888
+      NO_PROXY: localhost,127.0.0.1,vllm
+      VLLM_NO_USAGE_STATS: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    volumes:
+      - vllm:/models
+    shm_size: 2g
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks: [model, modelctl, fetch]
+  worker:
+    environment:
+      TRACER_SERVERS__ADDRESSES: '["http://vllm:8000"]'
+  models:
+    environment:
+      TRACER_SERVERS__ADDRESSES: '["http://vllm:8000"]'
+
+volumes:
+  vllm:

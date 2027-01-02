@@ -42,6 +42,7 @@ from tracer.worker.context import RunContext
 from tracer.worker.deps import Deps
 from tracer.worker.gateway_client import GatewayClient, HttpGatewayClient
 from tracer.worker.graph import GraphState, build_graph
+from tracer.worker.notices import leave_notices
 from tracer.worker.privacy import fault
 from tracer.worker.profiles import ModelRouter
 from tracer.worker.slots import Slots
@@ -71,6 +72,8 @@ def make_context(settings: Settings, engine: Engine, gateway: GatewayClient, run
     remaining = max(1.0, (run.deadline - utcnow()).total_seconds())
     budget = BudgetManager.start(settings.budget, remaining)
     budget.inactive = {"adviser"} if settings.milestone == 1 else set()
+    if settings.model.use == "focused":
+        budget.inactive |= {"diagnostician", "adviser", "narrator"}
     budget.state = BudgetState.model_validate(run.budget_state) if run.budget_state else BudgetState()
     book = EvidenceBook()
     book.load(engine, run.incident_id, run.run_id)
@@ -199,6 +202,7 @@ async def process(
         beat.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await beat
+    leave_notices(engine, run.run_id, run.lease_token)
     finish(engine, run, "completed")
 
 
