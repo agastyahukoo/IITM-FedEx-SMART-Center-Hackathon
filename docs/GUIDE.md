@@ -241,10 +241,10 @@ Search under **Models**, then choose **Get**. Tracer shows the size of each mode
 
 | Free memory, or graphics memory | A model that fits |
 |---|---|
-| 4 GB | Qwen3 4B |
-| 8 GB | Qwen3 8B, the one Tracer was measured with |
-| 12 GB | Qwen3 14B |
-| 24 GB | a 30B model |
+| 4 to 6 GB | Qwen3 4B |
+| 7 to 10 GB | Qwen3 8B |
+| 12 to 16 GB | Qwen3 14B |
+| more | search for a larger one |
 
 Without a graphics card, choose the smallest one that passes the test. Speed then depends on memory bandwidth, not on the number of cores.
 

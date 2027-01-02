@@ -128,7 +128,7 @@ The three missed changes called a library's version pin a setting. The two misse
 - Trying a change tests the query's text, not the real data, its volume or its cost, and DuckDB does not follow every rule of BigQuery. Only edits to queries can be tried.
 - The earlier check is replayed over one incident only, so its false alarm rate is not known.
 - If two unrelated things break at once, it explains the first and lists the other.
-- The AI model has [not yet changed a conclusion](enterprise/operations.md#with-the-model).
+- The AI model never changes a conclusion. Whether its [leads](enterprise/operations.md#with-the-model) help has not been measured beyond a few incidents.
 - SQL templates and macros are not expanded, so a change to such a query can be withheld.
 - A 12-digit Aadhaar number without spaces is masked only after a word such as "Aadhaar".
 - Times without a time zone are read as UTC.

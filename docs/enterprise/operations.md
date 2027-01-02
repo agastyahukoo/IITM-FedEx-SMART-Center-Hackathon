@@ -56,7 +56,17 @@ No test lost an incident, published twice or showed one project's data in anothe
 
 ### With the model
 
-Measured on the same machine, without a graphics card, on six frozen incidents run one after another with `python -m eval.run_final --model`:
+By default the model is asked only where the rules leave something open. Measured on 2 January 2027 on a machine with four cores and no graphics card, with Qwen3 4B on llama.cpp at 5 tokens a second:
+
+| Incident | Time | What the model did |
+| --- | ---: | --- |
+| the rules found the cause | 4 s | it was not asked |
+| no cause in the records, a failing service | 2 min | suggested three leads. One held: the service had refused requests as too frequent. Two were discarded because the records did not support them |
+| no cause in the records, a failed row count | 1 min 44 s | suggested leads. All were discarded |
+
+Three incidents say nothing about how often a lead is right. They show that most runs no longer wait for the model, and that a small model guesses, which is why its words are checked. The setting is `use` under `[model]` in `config/tracer.toml`. With `full`, the model takes part in every step, as in the measurements below.
+
+Those were made on the machine above, without a graphics card, on six frozen incidents run one after another with `python -m eval.run_final --model`:
 
 | Measure | Rules only | With Qwen3 8B |
 | --- | ---: | ---: |
@@ -66,7 +76,7 @@ Measured on the same machine, without a graphics card, on six frozen incidents r
 | Tokens for one incident, on average | – | 7,900 |
 | Correct outcome | 6 of 6 | 6 of 6 |
 
-The model changed no verdict, cause or confidence grade in these six incidents. It chose checks, added risks and wrote the summary. Six incidents are too few to say whether it helps. At this speed one model slot handles about 13 incidents an hour, so on this hardware run the model only for small numbers of incidents, or use the rules alone.
+The model changed no verdict, cause or confidence grade in these six incidents. It chose checks, added risks and wrote the summary. Six incidents are too few to say whether it helps. At this speed one model slot handles about 13 incidents an hour, so on this hardware keep the default, or use the rules alone.
 
 A second measurement ran three of the frozen incidents three times each, in pairs with and without the model, using `python -m eval.compare_frozen`. Nothing else ran on the machine.
 
@@ -82,7 +92,7 @@ In the first measurement the model server grew to 12.7 GB of memory, and the ope
 
 ## Cost
 
-Tracer calls no paid service. A run costs machine time, plus the API quota of the sources it reads. At the measured rate one 4-core machine handles about 60 reports a minute without the model and about 13 an hour with it on a CPU, so the machine's fixed price dominates. Divide it by your number of incidents for a cost per incident. BigQuery job listing and Cloud Logging reads count against your quotas.
+Tracer calls no paid service. A run costs machine time, plus the API quota of the sources it reads. At the measured rate one 4-core machine handles about 60 reports a minute without the model and about 13 an hour with a model that takes part in every step on a CPU, so the machine's fixed price dominates. Divide it by your number of incidents for a cost per incident. BigQuery job listing and Cloud Logging reads count against your quotas.
 
 ## Service objectives
 

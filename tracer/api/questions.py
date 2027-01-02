@@ -48,7 +48,15 @@ def words_of(written: str) -> set[str]:
 def texts_of(package: dict[str, Any]) -> dict[str, str]:
     """Every citable thing in a report: records by E id, claims by C id."""
     records = {
-        r["evidence_id"]: f"{r['excerpt'] or ''} {json.dumps(r['values'], default=str)}"
+        r["evidence_id"]: " ".join(
+            (
+                r["evidence_id"],
+                r["source_type"],
+                r.get("event_time") or "",
+                r["excerpt"] or "",
+                json.dumps(r["values"], default=str),
+            )
+        )
         for r in package["evidence"]["records"]
     }
     return records | {c["claim_id"]: c["statement"] for c in package["diagnosis"]["claims"]}

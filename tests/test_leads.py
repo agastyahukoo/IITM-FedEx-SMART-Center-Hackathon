@@ -10,7 +10,10 @@ from tests.fakes import RoleScriptedClient
 from tests.helpers import make_settings
 from tests.test_ai_contribution import role
 from tests.test_worker_e2e import run_case
+from tracer.domain.evidence import Evidence
 from tracer.exports.render import render_html, render_markdown
+from tracer.model.schemas import SuggestedLead
+from tracer.worker.leads import checked
 
 OPEN_CASE = "gc_missing"
 
@@ -72,3 +75,28 @@ async def test_focused_use_spends_model_time_only_where_the_rules_are_stuck(
     package, _ = await run_case(tmp_path / "b", OPEN_CASE, *engines, stuck, settings)
     assert set(stuck.roles) <= {"planner", "lead"} and "lead" in stuck.roles
     assert package["diagnosis"]["leads"] and json.dumps(package["ai_contribution"])
+
+
+def test_a_record_the_lead_names_but_does_not_cite_is_added() -> None:
+    def record(number: int, kind: str, excerpt: str) -> Evidence:
+        return Evidence.model_construct(
+            evidence_id=f"E{number}", source_type=kind, excerpt=excerpt, values={}, event_time=None
+        )
+
+    offered = {
+        "E1": record(1, "service_log", "load_orders: disk quota reached"),
+        "E2": record(2, "deployment_event", "storage-agent v3 was released, 21 nodes"),
+    }
+
+    def read(reason: str) -> tuple[list[str], str | None]:
+        return checked(
+            SuggestedLead(**lead(reason=reason, explanation="A full disk.", check="Read the log.")), offered
+        )
+
+    assert read("The service_log of load_orders says the disk quota was reached.") == (["E1"], None)
+    assert read("load_orders reached its disk quota after storage-agent was released.") == (
+        ["E1", "E2"],
+        None,
+    )
+    assert read("load_orders reached its disk quota on 21 nodes.")[1] is not None
+    assert read("load_orders reached its disk quota because of mail-relay.")[1] is not None

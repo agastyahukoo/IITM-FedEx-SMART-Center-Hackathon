@@ -20,6 +20,7 @@ from tracer.worker.state import WorkflowState
 
 MOST_RECORDS = 14
 EXCERPT = 280
+MOST_ADDED = 2
 FIRST = (
     "service_log",
     "task_run",
@@ -45,19 +46,42 @@ def worth_reading(ctx: RunContext, state: WorkflowState) -> list[Evidence]:
 
 
 def written(record: Evidence) -> str:
-    return f"{record.excerpt or ''} {json.dumps(record.values, default=str)}"
+    """Everything the model was told about a record, so that it may use the same words."""
+    when = record.event_time.isoformat(timespec="minutes") if record.event_time else ""
+    said = f"{record.evidence_id} {record.source_type} {when} {record.excerpt or ''}"
+    return f"{said} {json.dumps(record.values, default=str)}"
 
 
-def problem_with(lead: SuggestedLead, offered: dict[str, Evidence]) -> str | None:
-    if not lead.supporting_ids or any(i not in offered for i in lead.supporting_ids):
-        return "it cites a record that was not given to it"
-    cited = " ".join(written(offered[i]) for i in lead.supporting_ids)
+def problem_with(lead: SuggestedLead, cites: list[str], offered: dict[str, Evidence]) -> str | None:
+    cited = " ".join(written(offered[i]) for i in cites)
     everything = " ".join(written(e) for e in offered.values())
     problems = [unsupported(s, cited) for s in sentences_of(lead.reason)]
     problems += [
         unsupported_names(s, everything) for t in (lead.explanation, lead.check) for s in sentences_of(t)
     ]
     return next((p for p in problems if p), None)
+
+
+def checked(lead: SuggestedLead, offered: dict[str, Evidence]) -> tuple[list[str], str | None]:
+    """The records that hold what the lead names, or the reason to discard it.
+
+    Small models often name a record they forget to cite. It is added when it holds the missing name. A missing
+    number is never looked up this way, because the same number can stand for something else in another record.
+    """
+    cites = [i for i in dict.fromkeys(lead.supporting_ids) if i in offered]
+    if not cites:
+        return cites, "it cites no record that was given to it"
+    problem = problem_with(lead, cites, offered)
+    for _ in range(MOST_ADDED):
+        if problem is None or not problem.endswith("does not appear in the cited evidence"):
+            break
+        name = problem.split(" ", 1)[0]
+        holder = next((i for i, e in offered.items() if i not in cites and name in written(e)), None)
+        if holder is None or problem.startswith("the number"):
+            break
+        cites.append(holder)
+        problem = problem_with(lead, cites, offered)
+    return cites, problem
 
 
 def unsupported_names(text: str, known: str) -> str | None:
@@ -103,7 +127,8 @@ async def suggest_leads(ctx: RunContext, state: WorkflowState, deps: Deps) -> li
     kept: list[Lead] = []
     refused: list[dict[str, str]] = []
     for number, lead in enumerate(result.value.leads, 1):
-        if problem := problem_with(lead, offered):
+        cites, problem = checked(lead, offered)
+        if problem:
             refused.append({"lead": str(number), "reason": problem})
             ctx.trace.emit("claim_rejected", detail={"lead": number, "reason": problem})
         else:
@@ -112,7 +137,7 @@ async def suggest_leads(ctx: RunContext, state: WorkflowState, deps: Deps) -> li
                     explanation=lead.explanation.strip(),
                     reason=lead.reason.strip(),
                     check=lead.check.strip(),
-                    evidence_ids=list(dict.fromkeys(lead.supporting_ids)),
+                    evidence_ids=cites,
                 )
             )
     effect = f"{len(kept)} leads to check, shown apart from the conclusion" if kept else "none"
