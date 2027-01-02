@@ -1,7 +1,6 @@
 import { FolderOpen, Inbox, PanelLeft, Search, Settings, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Session } from "../api";
-import { Mark } from "../components/TeamLogo";
 import { DefaultPasswordBanner } from "../settings/Account";
 import { AccountMenu } from "./AccountMenu";
 import { held, shortcut } from "./keys";
@@ -80,14 +79,10 @@ export function Shell({ session, route, onSignOut, children }: Props) {
       {folded && fold}
       <header className="rail">
         <div className="rail-top">
-          <a className="brand" href="#/" aria-label="Tracer home">
-            <Mark size={19} />
-            <span>Tracer</span>
-          </a>
+          {!folded && fold}
           <button type="button" className="icon-btn" aria-label="Search" title={`Search (${shortcut("K")})`} onClick={() => setSearching(true)}>
             <Search size={16} aria-hidden="true" />
           </button>
-          {!folded && fold}
         </div>
         <nav aria-label="Main">{places.slice(0, -1).map(link)}</nav>
         <RecentIncidents open={incidentAt(route)?.id ?? null} />

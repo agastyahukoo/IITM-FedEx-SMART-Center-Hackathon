@@ -62,6 +62,10 @@ def main() -> None:
             return dict(saved.value.request.post_data_json)
 
         p.goto(base)
+        welcome = p.get_by_role("button", name="Get started")
+        welcome.or_(p.get_by_label("Username")).first.wait_for()
+        if welcome.is_visible():
+            welcome.click()
         p.get_by_label("Username").fill(os.environ["TRACER_TEST_USER"])
         p.get_by_label("Password").fill(os.environ["TRACER_TEST_PASSWORD"])
         click("Sign in")

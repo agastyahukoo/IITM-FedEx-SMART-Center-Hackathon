@@ -15,7 +15,8 @@ scanner() {
     --quiet "$@"
 }
 found=0
-skip="--skip-dirs /src/runs --skip-dirs /src/.venv --skip-dirs /src/ui/node_modules"
+# The folders of recorded incidents hold evidence, such as an old requirements.txt. Nothing installs it.
+skip="--skip-dirs /src/runs --skip-dirs /src/.venv --skip-dirs /src/ui/node_modules --skip-dirs /src/eval/*/folders"
 scanner fs $skip --format cyclonedx --output /out/dependencies.cdx.json /src
 scanner fs $skip --scanners vuln --include-dev-deps --format json --output /out/dependencies.json /src
 scanner convert --format table --severity HIGH,CRITICAL /out/dependencies.json

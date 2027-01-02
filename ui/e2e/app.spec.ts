@@ -222,13 +222,14 @@ describe("Tracer's own window", () => {
     await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
     for (const name of ["Minimise", "Maximise", "Close"]) assert.equal(await page.getByRole("button", { name, exact: true }).count(), 0, name);
     await page.getByTitle("Search (⌘K)").waitFor();
-    assert.equal(await page.locator(".brand").isVisible(), false, "the window buttons of macOS take the corner");
+    const hide = (await page.getByRole("button", { name: "Hide the sidebar" }).boundingBox())!;
+    assert.ok(hide.x >= 80, "the window buttons of macOS take the corner");
     await page.getByRole("button", { name: "Account menu for rita" }).click();
     assert.equal(await page.getByRole("menuitem", { name: "Quit Tracer" }).count(), 0, "a Mac has this in its menu bar");
     await page.keyboard.press("Escape");
     await page.keyboard.press("Meta+b");
     const show = (await page.getByRole("button", { name: "Show the sidebar" }).boundingBox())!;
-    assert.ok(show.x >= 80, "the button stays clear of them without the sidebar");
+    assert.deepEqual([show.x, show.y], [hide.x, hide.y], "the button stays where it was");
     await shot("window-mac-folded");
     await page.keyboard.press("Meta+b");
     await told({ text: "The demo parcel hub runs normally again.", kind: "info" });

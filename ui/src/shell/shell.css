@@ -29,25 +29,9 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 2px;
+  justify-content: space-between;
   height: var(--top);
-  margin-bottom: 4px;
-  padding-left: var(--lights, 0px);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-right: auto;
-  padding: 4px 9px;
-  color: var(--ink);
-  font-size: 1.071rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-html.windowed.mac .brand {
-  visibility: hidden;
+  padding-left: calc(4px + var(--lights, 0px));
 }
 .rail nav {
   display: grid;
@@ -361,13 +345,8 @@ html.windowed:not(.mac) .top {
   }
   .rail-top {
     height: auto;
-    margin: 0;
+    padding: 0;
   }
-  .brand {
-    margin: 0;
-    padding: 0 6px 0 0;
-  }
-  .brand span,
   .rail nav a span,
   .who .name,
   .who > svg {

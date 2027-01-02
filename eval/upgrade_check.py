@@ -20,7 +20,7 @@ from tracer.db.health import schema_problem
 from tracer.domain.package import ApprovalPackage
 from tracer.ops.migrate import migrate, revision_of
 
-EARLIER = "ffd1386"
+EARLIER = "0d6dce9"
 CASES = ("golden_documented", "dq_missing")
 PASSWORD = "an upgrade check password"
 INVESTIGATE = """
