@@ -176,8 +176,16 @@ def resource_of(path: str) -> str:
     parts = [p for p in re.sub(r"^//[^/]+/", "", path).split("/") if p]
     named = dict(zip(parts[::2], parts[1::2], strict=False)) if len(parts) % 2 == 0 else {}
     if "datasets" in named:
-        return ".".join(n for n in (named["datasets"], named.get("tables")) if n)
+        inside = ".".join(n for n in (named["datasets"], named.get("tables")) if n)
+        return f"{named['projects']}:{inside}" if named.get("projects") else inside
     return parts[-1] if parts else path
+
+
+def scope_of(path: str) -> str | None:
+    """How much a policy covers, from the last kind of thing its path names: a project, a dataset, a table."""
+    parts = [p for p in re.sub(r"^//[^/]+/", "", path).split("/") if p]
+    kind = parts[-2].removesuffix("s") if len(parts) >= 2 and len(parts) % 2 == 0 else None
+    return kind if kind in {"project", "folder", "organization", "dataset", "table"} else None
 
 
 def audit_changes(rows: list[Row], source: str, into: Collected) -> list[Row]:
@@ -189,7 +197,8 @@ def audit_changes(rows: list[Row], source: str, into: Collected) -> list[Row]:
             rest.append(row)
             continue
         payload = row.get("protoPayload") or {}
-        resource = resource_of(str(payload.get("resourceName") or ""))
+        path = str(payload.get("resourceName") or "")
+        resource, scope = resource_of(path), scope_of(path)
         for number, delta in enumerate(deltas):
             member = str(delta.get("member") or "").split(":", 1)[-1]
             into.deployments.append(
@@ -203,6 +212,7 @@ def audit_changes(rows: list[Row], source: str, into: Collected) -> list[Row]:
                     "identity": member,
                     "permission": str(delta.get("role") or ""),
                     "resource": resource or None,
+                    **({"scope": scope} if scope else {}),
                     "change": "removed" if str(delta.get("action")).upper() == "REMOVE" else "added",
                 }
             )

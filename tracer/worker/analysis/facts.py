@@ -1723,18 +1723,19 @@ def every_run_stored_its_rows(fc: FactContext) -> FactResult:
     (("runs.list", "producer"),),
 )
 def batch_written_more_than_once(fc: FactContext) -> FactResult:
-    asset = str(fc.state.locations.get("anomalous_asset") or fc.input_name() or "")
-    rows = [
-        d
+    counted = {
+        str(d.parameters.get("asset")): d
         for d in fc.book.derivations.values()
-        if d.kind == "metric_anomaly"
-        and d.parameters.get("asset") == asset
-        and d.parameters.get("metric") == "row_count"
-    ]
-    if not rows:
+        if d.kind == "metric_anomaly" and d.parameters.get("metric") == "row_count"
+    }
+    # A failed first attempt can be taken for the first failure, and then no table is marked as abnormal.
+    tables = (fc.state.locations.get("anomalous_asset"), fc.input_name(), fc.state.alerting_asset)
+    asset = next((str(t) for t in tables if t in counted), None)
+    if asset is None:
         return FactResult(None, note="no row count history for the table")
-    usual, observed = rows[-1].result.get("median"), rows[-1].result.get("observed")
-    measured = [e.event_time for i in rows[-1].inputs if (e := fc.book.items.get(i)) and e.event_time]
+    growth = counted[asset]
+    usual, observed = growth.result.get("median"), growth.result.get("observed")
+    measured = [e.event_time for i in growth.inputs if (e := fc.book.items.get(i)) and e.event_time]
     writers = {e["from"] for e in fc.state.edges if e["to"] == asset}
     done = [
         e
@@ -1752,13 +1753,12 @@ def batch_written_more_than_once(fc: FactContext) -> FactResult:
     times = float(observed) / float(usual)
     if len(same) < 2 or abs(times - len(same)) > 0.25:
         return FactResult(False, fc.book.ids(same), "the writer's runs do not account for the extra rows")
-    growth = rows[-1]
     task, runs = str(same[0].values["task"]), [str(e.values.get("run_id")) for e in same]
     if failed := [e for e in same if e.values.get("status") == "failed"]:
         return written_by_retry(fc, growth, asset, task, same, failed[0], times)
     return FactResult(
         True,
-        [rows[-1].derivation_id, *fc.book.ids(same)],
+        [growth.derivation_id, *fc.book.ids(same)],
         f"{len(same)} successful runs of {task} for one batch",
         {"task": task, "runs": runs, "asset": asset},
         f"{task} loaded the batch of {last:%Y-%m-%d} more than once: {len(same)} runs succeeded"

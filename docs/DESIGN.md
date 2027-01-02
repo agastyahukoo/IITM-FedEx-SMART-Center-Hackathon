@@ -107,7 +107,9 @@ We also broke the parcel system 35 times and ran three healthy checks, without t
 | Cause | **23 of 35** | 35 of 35 |
 | No wrong cause stated as supported | **35 of 35** | 35 of 35 |
 
-These results are in [eval/lab_results](../eval/lab_results). Last, we froze 36 new incidents before the final work on the rules and ran them once, with the model off. We wrote both the incidents and the rules, so this is not an independent test. 27 have a known cause, and 9 test restraint, such as false alarms and contradicting records.
+For the latest release we wrote 22 more incidents in the native formats of BigQuery, Airflow, dbt and audit logs before changing a rule. We used 8 of them while working and left the other 14 unopened. Before the work, every field was right in 1 of the 8 and 4 of the 14. After it, in 8 of the 8 and, on the first look, **12 of the 14**. The two misses were a role removed on a whole project and a retry whose first attempt had already written its rows. With both fixed it is 14 of 14, which again shows only that the fixes work. Both runs are saved in [eval/blind9](../eval/blind9).
+
+The results of the parcel system are in [eval/lab_results](../eval/lab_results). Last, we froze 36 new incidents before the final work on the rules and ran them once, with the model off. We wrote both the incidents and the rules, so this is not an independent test. 27 have a known cause, and 9 test restraint, such as false alarms and contradicting records.
 
 | Measure | First run | Target |
 |---|---:|---:|

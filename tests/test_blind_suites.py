@@ -73,3 +73,6 @@ def test_the_first_run_of_each_later_suite_is_kept_as_it_was() -> None:
         first = json.loads((SUITES[suite] / "first_run.json").read_text())
         assert first["summary"]["every_field"] == passed
         assert set(first["cases"]) == set(EXPECTED[suite])
+    # The score on the first look after the rules were reworked, before its two misses were fixed.
+    reworked = json.loads((SUITES["unseen"] / "after_changes.json").read_text())
+    assert reworked["summary"]["every_field"] == "12/14"

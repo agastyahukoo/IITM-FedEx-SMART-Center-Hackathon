@@ -148,6 +148,12 @@ GRANTED_VERB = {
     "write": re.compile(r"(?i)(?:create|creator|update(?:data)?|insert|write(?:r)?|editor|publish(?:er)?)$"),
     "delete": re.compile(r"(?i)(?:delete|remove|drop)$"),
 }
+# What a role has to hold to do the same to the data itself. Listing a table or reading its columns is not enough.
+ON_DATA = {
+    "read": (".getdata", "objects.get", ".consume"),
+    "write": (".updatedata", "objects.create", ".publish"),
+    "delete": (".delete",),
+}
 DENIED_VERB = re.compile(
     r"(?i)(?:(?:not|no longer) (?:\w+ )?(?:allowed|permitted|authori[sz]ed|able) to|cannot|can't|may not|denied|refused|(?:permissions?|privileges?|rights?|access) to)\s+(?:to\s+)?(\w+)"
 )
@@ -162,6 +168,12 @@ def denied_verb(error: str) -> str | None:
 
 
 def worded_operation(changed: str, verb: str) -> Dimension:
+    if (held := ROLE_PERMISSIONS.get(changed.lower())) is not None:
+        if gives := next((p for p in sorted(held) if p.endswith(ON_DATA[verb])), None):
+            return Dimension(
+                "operation", "compatible", f"{changed} includes {gives}, which is needed to {verb}"
+            )
+        return Dimension("operation", "unknown", f"{changed} is not known to cover the denied {verb}")
     kinds = [name for name, pattern in GRANTED_VERB.items() if pattern.search(changed)]
     if verb in kinds:
         return Dimension("operation", "compatible", f"{changed} is the access needed to {verb}")

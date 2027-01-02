@@ -246,6 +246,8 @@ def scope_ref(text: str, scope: str | None) -> tuple[str | None, str | None, str
     ref = table_ref(text)
     if ref is None:
         return None
+    if (scope or "").lower() == "project" and ":" not in text and "." not in text:
+        return ref[2] or ref[0], None, ""
     if (scope or "").lower() == "dataset" and ref[2] and ref[0] is None and ":" not in text:
         return ref[1], ref[2], ""
     if (scope or "").lower() == "dataset" and ":" in text and not ref[2]:
@@ -265,6 +267,8 @@ def bound(
     names: list[tuple[str | None, str | None, str]],
 ) -> str | None:
     if changed == denied and changed[0] is not None:
+        return None
+    if changed[1:] == (None, "") and changed[0] is not None and changed[0] == denied[0]:
         return None
     if changed[2] == "" and changed[0] == denied[0] and changed[1] == denied[1] and changed[0] is not None:
         return None

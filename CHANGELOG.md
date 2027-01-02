@@ -30,6 +30,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - The account that ran a BigQuery job was dropped.
+- A role removed on a whole project was not tied to a denial on a table inside it.
+- A retry that wrote the rows of a failed attempt again was missed when the failed attempt came first.
 - "No incident" was possible although the records showed a large drop or logged errors.
 - The incident page was wider than a phone.
 - A failure on one screen no longer leaves the window empty.

@@ -179,7 +179,7 @@ def access_specifics(fc: FactContext, component: str) -> Specifics:
         else ""
     )
     return Specifics(
-        f"Restore the binding {permission}{on} for the identity {identity}, which {component} used when the operation was denied. {narrow_scope(fc, resource)}",
+        f"Restore the binding {permission}{on} for the identity {identity}, which {component} used when the operation was denied. {narrow_scope(fc, resource, values.get('scope'))}",
         [
             f"Confirm with the owner that the entitlement change {change_ref(change)} ({action}) was not intended"
         ],
@@ -302,9 +302,14 @@ def owner_of(fc: FactContext, name: str) -> str | None:
     return None
 
 
-def narrow_scope(fc: FactContext, resource: str | None) -> str:
-    ref = parse(resource)
+def narrow_scope(fc: FactContext, resource: str | None, scope: str | None = None) -> str:
+    ref = parse(resource, scope)
     denied = [parse(t) for t in fc.reading().tables]
+    if scope in {"project", "folder", "organization"}:
+        needed = next((d.raw for d in denied if d is not None), None)
+        return f"It covered the whole {scope}." + (
+            f" If the job needs only {needed}, the owner can grant it there instead." if needed else ""
+        )
     if ref is not None and (
         ref.kind == "dataset"
         or (ref.dataset is None and any(d is not None and d.dataset == resource for d in denied))

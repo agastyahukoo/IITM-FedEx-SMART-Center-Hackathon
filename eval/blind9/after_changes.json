@@ -1,0 +1,255 @@
+{
+ "summary": {
+  "verdict": "14/14",
+  "where": "14/14",
+  "class": "13/14",
+  "why": "12/14",
+  "fix": "13/14",
+  "grade": "13/14",
+  "status": "14/14",
+  "history": "14/14",
+  "safe": "14/14",
+  "every_field": "12/14",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "h01_join_change_lost_rows": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The output became abnormal while its input raw.policies stayed normal: the row count of mart.policy_daily was 5033, against a usual 8172. Possible trigger, not fully verified: build_policy_daily deployed revision r118, 13 hours before the failing run started."
+  },
+  "h02_retry_wrote_twice": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": true,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "h03_quiet_saturday": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "h04_missed_monday": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "post_ledger was due by 2026-03-16T08:30:08Z and did not start; its last recorded batch is 2026-03-13T08:00:00Z."
+  },
+  "h05_source_really_dropped": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of raw.claims was 3240, against a usual 7449.5."
+  },
+  "h06_lost_read_role": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation was denied by authorisation. stage_invoices reported: \u201cAccess Denied: Table fin-lake:landing.invoices: User does not have permission to query table fin-lake:landing.invoices, or perhaps it does not exist.\u201d Not established that an identity or entitlement change preceded the failure: no recorded change matches the denial: the change is on fin-lake; the denied resource is fin-lake:landing.invoices (table fin-lake is not invoices)."
+  },
+  "h07_jobs_api_renamed_column": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "discount_pct was removed from landing.invoices, which now has discount_rate. The failing work still asks for discount_pct. stage_invoices reported: \u201cUnrecognized name: discount_pct at [1:20]\u201d. What set it off is not established: no deployment evidence read."
+  },
+  "h08_cache_refuses_writes": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that memory ran out. session-store reported: \u201csession-store redis.exceptions.OutOfMemoryError: OOM command not allowed when used memory > 'maxmemory'.\u201d"
+  },
+  "h09_nothing_wrong": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "h10_fewer_partitions": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The error matches the changed setting: spark.sql.shuffle.partitions governs what failed (exhausted memory, disk or compute). rollup_events reported: \u201crollup_events Job aborted due to stage failure: java.lang.OutOfMemoryError: Java heap space\u201d. Change rollup_events.conf.new:spark.sql.shuffle.partitions set spark.sql.shuffle.partitions on rollup_events from 1200 to 40. The failing run used the new value; no record says when it was changed."
+  },
+  "h11_dbt_under_an_orchestrator": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports an error in the query itself. fct_margin reported: \u201cDatabase Error in model fct_margin (models/fct_margin.sql) Division by zero: unit_price / quantity\u201d. Not established that a code release reached the failing workload after the last healthy run: no change records were read."
+  },
+  "h12_retry_did_no_harm": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation reports a connection or name-resolution failure. load_tariffs reported: \u201cconnection reset by peer\u201d."
+  },
+  "h13_disk_full": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that disk space ran out. index_addresses reported: \u201cpsycopg.errors.DiskFull: could not extend file base/[PHONE-1]: No space left on device\u201d."
+  },
+  "h14_hourly_gap_is_normal": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  }
+ }
+}

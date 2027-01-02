@@ -53,10 +53,11 @@ The setup window asks once, and **Models** changes it at any time. Search for a 
 
 ## How well does it work?
 
-All incidents in this repository are made up, by the same people who wrote the rules. Each suite was scored once before we fixed anything:
+All incidents in this repository are made up, by the same people who wrote the rules. Each suite was scored once before we fixed what it found:
 
 | Suite | First run | After fixes |
 | --- | ---: | ---: |
+| 14 incidents that we didn't open while we reworked the rules: everything right | 12 | 14 |
 | 36 frozen incidents, rules only: cause found, of the 27 that have one | 25 | 27 |
 | High confidence in a wrong cause | 0 | 0 |
 | 35 live breaks of a running system: cause found | 23 | 35 |
