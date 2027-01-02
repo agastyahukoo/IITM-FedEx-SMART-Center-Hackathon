@@ -25,7 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - A new look: black and dark grey, one typeface, and one blue for the chosen place and the main button. Each page has one top row with its name and its buttons. In the Windows app, minimise, maximise and close are part of that row, and the File and Demo menus moved under your name at the bottom left.
-- The sidebar lists recent incidents and folds to a strip of icons with Ctrl+B, or ⌘B on a Mac.
+- The sidebar lists recent incidents and folds to a strip of icons with Ctrl+B. On a Mac, ⌘B hides it.
 - The first start opens with an animated welcome.
 - One setup window takes you from the first account to an AI and a reviewer, and then opens the app.
 - The model page works like a store: search, get, use. The search has filters for the library, the size and what runs on this computer, and shows each model's versions beside the list.

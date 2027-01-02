@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Session } from "../api";
 import { DefaultPasswordBanner } from "../settings/Account";
 import { AccountMenu } from "./AccountMenu";
-import { held, shortcut } from "./keys";
+import { held, onMac, shortcut } from "./keys";
 import { ModelChip } from "./ModelChip";
 import { Palette, type Place } from "./Palette";
 import { RecentIncidents } from "./RecentIncidents";
@@ -69,7 +69,8 @@ export function Shell({ session, route, onSignOut, children }: Props) {
     </button>
   );
   return (
-    <div className={folded ? "app folded" : "app"}>
+    <div className={!folded ? "app" : onMac ? "app away" : "app folded"}>
+      {folded && onMac && fold}
       <a className="skip" href="#main" onClick={(event) => {
         event.preventDefault();
         document.getElementById("main")?.focus();
@@ -78,7 +79,7 @@ export function Shell({ session, route, onSignOut, children }: Props) {
       </a>
       <header className="rail">
         <div className="rail-top">
-          {fold}
+          {!(folded && onMac) && fold}
           <button type="button" className="icon-btn" aria-label="Search" title={`Search (${shortcut("K")})`} onClick={() => setSearching(true)}>
             <Search size={16} aria-hidden="true" />
           </button>

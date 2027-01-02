@@ -112,11 +112,15 @@ try {
 
   await page.getByRole("link", { name: "Models", exact: true }).click();
   await page.getByRole("button", { name: /^Get / }).first().waitFor();
-  await page.getByRole("button", { name: /Claude API/ }).waitFor();
+  await page.getByRole("button", { name: /^Claude/ }).waitFor();
   assert.equal(await page.getByRole("alert").count(), 0);
+  if (existsSync(join(payload, "ollama"))) {
+    await page.waitForFunction(async () => (await (await fetch("/api/v1/models/status")).json()).ollama_state === "running", null, { polling: 1000 });
+    console.log("the Ollama that comes with the app runs");
+  }
   await shot("3b-models");
-  await page.getByRole("button", { name: /Claude API/ }).click();
-  await page.getByRole("dialog").getByLabel("API key").waitFor();
+  await page.getByRole("button", { name: /^Claude/ }).click();
+  await page.getByRole("dialog").getByRole("textbox", { name: "API key" }).waitFor();
   await shot("3c-service");
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Settings", exact: true }).click();

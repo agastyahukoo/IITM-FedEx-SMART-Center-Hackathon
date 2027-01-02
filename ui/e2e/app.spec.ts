@@ -239,9 +239,10 @@ describe("Tracer's own window", () => {
     await page.keyboard.press("Escape");
     await page.keyboard.press("Meta+b");
     const show = (await page.getByRole("button", { name: "Show the sidebar" }).boundingBox())!;
-    const strip = (await page.locator(".rail").boundingBox())!;
-    assert.ok(show.y >= 50 && strip.width >= 80, "the strip leaves the corner to the window buttons of macOS");
-    await page.getByRole("link", { name: "Settings", exact: true }).waitFor();
+    assert.deepEqual([show.x, show.y], [hide.x, hide.y], "the button stays where it was");
+    assert.equal(await page.locator(".rail").isVisible(), false, "on a Mac the whole sidebar goes away");
+    const title = (await page.getByRole("heading", { name: "Incidents", exact: true }).boundingBox())!;
+    assert.ok(title.x >= show.x + show.width, "the page's name stays clear of the button");
     await shot("window-mac-folded");
     await page.keyboard.press("Meta+=");
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--lights")), "76px", "the room for them keeps its size on the screen");

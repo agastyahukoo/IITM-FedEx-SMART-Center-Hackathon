@@ -5,9 +5,24 @@
   height: 100dvh;
   overflow: hidden;
 }
-/* Folded, the sidebar is a strip of icons. On a Mac it is as wide as the window buttons above it. */
+/* Folded, the sidebar is a strip of icons. On a Mac it goes away, and its button stays beside the window buttons. */
+.app.away {
+  grid-template-columns: minmax(0, 1fr);
+}
+.away > .rail {
+  display: none;
+}
+.away > .fold-rail {
+  position: fixed;
+  top: calc((var(--top) - 30px) / 2);
+  left: calc(14px + var(--lights, 0px));
+  z-index: 30;
+}
+.away .top {
+  padding-left: calc(54px + var(--lights, 0px));
+}
 .app.folded {
-  --rail-width: max(58px, var(--lights, 0px));
+  --rail-width: 58px;
 }
 .folded > .rail {
   align-items: center;
@@ -19,9 +34,6 @@
   gap: 1px;
   height: auto;
   padding: calc((var(--top) - 34px) / 2) 0 1px;
-}
-html.windowed.mac .folded .rail-top {
-  padding-top: var(--top);
 }
 .folded .rail :is(.icon-btn, nav a, .who, .rail-foot > button) {
   justify-content: center;
@@ -342,17 +354,18 @@ html.windowed:not(.mac) .top {
 }
 @media (max-width: 860px) {
   .app,
-  .app.folded {
+  .app:is(.folded, .away) {
     display: block;
     height: auto;
     overflow: visible;
   }
+  .app > .fold-rail,
   .rail .fold-rail,
   .rail .recent {
     display: none;
   }
   .rail,
-  .folded > .rail {
+  :is(.folded, .away) > .rail {
     position: sticky;
     top: 0;
     z-index: 40;
@@ -365,8 +378,7 @@ html.windowed:not(.mac) .top {
     border-bottom: 1px solid var(--line);
   }
   .rail-top,
-  .folded .rail-top,
-  html.windowed.mac .folded .rail-top {
+  .folded .rail-top {
     flex-direction: row;
     height: auto;
     padding: 0;
@@ -400,7 +412,8 @@ html.windowed:not(.mac) .top {
   #main {
     display: block;
   }
-  .top {
+  .top,
+  .away .top {
     flex-wrap: wrap;
     height: auto;
     min-height: var(--top);
