@@ -1,5 +1,5 @@
 import { ChevronRight, RefreshCw, Search } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "../components/Button";
 import { ModelLogo } from "../components/ModelLogo";
 import { Notice } from "../components/Notice";
@@ -254,7 +254,10 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
           <header>
             <h2>Use what you already have</h2>
           </header>
-          <ul className={styles.sources}>
+          <ul
+            className={styles.sources}
+            style={{ "--row": Math.max(tiles.length, 4), "--half": tiles.length % 3 ? 2 : 3 } as CSSProperties}
+          >
             {tiles.map((t) => (
               <li key={t.id}>
                 <button type="button" onClick={() => setSource(t.id)}>

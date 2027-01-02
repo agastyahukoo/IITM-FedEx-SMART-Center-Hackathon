@@ -1,4 +1,4 @@
-import type { CatalogModel, Download, FitVerdict, InstalledModel } from "./types";
+import type { Download, FitVerdict } from "./types";
 
 const UNITS = ["B", "KB", "MB", "GB", "TB"];
 
@@ -72,27 +72,6 @@ export function familyColour(family: string): string {
 
 export function monogramLetter(family: string): string {
   return (family.trim()[0] ?? "?").toUpperCase();
-}
-
-export type PrimaryAction = "download" | "test" | "activate" | "active" | "downloading" | "unavailable";
-
-export function primaryAction(
-  model: { installed: boolean; verified: boolean; active: boolean; downloading: boolean; fits: boolean },
-  canDownload: boolean,
-): PrimaryAction {
-  if (model.active) return "active";
-  if (model.downloading) return "downloading";
-  if (model.installed) return model.verified ? "activate" : "test";
-  if (!canDownload || !model.fits) return "unavailable";
-  return "download";
-}
-
-export function isInstalledVerified(model: InstalledModel): boolean {
-  return Boolean(model.verification?.passed);
-}
-
-export function matchesInstalled(model: CatalogModel, installed: InstalledModel[]): InstalledModel | undefined {
-  return installed.find((item) => item.name === model.name);
 }
 
 export function isRunning(download: Download | null): boolean {

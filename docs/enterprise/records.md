@@ -22,7 +22,7 @@ tracer-ops python -m tracer.ops.retention plan
 tracer-ops python -m tracer.ops.retention apply --actor alex
 ```
 
-`plan` shows what would go and why anything is kept. `apply` deletes it and records who did so. Run it daily from a scheduler. Reports without a decision are kept unless the policy has `--expire-undecided`. After a snapshot expires, its reports remain readable but no new check can be run on it.
+`plan` shows what would go and why anything is kept. `apply` deletes it and records who did so. Questions asked about an incident and notes sent about it go with the report. Run it daily from a scheduler. Reports without a decision are kept unless the policy has `--expire-undecided`. After a snapshot expires, its reports remain readable but no new check can be run on it.
 
 A legal hold stops deletion for a project or one incident until it is released.
 

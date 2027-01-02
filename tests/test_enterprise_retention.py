@@ -86,6 +86,11 @@ class Kept:
                 "insert into attempts (attempt_id, run_id, incident_id, capability, outcome) values (:r, :r, :i, 'x', 'ok')",
                 f"insert into past_incidents (incident_id, closed_at, summary, body) values (:i, {when}, '{{}}', 'closed')",
                 "insert into bundles (bundle_handle, path, label, meta) values (:h, :r, :r, cast(:m as jsonb))",
+                "insert into questions (question_id, incident_id, revision, asked_by, question, answer)"
+                " values (:i, :i, 1, 'rv', 'why?', cast(:e as jsonb))",
+                "insert into notify_channels (channel_id, kind, label, host, sealed_address, added_by)"
+                " values ('c1', 'slack', 'Data team', 'hooks.slack.com', 'sealed', 'Dana') on conflict do nothing",
+                "insert into notices (channel_id, run_id, incident_id, body) values ('c1', :r, :i, cast(:e as jsonb))",
             ):
                 connection.execute(text(statement), values)
 

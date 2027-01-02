@@ -6,13 +6,10 @@ import {
   formatEta,
   formatSpeed,
   monogramLetter,
-  primaryAction,
   shortDigest,
 } from "./format";
 import { checkRows, plainFailure } from "./verifyText";
 import type { VerificationResult } from "./types";
-
-const base = { installed: false, verified: false, active: false, downloading: false, fits: true };
 
 describe("formatting", () => {
   it("formats sizes and speeds in decimal units", () => {
@@ -49,25 +46,6 @@ describe("monograms", () => {
     expect(familyColour("Qwen")).toBe(familyColour("qwen3"));
     expect(familyColour("Qwen")).not.toBe(familyColour("Llama"));
     expect(familyColour("Obscure")).toBe(familyColour("Obscure"));
-  });
-});
-
-describe("model card actions", () => {
-  it("only offers Set active after a passed verification", () => {
-    expect(primaryAction({ ...base, installed: true }, true)).toBe("test");
-    expect(primaryAction({ ...base, installed: true, verified: true }, true)).toBe("activate");
-    expect(primaryAction({ ...base, installed: true, verified: true, active: true }, true)).toBe("active");
-  });
-
-  it("blocks downloads when offline or when the model will not fit", () => {
-    expect(primaryAction(base, true)).toBe("download");
-    expect(primaryAction(base, false)).toBe("unavailable");
-    expect(primaryAction({ ...base, fits: false }, true)).toBe("unavailable");
-    expect(primaryAction({ ...base, installed: true }, false)).toBe("test");
-  });
-
-  it("shows progress while a download runs", () => {
-    expect(primaryAction({ ...base, downloading: true }, true)).toBe("downloading");
   });
 });
 

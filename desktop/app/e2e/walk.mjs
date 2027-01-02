@@ -67,7 +67,7 @@ let page;
 try {
   let url = await ready(app);
   browser = await chromium.launch({ channel: values.channel });
-  page = await browser.newPage({ viewport: { width: 1440, height: 860 }, reducedMotion: "reduce" });
+  page = await browser.newPage({ viewport: { width: 1440, height: 860 }, deviceScaleFactor: values.shots ? 2 : 1, reducedMotion: "reduce" });
   page.setDefaultTimeout(30000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));

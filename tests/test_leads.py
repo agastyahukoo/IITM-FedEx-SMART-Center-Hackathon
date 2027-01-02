@@ -65,8 +65,9 @@ async def test_focused_use_spends_model_time_only_where_the_rules_are_stuck(
     settings = make_settings(tmp_path / "a", model={"use": "focused", "enabled": True})
     package, _ = await run_case(tmp_path / "a", "golden_documented", *engines, settled, settings)
     assert settled.roles == [] and package["diagnosis"]["cause_grade"] == "High"
-    unspecific = lead(reason="zephyr_stage_orders reported a failed run.")
-    stuck = RoleScriptedClient({"planner": [], "lead": [{"leads": [unspecific]}]})
+    plain, _ = await run_case(tmp_path / "plain", OPEN_CASE, *engines)
+    said = next(r["evidence_id"] for r in plain["evidence"]["records"] if "503" in (r["excerpt"] or ""))
+    stuck = RoleScriptedClient({"planner": [], "lead": [{"leads": [lead(supporting_ids=[said])]}]})
     settings = make_settings(tmp_path / "b", model={"use": "focused", "enabled": True})
     package, _ = await run_case(tmp_path / "b", OPEN_CASE, *engines, stuck, settings)
     assert set(stuck.roles) <= {"planner", "lead"} and "lead" in stuck.roles

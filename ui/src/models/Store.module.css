@@ -42,9 +42,10 @@
   color: var(--ink-faint);
   font-size: 0.929rem;
 }
+/* Whole rows at every width, so that no tile is left alone on the last one. */
 .sources {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
+  grid-template-columns: repeat(var(--row), minmax(0, 1fr));
   gap: 12px;
   padding: 0;
   list-style: none;
@@ -257,4 +258,14 @@
 }
 .page section > :global(.notice) {
   margin-bottom: 12px;
+}
+@media (max-width: 1240px) {
+  .sources {
+    grid-template-columns: repeat(var(--half), minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
