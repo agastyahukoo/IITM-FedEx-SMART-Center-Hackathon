@@ -14,7 +14,7 @@ These pages are for the people who install, connect and operate Tracer. The [gui
 
 ## What Tracer will not do
 
-Tracer reads evidence and writes only to its own database and snapshot folder. It never applies a change, even after a reviewer approves one. No setting turns that on. It sends no messages, tickets or comments to other systems.
+Tracer reads evidence and writes only to its own database and snapshot folder. It never applies a change, even after a reviewer approves one. No setting turns that on. The only thing it sends is a [note that a report is ready](sources.md#send-notifications), to the channels an administrator adds.
 
 ## What has been observed, and what has not
 
@@ -26,7 +26,10 @@ Tracer reads evidence and writes only to its own database and snapshot folder. I
 | The AI model | Six incidents on a CPU, outside the production containers. Behind the production TLS front one request was answered, and requests to download, create or delete a model were refused |
 | Source connectors and alert channels | Tested against recorded and simulated responses only. **None has read a real provider account** |
 | A real identity provider | Not tested |
-| Several hosts, high availability, Kubernetes | Not built |
+| Several copies of the API and worker on one database | Tested on one machine. [What is still single](deployment.md#high-availability) is listed |
+| Several hosts, Kubernetes | Not tried |
+| Notifications to Slack, Teams and webhooks | Tested against stand-ins only |
+| Model servers | llama.cpp with a real model on a processor. vLLM against a stand-in only |
 | A customer pilot | Not run. There are no customer results |
 | External penetration test or certification | Not done |
 

@@ -11,7 +11,7 @@
 | Python | 3.12 or later (the images fix the version) |
 | Node.js, to build the review page | 22 |
 | AI model | Qwen3 8B through Ollama 0.40.25, both pinned by digest |
-| Upgrades | from the previous release to this one (database revision 0006 to 0009) |
+| Upgrades | from the previous release to this one (database revision 0009 to 0011) |
 
 ## Size
 
@@ -69,6 +69,7 @@ Add a file with another `-f` for each part you need. Use the same list in every 
 | `compose.production.sources.yaml` | source connectors and an outbound proxy for the listed source hosts only |
 | `compose.production.intake.yaml` | signed alerts from PagerDuty, Slack or Teams |
 | `compose.production.gpu.yaml` | an NVIDIA graphics card for the model |
+| `compose.production.notify.yaml` | notifications and questions about incidents, with an outbound proxy for the listed hosts only |
 
 ## Other settings
 
@@ -82,6 +83,26 @@ services:
 ```
 
 A secret setting also accepts a file: add `_FILE` to its name and mount the file.
+
+## High availability
+
+Every step of an investigation is saved in PostgreSQL before the next one starts, and no service keeps anything else that matters. So copies can be added without coordination:
+
+```bash
+docker compose --env-file /srv/tracer/production.env -f compose.production.yaml up -d --scale worker=3 --scale api=2
+```
+
+| Part | More than one copy | If a copy stops |
+| --- | --- | --- |
+| Worker | yes. Runs are leased, so two workers never do the same one | another takes its run over after the lease, 90 seconds by default, and resumes at the last step |
+| API | yes. Sessions, sign-in limits, alerts and decisions live in the database | the ingress uses the others. People stay signed in |
+| Gateway | yes, if every copy sees the same snapshot folder | reads are tried again |
+| Ingress | put your own load balancer in front of two | the balancer uses the other |
+| Model | optional. Point the workers to a balanced address | the rules finish the report and it says so |
+| Manager and notifications | one. It only prepares models and sends notes | notes wait and go out when it is back |
+| PostgreSQL | use a managed or replicated server | the services reconnect. [Measured](operations.md#measured-load) with an outage of 5 seconds |
+
+The ingress looks up the API copies when it starts, so restart it after you change their number. This release was tested with several copies on one machine, not across hosts.
 
 ## Upgrade
 

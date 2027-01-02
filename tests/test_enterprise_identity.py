@@ -74,6 +74,7 @@ def client(database: tuple[Engines, Engine], provider: FakeProvider, tmp_path: P
             "delete from account_events",
             "delete from sessions",
             "delete from sign_ins",
+            "delete from login_failures",
             "delete from project_memberships",
             "delete from identities",
             "delete from reviewers where password_hash = '!'",

@@ -4,6 +4,7 @@ version = "1.1.0"
 description = "Offline replay of recorded Tracer investigations"
 edition = "2021"
 rust-version = "1.85"
+license = "Apache-2.0"
 publish = false
 
 [build-dependencies]

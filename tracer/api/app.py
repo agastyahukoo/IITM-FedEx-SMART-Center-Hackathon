@@ -108,7 +108,7 @@ def create_app(
         headers={"x-tracer-internal": settings.internal_token.get_secret_value()},
     )
     app.state.default_accounts = bootstrap(app.state.engine, settings)
-    app.state.limiter = LoginLimiter(settings.auth)
+    app.state.limiter = LoginLimiter(database, settings.auth)
 
     @app.middleware("http")
     async def protect(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:

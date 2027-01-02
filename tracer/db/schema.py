@@ -614,6 +614,14 @@ sign_ins = Table(
     Column("expires_at", TS, nullable=False),
 )
 
+login_failures = Table(
+    "login_failures",
+    metadata,
+    Column("id", BigInteger, Identity(), primary_key=True),
+    Column("key_hash", String, nullable=False, index=True),
+    Column("at", TS, nullable=False, server_default=text("clock_timestamp()")),
+)
+
 account_events = Table(
     "account_events",
     metadata,

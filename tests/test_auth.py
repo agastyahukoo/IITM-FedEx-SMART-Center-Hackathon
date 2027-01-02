@@ -27,6 +27,7 @@ def accounts(api_db: Engine, migrator_engine: Engine) -> Iterator[None]:
     ensure_reviewer(api_db, "adele", "adele administers", "admin")
     yield
     with migrator_engine.begin() as connection:
+        connection.execute(text("delete from login_failures"))
         for name in ("vera", "otto", "adele", "boot-admin", "boot-demo", "boot-demo2"):
             connection.execute(
                 text(
@@ -107,6 +108,15 @@ def test_failed_sign_ins_are_rate_limited(tmp_path: Path, api_db: Engine, accoun
         client.post("/api/v1/auth/login", json={"username": "VERA", "password": "wrong"}).status_code == 429
     )
     sign_in(client, "otto", "otto reviews too")
+
+
+def test_every_copy_of_the_service_keeps_the_same_limit(
+    tmp_path: Path, api_db: Engine, accounts: None
+) -> None:
+    first, second = (app_for(tmp_path, api_db, login_attempts=2, login_window_s=60) for _ in range(2))
+    wrong = {"username": "vera", "password": "wrong"}
+    assert [c.post("/api/v1/auth/login", json=wrong).status_code for c in (first, second)] == [401, 401]
+    assert [c.post("/api/v1/auth/login", json=wrong).status_code for c in (first, second)] == [429, 429]
 
 
 def test_one_address_is_limited_across_usernames(tmp_path: Path, api_db: Engine, accounts: None) -> None:

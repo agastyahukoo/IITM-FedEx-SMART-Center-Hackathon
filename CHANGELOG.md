@@ -1,0 +1,39 @@
+# Changes
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+### Added
+
+- **AI of your choice.** llama.cpp, vLLM, LM Studio and other servers that speak the OpenAI chat format, and your own Claude Code or Codex, next to Ollama and API keys. Docker files start llama.cpp and vLLM.
+- **Leads.** Where the rules find no cause, a model can suggest what to look at next, with the records behind it.
+- **Questions.** Ask about an incident and get a reply that cites its records. Without a model, Tracer finds the closest records.
+- **Allowed domains.** Administrators choose which hosts Tracer may reach. Everything else is refused.
+- **Notifications** to Slack, Microsoft Teams and signed webhooks.
+- **Connected tools.** Personal read-only tokens and a Model Context Protocol address for coding assistants.
+- **A Mac app**, with its own title bar and menus, next to the Windows app. It has to be built on a Mac.
+- Learning of the days and hours on which a job runs.
+- Several copies of the API can share one database.
+- Licence, security policy, contribution guide, and forms for issues and pull requests.
+
+### Changed
+
+- One setup window takes you from the first account to an AI and a reviewer, and then opens the app.
+- The model page works like a store: search, get, use.
+- The incident page shows the cause, the change and what to settle first. Everything else is one step away.
+- The model is asked only where the rules leave something open, so most runs no longer wait for it.
+- Tracer checks a job's own changes, its retries and its schedule before it blames the input.
+- Exports in the native format of the BigQuery Jobs API, `.conf.before` files and dbt results inside an Airflow task are understood.
+- An edited query shows whether it returns more rows or fewer, and a memory failure is linked to the changed setting.
+
+### Fixed
+
+- The account that ran a BigQuery job was dropped.
+- "No incident" was possible although the records showed a large drop or logged errors.
+- The incident page was wider than a phone.
+- A failure on one screen no longer leaves the window empty.
+
+## 1.0.0
+
+The first release: the five stages, nine failure types, the review page, the production profile, the Windows app and the offline viewer.

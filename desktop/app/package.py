@@ -100,7 +100,8 @@ def main() -> None:
     with zipfile.ZipFile(RELEASE / name, "w", zipfile.ZIP_STORED) as archive:
         archive.write(installer, installer.name)
         archive.writestr("README.txt", notes if mac else notes.replace("\n", "\r\n"))
-        archive.write(HERE / "payload/THIRD-PARTY.txt", "THIRD-PARTY.txt")
+        for name in ("LICENSE", "NOTICE", "THIRD-PARTY.txt"):
+            archive.write(HERE / "payload" / name, name)
     for path in RELEASE.iterdir():
         print(f"{path} {path.stat().st_size / 1e6:.0f} MB")
 

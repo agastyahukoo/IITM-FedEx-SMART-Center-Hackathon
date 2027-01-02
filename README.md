@@ -1,8 +1,21 @@
 # Tracer
 
-Tracer investigates data pipeline failures and gives you an evidence-backed report. You review the suggested fix before anyone acts on it.
+**Find out why a data pipeline failed, with the proof next to every statement.**
 
-## Try the demo
+[![ci](https://github.com/agastyahukoo/iitm-fedex-smart-center-hackathon/actions/workflows/ci.yml/badge.svg)](https://github.com/agastyahukoo/iitm-fedex-smart-center-hackathon/actions/workflows/ci.yml)
+[![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue)](LICENSE)
+
+![An incident in Tracer: the cause, the proposed one-line change and what to settle before deciding](docs/example/review.png)
+
+Tracer notices that a table is late or wrong, reads the logs, runs, schemas, releases and code around it, and explains what failed first and why. If the records support a small fix, it proposes one and tries it on made-up rows. You decide. Tracer never changes anything itself.
+
+- **Works without AI.** Fixed rules find the cause in seconds and give the same result every time.
+- **Better with the AI you choose.** A model on your computer, llama.cpp, vLLM, Claude Code, Codex or an API key adds leads where the rules are stuck and replies to questions about an incident.
+- **Honest about doubt.** Each statement opens the record behind it. When something is unknown, Tracer says what would settle it.
+- **Private by default.** It masks secrets and personal details, and refuses every outside address you haven't allowed.
+- **Reads what you have.** Exports from Airflow, BigQuery, Cloud Logging, dbt and Git, tables and configuration files need no conversion, and [11 kinds of source](docs/enterprise/sources.md#connect-a-source) can be connected read-only.
+
+## Try it
 
 Install [uv](https://docs.astral.sh/uv/), Node.js 22, and PostgreSQL 16 or 17. From this folder, run:
 
@@ -13,30 +26,48 @@ uv run --frozen --python 3.12 start.py
 1. Open [Tracer](http://127.0.0.1:8080) and sign in with the credentials printed in your terminal.
 2. Choose **Run a recorded case** and start **Renamed field with an agreed meaning**. The result takes a few seconds.
 3. To see Tracer notice a failure by itself, type `break rename_field booking-api` at the `lab>` prompt, then open the new incident.
-4. In the incident, open **Change**, then **Code**, to read the whole file, edit the suggested fix and test your version on made-up rows.
-5. Download any reports you want to keep, then type `quit` to stop the demo.
+4. Open **Change**, then **Code**, to edit the suggested fix and test your version.
+5. Type `quit` to stop.
 
-## How it works
-
-1. **Notice.** An alert arrives, or Tracer sees a run fail or arrive late.
-2. **Collect.** It reads logs, runs, schemas, deployments and code through a read-only gateway.
-3. **Explain.** Fixed rules test each possible cause against those records and drop the ones that don't fit. An AI model, if you use one, helps choose what to read next and adds risks to the advice.
-4. **Suggest.** It proposes a small edit only when the records support one, and tries it on made-up rows first. Otherwise it says what is missing.
-5. **Decide.** You approve, reject or ask for more. Tracer records the decision and changes nothing itself.
-
-## Use your own exports
+To investigate your own files, add a folder of exports:
 
 ```bash
 uv run --frozen --python 3.12 start.py --bundle path/to/exports
 ```
 
-Reports go to `runs/local/`. See the [Guide](docs/GUIDE.md) for Docker, supported formats, and local models, and the [Design](docs/DESIGN.md) for how an investigation works. To install it for an organisation, start with [Running Tracer in an organisation](docs/enterprise/README.md).
-
 ## Other ways to start
 
 | Where | Command |
 | --- | --- |
-| Windows, as an installed app | [Tracer for Windows](desktop/app/README.md) |
+| Windows or a Mac, as an installed app | [Tracer for the desktop](desktop/app/README.md) |
 | Windows demo | `.\Demo-Tracer.cmd` |
 | Linux or macOS demo | `bash verify-tracer.sh --demo` |
 | Docker without a graphics card | `make up CPU=1` |
+| A server for your organisation | [Running Tracer in an organisation](docs/enterprise/README.md) |
+
+## Choose your AI, or none
+
+![The model page: a model in use, a search field and models that fit the computer](docs/example/models.png)
+
+The setup window asks once, and **Models** changes it at any time. Search for a model, choose **Get**, and Tracer downloads, tests and switches to it. The [guide](docs/GUIDE.md#choosing-an-ai) says which one suits which computer.
+
+## How well does it work?
+
+All incidents in this repository are made up, by the same people who wrote the rules. Each suite was scored once before we fixed anything:
+
+| Suite | First run | After fixes |
+| --- | ---: | ---: |
+| 36 frozen incidents, rules only: cause found, of the 27 that have one | 25 | 27 |
+| High confidence in a wrong cause | 0 | 0 |
+| 35 live breaks of a running system: cause found | 23 | 35 |
+
+The [design](docs/DESIGN.md#8-results) has the rest, and the [limits](docs/DESIGN.md#9-limits). No connector has read a real account yet, no customer has used Tracer, and nobody outside the project has tested its security. The [roadmap](ROADMAP.md) starts there.
+
+## Learn more
+
+- [Guide](docs/GUIDE.md): the review page, your own evidence, AI, domains, notifications
+- [Design](docs/DESIGN.md): how an investigation works
+- [Contributing](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [changes](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+
+Tracer is free software under the [Apache License 2.0](LICENSE).

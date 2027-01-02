@@ -29,6 +29,8 @@ LangGraph runs these stages in order:
 
 Each of the nine failure types has a playbook, with 55 mechanisms in all. A mechanism is one specific way to fail. It lists what must be seen, what would rule it out and what to read next. Each of the 76 observations is a small function that answers yes, no or unknown, and points to its evidence.
 
+- Before it blames the input, it checks the job's own changes, its retries and its schedule. A job that never ran on past weekends is not late on a Saturday.
+- A query that was edited shows which way the edit moves the number of rows, and that has to agree with what the metric did.
 - If nothing matches, Tracer says that no cause is established, quotes the error and lists what to check next.
 - Two events being close in time is never enough to call one the cause.
 - If two causes fit the same records equally well, the report names the reading that would tell them apart. If they rest on different records, it keeps both.
@@ -61,7 +63,9 @@ Tracer also looks for one check that would have caught the incident earlier. It 
 
 The agent has 19 read capabilities, such as runs, logs, schemas, metrics, deployments and quotas. None of them accepts a query, a web address or a command.
 
-The optional model is Qwen3, running locally in Ollama. We chose it because it is open, free to run and keeps the data on the machine. An administrator can connect an online model instead. The rules do the exact reasoning, and every model answer is checked:
+The model is optional. It can run on the same machine through Ollama, llama.cpp or vLLM, be the Claude Code or Codex a person already uses, or be an online service. We measured with Qwen3, because it is open, free to run and keeps the data on the machine.
+
+The rules do the exact reasoning. In normal use the model is asked only where they leave something open, and every reply is checked:
 
 | Role | It may | It may not |
 |---|---|---|
@@ -69,14 +73,17 @@ The optional model is Qwen3, running locally in Ollama. We chose it because it i
 | Diagnostician | add claims with evidence, or lower the confidence | raise the confidence |
 | Adviser | add risks and checks, name the weakest premise | change the proposed action |
 | Narrator | choose which checked claims to tell | change the facts |
+| Lead finder | where no cause is known, name what to look at next, from cited records | present it as a cause |
+| Question desk | reply to a reviewer from the records of one incident | say a sentence that no record supports |
 
-If the model is off, slow or wrong, the rules finish the report.
+If the model is off, slow or wrong, the rules finish the report. A model that runs code, such as Claude Code, is started in an empty folder with every tool switched off.
 
 ## 7. Safety
 
 - **Read-only.** Source folders are mounted read-only, and Tracer has no way to apply a change.
 - **A person decides.** The server works out what is being decided from the stored version of the report: a recommendation, or only an assessment. Approval is final, is tied to that version, and does not say that the incident is resolved. A repeated request with a different reason, question or reviewer is refused.
 - **A change has a reach.** The report lists who the incident hurt and, separately, who would receive the change, including healthy steps that share the same setting.
+- **Nothing leaves without permission.** Every outside address is refused unless it belongs to a service that is switched on or to a [domain an administrator allowed](GUIDE.md#allowing-domains).
 - **Private data is masked.** This covers passwords, tokens, names, emails, phone numbers, card numbers, Aadhaar and PAN.
 - **Text in the evidence is never obeyed.** Text that looks like an instruction to the agent is set aside and flagged.
 - **Limits.** Each run gets 15 minutes, six model calls and 28,000 tokens. Usage is recorded in every report.

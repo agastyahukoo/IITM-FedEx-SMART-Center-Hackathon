@@ -7,28 +7,28 @@ Start with the [README](../README.md) to get the app running. Come here when you
 - [What you get back](#what-you-get-back)
 - [Settings](#settings)
 - [Receiving alerts](#receiving-alerts)
-- [Changing the AI model](#changing-the-ai-model)
+- [Choosing an AI](#choosing-an-ai)
+- [Allowing domains](#allowing-domains)
+- [Notifications and other tools](#notifications-and-other-tools)
 - [Adding a failure type](#adding-a-failure-type)
 - [Running the tests](#running-the-tests)
+- [The desktop app](#the-desktop-app)
 - [Showing recorded cases offline](#showing-recorded-cases-offline)
 - [Credits](#credits)
 
 ## Using the review page
 
-**Incidents** lists what Tracer has investigated, with the most urgent first. A short **Get started** panel shows the first steps until you have done them or hidden it. **Recorded cases** holds saved evidence from past failures: choose **Investigate** to watch a full investigation. **Report a problem** starts one from your own description.
+**Incidents** lists what Tracer has investigated, each with its cause in one line and the most urgent first. Press `Ctrl K`, or `⌘ K` on a Mac, to search incidents and pages from anywhere. A short **Get started** panel shows the first steps until you have done them or hidden it. **Recorded cases** holds saved evidence from past failures: choose **Investigate** to watch a full investigation. **Report a problem** starts one from your own description.
 
-The top of an incident shows the failed component, severity, verdict, delay, impact and two confidence grades: one for the cause and one for the advice. Below it are the tabs:
+The top of an incident names the failed component, its severity and one line of facts. **Details** holds the rest: times, owners, grades and identifiers. There are two confidence grades, one for the cause and one for the advice. Below are the tabs:
 
 | Tab | What it answers |
 |---|---|
-| Overview | why it failed, the strongest objection, what to settle first, what happened, and the proposed change or the question that is still open |
+| Overview | why it failed, the proposed change or the question that is still open, the strongest objection, what to settle first and who is affected |
 | Change: Code | the whole file that failed, the proposed change in place, the records behind it, and an editor for your own draft |
 | Change: Risks & checks | the change, its trial run, its conditions, what to check before and after, when to stop and how to undo it |
-| Investigation: Timeline | what happened, in order |
-| Investigation: Hypotheses | every explanation that was tested, and the records for and against each one |
-| Investigation: Evidence | every record, with a search |
-| Impact | how the failure travelled, who is affected and why the severity is what it is |
-| AI & activity | what the model chose, what the rules would have chosen, what was rejected, the time and tokens used, and every step in order |
+| Investigation | what happened in order, every explanation that was tested, every record, and how the failure travelled |
+| AI & activity | what the model did, what the rules would have chosen, what was rejected, the time and tokens used, and every step in order |
 
 A code such as **E12** opens the source record behind a statement. Where there are several, choose **records** to list them. Each opens with its time, its revision and the claims that use it.
 
@@ -39,6 +39,10 @@ A code such as **E12** opens the source record behind a statement. Where there a
 - **Reset** goes back to Tracer's proposal.
 
 A draft stays in your browser tab until you close it or sign out. Tracer doesn't store it, never writes to your repository, and records an approval against its own proposal, not your draft. If the export held only part of a file, the tab says which lines it has.
+
+**Ask about this incident**, on the Overview tab, replies from the records of this incident only. The sentences it shows cite records you can open. Without an AI model it finds the records that fit your question best.
+
+**Leads** appear when the rules found no cause and a model is in use. Each names one thing to look at next and cites the records behind it. A lead is never a conclusion.
 
 **Challenge this fix** shows what a proposed change rests on. Leave out one source that Tracer read, and it works the decision out again from the records that are left, next to the original. It reads nothing new, uses no model and cannot be approved or saved. If a change can't be weighed this way, the page says why.
 
@@ -71,11 +75,11 @@ Add `--milestone 1` for a diagnosis without a proposed fix, or `--model local` t
 **You don't need to rename or convert anything.** Tracer recognises files by their contents:
 
 - Cloud Logging exports and plain-text logs
-- BigQuery job history
-- Airflow or Composer task runs
+- BigQuery job history, from `INFORMATION_SCHEMA` or the Jobs API
+- Airflow or Composer task runs, and dbt results, which are joined to the task that ran them
 - `git log` output
 - CSV, JSON, YAML and Markdown tables with clear column names
-- before and after copies of a config file
+- before and after copies of a config file, with endings such as `.before`, `.old` or `.bak`
 - SQL, Python, Java and Scala source files
 
 Files over 8 MB, archives and files that look like an answer key are skipped, and the report says so.
@@ -190,6 +194,7 @@ For the Docker setup, copy `.env.example` to `.env` and change what you need:
 | `MONITOR_INTERVAL_S` | how often to look for new problems, in seconds; `0` turns this off |
 | `SOURCES_DIR` | the folder to read evidence from |
 | `OFFLINE` | `true` turns off model downloads |
+| `ALLOWED_DOMAINS` | [domains Tracer may reach](#allowing-domains) besides the services it knows |
 
 Before letting anyone else reach the app, change every password, token and secret in `.env`. Tracer refuses to start with the defaults if it can be reached from other machines. When you serve it over HTTPS, also set `TRACER_SECURE_COOKIES=true` for the `api` service in [compose.yaml](../compose.yaml).
 
@@ -212,27 +217,106 @@ make live-sources
 make alert ALERT=eval/live_example/alert.json
 ```
 
-## Changing the AI model
+## Choosing an AI
 
-Run `make up-setup` and sign in as the administrator. A short setup page checks your computer, suggests models that fit, then downloads and tests the one you pick. Tracer won't use a model until it passes the test. To skip this, choose **Set up without a model**: rules then produce every result, and you can add a model later under **Models**. An administrator can change models but cannot approve reports.
+Tracer finds causes with fixed rules, so an AI is optional. With one, Tracer also suggests leads where the rules are stuck and replies to questions about an incident. It asks the model only where the rules leave something open, so most investigations take as long as they do without it.
 
-### Online models
+The setup window offers every choice below, and **Models** changes it later. Tracer uses a model only after it passes a short test. An administrator can change models but cannot approve reports.
 
-Models run on your own computer by default. An administrator can instead connect a service under **Models > Online**:
+| Choice | Good for | Needs | Your records go to |
+|---|---|---|---|
+| On this computer | most people | [Ollama](https://ollama.com) | nobody |
+| llama.cpp | a computer with no graphics card, or any GGUF file | `llama-server` | nobody, if you run it yourself |
+| vLLM | a team with an NVIDIA card: it handles many requests at once | a Linux server | nobody, if you run it yourself |
+| LM Studio, SGLang, LocalAI and others | anything that speaks the OpenAI chat format | that server | the server |
+| Claude Code or Codex | people who already use one | the program, installed and signed in | Anthropic or OpenAI |
+| API key | the strongest models | a key for Claude, OpenAI or Ollama Cloud | that service |
+| Rules only | sealed networks, or no wish for AI | nothing | nobody |
 
-| Service | Contacts | Needs |
-|---|---|---|
-| Claude | api.anthropic.com | an Anthropic API key |
-| OpenAI, including Codex models | api.openai.com | an OpenAI API key |
-| Ollama Cloud | ollama.com | an Ollama key |
+Whatever you choose, records are masked first, and the model can't raise a confidence grade, change a proposed edit or approve anything.
 
-Each needs an API key from the provider. A Claude or ChatGPT subscription doesn't work here. Once connected, the masked evidence and findings of each new investigation go to that service, which bills your account. Every other rule stays the same: the model can't raise a confidence grade, change a proposed edit or approve anything.
+### Download a model
 
-Keys are encrypted with `CONNECTION_KEY`, which the Windows app creates for you. Elsewhere, set `TRACER_CONNECTION_KEY` to a long random value for the model manager and the worker. Without it, no service can be connected.
+Search under **Models**, then choose **Get**. Tracer shows the size of each model and whether this computer can run it, downloads it, tests it and switches to it. Results come from the Ollama library and from GGUF models on Hugging Face.
 
-**Settings > Connections** lists every outside address that Tracer may contact for models, what it sends there, and a switch to turn it off.
+| Free memory, or graphics memory | A model that fits |
+|---|---|
+| 4 GB | Qwen3 4B |
+| 8 GB | Qwen3 8B, the one Tracer was measured with |
+| 12 GB | Qwen3 14B |
+| 24 GB | a 30B model |
 
-These services have been tested against stand-ins only, not with real accounts. For Claude, Tracer asks Anthropic to answer with another Claude model if the first one declines. Claude Opus 5.6 needs an account that allows 30-day data retention. Ollama Cloud doesn't enforce the answer format, so its answers fail the check more often and the rules take over.
+Without a graphics card, choose the smallest one that passes the test. Speed then depends on memory bandwidth, not on the number of cores.
+
+### llama.cpp, vLLM and other servers
+
+Start your server and add its address under **Models > Model servers**. Tracer finds out what it is, which models it serves and how much text fits.
+
+```bash
+llama-server -m qwen3-8b-q4_k_m.gguf --port 8080 --ctx-size 16384 --jinja
+```
+
+```bash
+vllm serve Qwen/Qwen3-8B-AWQ --port 8000 --max-model-len 16384
+```
+
+Each conversation needs a context of at least 8,192 tokens; Tracer warns you if it is smaller. With llama.cpp, `--parallel N` splits the context between N conversations, so multiply `--ctx-size` by N. A server on another computer has to be on the [allowed domains](#allowing-domains). Use HTTPS for it, or keep it on a network you trust.
+
+In Docker, two extra files start the server for you. The first line of each file shows the command.
+
+| File | Starts |
+|---|---|
+| [compose.llamacpp.yaml](../compose.llamacpp.yaml) | llama.cpp on the processor, with a GGUF file you already have |
+| [compose.vllm.yaml](../compose.vllm.yaml) | vLLM on an NVIDIA card. It downloads the model once |
+
+### Claude Code and Codex
+
+Tracer finds the copy on your computer and uses its sign-in, so there is no key to paste. It starts one short process for each question, in an empty folder, with every tool, plugin and hook switched off. The program gets the masked text and nothing else. Your plan's limits apply.
+
+This works in the desktop app and with `start.py`. The Docker setups can't see programs on your computer, so use an API key there.
+
+### API keys
+
+| Service | Contacts |
+|---|---|
+| Claude | api.anthropic.com |
+| OpenAI | api.openai.com |
+| Ollama Cloud | ollama.com |
+
+Keys are encrypted with `CONNECTION_KEY`, which the desktop app creates for you. Elsewhere, set `TRACER_CONNECTION_KEY` to a long random value for the model manager and the worker. Without it, no service can be connected.
+
+### What has been tried
+
+| | Tried with |
+|---|---|
+| Ollama and llama.cpp | real models, on a processor |
+| Claude Code | a real signed-in copy |
+| Codex | the real program, which accepted our options, but without signing in |
+| vLLM | a stand-in that gives its documented replies, never a real graphics card |
+| API keys | stand-ins only, never a paid account |
+
+## Allowing domains
+
+Tracer refuses every outside address unless you allow it. **Settings > Network** shows both halves of the list:
+
+- **Services** are the ones Tracer knows, such as model downloads or the Claude API. Each line says what is sent. Switch off what you don't want.
+- **Allowed domains** are yours, for a model server or a webhook. Write a host such as `gpu.example.com`, or `*.example.com` for everything below it. A pasted address is cut down to its host.
+
+A whole ending such as `*.com` is refused, and so are the addresses that hand out cloud credentials. Every change is kept with the name of the person who made it.
+
+In Docker, a proxy enforces the same list, so it is set in one place outside the app. Put the domains in `.env`, separated by commas, and start the services again:
+
+```bash
+ALLOWED_DOMAINS=hooks.slack.com,gpu.example.com
+```
+
+## Notifications and other tools
+
+**Settings > Notifications** sends a note to Slack, Microsoft Teams or your own webhook when a report is ready. Choose which reports to hear about, and whether the note names the component and cause or only links to the report. Nobody can approve a report from a chat.
+
+A webhook receives JSON with the headers `X-Tracer-Timestamp` and `X-Tracer-Signature`, built [the same way as for alerts](#receiving-alerts) with the secret you set for it. Use it to open tickets. Failed messages are tried again, and the page shows the last result.
+
+**Settings > Connected tools** creates a personal token for other programs. Tracer speaks the Model Context Protocol at `/api/v1/mcp`, so Claude Code, Codex or an editor can list incidents, read a report, open its evidence and fetch the proposed change. The page shows the command to paste. A token can only read, sees only your projects, and ends when you revoke it or when your account is disabled.
 
 ## Adding a failure type
 
@@ -263,9 +347,9 @@ The incidents and their expected answers stay as they were frozen. Severity labe
 
 The rule that a renamed field needs a declared meaning did not make Tracer withhold any more of these edits. It did lower the advice for `f01`, `f02`, `f03` and `b09` from High to Medium, because their contracts name the replacement without saying that it means the same.
 
-## Tracer for Windows
+## The desktop app
 
-Tracer can be installed as a normal Windows app for one person, with no Docker and no administrator rights. It holds the same sign-in, setup, incidents, code editor and decisions, and runs its own private database. Its [README](../desktop/app/README.md) says how to build it and what has been tested.
+Tracer can be installed as a normal app for one person on Windows or a Mac, with no Docker and no administrator rights. It holds the same sign-in, setup, incidents, code editor and decisions, and runs its own private database. Its [README](../desktop/app/README.md) says how to build it and what has been tested.
 
 ## Showing recorded cases offline
 
@@ -275,7 +359,7 @@ Tracer can be installed as a normal Windows app for one person, with no Docker a
 
 **Our own work:** the investigation method, playbooks, confidence rules, file importer, read-only gateway, prompts, review page, parcel system, test incidents and evaluation code. All incident data is made up.
 
-**Tools used to build it:** Claude Code helped with the code, tests, documents, slides and demo video. OpenAI Codex helped with review, tests, code changes and packaging. Tracer uses a Claude or OpenAI model at run time only if an administrator connects one.
+**Tools used to build it:** Claude Code helped with the code, tests, documents, slides and demo video. OpenAI Codex helped with review, tests, code changes and packaging. Tracer uses a Claude or OpenAI model at run time only if an administrator connects one. Tracer itself is under the [Apache License 2.0](../LICENSE).
 
 **Open-source software:**
 
@@ -304,8 +388,9 @@ Tracer can be installed as a normal Windows app for one person, with no Docker a
 | Local AI model | Qwen3 by Alibaba Cloud | Apache-2.0 |
 | Running the model | Ollama | MIT |
 | Browser tests | Playwright | Apache-2.0 |
-| Windows app and viewer (optional) | Tauri | MIT, Apache-2.0 |
-| Included in the Windows app | Python, PostgreSQL, Microsoft Visual C++ runtime | PSF-2.0, PostgreSQL Licence, Microsoft terms |
+| Desktop app and viewer (optional) | Tauri | MIT, Apache-2.0 |
+| Model servers (optional) | llama.cpp, vLLM | MIT, Apache-2.0 |
+| Included in the desktop app | Python, PostgreSQL, Microsoft Visual C++ runtime | PSF-2.0, PostgreSQL Licence, Microsoft terms |
 
 Exact versions of everything are in `uv.lock`, `ui/package-lock.json`, `desktop/package-lock.json` and the two `Cargo.lock` files under `desktop/`. Model names and logos belong to their owners, who do not endorse this project.
 

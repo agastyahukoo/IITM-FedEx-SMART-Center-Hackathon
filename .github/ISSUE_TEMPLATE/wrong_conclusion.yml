@@ -1,0 +1,32 @@
+name: Wrong or missing cause
+description: Tracer blamed the wrong thing, missed the cause or proposed a wrong change
+labels: [diagnosis]
+body:
+  - type: markdown
+    attributes:
+      value: These reports help the most. Please rebuild the case with made-up names and values. Never attach real exports.
+  - type: textarea
+    id: said
+    attributes:
+      label: What did Tracer conclude?
+      description: The cause, its confidence and the advice
+    validations:
+      required: true
+  - type: textarea
+    id: true_cause
+    attributes:
+      label: What was the real cause, and how do you know?
+    validations:
+      required: true
+  - type: textarea
+    id: records
+    attributes:
+      label: Which records would show it?
+      description: For example the log line, the run or the deployment, with made-up names
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Tools the records came from
+      placeholder: Airflow, BigQuery, dbt…

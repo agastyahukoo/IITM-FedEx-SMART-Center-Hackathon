@@ -2,6 +2,8 @@
 name = "tracer"
 version = "1.0.0"
 description = "Read-only incident investigator for data platforms"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = [
   "fastapi",

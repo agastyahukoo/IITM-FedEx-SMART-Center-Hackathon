@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      python: {patterns: ["*"]}
+  - package-ecosystem: npm
+    directories: [/ui, /desktop]
+    schedule: {interval: monthly}
+    groups:
+      page: {patterns: ["*"]}
+  - package-ecosystem: cargo
+    directories: [/desktop/src-tauri, /desktop/app/src-tauri]
+    schedule: {interval: monthly}
+    groups:
+      window: {patterns: ["*"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+  - package-ecosystem: docker
+    directory: /docker/production
+    schedule: {interval: monthly}

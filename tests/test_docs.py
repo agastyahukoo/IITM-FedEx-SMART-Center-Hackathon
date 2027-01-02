@@ -94,7 +94,9 @@ def test_every_documented_field_exists() -> None:
     schema = json.loads((ROOT / "schemas/approval_package.schema.json").read_text())
     text = (ROOT / "docs/GUIDE.md").read_text()
     paths = [p for p in re.findall(r"`([a-z_]+(?:\[\])?(?:\.[a-z_]+(?:\[\])?)+)`", text)]
-    paths = [p for p in paths if p.split(".")[-1] not in {"json", "jsonl", "html", "ndjson", "lock"}]
+    paths = [
+        p for p in paths if p.split(".")[-1] not in {"json", "jsonl", "html", "ndjson", "lock", "py", "com"}
+    ]
     assert len(paths) > 25
     for path in paths:
         nodes = [schema]
@@ -128,3 +130,25 @@ def test_the_published_platform_results_are_the_recorded_ones() -> None:
     )
     for before, after in zip(first.values(), later.values(), strict=True):
         assert f"**{before.replace('/', ' of ')}** | {after.replace('/', ' of ')} |" in text
+
+
+def test_the_repository_files_are_complete_and_their_links_work() -> None:
+    for name in ("SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md", "ROADMAP.md"):
+        text = (ROOT / name).read_text()
+        assert len(text) > 400, name
+        for link in re.findall(r"\]\((?!https?://)([^)#]+)", text):
+            assert (ROOT / link).exists(), f"{name}: {link}"
+    assert "Apache License" in (ROOT / "LICENSE").read_text()
+    for form in (ROOT / ".github/ISSUE_TEMPLATE").glob("*.yml"):
+        assert yaml.safe_load(form.read_text()), form.name
+
+
+def test_links_to_a_heading_find_it() -> None:
+    pages = [ROOT / name for name in DOCUMENTS] + [*(ROOT / "desktop").rglob("README.md")]
+    pages += [ROOT / name for name in ("SECURITY.md", "ROADMAP.md", "CONTRIBUTING.md")]
+    for page in (p for p in pages if "node_modules" not in p.parts and "payload" not in p.parts):
+        for link, heading in re.findall(r"\]\((?!https?://)([^)#]*)#([^)]+)\)", page.read_text()):
+            target = (page.parent / link) if link else page
+            headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
+            slugs = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings}
+            assert heading in slugs, f"{page.name}: {link}#{heading}"

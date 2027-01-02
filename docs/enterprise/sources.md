@@ -52,4 +52,19 @@ Any monitoring tool can send a signed request to `POST /api/v1/alerts`, as the [
 
 For the general alert address, set `ALERT_PROJECT` to the project and add its `intake_digest`, the SHA-256 of `secrets/webhook_secret`.
 
-An alert can only ask for an investigation. Its text is treated as untrusted, it cannot choose another project, and repeated deliveries join the same incident. Nobody can approve a report from a chat channel, and Tracer posts nothing back beyond the reply the provider's protocol requires.
+An alert can only ask for an investigation. Its text is treated as untrusted, it cannot choose another project, and repeated deliveries join the same incident. Nobody can approve a report from a chat channel. Apart from the reply that the provider's protocol requires, Tracer posts only the notifications below.
+
+## Send notifications
+
+Tracer can tell Slack, Microsoft Teams or a webhook of yours that a report is ready. The [guide](../GUIDE.md#notifications-and-other-tools) describes what is sent.
+
+1. Set `NOTIFY_DOMAINS` in `production.env` to the hosts as a JSON list, such as `["hooks.slack.com"]`.
+2. Write the same hosts as anchored patterns to a file, one on each line, such as `^hooks\.slack\.com$`. Set `NOTIFY_ALLOWLIST` to that file.
+3. Add `compose.production.notify.yaml`.
+4. As an administrator, add the channel under **Settings > Notifications**. Choose its project and send a test.
+
+The address of a channel is encrypted with the connection key and never shown again. To keep component names out of chat, turn off the detail: the note is then only a link, and the link needs a sign-in.
+
+## Read reports from other tools
+
+Coding assistants, and scripts that can send a JSON request, read reports over the Model Context Protocol with a [personal token](../GUIDE.md#notifications-and-other-tools). A token has the access of its owner and can't record a decision.

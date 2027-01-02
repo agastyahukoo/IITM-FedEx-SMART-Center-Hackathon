@@ -1,14 +1,21 @@
 from sqlalchemy import text
 
 from alembic import op
-from tracer.db.schema import allowed_domains, model_servers, notices, notify_channels, questions
+from tracer.db.schema import (
+    allowed_domains,
+    login_failures,
+    model_servers,
+    notices,
+    notify_channels,
+    questions,
+)
 
 revision = "0011"
 down_revision = "0010"
 branch_labels = None
 depends_on = None
 
-TABLES = (allowed_domains, model_servers, notify_channels, notices, questions)
+TABLES = (allowed_domains, login_failures, model_servers, notify_channels, notices, questions)
 GRANTS = """
 grant select, insert, delete on allowed_domains, model_servers to app_models;
 grant update on model_servers to app_models;
@@ -20,6 +27,7 @@ grant insert on notices to app_worker;
 grant usage on sequence notices_notice_id_seq to app_models, app_worker;
 grant select, insert on questions to app_api;
 grant update (expires_at) on sessions to app_api;
+grant select, insert, delete on login_failures to app_api;
 """
 READ = "tracer_incident_allowed(incident_id, 'read')"
 

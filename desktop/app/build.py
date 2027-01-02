@@ -181,6 +181,8 @@ def add_tracer() -> None:
         shutil.copytree(ROOT / source, app / "samples" / name, ignore=skipped)
     shutil.copytree(ROOT / "ui/dist", app / "ui")
     shutil.copy2(ROOT / "alembic.ini", app)
+    for name in ("LICENSE", "NOTICE"):
+        shutil.copy2(ROOT / name, PAYLOAD)
     shutil.copy2(HERE / "launcher.py", app)
 
 

@@ -1,0 +1,13 @@
+Tracer
+Copyright 2026-2027 The Tracer authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It uses software from other projects under their own licences. docs/GUIDE.md lists them under "Credits".
+Parts that are not under a permissive licence, all unmodified:
+
+- psycopg, LGPL-3.0: loaded as a separate library, so it can be replaced.
+- Tinyproxy, GPL-2.0: a separate program in the Docker setups only.
+- IBM Plex, SIL Open Font License 1.1.
+
+Model and service names and logos belong to their owners, who do not endorse this project.

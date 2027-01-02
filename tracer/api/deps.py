@@ -2,8 +2,6 @@ import hashlib
 import math
 import re
 import secrets
-import time
-from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import timedelta
 from typing import Annotated
@@ -45,29 +43,51 @@ class Principal:
 
 
 class LoginLimiter:
-    def __init__(self, config: AuthConfig) -> None:
+    """Counts failed sign-ins in the database, so that every copy of the API keeps the same limit."""
+
+    def __init__(self, engine: Engine, config: AuthConfig) -> None:
+        self.engine = engine
         self.limits = {"user": config.login_attempts, "ip": config.login_attempts * IP_FACTOR}
         self.window = config.login_window_s
-        self.failures: defaultdict[str, deque[float]] = defaultdict(deque)
 
     def wait_s(self, *keys: str) -> int:
-        now = time.monotonic()
-        waits = [0.0]
-        for key in keys:
-            failures = self.failures[key]
-            while failures and failures[0] <= now - self.window:
-                failures.popleft()
-            if len(failures) >= self.limits[key.split(":", 1)[0]]:
-                waits.append(failures[0] + self.window - now)
-        return math.ceil(max(waits))
+        """Seconds until the next attempt is allowed: when the oldest failure that counts is forgotten."""
+        query = text(
+            "select extract(epoch from at - clock_timestamp()) + :window from login_failures"
+            " where key_hash = :key and at > clock_timestamp() - make_interval(secs => :window)"
+            " order by at desc offset :limit limit 1"
+        )
+        with self.engine.connect() as connection:
+            waits = [
+                connection.scalar(
+                    query,
+                    {
+                        "key": token_digest(key),
+                        "window": self.window,
+                        "limit": self.limits[key.split(":", 1)[0]] - 1,
+                    },
+                )
+                for key in keys
+            ]
+        return math.ceil(max([0.0, *(float(w) for w in waits if w is not None)]))
 
     def fail(self, *keys: str) -> None:
-        for key in keys:
-            self.failures[key].append(time.monotonic())
+        with self.engine.begin() as connection:
+            connection.execute(
+                text("delete from login_failures where at < clock_timestamp() - make_interval(secs => :w)"),
+                {"w": self.window},
+            )
+            connection.execute(
+                text("insert into login_failures (key_hash) values (:key)"),
+                [{"key": token_digest(key)} for key in keys],
+            )
 
     def clear(self, *keys: str) -> None:
-        for key in keys:
-            self.failures.pop(key, None)
+        with self.engine.begin() as connection:
+            connection.execute(
+                text("delete from login_failures where key_hash = any(:keys)"),
+                {"keys": [token_digest(key) for key in keys]},
+            )
 
 
 def is_loopback(host: str | None) -> bool:

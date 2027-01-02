@@ -37,7 +37,7 @@ COUNTED = (
     "account_events",
     "reviewers",
 )
-SESSION_TABLES = ("sessions", "sign_ins")
+SESSION_TABLES = ("sessions", "sign_ins", "login_failures")
 
 
 class BackupError(RuntimeError):

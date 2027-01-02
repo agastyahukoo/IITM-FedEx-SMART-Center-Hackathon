@@ -18,10 +18,11 @@ Each service signs in to PostgreSQL with its own role over verified TLS. The wor
 | --- | --- |
 | Hosts in the source registry | read requests with identifiers and time windows |
 | Your identity provider | the sign-in exchange |
+| The hosts in `NOTIFY_DOMAINS`, only if an administrator adds a channel | a link to the report and, if chosen, its component and cause |
 | A model service, only if an administrator connects one | the masked evidence and findings of each new investigation |
 | Anything else | nothing |
 
-The model runs inside the deployment unless an administrator connects an online service, which the production network blocks until you open a route for it. Tracer has no telemetry. Personal data and secrets are masked in the gateway before a record is stored, but the snapshots hold the original records, so protect that volume like the source systems. Masking has [known limits](../DESIGN.md#9-limits).
+No other address can be reached, whatever a setting or a record says: the services have no route out, and each proxy knows only its own list. The model runs inside the deployment unless an administrator connects an online service, which the production network blocks until you open a route for it. Tracer has no telemetry. Personal data and secrets are masked in the gateway before a record is stored, but the snapshots hold the original records, so protect that volume like the source systems. Masking has [known limits](../DESIGN.md#9-limits).
 
 ## Encryption
 
@@ -58,4 +59,4 @@ On 28 December 2026 the scan found none in the locked dependencies or in the six
 - Images and base layers are pinned by digest. The GitHub Actions in the workflows are pinned by version tag, not by commit.
 - Images are not signed. Publish them to a registry you control and refer to them by digest.
 
-Scans and tests are not a certification. Arrange an independent penetration test before connecting confidential systems.
+Report a vulnerability as the [security policy](../../SECURITY.md) describes. Scans and tests are not a certification. Arrange an independent penetration test before connecting confidential systems.

@@ -4,6 +4,7 @@ version = "1.2.0"
 description = "Tracer for one computer"
 edition = "2021"
 rust-version = "1.85"
+license = "Apache-2.0"
 publish = false
 
 [build-dependencies]
