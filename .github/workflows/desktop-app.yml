@@ -1,8 +1,5 @@
 name: desktop app
-on:
-  workflow_dispatch:
-  push:
-    paths: ["desktop/app/**", ".github/workflows/desktop-app.yml"]
+on: workflow_dispatch
 permissions:
   contents: read
 concurrency:
