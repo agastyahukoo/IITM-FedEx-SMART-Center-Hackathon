@@ -83,6 +83,8 @@ class IncidentRow(BaseModel):
     deadline: datetime | None = None
     stage: str | None = None
     failure_class: str | None = None
+    component: str | None = None
+    headline: str | None = None
     review_status: str = "none"
     review_subject: Literal["recommendation", "assessment"] | None = None
     current_revision: int | None = None

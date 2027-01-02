@@ -172,6 +172,8 @@ def incident_row(row: Any) -> IncidentRow:
         deadline=parse_ts(summary["service_due"]) if summary.get("service_due") else None,
         stage=summary.get("stage"),
         failure_class=summary.get("failure_class"),
+        component=summary.get("component"),
+        headline=summary.get("headline"),
         review_status=row[7] or ("pending" if row[2] == "awaiting_review" else "none"),
         review_subject=None if row[8] is None else "recommendation" if row[8] else "assessment",
         current_revision=row[5],
@@ -239,7 +241,7 @@ def fetch_incidents(
     if search and search.strip():
         where.append(
             "strpos(lower(concat_ws(' ', incident_id, environment, status, review_status,"
-            " s->>'asset', s->>'failure_class', s->>'severity')), :search) > 0"
+            " s->>'asset', s->>'component', s->>'headline', s->>'failure_class', s->>'severity')), :search) > 0"
         )
         params["search"] = search.strip().lower()
     if cursor:

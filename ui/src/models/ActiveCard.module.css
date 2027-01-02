@@ -3,23 +3,32 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  padding: 16px 18px;
+  padding: 13px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
-.main {
+.card > div {
   flex: 1 1 240px;
   min-width: 0;
 }
-.main h2 {
+.card h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 9px;
+  gap: 2px 12px;
+  font-size: 1.071rem;
   overflow-wrap: anywhere;
 }
-.main p {
+.card h2 span {
+  color: var(--ink-muted);
+  font-size: 0.929rem;
+  font-weight: 400;
+}
+.card h2 .on {
+  color: var(--good);
+}
+.card p {
   color: var(--ink-muted);
   font-size: 0.929rem;
 }

@@ -1,12 +1,13 @@
-import { ChevronRight, FileCode2, FileSearch, FlaskConical, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronRight, FileCode2, FileSearch, FlaskConical, ShieldCheck } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import type { Brief, Pack } from "../api";
+import { Ask } from "./Ask";
 import { behindCause } from "./cause";
 import { ChallengeThisFix } from "./Challenge";
 import type { CitesFor } from "./cites";
 import { Diff } from "./Diff";
 import { claimName, responseOf } from "./labels";
-import { Block, Points } from "./parts";
+import { Block, Grade, Points } from "./parts";
 import { storyOf } from "./story";
 import { asSentence, moment, pretty, readable } from "./text";
 import { Known } from "./Views";
@@ -55,7 +56,11 @@ function Advice({ pack, brief, cites, show, recordOpen, go }: Props) {
   const withheld = brief.proposed ? null : r.withheld_reason;
   const missing = r.withheld_reason ?? pack.diagnosis.missing_checks[0] ?? pack.diagnosis.open_questions[0];
   return (
-    <Block title={response.title} className="card advice" note={<span className={`tag ${response.tone}`}>{brief.proposed ? "Not applied" : response.state}</span>}>
+    <Block
+      title={response.title}
+      className="card advice"
+      note={brief.advice_confidence ? <Grade grade={brief.advice_confidence} none="Not assessed" of="advice" /> : <span className={`tag ${response.tone}`}>{response.state}</span>}
+    >
       {withheld ? (
         <p className="lead">
           {asSentence(withheld)} {!against.length && cites((open?.evidence_ids ?? brief.blocker?.evidence_ids ?? []).slice(0, 4))}
@@ -91,6 +96,27 @@ function Advice({ pack, brief, cites, show, recordOpen, go }: Props) {
         </button>
         <ChallengeThisFix pack={pack} cites={cites} recordOpen={recordOpen} closeRecord={() => show("")} />
       </div>
+    </Block>
+  );
+}
+
+function Leads({ leads, cites }: { leads: NonNullable<Pack["diagnosis"]["leads"]>; cites: CitesFor }) {
+  if (!leads.length) return null;
+  return (
+    <Block title="Leads to check" className="leads" note="Suggested by the model, not confirmed">
+      <ol>
+        {leads.map((lead) => (
+          <li key={lead.explanation}>
+            <strong>{lead.explanation}</strong>
+            <p>
+              {lead.reason} {cites(lead.evidence_ids)}
+            </p>
+            <p className="next">
+              <ArrowRight size={14} aria-hidden="true" /> {lead.check}
+            </p>
+          </li>
+        ))}
+      </ol>
     </Block>
   );
 }
@@ -165,7 +191,7 @@ export function Overview(props: Props) {
     <>
       <section className="summary" aria-label="Summary of the incident">
         <div>
-          <Block title="Why it failed" className="card why">
+          <Block title="Why it failed" className="why" note={<Grade grade={brief.cause_confidence} none="Not assessed" of="cause" />}>
             <p className="lead">
               {first} {!rest && why}
             </p>
@@ -180,7 +206,11 @@ export function Overview(props: Props) {
               </button>
             )}
           </Block>
-          <Block title="Before you decide" className="card">
+          <Leads leads={d.leads ?? []} cites={cites} />
+          <Advice {...props} />
+        </div>
+        <aside className="aside">
+          <Block title="Before you decide">
             <dl className="weigh">
               <div>
                 <dt>Strongest objection</dt>
@@ -196,10 +226,16 @@ export function Overview(props: Props) {
                   </dd>
                 </div>
               )}
+              <div>
+                <dt>Who is affected</dt>
+                <dd>
+                  {readable(brief.consequence.text)} {props.records(brief.consequence.evidence_ids)}
+                </dd>
+              </div>
             </dl>
           </Block>
-        </div>
-        <Advice {...props} />
+          <Ask pack={pack} cites={cites} />
+        </aside>
       </section>
       <section className="folds" aria-label="More about this incident">
         <Story pack={pack} cites={cites} go={go} />

@@ -1,0 +1,103 @@
+.panel,
+.panel form,
+.server {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.panel > button {
+  justify-self: start;
+}
+.panel form + *,
+.panel button + form {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.sends {
+  color: var(--ink-faint);
+  font-size: 0.929rem;
+}
+.sends a {
+  white-space: nowrap;
+}
+.filter {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.choices {
+  padding: 0;
+  list-style: none;
+}
+.choices li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 0;
+}
+.choices li + li {
+  border-top: 1px solid var(--line);
+}
+.choices li > span:not([role]) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.choices small {
+  color: var(--ink-faint);
+}
+.choices em {
+  color: var(--good);
+  font-size: 0.929rem;
+  font-style: normal;
+}
+.more {
+  margin-top: 8px;
+  color: var(--ink-faint);
+}
+.command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--code);
+}
+.command code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.example {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.example small {
+  color: var(--ink-faint);
+}
+.server {
+  gap: 4px;
+  padding: 14px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.server > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.server > header > div {
+  flex: 1;
+  min-width: 0;
+}
+.server h3 {
+  margin: 0;
+}
+.server header code {
+  color: var(--ink-faint);
+  overflow-wrap: anywhere;
+}

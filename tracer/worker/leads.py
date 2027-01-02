@@ -18,8 +18,8 @@ from tracer.worker.deps import Deps
 from tracer.worker.grounding import sentences_of, unsupported
 from tracer.worker.state import WorkflowState
 
-MOST_RECORDS = 24
-EXCERPT = 360
+MOST_RECORDS = 14
+EXCERPT = 280
 FIRST = (
     "service_log",
     "task_run",

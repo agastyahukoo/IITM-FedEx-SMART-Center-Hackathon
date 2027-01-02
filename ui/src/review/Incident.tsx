@@ -57,7 +57,6 @@ export function Incident({ incidentId, section, reviewer, editor }: { incidentId
         <a href="#/">
           <ArrowLeft size={14} aria-hidden="true" /> Incidents
         </a>
-        <code>{incidentId}</code>
         {raised &&
           (raised.link ? (
             <a href={raised.link} target="_blank" rel="noreferrer noopener">

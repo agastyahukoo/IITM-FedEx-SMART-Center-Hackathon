@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { call, setCsrf, type LoginInfo, type Session } from "../api";
 import { Button } from "../components/Button";
-import { About } from "./About";
+import { SetupWindow } from "../onboarding/SetupWindow";
 import styles from "./Login.module.css";
 import { signInProblem } from "./signInText";
 import { SsoLink } from "./SsoLink";
@@ -39,9 +39,8 @@ export function SignInForm({ title, text, notice, onDone, children }: Props) {
     }
   };
   return (
-    <div className={styles.screen}>
-      <About />
-      <main className={styles.side}>
+    <SetupWindow>
+      <div className={styles.side}>
         <form className={styles.card} onSubmit={(event) => void submit(event)}>
           <h1>{title}</h1>
           <p>{text}</p>
@@ -70,7 +69,7 @@ export function SignInForm({ title, text, notice, onDone, children }: Props) {
           {info?.demo_hint && <p className={styles.hint}>{info.demo_hint}</p>}
           {children}
         </form>
-      </main>
-    </div>
+      </div>
+    </SetupWindow>
   );
 }

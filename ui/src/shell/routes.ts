@@ -4,8 +4,8 @@ export const SECTIONS = [
   { id: "checks", label: "Risks & checks" },
   { id: "impact", label: "Impact" },
   { id: "timeline", label: "Timeline" },
-  { id: "hypotheses", label: "Hypotheses" },
-  { id: "evidence", label: "Evidence" },
+  { id: "hypotheses", label: "Explanations" },
+  { id: "evidence", label: "Records" },
   { id: "usage", label: "AI & activity" },
 ] as const;
 
@@ -14,8 +14,7 @@ export type Section = (typeof SECTIONS)[number]["id"];
 export const GROUPS: { label: string; sections: readonly Section[] }[] = [
   { label: "Overview", sections: ["overview"] },
   { label: "Change", sections: ["code", "checks"] },
-  { label: "Investigation", sections: ["evidence", "timeline", "hypotheses"] },
-  { label: "Impact", sections: ["impact"] },
+  { label: "Investigation", sections: ["evidence", "timeline", "hypotheses", "impact"] },
   { label: "AI & activity", sections: ["usage"] },
 ];
 

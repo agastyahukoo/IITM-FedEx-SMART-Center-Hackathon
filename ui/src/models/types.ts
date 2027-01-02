@@ -106,6 +106,8 @@ export interface ServiceStatus {
   can_start_ollama?: boolean;
   install_page?: string | null;
   online_available?: boolean;
+  agents_available?: boolean;
+  custom_servers?: boolean;
 }
 
 export type EngineState = "running" | "starting" | "stopped" | "missing";
@@ -117,6 +119,7 @@ export interface Connection {
   purpose: string;
   sends: string;
   needs_key: boolean;
+  agent?: boolean;
   key_url: string | null;
   key_hint: string | null;
   allowed: boolean;
@@ -144,6 +147,76 @@ export interface OnlineModel {
   provider: string;
   verification: VerificationSummary | null;
   active: boolean;
+}
+
+export interface Agent {
+  provider: string;
+  label: string;
+  installed: boolean;
+  signed_in: boolean;
+  version: string | null;
+  sign_in_command: string;
+  install_page: string;
+  allowed: boolean;
+  models: OnlineModel[];
+}
+
+export type ServerKind = "llamacpp" | "vllm" | "other";
+
+export interface ModelServer {
+  server_id: string;
+  address: string;
+  label: string;
+  configured: boolean;
+  key_hint: string | null;
+  outside: string | null;
+  kind: ServerKind | null;
+  version: string | null;
+  state: string;
+  problem: string | null;
+  models: OnlineModel[];
+}
+
+export interface ModelServers {
+  servers: ModelServer[];
+  custom: boolean;
+}
+
+export interface Domain {
+  domain: string;
+  note: string;
+  added_by: string | null;
+  added_at: string | null;
+  fixed: boolean;
+}
+
+export interface Network {
+  domains: Domain[];
+  editable: boolean;
+  offline: boolean;
+}
+
+export type ChannelKind = "slack" | "teams" | "webhook";
+
+export interface Channel {
+  channel_id: string;
+  kind: ChannelKind;
+  label: string;
+  host: string;
+  project_scope: string | null;
+  when_to_send: "incidents" | "all";
+  with_detail: boolean;
+  signed: boolean;
+  last: { status: string; problem: string | null; at: string } | null;
+}
+
+export interface NewChannel {
+  kind: ChannelKind;
+  address: string;
+  label: string;
+  when: "incidents" | "all";
+  detail: boolean;
+  allow_domain: boolean;
 }
 
 export type DownloadState = "queued" | "downloading" | "verifying" | "complete" | "failed" | "cancelled";

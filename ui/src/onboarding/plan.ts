@@ -1,7 +1,11 @@
 import { formatGigabytes } from "../models/format";
 import type { Catalogue, CatalogModel, Hardware } from "../models/types";
 
-export const STEPS = ["Hardware", "Choose a model", "Download and verify", "First reviewer"] as const;
+export const STAGES = ["Account", "AI", "Reviewer"] as const;
+export type Stage = (typeof STAGES)[number];
+
+/** Where setup stands, as the server keeps it: choose the kind of AI, set it up, download and test, first reviewer. */
+export const STEP = { kind: 1, choose: 2, prepare: 3, reviewer: 4 } as const;
 export const LINK_MBPS = 100;
 
 const SLOTS = [
@@ -29,7 +33,7 @@ export interface Memory {
 }
 
 export function clampStep(step: number): number {
-  return Math.min(Math.max(Math.round(step) || 1, 1), STEPS.length);
+  return Math.min(Math.max(Math.round(step) || 1, 1), STEP.reviewer);
 }
 
 export function videoMemoryGb(hardware: Hardware | null): number | null {

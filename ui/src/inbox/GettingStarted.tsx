@@ -51,7 +51,7 @@ export function GettingStarted({ role, incidents }: { role: string; incidents: n
                 {item.title}
                 {item.done && <span className="unseen"> (done)</span>}
               </h3>
-              <p>{item.text}</p>
+              {n === next && <p>{item.text}</p>}
             </div>
           </li>
         ))}

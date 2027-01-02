@@ -37,32 +37,51 @@
 }
 .incident-head {
   flex-wrap: nowrap;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .incident-head > div:first-child {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
   min-width: 0;
 }
 .incident-head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
   overflow-wrap: anywhere;
-}
-.incident-head p {
-  flex-basis: 100%;
-  max-width: 88ch;
-  margin: 0;
 }
 .incident-head > .actions {
   flex: none;
   flex-wrap: nowrap;
 }
-.marks {
+.facts-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  gap: 2px 0;
+  margin-top: 4px;
+  padding: 0;
+  color: var(--ink-muted);
+  list-style: none;
+}
+.facts-line li:not(:last-child)::after {
+  margin: 0 9px;
+  color: var(--ink-faint);
+  content: "·";
+}
+.facts-line button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.facts-line button:hover {
+  color: var(--ink);
+}
+.facts-line .amber {
+  color: var(--warn);
 }
 .copied {
   color: var(--ink-muted);
@@ -118,31 +137,18 @@
 .recorded .said {
   color: var(--ink-muted);
 }
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 44px;
-}
-.key dt,
 .weigh dt,
 .sheet dt,
 .compare dt {
   color: var(--ink-faint);
   font-size: 0.893rem;
 }
-.key dd {
-  font-weight: 500;
-}
-.key .accent {
-  color: var(--accent);
-}
-.key .warn {
-  color: var(--warn);
-}
 .grade {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  color: var(--ink-muted);
+  font-size: 0.929rem;
 }
 .bars {
   display: inline-flex;
@@ -255,16 +261,135 @@
 }
 .summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px 48px;
 }
 .summary > div {
   display: grid;
   align-content: start;
-  gap: 16px;
+  gap: 28px;
 }
 .summary .block + .block {
   margin-top: 0;
+}
+.summary .aside {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+.why .lead {
+  max-width: 68ch;
+  font-size: 1.214rem;
+  line-height: 1.55;
+}
+.leads ol {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.leads li {
+  padding-left: 14px;
+  border-left: 2px solid var(--line-strong);
+}
+.leads p {
+  margin-top: 2px;
+  color: var(--ink-muted);
+}
+.leads .next {
+  color: var(--ink);
+}
+.leads svg,
+.starters svg {
+  flex: none;
+  margin-right: 4px;
+  color: var(--ink-faint);
+  vertical-align: -2px;
+}
+.ask form {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.ask form:focus-within {
+  border-color: var(--accent);
+}
+.ask form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  outline: none;
+  background: none;
+}
+.ask form button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.ask form button:disabled {
+  background: var(--hover);
+  color: var(--ink-faint);
+  cursor: default;
+}
+.starters {
+  display: grid;
+}
+.starters button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  text-align: left;
+  cursor: pointer;
+}
+.starters button:hover {
+  color: var(--ink);
+}
+.replies {
+  display: grid;
+  gap: 18px;
+  max-height: 420px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.replies p + p {
+  margin-top: 6px;
+}
+.replies .asked {
+  color: var(--ink);
+  font-weight: 500;
+}
+.replies small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-faint);
+}
+.found {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+.found span:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 .why .muted {
   margin-top: 8px;
@@ -1092,22 +1217,10 @@ input[type="radio"] {
   .summary {
     grid-template-columns: minmax(0, 1fr);
   }
-  .summary > div {
-    display: contents;
-  }
-  .summary > .advice {
-    order: 1;
-  }
-  .summary > div > .block:not(:first-child) {
-    order: 2;
-  }
 }
 @media (max-width: 760px) {
   .incident-head {
     flex-wrap: wrap;
-  }
-  .key {
-    gap: 10px 28px;
   }
   .fold > summary {
     flex-wrap: wrap;

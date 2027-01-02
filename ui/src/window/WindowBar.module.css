@@ -3,13 +3,7 @@
   --side: 0px;
 }
 :global(html.windowed:has(.app)) {
-  --side: 244px;
-}
-:global(html.windowed:has([data-side="setup"])) {
-  --side: 288px;
-}
-:global(html.windowed:has([data-side="welcome"])) {
-  --side: 47.62%;
+  --side: var(--rail-width);
 }
 :global(html.windowed body) {
   height: 100vh;
@@ -119,7 +113,7 @@
   color: var(--ink-muted);
 }
 @media (max-width: 860px) {
-  :global(html.windowed:has(.app, [data-side])) {
+  :global(html.windowed:has(.app)) {
     --side: 0px;
   }
 }

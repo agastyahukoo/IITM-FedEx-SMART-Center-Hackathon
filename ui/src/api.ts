@@ -23,6 +23,8 @@ export interface IncidentRow {
   asset: string | null;
   severity: string | null;
   failure_class: string | null;
+  component?: string | null;
+  headline?: string | null;
   signal_count: number;
   first_observed: string | null;
   deadline: string | null;
@@ -191,6 +193,7 @@ export interface Pack {
     claims: Claim[];
     missing_checks: string[];
     open_questions: string[];
+    leads?: { explanation: string; reason: string; check: string; evidence_ids: string[] }[];
     narrative?: { text: string; cites: string[]; source: "model" | "rules"; wording?: "claims" | "model" }[];
   };
   ai_contribution?: {

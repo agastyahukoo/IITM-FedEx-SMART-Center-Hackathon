@@ -77,22 +77,6 @@ function Share({ base, name, text }: { base: string; name: string; text: () => s
   );
 }
 
-function Grade({ grade, none }: { grade: string | null; none: string }) {
-  const steps = ["Low", "Medium", "High"].indexOf(grade ?? "") + 1;
-  return (
-    <dd className="grade">
-      {steps > 0 && (
-        <span className="bars" aria-hidden="true">
-          {[1, 2, 3].map((n) => (
-            <i key={n} className={n <= steps ? "on" : undefined} />
-          ))}
-        </span>
-      )}
-      {grade ?? none}
-    </dd>
-  );
-}
-
 function origin(source: Pack["identity"]["input_source"]): string {
   if (source?.mode === "live_collection")
     return ["Collected live", source.sources?.length ? sourceSummary(source.sources) : "", `${moment(source.collected_at)} UTC`].filter(Boolean).join(" · ");
@@ -150,26 +134,29 @@ export function Decision({ pack: p, section, canReview, canEdit, reload }: { pac
         <div>
           <h1>
             <span>{brief.component}</span>
-          </h1>
-          <div className="marks">
             <span className={`sev ${o.severity.level}`}>
               <span className="unseen">Severity </span>
               {o.severity.level}
             </span>
-            <span className="tag">{verdictName(o.verdict)}</span>
+          </h1>
+          <ul className="facts-line" aria-label="Key facts">
+            <li>{verdictName(o.verdict)}</li>
+            <li>{delayOf(o)}</li>
+            <li>
+              {count("confirmed_affected")} affected, {count("at_risk")} at risk
+            </li>
             {notes.map(([text, tone, to]) => (
-              <button key={text} className={`tag ${tone ?? ""}`} onClick={() => go(to)}>
-                {text}
-              </button>
+              <li key={text}>
+                <button className={tone} onClick={() => go(to)}>
+                  {text}
+                </button>
+              </li>
             ))}
-          </div>
-          <p>
-            {readable(brief.consequence.text)} {records(brief.consequence.evidence_ids)}
-          </p>
+          </ul>
         </div>
         <div className="actions">
           <Popover.Root>
-            <Popover.Trigger className="btn">
+            <Popover.Trigger className="btn ghost">
               <Info size={15} aria-hidden="true" />
               Details
             </Popover.Trigger>
@@ -190,26 +177,6 @@ export function Decision({ pack: p, section, canReview, canEdit, reload }: { pac
         </div>
       </div>
       <Recorded review={p.review} />
-      <dl className="key" aria-label="Key facts">
-        <div>
-          <dt>Delay</dt>
-          <dd>{delayOf(o)}</dd>
-        </div>
-        <div>
-          <dt>Impact</dt>
-          <dd>
-            {count("confirmed_affected")} affected, {count("at_risk")} at risk
-          </dd>
-        </div>
-        <div>
-          <dt>Cause confidence</dt>
-          <Grade grade={brief.cause_confidence} none="Not assessed" />
-        </div>
-        <div>
-          <dt>Advice confidence</dt>
-          <Grade grade={brief.advice_confidence} none={brief.proposed ? "Not assessed" : "Nothing proposed"} />
-        </div>
-      </dl>
       {(id.follow_up_question || id.what_changed) && (
         <div className="callout plain follow">
           {id.follow_up_question && (

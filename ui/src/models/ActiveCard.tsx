@@ -1,9 +1,8 @@
-import { Globe, Lock, PlayCircle } from "lucide-react";
-import { Badge } from "../components/Badge";
+import { Lock, PlayCircle } from "lucide-react";
 import { Button } from "../components/Button";
 import { ModelLogo } from "../components/ModelLogo";
-import { familyOf, formatDate } from "./format";
-import { serviceOf } from "./services";
+import { familyOf } from "./format";
+import { isServer, placeOf, serviceOf } from "./services";
 import type { ActiveState } from "./types";
 import styles from "./ActiveCard.module.css";
 
@@ -19,33 +18,35 @@ export function ActiveCard({ state, onRunSample, runningSample }: Props) {
   if (!active)
     return (
       <section className={styles.card} aria-label="Active model">
-        <div className={styles.main}>
-          <h2>No active model</h2>
-          <p>Tracer finds causes with fixed rules until you test a model and set it active.</p>
+        <div>
+          <h2>Rules only</h2>
+          <p>Tracer finds causes with fixed rules. A model can add leads and reply to questions.</p>
         </div>
       </section>
     );
   const facts = [
-    service ? service.host : "On this computer",
+    placeOf(active.provider),
     active.tokens_per_second ? `${active.tokens_per_second} tok/s` : null,
-    active.verified_at ? `Tested ${formatDate(active.verified_at)}` : null,
+    service ? `Masked evidence goes to ${service.host}` : isServer(active.provider) ? null : "Nothing leaves it",
   ].filter(Boolean);
   return (
     <section className={styles.card} aria-label="Active model">
-      <ModelLogo family={familyOf(active.name, active.family)} vendor={service?.vendor} size={42} />
-      <div className={styles.main}>
+      <ModelLogo family={familyOf(active.name, active.family)} vendor={service?.vendor} size={38} />
+      <div>
         <h2>
           {active.name}
-          <Badge tone="green">Active</Badge>
-          {service && <Badge tone="amber" icon={<Globe size={12} aria-hidden="true" />}>Online</Badge>}
-          {state?.locked && <Badge icon={<Lock size={12} aria-hidden="true" />}>Locked for evaluation</Badge>}
+          <span className={styles.on}>In use</span>
+          {state?.locked && (
+            <span>
+              <Lock size={12} aria-hidden="true" /> Locked for evaluation
+            </span>
+          )}
         </h2>
         <p>{facts.join(" · ")}</p>
-        {service && <p>Masked evidence of new investigations is sent to {service.host}.</p>}
       </div>
       {onRunSample && (
-        <Button icon={<PlayCircle size={16} aria-hidden="true" />} onClick={onRunSample} busy={runningSample}>
-          Run a sample
+        <Button variant="ghost" icon={<PlayCircle size={16} aria-hidden="true" />} onClick={onRunSample} busy={runningSample}>
+          Try it on a sample
         </Button>
       )}
     </section>

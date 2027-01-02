@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime
 from typing import Any, Literal
 
@@ -57,6 +58,7 @@ from tracer.worker.state import WorkflowState
 from tracer.worker.validator import derivation_problem
 
 LEAST_LEFT_S = 15.0
+HEADLINE = 160
 log = get_logger("worker.prepare")
 EXCLUDED_FROM_FINGERPRINT = {"review", "fingerprint"}
 
@@ -418,6 +420,12 @@ def contribution_of(state: WorkflowState, enabled: bool, name: str, digest: str)
     return AiContribution(model_enabled=enabled, model_name=name, statement=statement, roles=state.ai_roles)
 
 
+def headline_of(cause: str) -> str:
+    """The first sentence of the cause, short enough for one line of the queue."""
+    first = re.split(r"(?<=[.!?])\s+(?=[A-Z])", cause.strip(), maxsplit=1)[0]
+    return first if len(first) <= HEADLINE else first[: HEADLINE - 1].rstrip() + "…"
+
+
 def conclusion_of(package: ApprovalPackage) -> dict[str, Any]:
     seen, found, severity = package.observation, package.diagnosis, package.observation.severity
     chain = [i for link in found.causal_links for i in link.supporting_ids]
@@ -711,6 +719,8 @@ async def prepare(
         summary = {
             "signal_count": len(package.observation.alerts) or 1,
             "service_due": state.lateness.get("due_at"),
+            "component": package.observation.locations.first_failing_component,
+            "headline": headline_of(package.diagnosis.root_cause_statement),
         }
         connection.execute(
             text(

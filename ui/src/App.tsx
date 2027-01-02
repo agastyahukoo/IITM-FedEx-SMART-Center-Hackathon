@@ -1,21 +1,30 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { call, EXPIRED_EVENT, setCsrf, type Session } from "./api";
 import { Spinner } from "./components/Spinner";
 import { Cases } from "./inbox/Cases";
 import { Inbox } from "./inbox/Inbox";
 import { modelsApi } from "./models/api";
-import { ModelsPage, ReadOnlyModel } from "./models/ModelsPage";
 import type { SetupStatus } from "./models/types";
 import { FirstAccount } from "./onboarding/FirstAccount";
-import { Wizard } from "./onboarding/Wizard";
-import { Incident } from "./review/Incident";
-import { Settings } from "./settings/Settings";
 import { Login } from "./shell/Login";
 import { incidentAt, startToken } from "./shell/routes";
 import { forgetAll } from "./review/code/drafts";
 import { Shell } from "./shell/Shell";
 import { signInReason } from "./shell/signInText";
+import { shapeWindow } from "./window/host";
 import { useHashRoute } from "./shell/useHashRoute";
+
+const ModelsPage = lazy(() => import("./models/ModelsPage").then((m) => ({ default: m.ModelsPage })));
+const ReadOnlyModel = lazy(() => import("./models/ModelsPage").then((m) => ({ default: m.ReadOnlyModel })));
+const Wizard = lazy(() => import("./onboarding/Wizard").then((m) => ({ default: m.Wizard })));
+const Incident = lazy(() => import("./review/Incident").then((m) => ({ default: m.Incident })));
+const Settings = lazy(() => import("./settings/Settings").then((m) => ({ default: m.Settings })));
+
+const Boot = () => (
+  <div className="boot">
+    <Spinner label="Loading Tracer" />
+  </div>
+);
 
 export function App() {
   const [status, setStatus] = useState<SetupStatus | null>(null);
@@ -44,6 +53,10 @@ export function App() {
       setBooted(true);
     });
   }, []);
+  const inside = Boolean(session) && !status?.needs_setup;
+  useEffect(() => {
+    if (booted) shapeWindow(inside ? "app" : "setup");
+  }, [booted, inside]);
   const signOut = () => {
     void call("/auth/logout", { method: "POST" }).finally(() => {
       forgetAll();
@@ -56,12 +69,7 @@ export function App() {
     setStatus((current) => (current ? { ...current, needs_setup: false } : current));
     navigate(incidentId ? "/incidents/" + incidentId : "/");
   };
-  if (!booted)
-    return (
-      <div className="boot">
-        <Spinner label="Loading Tracer" />
-      </div>
-    );
+  if (!booted) return <Boot />;
   if (status?.needs_account && !session)
     return (
       <FirstAccount
@@ -76,7 +84,9 @@ export function App() {
   const wizard = status?.needs_setup && !status.eval_locked && (!session || session.role === "admin");
   if (wizard)
     return (
-      <Wizard session={session} offline={status.offline} notice={signInReason(route)} onSession={setSession} onFinished={finishSetup} />
+      <Suspense fallback={<Boot />}>
+        <Wizard session={session} offline={status.offline} notice={signInReason(route)} onSession={setSession} onFinished={finishSetup} />
+      </Suspense>
     );
   if (!session)
     return (
@@ -101,7 +111,7 @@ export function App() {
   };
   return (
     <Shell session={session} route={route} onSignOut={signOut}>
-      {page()}
+      <Suspense fallback={<Spinner label="Loading" />}>{page()}</Suspense>
     </Shell>
   );
 }

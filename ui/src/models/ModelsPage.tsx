@@ -1,27 +1,31 @@
-import * as Tabs from "@radix-ui/react-tabs";
-import { RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { ChevronRight, RefreshCw, Search } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "../components/Button";
+import { ModelLogo } from "../components/ModelLogo";
 import { Notice } from "../components/Notice";
+import { Spinner } from "../components/Spinner";
 import { ActiveCard } from "./ActiveCard";
-import { BrowsePanel } from "./BrowsePanel";
-import { DeleteDialog } from "./DeleteDialog";
-import { EngineActions, EngineBar, engineState } from "./EngineBar";
 import { modelsApi, problemText } from "./api";
-import { useDownloads, useModelData, useVerification } from "./hooks";
-import { ModelDetails } from "./ModelDetails";
-import { ModelRow, type RowActions } from "./ModelRow";
-import { OnlinePanel, type Online } from "./OnlinePanel";
+import { DeleteDialog } from "./DeleteDialog";
+import { EngineActions, engineState } from "./Engine";
+import { useFlow } from "./flow";
+import { familyOf, formatGigabytes } from "./format";
+import type { Getting } from "./GetButton";
+import { useDownloads, useModelData } from "./hooks";
+import { FoundSheet, ModelSheet } from "./ModelSheet";
+import { kindOf, serviceOf } from "./services";
+import { Sheet } from "./Sheet";
+import { AgentPanel, answering, connected, ServersPanel, ServicePanel } from "./Sources";
+import { StoreCard } from "./StoreCard";
 import { Toast } from "./Toast";
-import type { ActiveState, CatalogModel, Connection } from "./types";
-import { serviceOf } from "./services";
+import type { ActiveState, BrowseItem, CatalogModel, Hardware, ServiceStatus } from "./types";
+import { useSources, type SourceData } from "./useSources";
+import { useStoreSearch } from "./useStoreSearch";
 import { fromCatalogue, fromInstalled, type CardModel } from "./view";
-import { VerifyDialog } from "./VerifyDialog";
-import list from "./ModelRow.module.css";
-import styles from "./ModelsPage.module.css";
+import styles from "./Store.module.css";
 
 const SLOT_LABEL: Record<string, string> = {
-  best: "Best for this machine",
+  best: "Best for this computer",
   faster: "Faster",
   higher_quality: "Higher quality",
 };
@@ -50,90 +54,143 @@ export function ReadOnlyModel() {
   );
 }
 
+function machineOf(hardware: Hardware | null): string {
+  if (!hardware) return "";
+  const gpu = hardware.gpus[0];
+  return [
+    gpu ? `${gpu.name.replace(/^NVIDIA (GeForce )?/, "")}, ${formatGigabytes(gpu.vram_free_mb / 1024)} free` : "No graphics card",
+    `${formatGigabytes(hardware.ram_free_gb)} memory free`,
+    `${formatGigabytes(hardware.disk_free_gb)} disk free`,
+  ].join(" · ");
+}
+
+interface Tile {
+  id: string;
+  vendor: string;
+  label: string;
+  said: string;
+  on: boolean;
+}
+
+export function tilesOf({ agents, connections, servers }: SourceData, active: ActiveState | null): Tile[] {
+  const using = active?.active?.provider;
+  const found = servers?.servers.filter(answering) ?? [];
+  return [
+    ...agents.map((a) => ({
+      id: a.provider,
+      vendor: serviceOf(a.provider)?.vendor ?? a.provider,
+      label: a.label,
+      on: a.allowed && a.signed_in,
+      said: using === a.provider ? "In use" : !a.installed ? "Not installed" : !a.signed_in ? "Sign in needed" : a.allowed ? "Connected" : "Ready to connect",
+    })),
+    ...connections
+      .filter((c) => c.needs_key)
+      .map((c) => ({
+        id: c.connection_id,
+        vendor: serviceOf(c.connection_id)?.vendor ?? c.label,
+        label: c.connection_id === "anthropic" ? "Claude API" : c.label,
+        on: connected(c),
+        said: using === c.connection_id ? "In use" : c.blocked ? "Not available" : connected(c) ? "Connected" : "Needs a key",
+      })),
+    ...(servers
+      ? [
+          {
+            id: "servers",
+            vendor: found[0] ? kindOf(found[0]).vendor : "llamacpp",
+            label: found.length === 1 && found[0] ? kindOf(found[0]).label : "Model servers",
+            on: found.length > 0,
+            said: found.some((s) => s.server_id === using) ? "In use" : found.length ? `${found.length === 1 ? "Running" : `${found.length} running`}` : "llama.cpp, vLLM",
+          },
+        ]
+      : []),
+  ];
+}
+
 export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: string) => void }) {
   const data = useModelData();
-  const [tab, setTab] = useState("installed");
-  const [tabChosen, setTabChosen] = useState(false);
+  const sources = useSources(data.status !== null);
+  const [words, setWords] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const [testing, setTesting] = useState<{ name: string; display: string; provider?: string } | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [connections, setConnections] = useState<Connection[] | null>(null);
-  const [version, setVersion] = useState(0);
+  const [opened, setOpened] = useState<string | null>(null);
+  const [item, setItem] = useState<BrowseItem | null>(null);
+  const [source, setSource] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<CardModel | null>(null);
-  const [busyName, setBusyName] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
   const [runningSample, setRunningSample] = useState(false);
   const dismiss = useCallback(() => setMessage(null), []);
   const reload = data.reload;
-  const downloads = useDownloads(
+  const look = sources.reload;
+  const flow = useFlow(
+    useCallback((target) => setMessage(`Tracer now uses ${target.display}.`), []),
     useCallback(() => {
-      setMessage("Download finished. Test the model before using it.");
       void reload();
-    }, [reload]),
+      void look();
+    }, [reload, look]),
   );
-  const refresh = useCallback(() => {
-    setVersion((n) => n + 1);
-    void reload();
-  }, [reload]);
-  const verification = useVerification(refresh);
+  const prepare = flow.prepare;
+  const downloads = useDownloads(
+    useCallback(
+      (name) => {
+        void reload();
+        void prepare({ name, display: name }).then(() => setMessage("Download finished."));
+      },
+      [reload, prepare],
+    ),
+  );
 
   const locked = Boolean(data.active?.locked || data.status?.locked);
   const offline = Boolean(data.status?.offline);
-  const downloadsAllowed = connections?.find((c) => c.connection_id === "model_downloads")?.allowed ?? true;
-  const blocked = offline ? "Downloads are off because this system is offline." : downloadsAllowed ? null : "Model downloads are turned off in Settings.";
-
-  useEffect(() => {
-    if (!data.loading && !tabChosen) setTab(data.active?.active?.provider && serviceOf(data.active.active.provider) ? "online" : data.installed.length > 0 ? "installed" : "recommended");
-  }, [data.loading, data.active, data.installed.length, tabChosen]);
-  const answering = data.status !== null;
-  useEffect(() => {
-    void modelsApi
-      .connections()
-      .then((found) => setConnections(found.connections))
-      .catch(() => setConnections([]));
-  }, [answering]);
+  const permitted = (id: string) => sources.data.connections.find((c) => c.connection_id === id)?.allowed ?? true;
+  const engine = engineState(data.status);
+  const blocked = offline
+    ? "Downloads are off because this system is offline."
+    : !permitted("model_downloads")
+      ? "Model downloads are turned off in Settings."
+      : engine !== "running"
+        ? "Ollama has to run before a model can be downloaded."
+        : null;
+  const found = useStoreSearch(words, !offline && permitted("model_search"));
 
   const catalogue = data.catalogue?.models ?? [];
   const picks = data.catalogue?.recommendations ?? { best: null, faster: null, higher_quality: null };
-  const installedCards = data.installed.map((model) => fromInstalled(model, catalogue));
-  const recommendedCards = catalogue.map((model) => fromCatalogue(model, data.installed, slotFor(model, picks)));
+  const installed = data.installed.map((model) => fromInstalled(model, catalogue));
+  const shelf = useMemo(() => {
+    const order = (card: CardModel) => Object.values(SLOT_LABEL).indexOf(card.badge ?? "") >>> 0;
+    return catalogue.map((model) => fromCatalogue(model, data.installed, slotFor(model, picks))).sort((a, b) => order(a) - order(b));
+  }, [catalogue, data.installed, picks]);
+  const wanted = words.trim().toLowerCase();
+  const matches = (card: CardModel) => `${card.display} ${card.name} ${card.family}`.toLowerCase().includes(wanted);
+  const offered = shelf.filter((card) => !card.installed && matches(card));
+  const fitting = offered.filter((card) => card.fit?.verdict !== "wont_fit");
+  const tooLarge = offered.filter((card) => card.fit?.verdict === "wont_fit");
+  const mine = installed.filter(matches);
+  const open = [...installed, ...shelf].find((card) => card.name === opened);
 
-  const download = (model: CardModel) => void downloads.start(model.name);
-  const test = ({ name, display, provider }: { name: string; display: string; provider?: string }) => {
-    setTesting({ name, display, provider });
-    void verification.run(name, provider);
+  const getting: Getting = {
+    locked,
+    blocked,
+    download: downloads.download,
+    work: flow.work,
+    onBlocked: offline ? undefined : (model) => setOpened(model.name),
+    onGet: (model) => void downloads.start(model.name),
+    onCancel: () => void downloads.cancel(),
+    onUse: (model) => void flow.use({ name: model.name, display: model.display }, model.verified),
   };
-  const closeTest = () => {
-    setTesting(null);
-    verification.reset();
-  };
-  const activate = async (name: string, provider?: string) => {
-    setBusyName(name);
-    setProblem(null);
-    try {
-      await modelsApi.activate(name, provider);
-      setMessage(`${name} is now the active model. New investigations will use it.`);
-      closeTest();
-      refresh();
-    } catch (error) {
-      setProblem(problemText(error));
-    } finally {
-      setBusyName(null);
-    }
-  };
+  const sheet = { status: data.status, engineReady: engine === "running", onEngine: () => void reload(), getting };
   const confirmDelete = async () => {
     if (!deleting) return;
-    setBusyName(deleting.name);
+    setRemoving(true);
     try {
       await modelsApi.remove(deleting.name);
       setMessage(`${deleting.display} was deleted.`);
-      setDeleting(null);
+      setOpened(null);
       await reload();
     } catch (error) {
       setProblem(problemText(error));
-      setDeleting(null);
     } finally {
-      setBusyName(null);
+      setDeleting(null);
+      setRemoving(false);
     }
   };
   const runSample = async () => {
@@ -147,150 +204,153 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
       setRunningSample(false);
     }
   };
-
-  const engine = engineState(data.status);
-  const actions: RowActions = {
-    readOnly: locked,
-    downloadBlocked: blocked ?? (engine === "running" ? null : "Ollama has to run before a model can be downloaded."),
-    needsEngine: !blocked && engine !== "running",
-    busyName,
-    download: downloads.download,
-    onDownload: download,
-    onCancel: () => void downloads.cancel(),
-    onTest: test,
-    onActivate: (model) => void activate(model.name),
-  };
-  const show = (next: string) => {
-    setTab(next);
-    setTabChosen(true);
-    setSelected(null);
-  };
-  const browser = (models: CardModel[]) => {
-    const chosen = models.find((m) => m.key === selected) ?? models.find((m) => m.active) ?? models[0];
-    return (
-      <div className={styles.split}>
-        <div className={list.list}>
-          {models.map((model) => (
-            <ModelRow key={model.key} model={model} selected={model === chosen} onSelect={() => setSelected(model.key)} {...actions} />
-          ))}
-        </div>
-        {chosen && <ModelDetails model={chosen} hardware={data.hardware} readOnly={locked} onTest={test} onDelete={setDeleting} />}
-      </div>
-    );
-  };
-  const waiting = (
-    <div className={list.list} aria-busy="true" aria-label="Loading models">
-      {[0, 1, 2].map((n) => (
-        <div key={n} className={list.skeleton} />
+  const cards = (models: CardModel[]) => (
+    <div className={styles.grid}>
+      {models.map((model) => (
+        <StoreCard key={model.key} model={model} onOpen={() => setOpened(model.name)} {...getting} />
       ))}
     </div>
   );
+  const tiles = tilesOf(sources.data, data.active);
+  const tile = tiles.find((t) => t.id === source);
+  const agent = sources.data.agents.find((a) => a.provider === source);
+  const service = sources.data.connections.find((c) => c.connection_id === source);
+  const change = async () => {
+    await Promise.all([look(), reload()]);
+  };
 
   return (
     <div className={`page ${styles.page}`}>
       <div className="page-head">
-        <div>
-          <h1>Models</h1>
-          <p>Choose, test and switch the model that Tracer uses.</p>
-        </div>
+        <h1>Models</h1>
+        <label className={styles.search}>
+          <Search size={16} aria-hidden="true" />
+          <input type="search" aria-label="Search models" placeholder="Search for a model" value={words} onChange={(event) => setWords(event.target.value)} />
+        </label>
       </div>
       {locked && (
         <Notice kind="locked" title="Changes are turned off">
-          The model is pinned for this evaluation, so it cannot be changed here. Every result records the exact model and digest.
+          The model is pinned for this evaluation, so it cannot be changed here.
         </Notice>
       )}
       {offline && (
         <Notice kind="offline" title="Offline mode">
-          Downloads and catalogue search are turned off. Models already installed can still be tested and used.
+          Downloads and search are off. Models on this computer still work.
         </Notice>
       )}
       {data.problem && (
-        <Notice
-          kind="error"
-          title="Model manager unavailable"
-          action={<Button size="sm" icon={<RefreshCw size={14} aria-hidden="true" />} onClick={() => void reload()}>Try again</Button>}
-        >
+        <Notice kind="error" title="Model manager unavailable" action={<Button size="sm" icon={<RefreshCw size={14} aria-hidden="true" />} onClick={() => void reload()}>Try again</Button>}>
           {data.problem}
         </Notice>
       )}
-      {problem && <Notice kind="error" title="That did not work">{problem}</Notice>}
-      {downloads.error && <Notice kind="error" title="Download could not start">{downloads.error}</Notice>}
-      <div className={styles.now}>
-        <ActiveCard state={data.active} onRunSample={data.active?.active ? () => void runSample() : undefined} runningSample={runningSample} />
-        {data.status && <EngineBar status={data.status} hardware={data.hardware} onChange={() => void reload()} />}
-      </div>
-      <Tabs.Root value={tab} onValueChange={show}>
-        <Tabs.List className={styles.tabs} aria-label="Model lists">
-          <Tabs.Trigger value="installed" className={styles.tab}>
-            Installed {!data.loading && <small>{data.installed.length}</small>}
-          </Tabs.Trigger>
-          <Tabs.Trigger value="recommended" className={styles.tab}>Recommended</Tabs.Trigger>
-          <Tabs.Trigger value="browse" className={styles.tab}>Browse</Tabs.Trigger>
-          <Tabs.Trigger value="online" className={styles.tab}>Online</Tabs.Trigger>
-        </Tabs.List>
-        <Tabs.Content value="installed" className={styles.content}>
-          {data.loading ? (
-            waiting
-          ) : installedCards.length > 0 ? (
-            browser(installedCards)
-          ) : engine && engine !== "running" && data.status ? (
-            <div className="blank">
-              <h2>{engine === "missing" ? "Install Ollama to run models here" : engine === "starting" ? "Ollama is starting" : "Start Ollama to see your models"}</h2>
-              <p>Tracer also works without a model, or with an online one.</p>
-              <div className="actions">
-                <EngineActions status={data.status} onChange={() => void reload()} primary />
-                <Button size="sm" onClick={() => show("online")}>Use an online model</Button>
-              </div>
-            </div>
-          ) : (
-            <div className="blank">
-              <h2>No models installed yet</h2>
-              <p>Download one from the recommended list. Tracer will test it before it is ever used.</p>
-              <Button variant="primary" onClick={() => show("recommended")}>See recommended models</Button>
-            </div>
+      {(problem ?? downloads.error) && <Notice kind="error" title="That did not work">{problem ?? downloads.error}</Notice>}
+      {!wanted && <ActiveCard state={data.active} onRunSample={data.active?.active ? () => void runSample() : undefined} runningSample={runningSample} />}
+      {!wanted && tiles.length > 0 && (
+        <section aria-label="Use what you already have">
+          <header>
+            <h2>Use what you already have</h2>
+          </header>
+          <ul className={styles.sources}>
+            {tiles.map((t) => (
+              <li key={t.id}>
+                <button type="button" onClick={() => setSource(t.id)}>
+                  <ModelLogo family={t.vendor} size={38} />
+                  <strong>{t.label}</strong>
+                  <small className={t.on ? styles.on : undefined}>{t.said}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {mine.length > 0 && (
+        <section aria-label="On this computer">
+          <header>
+            <h2>On this computer</h2>
+          </header>
+          {cards(mine)}
+        </section>
+      )}
+      <section aria-label="Download to this computer">
+        <header>
+          <h2>{wanted ? "Recommended by Tracer" : "Download to this computer"}</h2>
+          <p>{machineOf(data.hardware)}</p>
+        </header>
+        {data.status && engine !== "running" && !offline && !locked && <EngineNotice status={data.status} onChange={() => void reload()} />}
+        {data.loading ? (
+          <div className={styles.grid} aria-busy="true" aria-label="Loading models">
+            {[0, 1, 2, 3].map((n) => (
+              <div key={n} className={styles.skeleton} />
+            ))}
+          </div>
+        ) : (
+          cards(fitting)
+        )}
+        {!data.loading && !offered.length && <p className="muted">{wanted ? "No recommended model matches." : "Every recommended model is on this computer."}</p>}
+        {tooLarge.length > 0 && (
+          <details className={styles.large} open={Boolean(wanted) && !fitting.length}>
+            <summary>
+              {tooLarge.length} {tooLarge.length === 1 ? "model is" : "models are"} too large for this computer
+            </summary>
+            {cards(tooLarge)}
+          </details>
+        )}
+      </section>
+      {wanted.length > 1 && !offline && (
+        <section aria-label="More models">
+          <header>
+            <h2>More from Ollama and Hugging Face</h2>
+          </header>
+          {!permitted("model_search") && <p className="muted">Searching other libraries is turned off in Settings.</p>}
+          {found.looking && !found.items.length && <Spinner label="Searching" />}
+          {found.problem && <Notice kind="error" title="The search did not work">{found.problem}</Notice>}
+          {!found.looking && !found.problem && !found.items.length && permitted("model_search") && <p className="muted">Nothing else matches.</p>}
+          {found.items.length > 0 && (
+            <ul className={styles.found} aria-label="Search results">
+              {found.items.map((result) => (
+                <li key={`${result.source}/${result.name ?? result.repo ?? result.title}`}>
+                  <button type="button" onClick={() => setItem(result)}>
+                    <ModelLogo family={familyOf(result.repo ?? result.name ?? result.title)} size={34} />
+                    <span>
+                      {result.title}
+                      <small>
+                        {result.source === "huggingface" ? "Hugging Face" : "Ollama library"}
+                        {result.downloads !== undefined && ` · ${result.downloads.toLocaleString()} downloads`}
+                      </small>
+                    </span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
-        </Tabs.Content>
-        <Tabs.Content value="recommended" className={styles.content}>
-          {data.hardware && <p className={styles.summary}>{data.hardware.verdict.text}</p>}
-          {data.loading ? (
-            waiting
-          ) : recommendedCards.length === 0 ? (
-            <Notice kind="warning" title="No catalogue available">The curated list could not be loaded.</Notice>
-          ) : (
-            browser(recommendedCards)
-          )}
-        </Tabs.Content>
-        <Tabs.Content value="browse" className={styles.content}>
-          <BrowsePanel offline={offline} installed={data.installed} actions={actions} />
-        </Tabs.Content>
-        <Tabs.Content value="online" className={styles.content}>
-          <OnlinePanel
-            connections={connections}
-            readOnly={locked}
-            busyName={busyName}
-            version={version}
-            onChange={setConnections}
-            onTest={(model: Online) => test(model)}
-            onActivate={(model: Online) => void activate(model.name, model.provider)}
-          />
-        </Tabs.Content>
-      </Tabs.Root>
-      <VerifyDialog
-        name={testing?.name ?? null}
-        display={testing?.display ?? ""}
-        provider={testing?.provider}
-        control={verification}
-        canActivate={!locked}
-        onActivate={(name) => void activate(name, testing?.provider)}
-        onClose={closeTest}
-      />
+        </section>
+      )}
+      {open && <ModelSheet model={open} hardware={data.hardware} flow={flow} onDelete={setDeleting} onClose={() => setOpened(null)} {...sheet} />}
+      {item && <FoundSheet key={item.name ?? item.repo} item={item} installed={data.installed} onClose={() => setItem(null)} {...sheet} />}
+      {tile && (
+        <Sheet open logo={<ModelLogo family={tile.vendor} size={56} />} title={tile.label} note={service?.purpose ?? "Runs models on this computer or in your network"} onClose={() => setSource(null)}>
+          {agent && <AgentPanel agent={agent} flow={flow} locked={locked} onChange={change} />}
+          {!agent && service && <ServicePanel service={service} flow={flow} locked={locked} onChange={change} />}
+          {source === "servers" && sources.data.servers && <ServersPanel found={sources.data.servers} flow={flow} locked={locked} onChange={change} />}
+        </Sheet>
+      )}
       <DeleteDialog
         target={deleting ? { name: deleting.name, display: deleting.display, size: deleting.size } : null}
-        busy={busyName === deleting?.name}
+        busy={removing}
         onConfirm={() => void confirmDelete()}
         onCancel={() => setDeleting(null)}
       />
       <Toast message={message} onDismiss={dismiss} />
     </div>
+  );
+}
+
+function EngineNotice({ status, onChange }: { status: ServiceStatus; onChange: () => void }) {
+  const state = engineState(status);
+  return (
+    <Notice title={state === "missing" ? "One step first: install Ollama" : state === "starting" ? "Ollama is starting" : "Start Ollama to download models"} action={<EngineActions status={status} onChange={onChange} primary />}>
+      It is free and runs models on this computer.
+    </Notice>
   );
 }

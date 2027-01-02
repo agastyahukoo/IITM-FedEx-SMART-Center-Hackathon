@@ -1,29 +1,36 @@
 .frame {
-  display: grid;
-  gap: 24px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 .head h1 {
-  font-size: 1.857rem;
+  font-size: 1.714rem;
   outline: none;
 }
 .head p {
-  max-width: 64ch;
-  margin-top: 6px;
+  max-width: 62ch;
+  margin-top: 5px;
   color: var(--ink-muted);
-  font-size: 1.071rem;
 }
 .body {
   display: grid;
-  gap: 18px;
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  padding: 22px 0 26px;
 }
 .footer {
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 18px;
+  margin: 0 -28px;
+  padding: 14px 28px;
   border-top: 1px solid var(--line);
+  background: var(--rail);
 }
 .right {
   display: flex;
@@ -31,4 +38,10 @@
   align-items: center;
   gap: 8px;
   margin-left: auto;
+}
+@media (max-width: 700px) {
+  .footer {
+    margin: 0 -18px;
+    padding: 14px 18px;
+  }
 }

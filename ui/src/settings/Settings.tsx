@@ -1,17 +1,21 @@
 import type { Session } from "../api";
 import { Account } from "./Account";
 import { Appearance } from "./Appearance";
-import { Connections } from "./Connections";
+import { Network } from "./Network";
+import { Notifications } from "./Notifications";
+import { Tools } from "./Tools";
 import styles from "./Settings.module.css";
 
 const PANES = [
-  { route: "/account", label: "Account" },
-  { route: "/account/appearance", label: "Appearance" },
-  { route: "/account/connections", label: "Connections" },
+  { route: "/account", label: "Account", admin: false },
+  { route: "/account/appearance", label: "Appearance", admin: false },
+  { route: "/account/tools", label: "Connected tools", admin: false },
+  { route: "/account/network", label: "Network", admin: true },
+  { route: "/account/notifications", label: "Notifications", admin: true },
 ] as const;
 
 export function Settings({ session, route, onSession }: { session: Session; route: string; onSession: (session: Session) => void }) {
-  const panes = PANES.filter((pane) => pane.label !== "Connections" || session.role === "admin");
+  const panes = PANES.filter((pane) => !pane.admin || session.role === "admin");
   const pane = panes.find((p) => p.route === route) ?? panes[0]!;
   return (
     <div className="page">
@@ -29,7 +33,9 @@ export function Settings({ session, route, onSession }: { session: Session; rout
         <div className={styles.pane}>
           {pane.label === "Account" && <Account session={session} onSession={onSession} />}
           {pane.label === "Appearance" && <Appearance />}
-          {pane.label === "Connections" && <Connections />}
+          {pane.label === "Connected tools" && <Tools />}
+          {pane.label === "Network" && <Network />}
+          {pane.label === "Notifications" && <Notifications />}
         </div>
       </div>
     </div>

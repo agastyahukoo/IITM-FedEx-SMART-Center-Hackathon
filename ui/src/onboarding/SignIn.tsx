@@ -12,7 +12,7 @@ export function SignIn({ offline, notice, onSession }: Props) {
   return (
     <SignInForm
       title="Welcome to Tracer"
-      text="Sign in as the administrator to set up this machine. It takes four short steps."
+      text="Sign in as the administrator to set it up. It takes two short steps."
       notice={notice && <Notice kind="info" title="Sign-in did not finish">{notice}</Notice>}
       onDone={onSession}
     >

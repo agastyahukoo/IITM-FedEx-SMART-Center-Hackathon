@@ -1,19 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Session } from "../api";
-import { Mark, TeamLogo } from "../components/TeamLogo";
 import { Spinner } from "../components/Spinner";
 import { modelsApi } from "../models/api";
 import { useDownloads, useModelData, useVerification } from "../models/hooks";
+import { useSources } from "../models/useSources";
 import { ChooseModel } from "./ChooseModel";
-import { HardwareStep } from "./HardwareStep";
-import { clampStep, preselect, STEPS } from "./plan";
+import { KindStep, type Kind } from "./KindStep";
+import { clampStep, preselect, STEP } from "./plan";
 import { PrepareStep } from "./PrepareStep";
 import { ReviewerStep } from "./ReviewerStep";
+import { SetupWindow } from "./SetupWindow";
 import { SignIn } from "./SignIn";
-import { Stepper } from "./Stepper";
-import styles from "./Wizard.module.css";
-
-const LAST = STEPS.length;
+import { SourceStep } from "./SourceStep";
 
 interface Props {
   session: Session | null;
@@ -24,10 +22,12 @@ interface Props {
 }
 
 export function Wizard({ session, offline, notice, onSession, onFinished }: Props) {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState<number>(STEP.kind);
+  const [kind, setKind] = useState<Kind>("local");
   const [modelName, setModelName] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const data = useModelData(session !== null);
+  const sources = useSources(session !== null && data.status !== null);
   const reload = data.reload;
   const downloads = useDownloads(
     useCallback(() => void reload(), [reload]),
@@ -41,7 +41,7 @@ export function Wizard({ session, offline, notice, onSession, onFinished }: Prop
       .setupState()
       .then((state) => {
         const saved = clampStep(state.step);
-        setStep(saved === 3 && !state.model_name ? 2 : saved);
+        setStep(saved < STEP.reviewer && !state.model_name ? STEP.kind : saved);
         setModelName(state.model_name);
       })
       .catch(() => undefined)
@@ -49,20 +49,21 @@ export function Wizard({ session, offline, notice, onSession, onFinished }: Prop
   }, [session, restored]);
 
   const chosen = modelName ?? preselect(data.catalogue, data.hardware, offline);
-  const go = (next: number) => {
+  const go = (next: number, name: string | null) => {
     setStep(next);
-    setModelName(chosen);
-    if (next === 2) verification.reset();
-    void modelsApi.saveSetupState(next, chosen).catch(() => undefined);
+    setModelName(name);
+    if (next === STEP.choose) verification.reset();
+    void modelsApi.saveSetupState(next, name).catch(() => undefined);
+  };
+  const choose = (next: Kind) => {
+    setKind(next);
+    if (next === "rules") go(STEP.reviewer, null);
+    else if (next === "local") go(STEP.choose, chosen);
+    else setStep(STEP.choose);
   };
   const entry = data.catalogue?.models.find((model) => model.name === modelName);
   const installed = data.installed.some((model) => model.name === modelName);
 
-  const withoutModel = () => {
-    setStep(LAST);
-    setModelName(null);
-    void modelsApi.saveSetupState(LAST, null).catch(() => undefined);
-  };
   if (!session) return <SignIn offline={offline} notice={notice} onSession={onSession} />;
   if (!restored)
     return (
@@ -71,63 +72,42 @@ export function Wizard({ session, offline, notice, onSession, onFinished }: Prop
       </div>
     );
   return (
-    <div className={styles.screen}>
-      <aside className={styles.side} data-side="setup">
-        <span className={styles.brand} data-drag>
-          <Mark size={24} />
-          Tracer setup
-        </span>
-        <Stepper current={step} />
-        <footer>
-          <span>You can leave at any time. Setup continues where you stopped.</span>
-          <TeamLogo height={56} />
-        </footer>
-      </aside>
-      <main className={styles.stage}>
-        <div key={step}>
-          {step === 1 && (
-            <HardwareStep
-              hardware={data.hardware}
-              catalogue={data.catalogue}
-              loading={data.loading}
-              problem={data.problem}
-              status={data.status}
-              offline={offline}
-              onRetry={() => void reload()}
-              onNext={() => go(2)}
-              onRules={withoutModel}
-            />
-          )}
-          {step === 2 && (
-            <ChooseModel
-              catalogue={data.catalogue}
-              hardware={data.hardware}
-              loading={data.loading}
-              offline={offline}
-              selected={chosen}
-              onSelect={setModelName}
-              onBack={() => go(1)}
-              onNext={() => go(3)}
-              onRules={withoutModel}
-            />
-          )}
-          {step === 3 && modelName && (
-            <PrepareStep
-              key={modelName}
-              name={modelName}
-              entry={entry}
-              installed={installed}
-              offline={offline}
-              downloads={downloads}
-              verification={verification}
-              onBack={() => go(2)}
-              onChoose={() => go(2)}
-              onActivated={() => go(LAST)}
-            />
-          )}
-          {step === LAST && <ReviewerStep modelName={modelName} onBack={() => go(modelName ? 3 : 2)} onFinished={onFinished} />}
-        </div>
-      </main>
-    </div>
+    <SetupWindow stage={step === STEP.reviewer ? "Reviewer" : "AI"}>
+      {step === STEP.kind && (
+        <KindStep sources={sources.data} loaded={sources.loaded || (data.problem !== null && !data.loading)} catalogue={data.catalogue} hardware={data.hardware} offline={offline} onKind={choose} />
+      )}
+      {step === STEP.choose && kind === "local" && (
+        <ChooseModel
+          catalogue={data.catalogue}
+          hardware={data.hardware}
+          status={data.status}
+          loading={data.loading}
+          offline={offline}
+          selected={chosen}
+          onSelect={setModelName}
+          onRetry={() => void reload()}
+          onBack={() => setStep(STEP.kind)}
+          onNext={() => go(STEP.prepare, chosen)}
+        />
+      )}
+      {step === STEP.choose && kind !== "local" && kind !== "rules" && (
+        <SourceStep key={kind} kind={kind} sources={sources.data} onChange={sources.reload} onBack={() => setStep(STEP.kind)} onUsed={(target) => go(STEP.reviewer, target.name)} />
+      )}
+      {step === STEP.prepare && modelName && (
+        <PrepareStep
+          key={modelName}
+          name={modelName}
+          entry={entry}
+          installed={installed}
+          offline={offline}
+          downloads={downloads}
+          verification={verification}
+          onBack={() => go(STEP.choose, modelName)}
+          onChoose={() => go(STEP.choose, modelName)}
+          onActivated={() => go(STEP.reviewer, modelName)}
+        />
+      )}
+      {step === STEP.reviewer && <ReviewerStep modelName={modelName} onBack={() => setStep(STEP.kind)} onFinished={onFinished} />}
+    </SetupWindow>
   );
 }

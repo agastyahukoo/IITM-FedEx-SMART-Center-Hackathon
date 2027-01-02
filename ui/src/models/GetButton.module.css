@@ -1,0 +1,32 @@
+.used,
+.testing,
+.no {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  color: var(--ink-muted);
+  font-size: 0.929rem;
+  white-space: nowrap;
+}
+.used {
+  color: var(--good);
+}
+.no {
+  color: var(--ink-faint);
+}
+.going {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.going [role="progressbar"] {
+  min-width: 76px;
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(to right, var(--accent-line) var(--done, 0%), transparent 0);
+  font-size: 0.929rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

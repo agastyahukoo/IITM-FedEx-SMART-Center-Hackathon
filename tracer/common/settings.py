@@ -134,7 +134,7 @@ class BudgetConfig(BaseModel):
         "planner": 120,
         "diagnostician": 240,
         "adviser": 150,
-        "lead": 150,
+        "lead": 300,
         "narrator": 120,
     }
 

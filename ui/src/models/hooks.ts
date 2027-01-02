@@ -90,7 +90,7 @@ export interface DownloadControl {
   clear: () => void;
 }
 
-export function useDownloads(onComplete: () => void, preferName?: string | null): DownloadControl {
+export function useDownloads(onComplete: (name: string) => void, preferName?: string | null): DownloadControl {
   const [id, setId] = useState<string | null>(null);
   const [download, setDownload] = useState<Download | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -131,7 +131,7 @@ export function useDownloads(onComplete: () => void, preferName?: string | null)
         source.close();
         if (job.state === "complete" && completed.current !== job.download_id) {
           completed.current = job.download_id;
-          notify.current();
+          notify.current(job.name);
         }
       }
     };

@@ -38,7 +38,11 @@
   flex: none;
   margin-top: 2px;
 }
-.notice > div {
+.notice > .actions {
+  flex: none;
+  align-self: center;
+}
+.notice > div:not(.actions) {
   display: grid;
   flex: 1;
   gap: 2px;

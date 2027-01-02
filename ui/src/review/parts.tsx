@@ -32,3 +32,20 @@ export function Line({ name, state, tone = "", children }: { name: ReactNode; st
     </div>
   );
 }
+
+export function Grade({ grade, none, of }: { grade: string | null; none: string; of: string }) {
+  const steps = ["Low", "Medium", "High"].indexOf(grade ?? "") + 1;
+  return (
+    <span className="grade">
+      {steps > 0 && (
+        <span className="bars" aria-hidden="true">
+          {[1, 2, 3].map((n) => (
+            <i key={n} className={n <= steps ? "on" : undefined} />
+          ))}
+        </span>
+      )}
+      {grade ? `${grade} confidence` : none}
+      <span className="unseen"> in the {of}</span>
+    </span>
+  );
+}

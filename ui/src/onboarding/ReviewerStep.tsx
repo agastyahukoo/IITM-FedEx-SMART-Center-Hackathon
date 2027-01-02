@@ -65,7 +65,7 @@ export function ReviewerStep({ modelName, onBack, onFinished }: Props) {
         </dl>
         {skipped && <Notice kind="info" title="No reviewer yet">An administrator can add reviewers later. Until then nobody can approve a diagnosis.</Notice>}
         {error && <Notice kind="error" title="Could not finish setup">{error}</Notice>}
-        <p className={styles.quiet}><PlayCircle size={15} aria-hidden="true" /> The sample is a recorded incident. Nothing outside this machine is contacted.</p>
+        <p className={styles.quiet}><PlayCircle size={15} aria-hidden="true" /> The sample is a recorded incident, made of invented data.</p>
       </StepFrame>
     );
   }

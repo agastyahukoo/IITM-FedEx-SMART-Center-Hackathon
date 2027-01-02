@@ -2,9 +2,9 @@ import { useState, type FormEvent } from "react";
 import { call, setCsrf, type Session } from "../api";
 import { Button } from "../components/Button";
 import { problemText } from "../models/api";
-import { About } from "../shell/About";
 import styles from "../shell/Login.module.css";
 import { accountProblem } from "./account";
+import { SetupWindow } from "./SetupWindow";
 
 export function FirstAccount({ token, onDone }: { token: string | null; onDone: (session: Session) => void }) {
   const [username, setUsername] = useState("admin");
@@ -28,14 +28,13 @@ export function FirstAccount({ token, onDone }: { token: string | null; onDone: 
     }
   };
   return (
-    <div className={styles.screen}>
-      <About />
-      <main className={styles.side}>
+    <SetupWindow stage="Account">
+      <div className={styles.side}>
         <form className={styles.card} onSubmit={(event) => void submit(event)} noValidate>
           <h1>Welcome to Tracer</h1>
           {token ? (
             <>
-              <p>Create the administrator account for this computer. You add a reviewer in the next steps.</p>
+              <p>It finds why a data pipeline failed, with the evidence. It only reads, and a person decides. First, create the administrator account.</p>
               <label className="field">
                 Username
                 <input value={username} onChange={(event) => setUsername(event.target.value.toLowerCase())} autoComplete="username" required />
@@ -62,7 +61,7 @@ export function FirstAccount({ token, onDone }: { token: string | null; onDone: 
             <p>No account exists yet. Open Tracer from its own window to create the first one.</p>
           )}
         </form>
-      </main>
-    </div>
+      </div>
+    </SetupWindow>
   );
 }

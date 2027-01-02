@@ -18,6 +18,7 @@
 }
 :root {
   --bar: 0px;
+  --rail-width: 228px;
   --canvas: #1f1f1f;
   --rail: #181818;
   --code: #1a1a1a;

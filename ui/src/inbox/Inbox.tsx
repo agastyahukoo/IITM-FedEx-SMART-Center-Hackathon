@@ -13,6 +13,14 @@ const VIEWS = [
   { id: "active", label: "Investigating", count: "active_count" },
 ] as const;
 
+function aboutRow(r: IncidentRow): string {
+  const place = r.component && r.component !== r.asset ? `${r.component}, seen at ${r.asset}` : r.headline ? r.asset : null;
+  const kind = r.failure_class ?? (isActive(r.status) ? "Cause not known yet" : r.headline ? null : r.status);
+  const where = r.environment !== "unknown" ? r.environment : null;
+  const signals = r.signal_count > 1 ? `${r.signal_count} signals` : null;
+  return [place, kind && pretty(kind), r.recorded?.note ?? where, signals].filter(Boolean).join(" · ");
+}
+
 function Row({ row: r, open }: { row: IncidentRow; open: (id: string) => void }) {
   const status = rowStatus(r);
   return (
@@ -23,14 +31,8 @@ function Row({ row: r, open }: { row: IncidentRow; open: (id: string) => void })
           {r.severity || "–"}
         </span>
         <span className="what">
-          <strong>{r.asset || r.incident_id}</strong>
-          <small>
-            {pretty(r.failure_class || (isActive(r.status) ? "Cause not known yet" : r.status))}
-            {r.recorded ? ` · ${r.recorded.note}` : r.environment && r.environment !== "unknown" && ` · ${r.environment}`}
-          </small>
-        </span>
-        <span className="signals">
-          {r.signal_count} {r.signal_count === 1 ? "signal" : "signals"}
+          <strong>{r.headline || r.asset || r.incident_id}</strong>
+          <small>{aboutRow(r)}</small>
         </span>
         <time dateTime={r.first_observed ?? undefined}>{moment(r.first_observed)}</time>
         <span className={`tag ${status.tone}`}>{status.label}</span>

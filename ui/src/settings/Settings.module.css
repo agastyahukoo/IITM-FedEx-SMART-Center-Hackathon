@@ -31,12 +31,17 @@
   background: var(--raised);
   color: var(--ink);
 }
+.pane {
+  gap: 44px;
+}
 .pane,
 .pane > section {
   display: grid;
   align-content: start;
-  gap: 18px;
   max-width: 760px;
+}
+.pane > section {
+  gap: 16px;
 }
 .pane :is(h2, h3) + p {
   margin-top: -12px;
@@ -70,8 +75,9 @@
 .connections > li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: 15px;
-  padding: 17px 20px;
+  padding: 14px 18px;
 }
 .connections > li + li {
   border-top: 1px solid var(--line);
@@ -80,24 +86,14 @@
   margin: 0;
   color: var(--ink-muted);
 }
-.connections dl {
-  display: grid;
-  gap: 3px;
-  margin-top: 9px;
+.hosts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
   font-size: 0.929rem;
 }
-.connections dl > div {
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
-}
-.connections dt {
+.connections .hosts {
   color: var(--ink-faint);
-}
-.connections dd {
-  color: var(--ink-muted);
-}
-.connections dd code + code {
-  margin-left: 12px;
 }
 .icon {
   display: grid;
@@ -112,7 +108,7 @@
 .events {
   display: grid;
   gap: 6px;
-  margin-top: -8px;
+  margin-top: 10px;
   padding: 0;
   color: var(--ink-muted);
   font-size: 0.929rem;
@@ -124,6 +120,57 @@
 }
 .events time {
   color: var(--ink-faint);
+}
+.rows {
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--line);
+}
+.rows span {
+  flex: 1;
+  color: var(--ink-faint);
+  font-size: 0.929rem;
+}
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.inline > label:first-child {
+  flex: 1 1 260px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+.check input {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--accent);
+}
+.commands {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+.commands > div {
+  display: grid;
+  gap: 7px;
+}
+.commands strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 @media (max-width: 860px) {
   .banner {
