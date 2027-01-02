@@ -108,6 +108,9 @@ def add_python(cache: Path, system: System) -> None:
     run("uv", "python", "install", "--no-bin", build, UV_PYTHON_INSTALL_DIR=str(cache))
     target = PAYLOAD / "python"
     shutil.copytree(cache / build, target, symlinks=True, ignore_dangling_symlinks=True)
+    # uv leaves a link that leads nowhere when it fetches the Python of another system
+    for path in [p for p in target.iterdir() if p.is_symlink() and not p.exists()]:
+        path.unlink()
     library = target / system.library
     for name in UNUSED:
         shutil.rmtree(library / name, ignore_errors=True)

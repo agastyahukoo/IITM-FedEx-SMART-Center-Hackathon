@@ -54,7 +54,7 @@ node desktop/app/e2e/walk.mjs
 
 On Windows or a Mac, this starts the app's own database and services in a new folder and uses them in a browser: first account, setup, sample incident, a live failure, an added folder, a tested draft, a decision, and a restart. It needs the packages in `ui/` and a Playwright browser. `cargo test` in `src-tauri/` checks the window's own rules.
 
-So far the walk has only been run on Linux. An earlier release also ran it with the Windows programs under Wine 11. The window has been tried on Linux, not on Windows or a Mac: for the Mac, its code was only checked by the compiler and its files were collected, and nobody has built or opened the app. Before you hand out a build, also do this on a real Windows 10 or 11 computer, and the same on a Mac:
+The walk passes on Linux, and with the Windows programs under Wine 11. Nobody has run it on a real Windows computer or a Mac yet. The window has been tried on Linux, not on Windows or a Mac: for the Mac, its code was only checked by the compiler and its files were collected, and nobody has built or opened the app. Before you hand out a build, also do this on a real Windows 10 or 11 computer, and the same on a Mac:
 
 1. Install it from the zip as a user without administrator rights, then open it from the Start menu.
 2. Do the four steps under [Use it](#use-it).
