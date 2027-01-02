@@ -1,4 +1,5 @@
 import math
+import re
 import statistics
 from collections import defaultdict
 from collections.abc import Callable
@@ -11,8 +12,9 @@ from tracer.common.timeutil import iso, parse_ts
 from tracer.domain.base import Verdict
 from tracer.domain.cases import HandleView
 from tracer.domain.evidence import Evidence, TimeWindow
-from tracer.worker.analysis.alert_rule import AlertRule
-from tracer.worker.analysis.anomaly import detect, materiality_of
+from tracer.worker.analysis.alert_rule import AlertRule, text_of
+from tracer.worker.analysis.anomaly import detect, materiality_of, seasonal
+from tracer.worker.analysis.calendar import learn
 from tracer.worker.analysis.calls import Call, calls_in, healed_by, in_order
 from tracer.worker.analysis.lateness import compute_lateness
 from tracer.worker.analysis.runs import Attempt, attempts, batch_of, histories
@@ -115,6 +117,13 @@ def cadence_of(batches: list[datetime]) -> timedelta | None:
 
 
 STARTED_WITHIN = timedelta(minutes=5)
+FULL_WEEKS = 15
+AGE = re.compile(r"(?i)\b(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|days?|d)\b")
+STALE = re.compile(
+    r"(?i)\b(?:stale|staleness|freshness|overdue|delayed|late|sla|behind|old data|out of date"
+    r"|(?:not|n't) (?:been )?(?:updated|refreshed|loaded|arrived)|no (?:new |recent )?(?:data|rows|updates?|loads?)"
+    r"|last updated|missing (?:data|load|batch|partition))\b"
+)
 BASELINE_WINDOW = timedelta(days=45)
 
 
@@ -276,7 +285,8 @@ def stalled(
     step = cadence_of(batches)
     if step is None or not batches:
         return None
-    expected = batches[-1] + step
+    calendar = learn(batches, step)
+    expected = calendar.next_after(batches[-1])
     grace = timedelta(minutes=0 if overdue else ctx.settings.observe.stall_grace_min)
     due = expected + start_delay(runs) + grace
     if observed_at < due:
@@ -294,6 +304,7 @@ def stalled(
             "due_at": iso(due),
             "observed_at": iso(observed_at),
             "absent": True,
+            **({"runs_only": calendar.described()} if calendar.described() else {}),
         },
     )
     return Signal(
@@ -305,6 +316,91 @@ def stalled(
         expected,
         due,
         True,
+    )
+
+
+async def learn_schedule(ctx: RunContext, handle: HandleView, observed_at: datetime) -> None:
+    """Reads more runs when a daily job looks late, since one week cannot show which days it skips."""
+    name = handle.display_name
+    batches = sorted(
+        {
+            b
+            for r in ctx.book.of_type("task_run")
+            if name in (r.values.get("task"), r.values.get("pipeline"))
+            and (b := batch_of(r))
+            and b <= observed_at
+        }
+    )
+    step = cadence_of(batches)
+    if step is None or step < timedelta(hours=20) or step > timedelta(hours=28):
+        return
+    if observed_at - batches[-1] > step and batches[-1] - batches[0] < timedelta(days=FULL_WEEKS):
+        await ctx.read(
+            "runs.list",
+            handle,
+            question=f"On which days does {name} run?",
+            reason="A gap is only a missed run if the job usually runs on that day.",
+            window=TimeWindow(start=ctx.data_cutoff - BASELINE_WINDOW, end=ctx.data_cutoff),
+        )
+
+
+def planned_gap(
+    ctx: RunContext, name: str, table: str, alert: Evidence | None, at: datetime
+) -> Signal | None:
+    """The table is only as old as the schedule of the job that writes it makes it."""
+    if alert is None or not STALE.search(text_of(alert.values)):
+        return None
+    runs = [
+        r
+        for r in ctx.book.of_type("task_run")
+        if r.values.get("task") == name and not r.values.get("backfill")
+    ]
+    batches = sorted({b for r in runs if (b := batch_of(r)) and b <= at})
+    step = cadence_of(batches)
+    if step is None:
+        return None
+    calendar = learn(batches, step)
+    expected = calendar.next_after(batches[-1])
+    last = [r for r in runs if batch_of(r) == batches[-1]]
+    if not calendar.described() or expected == batches[-1] + step:
+        return None
+    if at >= expected + start_delay(runs) or attempts(last)[-1].state != "success":
+        return None
+    ended = max((parse_ts(str(r.values["ended_at"])) for r in last if r.values.get("ended_at")), default=None)
+    claimed = AGE.search(text_of(alert.values))
+    if (
+        claimed
+        and ended
+        and at - ended
+        < 0.9 * timedelta(hours=float(claimed[1]) * (24 if claimed[2][:1].lower() == "d" else 1))
+    ):
+        return None
+    ids = [r.evidence_id for r in runs if batch_of(r) in batches[-FULL_WEEKS:]]
+    derivation = ctx.derive(
+        "expected_run",
+        ids,
+        "the days and hours on which the job has never run, from its recorded batches; the next batch is"
+        " expected on the first turn that is not one of them",
+        {"resource": name, "table": table},
+        {
+            "cadence_minutes": step.total_seconds() / 60,
+            "runs_only": calendar.described(),
+            "latest_batch": iso(batches[-1]),
+            "expected_batch": iso(expected),
+            "observed_at": iso(at),
+            "absent": False,
+        },
+    )
+    done = last[-1].evidence_id
+    return Signal(
+        "schedule",
+        Verdict.false_alarm,
+        f"{table} is not late: {name}, which writes it, runs only {calendar.described()}. Its"
+        f" {iso(batches[-1])} batch succeeded ({done}) and the next one is not due until"
+        f" {iso(expected)} ({derivation.derivation_id})",
+        trigger_ids=[derivation.derivation_id, done],
+        target_batch=batches[-1],
+        verified=True,
     )
 
 
@@ -330,16 +426,21 @@ def metric_anomalies(
             continue
         latest = ordered[-1]
         history = [float(s.values["value"]) for s in ordered[:-1]]
+        observed = float(latest.values["value"])
+        floor = materiality_of(metric, config.materiality)
         result = detect(
             history,
-            float(latest.values["value"]),
-            materiality_of(metric, config.materiality),
+            observed,
+            floor,
             config.history,
             config.min_points,
             config.z_threshold,
             reported,
             config.least_share,
         )
+        weekly = seasonal([(moment_of(s), float(s.values["value"])) for s in ordered], floor)
+        if weekly is not None and weekly.flagged != result.flagged:
+            result = weekly
         if result.coverage_gap:
             complete = False
             state.gap(f"baseline for {metric} on {asset}: {result.coverage_gap}")
@@ -368,6 +469,10 @@ def metric_anomalies(
     return flagged, normal, complete
 
 
+def moment_of(sample: Evidence) -> datetime:
+    return batch_of(sample) or sample.event_time or datetime.min.replace(tzinfo=UTC)
+
+
 async def longer_history(ctx: RunContext, handle: HandleView) -> None:
     await ctx.read(
         "metrics.query",
@@ -379,7 +484,11 @@ async def longer_history(ctx: RunContext, handle: HandleView) -> None:
 
 
 async def table_signal(
-    ctx: RunContext, state: WorkflowState, handle: HandleView, observed_at: datetime
+    ctx: RunContext,
+    state: WorkflowState,
+    handle: HandleView,
+    observed_at: datetime,
+    alert: Evidence | None = None,
 ) -> Signal:
     known = list(state.coverage_gaps)
     flagged, normal, complete = metric_anomalies(ctx, state, handle.display_name, observed_at, True)
@@ -390,7 +499,8 @@ async def table_signal(
     if flagged:
         metric, sample, derivation = flagged[0]
         if metric == "row_count":
-            await writer_tasks(ctx, state, handle)
+            for task in await writer_tasks(ctx, state, handle, observed_at):
+                await read_retry_log(ctx, task, sample)
         return Signal(
             "metric_anomaly",
             Verdict.real,
@@ -401,7 +511,7 @@ async def table_signal(
             sample.event_time,
             True,
         )
-    writers = await writer_tasks(ctx, state, handle)
+    writers = await writer_tasks(ctx, state, handle, observed_at)
     disputed: Signal | None = None
     for task in writers:
         signal = runs_signal(ctx, task, observed_at)
@@ -415,6 +525,8 @@ async def table_signal(
             signal.reason = f"the step that writes {handle.display_name} failed: {signal.reason}"
             return signal
         disputed = disputed or (signal if signal.disputes else None)
+        if not signal.disputes and (gap := planned_gap(ctx, task, handle.display_name, alert, observed_at)):
+            return gap
     if disputed is not None:
         disputed.reason = f"the step that writes {handle.display_name} may have failed: {disputed.reason}"
         return disputed
@@ -430,6 +542,20 @@ async def table_signal(
         "metric_anomaly",
         reason=f"no metric history or writer run verifies the alert on {handle.display_name}",
     )
+
+
+async def read_retry_log(ctx: RunContext, task: str, sample: Evidence) -> None:
+    """When a batch took more than one attempt, its log says whether the first had stored its rows."""
+    runs = [r for r in ctx.book.where("task_run", task=task) if r.event_time and sample.event_time]
+    runs = [r for r in runs if r.event_time and sample.event_time and r.event_time <= sample.event_time]
+    if not runs:
+        return
+    last = max(b for r in runs if (b := batch_of(r)))
+    handle = ctx.book.handle_by_name(task)
+    if handle and len([r for r in runs if batch_of(r) == last]) > 1:
+        await ctx.read(
+            "logs.query", handle, question=f"What had {task} stored when its first attempt failed?"
+        )
 
 
 PRELIMINARY = frozenset({"preliminary", "estimate", "estimated", "partial", "provisional", "draft"})
@@ -685,7 +811,9 @@ def threshold_signal(
     return signal
 
 
-async def writer_tasks(ctx: RunContext, state: WorkflowState, handle: HandleView) -> list[str]:
+async def writer_tasks(
+    ctx: RunContext, state: WorkflowState, handle: HandleView, observed_at: datetime
+) -> list[str]:
     await ctx.read("lineage.list", handle, question=f"What writes {handle.display_name}?")
     merge_lineage(ctx.book, state)
     names = sorted({e["from"] for e in state.edges if e["to"] == handle.display_name})
@@ -696,6 +824,8 @@ async def writer_tasks(ctx: RunContext, state: WorkflowState, handle: HandleView
             for h in tasks
         ]
     )
+    for h in tasks:
+        await learn_schedule(ctx, h, observed_at)
     return [h.display_name for h in tasks]
 
 
@@ -750,6 +880,54 @@ def recovery_of(calls: list[Call], bad: list[Call], needed: int, good: Callable[
     return None
 
 
+def logged_errors(
+    ctx: RunContext, name: str, inside: list[Call], later: list[Call], notes: list[str]
+) -> Signal | None:
+    """A plain log holds no requests, so an error share says nothing: one error among many notes is an error."""
+    errors = [c for c in inside if c.severity in ERROR_LEVELS]
+    if not errors:
+        return None
+    ids = list(dict.fromkeys(c.evidence_id for c in errors))
+    healed = recovery_of(
+        [*inside, *later],
+        errors,
+        ctx.settings.observe.recovery_successes,
+        lambda c: c.severity not in ERROR_LEVELS | DOUBTFUL_LEVELS,
+    )
+    derivation = ctx.derive(
+        "logged_errors",
+        ids,
+        "entries logged at error severity in the alert window; the log holds no status codes, so no share of"
+        " failed calls can be taken",
+        {"service": name},
+        {"errors": len(errors), "entries": len(inside), "normal_entries_after": healed is not None},
+    )
+    count = f"{name} logged {len(errors)} error entr{'y' if len(errors) == 1 else 'ies'}"
+    span = f"the last at {iso(errors[-1].time)}"
+    if healed is not None:
+        return Signal(
+            "service_errors",
+            Verdict.recovered,
+            f"{count}, {span} ({derivation.derivation_id}), and normal entries followed ({healed.evidence_id})",
+            "recovered",
+            [*ids[:3], healed.evidence_id],
+            verified=True,
+            notes=notes,
+        )
+    return Signal(
+        "service_errors",
+        Verdict.real,
+        f"{count}, {span}, and no normal work is logged after that ({derivation.derivation_id})",
+        "not_recovered",
+        [derivation.derivation_id, *ids[:3]],
+        verified=True,
+        notes=notes,
+    )
+
+
+DOUBTFUL_LEVELS = frozenset({"WARN", "WARNING"})
+
+
 def service_calls(ctx: RunContext, name: str, rule: AlertRule, observed_at: datetime) -> Signal:
     config = ctx.settings.observe
     window = rule.window or timedelta(minutes=config.window_min)
@@ -788,6 +966,11 @@ def service_calls(ctx: RunContext, name: str, rule: AlertRule, observed_at: date
             reason=f"no call to {name} is recorded between {iso(start)} and {iso(observed_at)}",
             notes=notes + later_note,
         )
+    plain_log = not any(c.status for c in [*inside, *later])
+    if metric == "error_share" and rule.threshold is None and plain_log:
+        logged = logged_errors(ctx, name, inside, later, notes[:1])
+        if logged is not None:
+            return logged
     window_rule = replace(rule, threshold=threshold, window=window)
     if metric == "latency":
         timed = [c for c in inside if c.latency_ms is not None]

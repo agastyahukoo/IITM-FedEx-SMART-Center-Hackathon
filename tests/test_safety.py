@@ -27,6 +27,8 @@ IDENTIFIER_FILES = [
     ROOT / "eval/blind5/_identifiers.txt",
     ROOT / "eval/blind6/_identifiers.txt",
     ROOT / "eval/blind7/_identifiers.txt",
+    ROOT / "eval/blind8/_identifiers.txt",
+    ROOT / "eval/blind9/_identifiers.txt",
     ROOT / "eval/final/_identifiers.txt",
 ]
 IDENTIFIERS = sorted({i for f in IDENTIFIER_FILES for i in f.read_text().split() if len(i) > 3})

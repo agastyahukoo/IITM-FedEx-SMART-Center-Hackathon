@@ -574,6 +574,10 @@ def release(fc: FactContext, component: str) -> Specifics:
 def after_release(fc: FactContext, component: str) -> str:
     if fc.quote():
         return f"{component} then failed with {sentence(quoted(fc))}"
+    if (fits := fc.other("query_change_fits_anomaly")).holds is True:
+        if fc.other("output_anomaly_with_normal_input").holds is True:
+            return f"{fits.says} Its input was normal."
+        return f"{fits.says} No record measures what {component} reads, so compare that with its usual volume too."
     return f"The output of {component} was abnormal afterwards while its input was normal."
 
 
@@ -766,12 +770,15 @@ def repeated_load(fc: FactContext, component: str) -> Specifics:
     detail = fc.other("batch_written_more_than_once").detail
     task, table = str(detail.get("task") or component), str(detail.get("asset") or component)
     runs = [str(r) for r in detail.get("runs") or []]
-    extra = ", ".join(runs[1:]) or "the repeated run"
+    named = "" if detail.get("retry") else "run "
+    extra = ", ".join(runs[1:]) or "the repeat"
     return Specifics(
-        f"Keep one copy of the batch in {table}: take out the rows that run {extra} of {task} added again, once"
+        f"Keep one copy of the batch in {table}: take out the rows that {named}{extra} of {task} added again, once"
         f" {owner(fc, table)} confirms the copies are identical. Then make {task} replace its batch instead of"
         " adding to it, so that a rerun cannot repeat rows.",
-        [f"Compare the rows of runs {' and '.join(runs)} of {task}, to confirm the second holds nothing new"],
+        [
+            f"Compare the rows of {'attempts' if detail.get('retry') else 'runs'} {' and '.join(r.removeprefix('attempt ') for r in runs)} of {task}, to confirm the second holds nothing new"
+        ],
         ["Taking out the wrong copy loses rows if the second run also carried corrections."],
         [
             f"Proposed check: confirm the row count of {table} for the batch returns to its usual level",
@@ -816,6 +823,8 @@ BY_MECHANISM: dict[str, Callable[[FactContext, str], Specifics]] = {
     "query_change_introduced_failure": release,
     "query_change_altered_output": release,
     "commit_altered_output": release,
+    "query_change_moved_rows": release,
+    "query_commit_moved_rows": release,
     "arriving_data_does_not_fit_table": does_not_fit,
     "code_release_introduced_failure": release,
     "query_error_in_unchanged_code": unchanged_query,

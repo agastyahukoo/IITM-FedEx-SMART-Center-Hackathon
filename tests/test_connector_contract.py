@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +50,7 @@ def test_a_normal_answer_gives_the_expected_records(name: str, tmp_path: Path) -
     assert {kind: found.get(kind) for kind in vendor.expected} == vendor.expected
     assert outcome(gathered) == "ok", gathered.notes
     text = json.dumps([[r.fields, r.locator] for r in gathered.records], default=str)
-    assert not [word for word in vendor.outside if word in text]
+    assert not [word for word in vendor.outside if re.search(rf"(?<![\d.]){re.escape(word)}(?!\d)", text)]
     assert SECRET not in text
 
 

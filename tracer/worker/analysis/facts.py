@@ -1616,6 +1616,13 @@ def anomaly_text(d: Derivation) -> str:
 )
 def source_profile_anomaly(fc: FactContext) -> FactResult:
     name = fc.input_name()
+    origin = fc.state.locations.get("anomalous_asset")
+    writers = [n for n in upstream_of(fc.state, str(name), 1) if name and name == origin]
+    if read := sorted({t for w in writers for t in upstream_of(fc.state, w, 1)} - {str(name)}):
+        return FactResult(
+            None,
+            note=f"{name} is written by {writers[0]}, and no record measures what that reads: {', '.join(read)}",
+        )
     checked = [
         d
         for d in fc.book.derivations.values()
@@ -1629,14 +1636,90 @@ def source_profile_anomaly(fc: FactContext) -> FactResult:
             True,
             sorted({i for d in flagged for i in d.inputs}),
             "profile departs from history",
-            says=f"The input was already abnormal: {anomaly_text(named[-1])}." if name else "",
+            says=(
+                f"{name} itself is abnormal: {anomaly_text(named[-1])}."
+                if name == fc.state.alerting_asset
+                else f"The input was already abnormal: {anomaly_text(named[-1])}."
+            )
+            if name
+            else "",
         )
     return FactResult(False if checked else None, sorted({i for d in checked for i in d.inputs}))
 
 
+def written_by_retry(
+    fc: FactContext,
+    growth: Derivation,
+    asset: str,
+    task: str,
+    same: list[Evidence],
+    failed: Evidence,
+    times: float,
+) -> FactResult:
+    """A failed attempt that had already stored its rows, followed by a retry that stored them again."""
+    if not any(e.values.get("status") == "success" for e in same):
+        return FactResult(False, fc.book.ids(same), "no attempt at the batch succeeded")
+    stored = [
+        e
+        for e in fc.book.of_type("service_log")
+        if e.values.get("service") == task
+        and STORED.search(" ".join(str(x) for x in e.values.get("examples") or [e.values.get("message")]))
+        and e.event_time
+        and failed.event_time
+        and e.event_time >= failed.event_time
+    ]
+    tried = [str(e.values.get("attempt") or n) for n, e in enumerate(same, 1)]
+    attempt = failed.values.get("attempt") or 1
+    when = f" at {end:%H:%M}" if (end := ended(failed)) else ""
+    kept = (
+        "its log shows that it had stored its rows by then"
+        if stored
+        else "the extra rows match an attempt that had stored its rows before it failed"
+    )
+    return FactResult(
+        True,
+        [growth.derivation_id, *fc.book.ids(same), *fc.book.ids(stored)[:2]],
+        f"attempt {failed.values.get('attempt')} of {task} failed and a retry of the same batch succeeded",
+        {
+            "task": task,
+            "runs": [f"attempt {t}" for t in tried],
+            "asset": asset,
+            "retry": True,
+            "stored": bool(stored),
+        },
+        f"{task} ran the same batch more than once. Attempt {attempt} failed{when}, and {kept}; the retry then"
+        f" stored them again. {held(growth, asset, times)}",
+    )
+
+
+def held(growth: Derivation, asset: str, times: float) -> str:
+    rows, usual = (amount("row_count", growth.result.get(k)) for k in ("observed", "median"))
+    return f"{asset} holds {rows} rows, {times:.1f} times its usual {usual}."
+
+
+STORED = re.compile(
+    r"(?i)\b(?:commit(?:ted)?|insert(?:ed)?|wrote|written|loaded|appended|copied|stored|upserted)\b.{0,80}\d"
+)
+
+
+@fact(
+    "every_run_stored_its_rows",
+    "Each run or attempt at the batch is recorded as having stored its rows.",
+    (("logs.query", "producer"),),
+)
+def every_run_stored_its_rows(fc: FactContext) -> FactResult:
+    twice = fc.other("batch_written_more_than_once")
+    if twice.holds is not True:
+        return FactResult(None)
+    if twice.detail.get("stored") or not twice.detail.get("retry"):
+        return FactResult(True, twice.evidence_ids)
+    note = "no log shows that the failed attempt had stored its rows; only the count suggests it"
+    return FactResult(None, twice.evidence_ids, note)
+
+
 @fact(
     "batch_written_more_than_once",
-    "The task that writes the table succeeded more than once for the abnormal batch, and the rows grew to match.",
+    "The task that writes the table ran more than once for the abnormal batch, and the rows grew to match.",
     (("runs.list", "producer"),),
 )
 def batch_written_more_than_once(fc: FactContext) -> FactResult:
@@ -1657,7 +1740,7 @@ def batch_written_more_than_once(fc: FactContext) -> FactResult:
         e
         for e in fc.book.of_type("task_run")
         if e.values.get("task") in writers
-        and e.values.get("status") == "success"
+        and e.values.get("status") in {"success", "failed"}
         and measured
         and (end := ended(e)) is not None
         and end <= max(measured)
@@ -1669,14 +1752,17 @@ def batch_written_more_than_once(fc: FactContext) -> FactResult:
     times = float(observed) / float(usual)
     if len(same) < 2 or abs(times - len(same)) > 0.25:
         return FactResult(False, fc.book.ids(same), "the writer's runs do not account for the extra rows")
+    growth = rows[-1]
     task, runs = str(same[0].values["task"]), [str(e.values.get("run_id")) for e in same]
+    if failed := [e for e in same if e.values.get("status") == "failed"]:
+        return written_by_retry(fc, growth, asset, task, same, failed[0], times)
     return FactResult(
         True,
         [rows[-1].derivation_id, *fc.book.ids(same)],
         f"{len(same)} successful runs of {task} for one batch",
         {"task": task, "runs": runs, "asset": asset},
-        f"{task} succeeded {len(same)} times for the batch of {last:%Y-%m-%d} (runs {', '.join(runs)}), and"
-        f" {asset} holds {times:.1f} times its usual rows.",
+        f"{task} loaded the batch of {last:%Y-%m-%d} more than once: {len(same)} runs succeeded"
+        f" ({', '.join(runs)}). {held(growth, asset, times)}",
     )
 
 

@@ -7,11 +7,12 @@ from typing import Any
 from sqlglot.tokens import Tokenizer
 
 from tracer.common.timeutil import parse_ts
-from tracer.domain.evidence import Evidence
-from tracer.worker.analysis import attribution
+from tracer.domain.evidence import Derivation, Evidence
+from tracer.worker.analysis import attribution, rowchange
 from tracer.worker.analysis.facts import (
     FactContext,
     FactResult,
+    anomaly_text,
     change_kind,
     deployments_before_failure,
     fact,
@@ -267,6 +268,57 @@ def failing_line_changed_in_release(fc: FactContext) -> FactResult:
         {"line": line, "path": path},
         f"Revision {change.failing.revision} changed {path} at line {line}.",
     )
+
+
+ROWS = re.compile(r"(?i)(?:^|_)(?:row|record|event|order|line|item)s?(?:_(?:count|total))?$|^count$|^volume$")
+
+
+@fact(
+    "query_change_fits_anomaly",
+    "The edit to the query makes it keep fewer or more rows, in the direction the output moved.",
+    (("repo.file_at_revision", "reader_file"),),
+)
+def query_change_fits_anomaly(fc: FactContext) -> FactResult:
+    origin = fc.state.locations.get("anomalous_asset")
+    moved = [
+        d
+        for d in fc.book.derivations.values()
+        if d.kind == "metric_anomaly" and d.result.get("flagged") and d.parameters.get("asset") == origin
+    ]
+    if not origin or not moved:
+        return FactResult(False, note="no measure of an output departed from its history")
+    change = code_change(fc)
+    if change is None:
+        return FactResult(None, note="the query before and after the change was not read")
+    ids = [change.failing.evidence_id, change.earlier.evidence_id]
+    before, after = "\n".join(change.before), "\n".join(change.after)
+    path = change.failing.values.get("path")
+    for d in reversed(moved):
+        metric, direction = str(d.parameters.get("metric") or ""), str(d.result.get("direction"))
+        cited = [d.derivation_id, *ids]
+        if metric.startswith("null") and direction == "up":
+            if more := rowchange.null_effects(before, after):
+                said = f"The edit to {path} lets more nulls through: {more[0]}. {sentence_of(d)}"
+                return FactResult(True, cited, more[0], {"what": more[0]}, said)
+            continue
+        if not ROWS.search(metric):
+            continue
+        effects = rowchange.effects(before, after)
+        if effects is None:
+            return FactResult(None, ids, "the two versions of the query could not be read as SQL")
+        fitting = [e for e in effects if e.direction == direction]
+        if fitting:
+            less = "fewer" if direction == "down" else "more"
+            said = f"The edit to {path} makes it keep {less} rows: {fitting[0].what}. {sentence_of(d)}"
+            return FactResult(True, cited, fitting[0].what, {"what": fitting[0].what}, said)
+        if effects:
+            return FactResult(False, ids, f"the edit would move the rows the other way: {effects[0].what}")
+    return FactResult(None, ids, "the edit has no known effect on what is abnormal")
+
+
+def sentence_of(d: Derivation) -> str:
+    text = anomaly_text(d)
+    return f"{text[:1].upper()}{text[1:]}."
 
 
 NULLABLE = {"nullable", "null", "optional", "yes", "true"}

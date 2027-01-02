@@ -1,5 +1,6 @@
 import re
 import tomllib
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,7 @@ CONFIG_SUFFIXES = {".yaml", ".yml", ".json", ".toml", ".ini", ".cfg", ".conf", "
 CODE_SUFFIXES = {".sql", ".sqlx", ".py", ".scala", ".java"}
 FENCE = re.compile(r"^```([\w+\-]*)[^\n]*\n(.*?)^```\s*$", re.MULTILINE | re.DOTALL)
 TABLE = re.compile(r"(?:^\|.*\|[ \t]*\n)+", re.MULTILINE)
-OLD = {"before", "old", "previous", "prev", "healthy", "good", "baseline", "original"}
+OLD = {"before", "old", "previous", "prev", "healthy", "good", "baseline", "original", "bak", "orig"}
 NEW = {"after", "new", "current", "failing", "bad", "now", "changed", "latest"}
 REPO = "provided"
 AS_PROVIDED = "as-provided"
@@ -30,8 +31,19 @@ SPACED = re.compile(r"^([A-Za-z][\w.\-]*)\s+(\S.*?)\s*$")
 ASSIGNMENT = re.compile(r"^\s*(?:export\s+)?([\w.\-]+)\s*[=:]\s*(.*?)\s*$")
 
 
+SIDE_SUFFIXES = {f".{word}" for word in OLD | NEW} | {".bak", ".orig"}
+
+
+def typed(relative: str) -> Path:
+    """The name without a trailing side, so that `app.conf.before` is read as a `.conf` file."""
+    path = Path(relative)
+    return path.with_suffix("") if path.suffix.lower() in SIDE_SUFFIXES and path.stem else path
+
+
 def side_of(relative: str) -> tuple[str, str] | None:
-    spaced = re.sub(r"_", " ", str(Path(relative).with_suffix("")))
+    name = typed(relative)
+    marked = Path(relative).suffix[1:] if name != Path(relative) else ""
+    spaced = re.sub(r"_", " ", f"{name.with_suffix('')} {marked}")
     match = PAIR.search(spaced)
     if match is None:
         return None
@@ -46,7 +58,7 @@ def pinned(text: str) -> dict[str, str]:
 
 
 def parsed(path: Path, text: str) -> Any:
-    suffix = path.suffix.lower()
+    suffix = typed(str(path)).suffix.lower()
     if suffix in PIN_SUFFIXES:
         return pinned(text) or None
     try:
@@ -87,7 +99,7 @@ def pairs_of(files: dict[str, str]) -> dict[str, dict[str, str]]:
     sides: dict[str, dict[str, str]] = {}
     dated: dict[str, list[tuple[str, str]]] = {}
     for relative in files:
-        if Path(relative).suffix.lower() in CODE_SUFFIXES:
+        if typed(relative).suffix.lower() in CODE_SUFFIXES:
             continue
         if found := side_of(relative):
             sides.setdefault(found[0], {})[found[1]] = relative
@@ -178,7 +190,7 @@ def config_pairs(files: dict[str, str], into: Collected) -> set[str]:
                 {
                     "deploy_id": f"{pair['new']}:{setting}",
                     "target": target or Path(name).stem.strip(),
-                    "kind": "dependency" if Path(pair["new"]).suffix.lower() in PIN_SUFFIXES else "config",
+                    "kind": "dependency" if typed(pair["new"]).suffix.lower() in PIN_SUFFIXES else "config",
                     "deployed_at": changed_at,
                     "time_basis": "file name; the time of the change is not recorded",
                     "files": [pair["new"]],
@@ -196,11 +208,20 @@ def config_pairs(files: dict[str, str], into: Collected) -> set[str]:
 
 JINJA = re.compile(r"\{\{\s*(?:ref|source)\(\s*(['\"][^)]*)\)\s*\}\}")
 
+JINJA_ASIDE = re.compile(r"\{\{\s*config\(.*?\)\s*\}\}|\{%.*?%\}|\{#.*?#\}", re.DOTALL)
+JINJA_VALUE = re.compile(r"\{\{.*?\}\}", re.DOTALL)
+TEMPLATED = "templated_value"
+
+
+def plain_sql(text: str) -> str:
+    """The query without its templating: `ref` and `source` become table names, the rest a placeholder."""
+    named = JINJA.sub(lambda m: ".".join(p.strip(" '\"") for p in m.group(1).split(",")), text)
+    return JINJA_VALUE.sub(TEMPLATED, JINJA_ASIDE.sub(" ", named))
+
 
 def tables_read(text: str) -> set[str]:
-    plainer = JINJA.sub(lambda m: ".".join(p.strip(" '\"") for p in m.group(1).split(",")), text)
     try:
-        parsed_sql = [s for s in sqlglot.parse(plainer, read="bigquery") if s is not None]
+        parsed_sql = [s for s in sqlglot.parse(plain_sql(text), read="bigquery") if s is not None]
     except sqlglot.errors.SqlglotError:
         return set()
     found: set[str] = set()
@@ -211,7 +232,7 @@ def tables_read(text: str) -> set[str]:
         found |= {
             f"{t.db}.{t.name}" if t.db else t.name
             for t in statement.find_all(exp.Table)
-            if t.name and t.name not in names and t not in written
+            if t.name and (t.db or t.name not in {*names, TEMPLATED}) and t not in written
         }
     return found
 
@@ -271,10 +292,34 @@ def tie_revision(path: str, revision: str, text: str, into: Collected) -> None:
                 link_query(text, run["task"], into)
 
 
+def filled_in(old: str, new: str, whole: str) -> tuple[str, str] | None:
+    """Both versions of a file in full, from the lines a change shows and a copy of the changed file."""
+    was, now, copy = old.splitlines(), new.splitlines(), whole.splitlines()
+    if len(now) > len(copy) or any(
+        n.strip() and n.strip() != c.strip() for n, c in zip(now, copy, strict=False)
+    ):
+        return None
+    before: list[str] = []
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, now, was, autojunk=False).get_opcodes():
+        before += copy[i1:i2] if op == "equal" else was[j1:j2]
+    before += copy[len(now) :]
+    return "\n".join(before) + "\n", "\n".join(copy) + "\n"
+
+
 def patched_code(into: Collected) -> dict[str, str]:
     kept: dict[str, str] = {}
+    provided = {
+        k.removeprefix(f"{REPO}/{AS_PROVIDED}/"): v
+        for k, v in into.code.items()
+        if k.startswith(f"{REPO}/{AS_PROVIDED}/")
+    }
     for path, sha, parent, old, new in into.patched:
         name = Path(path)
+        copies = [
+            v for k, v in provided.items() if path == k or path.endswith(f"/{k}") or k.endswith(f"/{path}")
+        ]
+        in_full = filled_in(old, new, copies[0]) if len(copies) == 1 else None
+        old, new = in_full or (old, new)
         failed = [
             r
             for r in into.runs
@@ -308,7 +353,9 @@ def patched_code(into: Collected) -> dict[str, str]:
                 "code_revision": run.get("code_revision") or before,
             }
         into.notes.append(
-            f"{path}: only the lines shown in the change are known, at revisions {before} and {after}"
+            f"{path}: read in full at revisions {before} and {after}, from the change and the copy provided"
+            if in_full
+            else f"{path}: only the lines shown in the change are known, at revisions {before} and {after}"
         )
     return kept
 

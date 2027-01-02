@@ -50,6 +50,7 @@ from tracer.ingest.files import (
     pinned,
     settle_targets,
     side_of,
+    typed,
 )
 from tracer.ingest.formats import (
     COMMIT,
@@ -73,6 +74,8 @@ from tracer.ingest.warehouses import (
     snowflake_tasks,
     warehouse_kind,
 )
+from tracer.ingest.wrappers import settle_wrappers
+from tracer.ingest.writers import settle_writers
 
 TEXT_SUFFIXES = {".log", ".txt", ".out", ".err", ".diff", ".patch", ".tf", ""}
 CONSUMER = re.compile(r"(?i)(?:^|[\W_])(?:dashboard|report|board|looker|tableau)s?(?:$|[\W_])")
@@ -150,7 +153,7 @@ class Held:
 
 
 def read_file(path: Path, relative: str, text: str, into: Collected, held: Held) -> None:
-    suffix = path.suffix.lower()
+    suffix = typed(relative).suffix.lower()
     if suffix in {"", ".txt", ".log", ".md"} and airflow_log(text, relative, into):
         return
     if is_diff(text) and not COMMIT.search(text):
@@ -259,6 +262,7 @@ def collect(root: Path) -> Collected:
             run["read_from"] = relative
     for relative, rows in held.queries:
         snowflake_queries(rows, relative, into)
+    settle_wrappers(into)
     settle_runs(into)
     airflow_tasks = {r["task"] for r in into.runs}
     for path, rows in deferred:
@@ -277,6 +281,7 @@ def collect(root: Path) -> Collected:
     into.code |= {k: v for k, v in patched_code(into).items() if k not in into.code}
     settle_uses(into)
     settle_logs(into)
+    settle_writers(plain_files, into)
     settle_schemas(into)
     settle_targets(into)
     settle_assets(into)
@@ -403,11 +408,34 @@ PROCESS_LOG = re.compile(
 )
 
 
+TOOL_LOG = re.compile(
+    r"(?i)^(?:spark|yarn|flink|beam|dataflow|dataproc|emr|glue|databricks|k8s|kube|airflow|dbt|hadoop|hive|presto|trino|python|java)"
+    r"(?:[_\-. ](?:driver|executor|worker|std(?:out|err)|application|app|job|task|run|pod|container|logs?|output))*(?:[_\-. ]?\d+)*$"
+)
+
+
+def tasks_named(lines: list[dict[str, Any]], into: Collected) -> set[str]:
+    text = "\n".join(str(e["message"]) for e in lines)
+    return {r["task"] for r in into.runs if re.search(rf"(?<![\w.\-]){re.escape(r['task'])}(?![\w\-])", text)}
+
+
+def adopt(lines: list[dict[str, Any]], name: str, task: str, into: Collected, why: str) -> None:
+    for entry in lines:
+        entry["service"] = task
+    into.assets.pop(name, None)
+    into.notes.append(f"{name}: read as the log of {task}, because {why}")
+
+
 def settle_logs(into: Collected) -> None:
     known = {plain(r[k]) for r in into.runs for k in ("task", "pipeline")}
     for name in {str(e["service"]) for e in into.logs}:
         lines = [e for e in into.logs if e["service"] == name]
-        if plain(name) in known or not PROCESS_LOG.match(name):
+        if plain(name) in known:
+            continue
+        if not PROCESS_LOG.match(name):
+            named = tasks_named(lines, into)
+            if len(named) == 1 and TOOL_LOG.match(name):
+                adopt(lines, name, named.pop(), into, "the log's lines name only that task")
             continue
         first, last = min(str(e["ts"]) for e in lines), max(str(e["ts"]) for e in lines)
         during = {
@@ -420,12 +448,7 @@ def settle_logs(into: Collected) -> None:
         if len(during) != 1:
             continue
         [task] = during
-        for entry in lines:
-            entry["service"] = task
-        into.assets.pop(name, None)
-        into.notes.append(
-            f"{name}: the log names no job; it was written while {task} ran, so it is read as its log"
-        )
+        adopt(lines, name, task, into, f"the log names no job; it was written while {task} ran")
 
 
 def settle_uses(into: Collected) -> None:

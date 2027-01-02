@@ -9,14 +9,13 @@ from tracer.common.timeutil import iso
 from tracer.gateway.connectors.base import Connector, Part, Place, Resources, Row, items_of, millis
 from tracer.gateway.connectors.client import Operation, Reply
 from tracer.ingest.exports import audit_changes
-from tracer.ingest.formats import Collected, bigquery_jobs, cloud_logging, label_map, table_name
+from tracer.ingest.formats import TASK_LABELS, Collected, bigquery_jobs, cloud_logging, label_map, table_name
 
 CloudProject = Annotated[str, Field(pattern=r"^[a-z][a-z0-9\-]{4,61}[a-z0-9]$")]
 Dataset = Annotated[str, Field(pattern=r"^[A-Za-z0-9_]+$", max_length=1024)]
 LogName = Annotated[str, Field(pattern=r"^[A-Za-z0-9_./%\-]+$", max_length=512)]
 ResourceType = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_./]+$", max_length=100)]
 CONSOLE = "https://console.cloud.google.com"
-ORCHESTRATED = ("airflow-task", "task_id", "task", "dag_task")
 MAX_TABLES = 40
 
 JOBS = Operation("BigQuery job list", "/bigquery/v2/projects/{project}/jobs")
@@ -123,10 +122,11 @@ class BigQuery(Connector):
             "labels": labels,
             "referenced_tables": inside,
             "location": reference.get("location"),
+            "user_email": job.get("user_email"),
         }
         if self.inside(destination):
             row["destination_table"] = destination
-        tasks = {v for k in ORCHESTRATED if (v := label_map(labels).get(k))}
+        tasks = {v for k in TASK_LABELS if (v := label_map(labels).get(k))}
         for table in [destination, *inside]:
             if self.inside(table) and (known := table_name(table)):
                 self.tables.setdefault(known)

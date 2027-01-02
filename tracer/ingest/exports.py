@@ -52,6 +52,7 @@ def dbt_results(data: Row, source: str, into: Collected) -> None:
                 "started_at": min(begun) if begun else written,
                 "ended_at": max(ended) if ended else written,
                 "error": str(row.get("message") or "") if status == "failed" else None,
+                "ran_inside": "dbt",
             }
         )
         into.asset(name, "task")

@@ -1,5 +1,5 @@
 id: data_quality
-version: "1.1"
+version: "1.2"
 name: Data quality or source conditions
 description: Partition coverage, nulls, totals, uniqueness and distribution are compared at the source and after each transform. Tests whether the source profile is already abnormal or whether abnormal counts first appear after a join.
 failure_class: data_quality
@@ -10,8 +10,9 @@ minimum_observations: []
 first_comparison: Partition coverage, null rates, totals and uniqueness at the source and after each transform against recent healthy batches.
 mechanisms:
   - id: batch_loaded_more_than_once
-    description: The same batch was loaded by more than one successful run, so its rows are repeated.
-    expected_observations: [batch_written_more_than_once, source_profile_anomaly]
+    description: The same batch was loaded by more than one run or attempt, so its rows are repeated.
+    expected_observations: [batch_written_more_than_once]
+    trigger_observations: [every_run_stored_its_rows]
     contradicting_observations: [output_anomaly_with_normal_input]
     confirming_checks:
       - {capability: runs.list, role: producer}

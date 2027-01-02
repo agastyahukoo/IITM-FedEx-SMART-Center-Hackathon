@@ -149,7 +149,7 @@ GRANTED_VERB = {
     "delete": re.compile(r"(?i)(?:delete|remove|drop)$"),
 }
 DENIED_VERB = re.compile(
-    r"(?i)(?:(?:not|no longer) (?:\w+ )?(?:allowed|permitted|authori[sz]ed|able) to|cannot|can't|may not|denied|refused)\s+(?:to\s+)?(\w+)"
+    r"(?i)(?:(?:not|no longer) (?:\w+ )?(?:allowed|permitted|authori[sz]ed|able) to|cannot|can't|may not|denied|refused|(?:permissions?|privileges?|rights?|access) to)\s+(?:to\s+)?(\w+)"
 )
 
 
@@ -337,6 +337,20 @@ MECHANISM_WORDS: dict[str, frozenset[str]] = {
             "replicas",
             "instances",
             "pool",
+            "broadcast",
+            "shuffle",
+            "partitions",
+            "parallelism",
+            "concurrency",
+            "buffer",
+            "cache",
+            "overhead",
+            "spill",
+            "chunk",
+            "chunksize",
+            "batch",
+            "fetch",
+            "prefetch",
         ]
     ),
     "connection": frozenset(
@@ -391,6 +405,7 @@ MECHANISM_WORDS: dict[str, frozenset[str]] = {
     "location": frozenset({"location", "region", "zone", "dataset", "multiregion"}),
     "time_limit": frozenset(
         ["timeout", "deadline", "duration", "seconds", "minutes", "wait", "limit", "slots", "capacity"]
+        + ["interval", "poll", "batch", "records"]
         + ["reservation", "workers", "executors", "cpu", "cores", "instances", "replicas", "parallelism"]
     ),
     "quota": frozenset({"quota", "limit", "slots", "rate", "concurrency", "parallelism", "batch"}),
@@ -459,7 +474,7 @@ GLOBAL = frozenset({"global", "all", "multi-region", "worldwide", "*"})
 
 
 def tokens(name: str) -> set[str]:
-    return {t for t in re.split(r"[^a-z0-9]+", name.lower()) if t}
+    return {t for t in re.split(r"[^a-z0-9]+", name.lower()) if t} | set(spelled(name).split())
 
 
 def spelled(text: str) -> str:

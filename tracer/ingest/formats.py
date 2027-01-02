@@ -54,6 +54,10 @@ NAME_STAMP = re.compile(
 )
 
 
+RAN_AS = ("user_email", "principal_email", "service_account")
+TASK_LABELS = ("airflow-task", "task_id", "task", "dag_task")
+
+
 @dataclass
 class Collected:
     runs: list[dict[str, Any]] = field(default_factory=list)
@@ -153,6 +157,8 @@ def kind_of_rows(rows: list[Any]) -> str | None:
         return "cloud_logging"
     if {"dag_id", "task_id"} <= keys:
         return "airflow"
+    if all(isinstance(r.get("jobReference"), dict) for r in sample):
+        return "bigquery_jobs"
     if keys & {"job_id", "jobId"} and keys & {
         "creation_time",
         "creationTime",
@@ -268,9 +274,37 @@ def running_at(moment: str, into: Collected) -> set[str]:
     }
 
 
+def api_job(job: dict[str, Any]) -> dict[str, Any]:
+    """One job as the BigQuery Jobs API returns it, in the flat shape of INFORMATION_SCHEMA.JOBS."""
+    told, settings, status, reference = (
+        value if isinstance(value := job.get(key), dict) else {}
+        for key in ("statistics", "configuration", "status", "jobReference")
+    )
+    query = told.get("query") or {}
+    work: dict[str, Any] = next(
+        (settings[k] for k in ("query", "load", "copy", "extract") if settings.get(k)), {}
+    )
+    sources = work.get("sourceTables") or ([work["sourceTable"]] if work.get("sourceTable") else [])
+    return {
+        "job_id": str(reference.get("jobId")),
+        "project_id": reference.get("projectId"),
+        "location": reference.get("location"),
+        "creation_time": told.get("creationTime"),
+        "start_time": told.get("startTime"),
+        "end_time": told.get("endTime"),
+        "state": status.get("state") or job.get("state"),
+        "error_result": status.get("errorResult") or job.get("errorResult"),
+        "labels": settings.get("labels") or {},
+        "referenced_tables": [*(query.get("referencedTables") or []), *sources],
+        "destination_table": query.get("ddlTargetTable") or work.get("destinationTable"),
+        "user_email": job.get("user_email"),
+    }
+
+
 def bigquery_jobs(rows: list[dict[str, Any]], source: str, into: Collected, airflow_tasks: set[str]) -> None:
     extra: set[str] = set()
-    for row in rows:
+    for given in rows:
+        row = api_job(given) if isinstance(given.get("jobReference"), dict) else given
         job_id = str(pick(row, "job_id", "jobId"))
         error = decoded(pick(row, "error_result", "errorResult")) or {}
         if not isinstance(error, dict):
@@ -295,9 +329,7 @@ def bigquery_jobs(rows: list[dict[str, Any]], source: str, into: Collected, airf
             )
             if t
         ]
-        task = next(
-            (labels[k] for k in ("airflow-task", "task_id", "task", "dag_task") if labels.get(k)), None
-        ) or str(
+        task = next((labels[k] for k in TASK_LABELS if labels.get(k)), None) or str(
             pick(row, "job_name", "task_name", "query_name", "name")
             or (f"bq:{destination}" if destination else f"bq:{job_id}")
         )
@@ -321,6 +353,7 @@ def bigquery_jobs(rows: list[dict[str, Any]], source: str, into: Collected, airf
                 else None,
                 "referenced_tables": referenced,
                 "destination_table": destination,
+                **({"identity": str(ran_as)} if (ran_as := pick(row, *RAN_AS)) else {}),
             }
         )
         into.asset(task, "task")
@@ -334,7 +367,7 @@ def bigquery_jobs(rows: list[dict[str, Any]], source: str, into: Collected, airf
             into.runs.append(
                 {
                     "run_id": job_id,
-                    "pipeline": labels.get("dag_id") or "bigquery",
+                    "pipeline": labels.get("dag_id") or labels.get("airflow-dag") or "bigquery",
                     "batch": created,
                     "task": task,
                     "status": "failed"
@@ -355,6 +388,7 @@ def bigquery_jobs(rows: list[dict[str, Any]], source: str, into: Collected, airf
                 "jobId",
                 "task_id",
                 "dag_id",
+                *RAN_AS,
                 "error_result",
                 "errorResult",
                 "state",

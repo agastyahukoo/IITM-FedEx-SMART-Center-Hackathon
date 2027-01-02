@@ -67,6 +67,8 @@ def test_the_first_run_of_each_later_suite_is_kept_as_it_was() -> None:
         ("tools", "4/12"),
         ("kit", "5/12"),
         ("kit2", "7/12"),
+        ("field", "1/8"),
+        ("unseen", "4/14"),
     ):
         first = json.loads((SUITES[suite] / "first_run.json").read_text())
         assert first["summary"]["every_field"] == passed

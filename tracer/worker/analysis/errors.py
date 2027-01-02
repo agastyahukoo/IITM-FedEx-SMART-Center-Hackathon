@@ -266,6 +266,8 @@ LOCATION = (
 )
 TIME_LIMIT = (
     re.compile(r"\b(?:job|query)Timeout\b"),
+    re.compile(r"(?i)\bpoll timeout has expired\b|\blonger than the configured max\.poll\.interval\.ms\b"),
+    re.compile(r"\bCommitFailedException\b"),
     re.compile(r"(?i)\b(?:operation|query|job|task|step|stage|execution|statement) timed out after\b"),
     re.compile(
         r"(?i)\bexceeded (?:its |the )?(?:maximum )?(?:execution|run|task|job|query)[ _]?(?:timeout|time(?: limit)?)\b"

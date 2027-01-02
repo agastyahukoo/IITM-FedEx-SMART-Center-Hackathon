@@ -36,6 +36,7 @@ from tracer.worker.stages.signals import (
     Signal,
     dispute,
     freshness,
+    learn_schedule,
     longer_history,
     metric_anomalies,
     runs_signal,
@@ -423,7 +424,9 @@ async def locate_anomalous_origin(ctx: RunContext, state: WorkflowState, observe
         else []
     )
     inputs = {i for w in writers for i in graph.predecessors(w)}
-    component = writers[0] if writers and inputs and inputs <= checked else origin
+    component = writers[0] if writers and inputs else origin
+    if component != origin:
+        use_run_that_wrote(ctx, state, component, sample)
     state.locations.update(
         {
             "first_failing_component": component,
@@ -434,6 +437,20 @@ async def locate_anomalous_origin(ctx: RunContext, state: WorkflowState, observe
             "anomalous_asset": origin,
         }
     )
+
+
+def use_run_that_wrote(ctx: RunContext, state: WorkflowState, task: str, sample: Evidence) -> None:
+    """A table is measured by partition and a job runs by schedule, so their batches need not be equal."""
+    done = [
+        r
+        for r in ctx.book.where("task_run", task=task)
+        if status_of(r) == "success"
+        and batch_of(r)
+        and sample.event_time
+        and failed_at(r) <= sample.event_time
+    ]
+    if done and state.target_batch not in {batch_of(r) for r in done}:
+        state.target_batch = batch_of(max(done, key=failed_at))
 
 
 def failed_at(run: Evidence) -> datetime:
@@ -626,6 +643,7 @@ async def verify_signal(
     kind = handle.resource_type
     if kind in {"task", "pipeline"}:
         await ctx.read("runs.list", handle, question=f"Did {state.alerting_asset} run and succeed?")
+        await learn_schedule(ctx, handle, observed_at)
         return runs_signal(ctx, handle.display_name, observed_at, rule.batch)
     if kind == "service":
         return await service_signal(ctx, state, handle, observed_at, rule)
@@ -638,7 +656,8 @@ async def verify_signal(
         return signal
     if rule.explicit_table_rule():
         return threshold_signal(ctx, state, handle.display_name, observed_at, rule)
-    return await table_signal(ctx, state, handle, observed_at)
+    alert = ctx.book.items.get(rule.evidence_id or "")
+    return await table_signal(ctx, state, handle, observed_at, alert)
 
 
 async def observe(ctx: RunContext, state: WorkflowState) -> WorkflowState:

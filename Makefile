@@ -109,6 +109,8 @@ blind:
 	uv run python -m eval.run_blind --suite tools --database tracer_blind_five --output runs/blind5
 	uv run python -m eval.run_blind --suite kit --database tracer_blind_six --output runs/blind6
 	uv run python -m eval.run_blind --suite kit2 --database tracer_blind_seven --output runs/blind7
+	uv run python -m eval.run_blind --suite field --database tracer_blind_eight --output runs/blind8
+	uv run python -m eval.run_blind --suite unseen --database tracer_blind_nine --output runs/blind9
 
 robust:
 	uv run python -m eval.robustness --count 240

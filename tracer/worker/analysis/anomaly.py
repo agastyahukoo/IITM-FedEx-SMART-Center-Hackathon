@@ -1,6 +1,7 @@
 import re
 import statistics
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -100,3 +101,33 @@ def detect(
         )
     )
     return Anomaly(flagged, score, median, mad, change, reason)
+
+
+def seasonal(points: list[tuple[datetime, float]], materiality: float) -> Anomaly | None:
+    """Compares the last value of a daily measure with earlier values of the same weekday.
+
+    A quiet Saturday is normal when earlier Saturdays were as quiet, and a Monday with the volume of a
+    Saturday is not, even though both lie inside the range of the whole week. Returns None when the
+    history holds too few weeks to say.
+    """
+    *history, (moment, observed) = points
+    if len({m.date() for m, _ in points}) < len(points):
+        return None
+    same = [v for m, v in history if m.weekday() == moment.weekday()]
+    rest = [v for m, v in history if m.weekday() != moment.weekday()]
+    if len(same) < 2 or len(rest) < 5:
+        return None
+    usual, spread = statistics.median(same), max(same) - min(same)
+    change = abs(observed - usual)
+    day = moment.strftime("%A")
+    near = max(materiality, spread, WEEKLY_NEAR * abs(usual))
+    if change <= near:
+        said = f"in line with the {len(same)} earlier {day}s, whose median is {usual:g}"
+        return Anomaly(False, None, usual, None, change, said)
+    if len(same) >= 3 and spread <= WEEKLY_NEAR * abs(usual) and change > max(materiality, abs(usual) / 2):
+        said = f"more than half away from the {len(same)} earlier {day}s, whose median is {usual:g}"
+        return Anomaly(True, None, usual, None, change, said)
+    return None
+
+
+WEEKLY_NEAR = 0.15

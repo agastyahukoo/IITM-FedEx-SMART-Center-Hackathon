@@ -407,6 +407,8 @@ BY_MECHANISM: dict[str, tuple[Check, ...]] = {
     "batch_loaded_more_than_once": (metric_check,),
     "query_change_altered_output": (trial_check, metric_check),
     "commit_altered_output": (metric_check,),
+    "query_change_moved_rows": (trial_check, metric_check),
+    "query_commit_moved_rows": (metric_check,),
     "duplicate_keys_upstream": (completeness_check, metric_check),
     "local_quota_limit": (quota_check,),
     "entitlement_missing_or_revoked": (access_check,),

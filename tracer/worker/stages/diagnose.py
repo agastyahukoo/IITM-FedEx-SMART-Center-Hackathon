@@ -64,6 +64,7 @@ MECHANISM_FACTS = (
     "joined_input_gained_same_name",
     "input_gained_field",
     "reader_takes_every_field",
+    "query_change_fits_anomaly",
     "output_anomaly_with_normal_input",
     "failure_references_removed_field",
     "failure_names_field_absent_from_input",

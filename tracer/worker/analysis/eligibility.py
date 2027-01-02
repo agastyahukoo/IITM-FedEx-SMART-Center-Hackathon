@@ -334,15 +334,19 @@ def edit_premise(case: Case, change: ProposedChange) -> Premise:
             f"the failure names {', '.join(shared)}, which the edit reads",
             told,
         )
+    fits = fc.other("query_change_fits_anomaly")
     output = fc.other("output_anomaly_with_normal_input")
-    if not fc.error_text() and output.holds is True and change.operation is Operation.restore_lines:
-        return premise(
-            "edit_causal",
-            question,
-            True,
-            "the output changed while its input did not, and this is the only edit in the release",
-            output.evidence_ids,
-        )
+    if not fc.error_text() and change.operation is Operation.restore_lines:
+        if output.holds is True:
+            return premise(
+                "edit_causal",
+                question,
+                True,
+                "the output changed while its input did not, and this is the only edit in the release",
+                output.evidence_ids,
+            )
+        if fits.holds is True:
+            return premise("edit_causal", question, True, fits.says, fits.evidence_ids)
     return premise(
         "edit_causal",
         question,

@@ -223,7 +223,10 @@ def pointed_at(fc: FactContext, code: CodeChange) -> list[Hunk]:
         return hit
     files = code_changed(fc).detail.get("files") or []
     alone = len(hunks) == 1 and len(files) <= 1
-    return hunks if alone and fc.other("output_anomaly_with_normal_input").holds is True else []
+    explained = any(
+        fc.other(f).holds is True for f in ("output_anomaly_with_normal_input", "query_change_fits_anomaly")
+    )
+    return hunks if alone and explained else []
 
 
 def reads_as_sql(lines: list[str]) -> bool:
