@@ -38,7 +38,7 @@
 }
 .incident {
   display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr) 8.6rem 10.6rem 16px;
+  grid-template-columns: 2.6rem minmax(0, 1fr) 10rem 11.5rem 16px;
   align-items: center;
   gap: 16px;
   width: 100%;

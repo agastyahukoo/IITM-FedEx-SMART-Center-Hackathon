@@ -18,7 +18,7 @@ Start with the [README](../README.md) to get the app running. Come here when you
 
 ## Using the review page
 
-**Incidents** lists what Tracer has investigated, each with its cause in one line and the most urgent first. Press `Ctrl K`, or `⌘ K` on a Mac, to search incidents and pages from anywhere. A short **Get started** panel shows the first steps until you have done them or hidden it. **Recorded cases** holds saved evidence from past failures: choose **Investigate** to watch a full investigation. **Report a problem** starts one from your own description.
+**Incidents** lists what Tracer has investigated, each with its cause in one line and the most urgent first. Press `Ctrl K`, or `⌘ K` on a Mac, to search incidents and pages from anywhere, and `Ctrl B` or `⌘ B` to hide the sidebar. A short **Get started** panel shows the first steps until you have done them or hidden it. **Recorded cases** holds saved evidence from past failures: choose **Investigate** to watch a full investigation. **Report a problem** starts one from your own description.
 
 The top of an incident names the failed component, its severity and one line of facts. **Details** holds the rest: times, owners, grades and identifiers. There are two confidence grades, one for the cause and one for the advice. Below are the tabs:
 
@@ -387,7 +387,7 @@ Tracer can be installed as a normal app for one person on Windows or a Mac, with
 | Finding secrets | detect-secrets | Apache-2.0 |
 | Review page | React, Radix UI, Vite, Lucide | MIT, ISC |
 | Code editor | CodeMirror | MIT |
-| Typeface (unmodified) | IBM Plex, packaged by Fontsource | OFL-1.1 |
+| Typefaces (unmodified) | Inter and IBM Plex Mono, packaged by Fontsource | OFL-1.1 |
 | Model and service logos | @lobehub/icons-static-svg | MIT |
 | Local AI model | Qwen3 by Alibaba Cloud | Apache-2.0 |
 | Running the model | Ollama | MIT |

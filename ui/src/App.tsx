@@ -7,6 +7,7 @@ import { Inbox } from "./inbox/Inbox";
 import { modelsApi } from "./models/api";
 import type { SetupStatus } from "./models/types";
 import { FirstAccount } from "./onboarding/FirstAccount";
+import { Welcome, welcomed } from "./onboarding/Welcome";
 import { Login } from "./shell/Login";
 import { incidentAt, startToken } from "./shell/routes";
 import { forgetAll } from "./review/code/drafts";
@@ -32,6 +33,7 @@ export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [booted, setBooted] = useState(false);
   const [expired, setExpired] = useState(false);
+  const [greeted, setGreeted] = useState(welcomed);
   const [route, navigate] = useHashRoute();
   useEffect(() => {
     const listener = () => {
@@ -71,6 +73,8 @@ export function App() {
     navigate(incidentId ? "/incidents/" + incidentId : "/");
   };
   if (!booted) return <Boot />;
+  const fresh = Boolean(status && !status.eval_locked && (status.needs_account || status.needs_setup));
+  if (fresh && !session && !greeted && !signInReason(route)) return <Welcome onDone={() => setGreeted(true)} />;
   if (status?.needs_account && !session)
     return (
       <FirstAccount

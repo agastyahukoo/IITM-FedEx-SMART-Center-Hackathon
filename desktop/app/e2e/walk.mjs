@@ -69,6 +69,11 @@ try {
   browser = await chromium.launch({ channel: values.channel });
   page = await browser.newPage({ viewport: { width: 1440, height: 860 }, deviceScaleFactor: values.shots ? 2 : 1, reducedMotion: "reduce" });
   page.setDefaultTimeout(30000);
+  // The page as it looks inside Tracer's own window. What it asks of the window goes nowhere here.
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "tracerWindow", { value: true });
+    window.open = () => null;
+  });
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   const shot = (name) => values.shots && page.screenshot({ path: join(values.shots, `${name}.png`) });
@@ -79,10 +84,13 @@ try {
   };
 
   await page.goto(new URL("/", url).href);
+  await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+  await shot("0-welcome");
+  await page.getByRole("button", { name: "Get started" }).click();
   await page.getByText("Open Tracer from its own window").waitFor();
   await page.goto(url);
   await page.reload();
-  await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+  await page.getByRole("heading", { name: "Create your account" }).waitFor();
   await shot("1-account");
   await page.getByLabel("Password", { exact: true }).fill(ADMIN);
   await page.getByLabel("Repeat the password").fill(ADMIN);
@@ -98,11 +106,13 @@ try {
   await page.getByText("Setup is complete").waitFor();
   await page.getByRole("button", { name: "Run the sample incident" }).click();
   await page.getByRole("heading", { name: "Why it failed" }).waitFor({ timeout: 90000 });
+  await page.getByRole("navigation", { name: "Recent incidents" }).getByText("zephyr_stage_orders").waitFor();
   await shot("3-sample");
   console.log("sample investigated");
 
   await page.getByRole("link", { name: "Models", exact: true }).click();
   await page.getByRole("button", { name: /^Get / }).first().waitFor();
+  await page.getByRole("button", { name: /Claude API/ }).waitFor();
   assert.equal(await page.getByRole("alert").count(), 0);
   await shot("3b-models");
   await page.getByRole("button", { name: /Claude API/ }).click();
@@ -121,7 +131,8 @@ try {
   await shot("3d-network");
   console.log("models and connections shown");
 
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Account menu for admin" }).click();
+  await page.getByRole("menuitem", { name: "Sign out" }).click();
   await signIn("rita", REVIEWER);
   await page.getByRole("heading", { name: "Incidents" }).waitFor();
   await page.locator(".queue li").first().waitFor();

@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Plex Sans";
-  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 700;
+  font-family: "Inter";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -17,24 +17,33 @@
   font-display: swap;
 }
 :root {
+  /* The row with the page's name and, in Tracer's own window, the window buttons */
+  --top: 52px;
+  /* What a panel leaves free above it, so that it never covers the window buttons */
   --bar: 0px;
-  --rail-width: 228px;
-  --canvas: #1f1f1f;
-  --rail: #181818;
-  --code: #1a1a1a;
-  --surface: #262626;
-  --raised: #2f2f2f;
-  --hover: #383838;
-  --line: #353535;
-  --line-strong: #4b4b4b;
-  --ink: #ececec;
-  --ink-muted: #bdbdbd;
-  --ink-faint: #a0a0a0;
+  --rail-width: 256px;
+  --canvas: #212121;
+  --rail: #292929;
+  --code: #1b1b1b;
+  --surface: #292929;
+  --raised: #313131;
+  --hover: #393939;
+  --line: #373737;
+  --line-strong: #484848;
+  --ink: #f0f0f0;
+  --ink-muted: #bebebe;
+  --ink-faint: #a3a3a3;
   --accent: #e4e4e4;
   --accent-strong: #ffffff;
-  --accent-wash: #333333;
+  --accent-wash: #353535;
   --accent-line: #555555;
   --on-accent: #1a1a1a;
+  /* The one colour: the chosen place and the main button of a screen */
+  --select: #1f6fee;
+  --select-strong: #3a82f6;
+  --on-select: #ffffff;
+  --focus-ring: #6ea8ff;
+  --deep: #181818;
   --good: #89d1a0;
   --good-wash: #23332a;
   --good-line: #3b5a47;
@@ -44,12 +53,12 @@
   --bad: #f2a39a;
   --bad-wash: #3b2624;
   --bad-line: #6b403c;
-  --radius-sm: 5px;
-  --radius: 7px;
-  --radius-lg: 10px;
+  --radius-sm: 7px;
+  --radius: 10px;
+  --radius-lg: 14px;
   --shadow-pop: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 18px 48px rgb(0 0 0 / 55%);
   --focus: 0 0 0 2px var(--canvas), 0 0 0 4px var(--accent);
-  --font: "Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "Plex Mono", ui-monospace, Consolas, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

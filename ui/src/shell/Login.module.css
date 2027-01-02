@@ -1,13 +1,26 @@
 .side {
   display: grid;
-  flex: 1;
-  place-items: center;
-  padding: 8px 0 44px;
+  flex: 1 0 auto;
+  align-content: start;
+  justify-items: center;
+  width: 100%;
+  padding: 5vh 0 32px;
 }
 .card {
   display: grid;
   gap: 16px;
-  width: min(360px, 100%);
+  width: min(340px, 100%);
+  animation: enter 0.32s var(--ease);
+}
+.card h1,
+.card h1 + p {
+  text-align: center;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 .card h1 + p {
   margin-top: -10px;

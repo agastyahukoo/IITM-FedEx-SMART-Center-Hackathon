@@ -4,7 +4,9 @@ import { call, isActive, type IncidentDetail, type Pack } from "../api";
 import { Spinner } from "../components/Spinner";
 import type { Section } from "../shell/routes";
 import { raisedFrom } from "../sources";
-import { Decision } from "./Decision";
+import { Page } from "../shell/Page";
+import { briefFor } from "./brief";
+import { Decision, IncidentActions } from "./Decision";
 import { Progress } from "./Progress";
 
 export function Incident({ incidentId, section, reviewer, editor }: { incidentId: string; section: Section; reviewer: boolean; editor: boolean }) {
@@ -51,40 +53,60 @@ export function Incident({ incidentId, section, reviewer, editor }: { incidentId
     refresh((x) => x + 1);
   };
   const raised = raisedFrom(detail?.signals);
+  const severity = pack?.observation.severity.level;
   return (
-    <div className="page incident-page">
-      <div className="crumb">
-        <a href="#/">
-          <ArrowLeft size={14} aria-hidden="true" /> Incidents
+    <Page
+      className="incident-page"
+      title={pack ? briefFor(pack).component : detail && isActive(detail.status) ? "Investigating" : (detail?.asset ?? "Incident")}
+      back={
+        <a className="icon-btn" href="#/" aria-label="Back to incidents" title="Back to incidents">
+          <ArrowLeft size={16} aria-hidden="true" />
         </a>
-        {raised &&
-          (raised.link ? (
+      }
+      badge={
+        severity && (
+          <span className={`sev ${severity}`}>
+            <span className="unseen">Severity </span>
+            {severity}
+          </span>
+        )
+      }
+      actions={
+        <>
+          {(detail?.revisions.length ?? 0) > 1 && detail && (
+            <select
+              aria-label="Package revision"
+              value={revision ?? ""}
+              onChange={(e) => {
+                setPack(null);
+                setRevision(Number(e.target.value) || null);
+              }}
+            >
+              <option value="">Revision {detail.current_revision} (latest)</option>
+              {detail.revisions
+                .filter((x) => x !== detail.current_revision)
+                .map((x) => (
+                  <option key={x} value={x}>
+                    Revision {x}
+                  </option>
+                ))}
+            </select>
+          )}
+          {pack && <IncidentActions pack={pack} />}
+        </>
+      }
+    >
+      {raised && (
+        <p className="crumb">
+          {raised.link ? (
             <a href={raised.link} target="_blank" rel="noreferrer noopener">
               Raised from {raised.name} <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           ) : (
             <span>Raised from {raised.name}</span>
-          ))}
-        {(detail?.revisions.length ?? 0) > 1 && detail && (
-          <select
-            aria-label="Package revision"
-            value={revision ?? ""}
-            onChange={(e) => {
-              setPack(null);
-              setRevision(Number(e.target.value) || null);
-            }}
-          >
-            <option value="">Revision {detail.current_revision} (latest)</option>
-            {detail.revisions
-              .filter((x) => x !== detail.current_revision)
-              .map((x) => (
-                <option key={x} value={x}>
-                  Revision {x}
-                </option>
-              ))}
-          </select>
-        )}
-      </div>
+          )}
+        </p>
+      )}
       {error && <p role="alert" className="callout">This incident could not be refreshed. Trying again…</p>}
       {notice && <p role="alert" className="callout">{notice}</p>}
       {revision && <p role="status" className="callout plain">You are reading an earlier revision. Decisions are recorded on the latest one.</p>}
@@ -106,6 +128,6 @@ export function Incident({ incidentId, section, reviewer, editor }: { incidentId
           canReview={reviewer && !error && !revision && detail?.status === "awaiting_review"}
         />
       )}
-    </div>
+    </Page>
   );
 }

@@ -314,17 +314,19 @@ fn main() {
             #[cfg(target_os = "macos")]
             let window = window
                 .title_bar_style(tauri::TitleBarStyle::Overlay)
-                .hidden_title(true);
+                .hidden_title(true)
+                // The buttons sit in the middle of the 52 pixel row that carries the page's name.
+                .traffic_light_position(tauri::LogicalPosition::new(20.0, 26.0));
             #[cfg(not(target_os = "macos"))]
             let window = window.decorations(false);
             window
                 .title("Tracer")
                 .theme(Some(tauri::Theme::Dark))
-                .background_color(tauri::window::Color(0x1f, 0x1f, 0x1f, 0xff))
+                .background_color(tauri::window::Color(0x18, 0x18, 0x18, 0xff))
                 .shadow(true)
                 .center()
                 .inner_size(SETUP.0, SETUP.1)
-                .min_inner_size(860.0, 600.0)
+                .min_inner_size(900.0, 620.0)
                 .disable_drag_drop_handler()
                 .zoom_hotkeys_enabled(true)
                 .initialization_script(TOLD)

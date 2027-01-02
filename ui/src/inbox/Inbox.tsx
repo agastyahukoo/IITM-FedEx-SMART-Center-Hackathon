@@ -2,6 +2,7 @@ import { ChevronRight, FolderOpen, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { call, isActive, type IncidentPage, type IncidentRow, type Project, type Session } from "../api";
 import { Spinner } from "../components/Spinner";
+import { Page } from "../shell/Page";
 import { moment, pretty } from "../review/text";
 import { GettingStarted } from "./GettingStarted";
 import { Report, Watching } from "./Report";
@@ -26,9 +27,13 @@ function Row({ row: r, open }: { row: IncidentRow; open: (id: string) => void })
   return (
     <li>
       <button className={r.recorded ? "incident replayed" : "incident"} onClick={() => open(r.incident_id)}>
-        <span className={`sev ${r.severity ?? ""}`}>
-          <span className="unseen">Severity </span>
-          {r.severity || "–"}
+        <span>
+          {r.severity && (
+            <span className={`sev ${r.severity}`}>
+              <span className="unseen">Severity </span>
+              {r.severity}
+            </span>
+          )}
         </span>
         <span className="what">
           <strong>{r.headline || r.asset || r.incident_id}</strong>
@@ -109,19 +114,18 @@ export function Inbox({ session, open }: { session: Session; open: (id: string) 
     </a>
   );
   return (
-    <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Incidents</h1>
-          <Watching projects={projects} />
-        </div>
-        {member && (
-          <div className="actions">
+    <Page
+      title="Incidents"
+      actions={
+        member && (
+          <>
             {!empty && browse}
             <Report projects={projects} open={open} />
-          </div>
-        )}
-      </div>
+          </>
+        )
+      }
+    >
+      <Watching projects={projects} />
       {error && <p role="alert" className="callout">{error}</p>}
       {!page && !error && <Spinner label="Loading incidents" />}
       {page && (
@@ -182,6 +186,6 @@ export function Inbox({ session, open }: { session: Session; open: (id: string) 
           )}
         </>
       )}
-    </div>
+    </Page>
   );
 }

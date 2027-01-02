@@ -79,7 +79,16 @@ async function checkContrast(): Promise<void> {
   assert.deepEqual(await lowContrast(), []);
 }
 
+/** The welcome screen comes once, before the first account or the first sign-in of a new system. */
+async function welcome(): Promise<void> {
+  await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+  await page.getByRole("button", { name: "Get started" }).click();
+}
+
 async function signIn(user: string, password: string): Promise<void> {
+  const username = page.getByLabel("Username");
+  await username.or(page.getByRole("button", { name: "Get started" })).first().waitFor();
+  if (!(await username.count())) await welcome();
   await page.getByLabel("Username").fill(user);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -152,13 +161,13 @@ describe("Tracer's own window", () => {
     assert.equal(await page.getByRole("button", { name: "Minimise" }).count(), 0);
   });
 
-  it("puts the menus and window buttons in one bar that stays on top", async () => {
+  it("keeps the window buttons in the row that carries the page's name", async () => {
     await page.addInitScript(() => {
       const seen: string[] = [];
       Object.assign(window, { tracerWindow: true, asked: seen, open: (address: string) => void seen.push(address) });
     });
     await page.goto(BASE);
-    await page.getByLabel("Username").waitFor();
+    await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
     await page.mouse.click(300, 12);
     assert.deepEqual(await asked(), ["/window/drag"], "the top of the setup window moves it");
     await signIn("rita", "rita-pass");
@@ -170,17 +179,23 @@ describe("Tracer's own window", () => {
     await told({ maximised: true });
     await page.getByRole("button", { name: "Restore" }).waitFor();
 
-    const bar = page.locator("#window header");
-    const box = (await bar.boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2, box.y + 15);
+    const row = (await page.locator(".top").boundingBox())!;
+    const buttons = (await page.locator("#window header").boundingBox())!;
+    assert.deepEqual([row.y, row.height], [buttons.y, buttons.height], "one row, not a second bar");
+    const actions = (await page.locator(".top-actions").boundingBox())!;
+    assert.ok(actions.x + actions.width <= buttons.x, "the page's own buttons stay clear of them");
+    await page.mouse.click(row.x + row.width / 2, 20);
     assert.deepEqual(await asked(), ["/window/drag"]);
-    await page.mouse.dblclick(box.x + box.width / 2, box.y + 15);
+    await page.mouse.dblclick(row.x + row.width / 2, 20);
     assert.deepEqual(await asked(), ["/window/drag", "/window/maximise"]);
+    await page.mouse.click(row.x + row.width / 2, row.height + 40);
+    assert.deepEqual(await asked(), [], "the page itself does not move the window");
 
-    await page.getByRole("button", { name: "File" }).click();
-    await page.getByRole("menuitem", { name: "Add a folder of exports…" }).click();
-    await page.getByRole("button", { name: "Demo" }).click();
-    await page.getByRole("menuitem", { name: "Break the demo parcel hub" }).click();
+    for (const name of ["Add a folder of exports…", "Break the demo parcel hub"]) {
+      await page.getByRole("button", { name: "Account menu for rita" }).click();
+      if (name.startsWith("Break")) await shot("window-menu");
+      await page.getByRole("menuitem", { name }).click();
+    }
     assert.deepEqual(await asked(), ["/window/import", "/window/break"]);
 
     await told({ text: "The demo parcel hub runs normally again.", kind: "info" });
@@ -193,9 +208,7 @@ describe("Tracer's own window", () => {
     assert.equal(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight), true);
     const rail = (await page.locator(".rail").boundingBox())!;
     assert.equal(rail.y, 0, "the sidebar reaches the top of the window");
-    assert.equal(box.x, rail.width, "the bar starts where the sidebar ends");
-    assert.equal((await page.locator("#main").boundingBox())!.y, box.height);
-    await page.mouse.click(rail.width - 20, 20);
+    await page.mouse.click(rail.width - 90, 4);
     assert.deepEqual(await asked(), ["/window/drag"], "the top of the sidebar moves the window too");
   });
 
@@ -207,10 +220,17 @@ describe("Tracer's own window", () => {
     await page.goto(BASE);
     await signIn("rita", "rita-pass");
     await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
-    for (const name of ["Minimise", "Maximise", "Close", "File", "Demo"]) assert.equal(await page.getByRole("button", { name, exact: true }).count(), 0, name);
-    await page.getByText("⌘K").waitFor();
-    const logo = (await page.locator(".brand").boundingBox())!;
-    assert.ok(logo.y >= 34, "the logo clears the window buttons");
+    for (const name of ["Minimise", "Maximise", "Close"]) assert.equal(await page.getByRole("button", { name, exact: true }).count(), 0, name);
+    await page.getByTitle("Search (⌘K)").waitFor();
+    assert.equal(await page.locator(".brand").isVisible(), false, "the window buttons of macOS take the corner");
+    await page.getByRole("button", { name: "Account menu for rita" }).click();
+    assert.equal(await page.getByRole("menuitem", { name: "Quit Tracer" }).count(), 0, "a Mac has this in its menu bar");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Meta+b");
+    const show = (await page.getByRole("button", { name: "Show the sidebar" }).boundingBox())!;
+    assert.ok(show.x >= 80, "the button stays clear of them without the sidebar");
+    await shot("window-mac-folded");
+    await page.keyboard.press("Meta+b");
     await told({ text: "The demo parcel hub runs normally again.", kind: "info" });
     await page.getByText("runs normally again").waitFor();
     await checkContrast();
@@ -223,11 +243,12 @@ describe("first-run onboarding", () => {
     const setupToken = "only-the-window-knows-this";
     await reset({ setupToken, noEngine: true });
     await page.goto(BASE);
+    await welcome();
     await page.getByText("Open Tracer from its own window").waitFor();
     assert.equal(await page.getByRole("textbox").count(), 0);
     await page.goto(`${BASE}/#/start/${setupToken}`);
     await page.reload();
-    await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+    await page.getByRole("heading", { name: "Create your account" }).waitFor();
     await checkContrast();
     const create = page.getByRole("button", { name: "Create account" });
     await page.getByLabel("Password", { exact: true }).fill("my admin pass");
@@ -252,13 +273,15 @@ describe("first-run onboarding", () => {
 
   it("walks an administrator from the kind of AI to the sample incident", async () => {
     await page.goto(BASE);
-    await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+    await shot("0-welcome");
+    await welcome();
+    await page.getByLabel("Username").waitFor();
     await shot("0-sign-in");
     await checkContrast();
     await signIn("admin", "admin-pass");
 
     await page.getByRole("heading", { name: "Choose your AI" }).waitFor();
-    assert.equal(await page.locator('[aria-current="step"]').textContent(), "AI");
+    assert.equal(await page.locator('[aria-current="step"]').innerText().then((text) => text.replace(/\s+/g, " ")), "2 AI");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
     await page.getByRole("button", { name: /On this computer.*Recommended.*Qwen3 8B runs well here/ }).waitFor();
     for (const name of [/Claude Code.*signed in/, /Codex.*Not on this computer/, /API key/, /model server/, /Rules only/]) await page.getByRole("button", { name }).waitFor();
@@ -438,6 +461,9 @@ describe("first-run onboarding", () => {
     await open({ width: 390, height: 844 });
     await reset({ installed: [QWEN8] });
     await page.goto(BASE);
+    await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+    assert.ok((await sideways()) <= 0, "the welcome scrolls sideways");
+    await page.keyboard.press("Enter");
     await page.getByLabel("Username").focus();
     await page.keyboard.type("admin");
     await page.keyboard.press("Tab");
@@ -492,6 +518,7 @@ describe("first-run onboarding", () => {
   it("disables downloads and says why when offline", async () => {
     await reset({ offline: true });
     await page.goto(BASE);
+    await welcome();
     await page.getByText("Offline mode").waitFor();
     await signIn("admin", "admin-pass");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
@@ -881,7 +908,7 @@ describe("incident review", () => {
     assert.ok(bar && bar.y + bar.height <= height, "the decision is out of view");
     for (const item of [
       page.getByRole("heading", { level: 1 }),
-      page.locator(".incident-head .sev"),
+      page.locator(".top .sev"),
       page.getByRole("list", { name: "Key facts" }),
       page.getByRole("heading", { name: "Why it failed" }),
       page.getByRole("heading", { name: "Before you decide" }),
@@ -1199,7 +1226,7 @@ describe("sign-in and account", () => {
     await reset({ ...seeded, sso: "sso" });
     await page.goto(BASE);
     await link.click();
-    await page.getByRole("link", { name: "Account settings for rita" }).click();
+    await page.getByRole("link", { name: "Settings", exact: true }).click();
     await page.getByText("identity provider manages this account").waitFor();
     assert.equal(await page.getByRole("heading", { name: "Change your password" }).count(), 0);
     await checkContrast();
@@ -1213,7 +1240,7 @@ describe("sign-in and account", () => {
     await checkContrast();
     await shot("login-both");
     await signIn("rita", "rita-pass");
-    await page.getByRole("link", { name: "Account settings for rita" }).waitFor();
+    await page.getByRole("button", { name: "Account menu for rita" }).waitFor();
   });
 
   it("says when sign-in is rate limited", async () => {
@@ -1250,14 +1277,14 @@ describe("sign-in and account", () => {
     await reset(seeded);
     await page.goto(BASE);
     await signIn("rita", "rita-pass");
-    await page.getByRole("link", { name: "Account settings for rita" }).waitFor();
-    await page.getByRole("link", { name: "Account settings for rita" }).click();
+    await page.getByRole("button", { name: "Account menu for rita" }).waitFor();
+    await page.getByRole("link", { name: "Settings", exact: true }).click();
     await page.getByRole("heading", { name: "Change your password" }).waitFor();
     await fetch(`${BASE}/__expire`, { method: "POST" });
     await page.getByRole("link", { name: "Incidents" }).click();
     await page.getByText("You were signed out after a period without activity.").waitFor();
     await signIn("rita", "rita-pass");
-    await page.getByRole("link", { name: "Account settings for rita" }).waitFor();
+    await page.getByRole("button", { name: "Account menu for rita" }).waitFor();
   });
 });
 
@@ -1301,6 +1328,22 @@ describe("evaluation lock", () => {
   });
 });
 
+it("moves between incidents from the sidebar, which can be hidden", async () => {
+  await reset({ inbox: true, completed: true });
+  await page.goto(BASE);
+  await signIn("rita", "rita-pass");
+  const recent = page.getByRole("navigation", { name: "Recent incidents" });
+  await recent.getByRole("link", { name: "Recent incident" }).click();
+  await page.waitForFunction(() => location.hash === "#/incidents/INC-newer");
+  assert.equal(await recent.locator("[aria-current=page]").textContent(), "Recent incident");
+  await checkContrast();
+  await page.getByRole("button", { name: "Hide the sidebar" }).click();
+  await recent.waitFor({ state: "hidden" });
+  await page.reload();
+  await page.getByRole("button", { name: "Show the sidebar" }).click();
+  await recent.waitFor();
+});
+
 it("finds a page or an incident from the keyboard", async () => {
   await reset({ inbox: true, completed: true });
   await page.goto(BASE);
@@ -1322,9 +1365,9 @@ it("loads older incidents from the inbox cursor without replacing the first page
   await reset({ inbox: true, completed: true });
   await page.goto(BASE);
   await signIn("rita", "rita-pass");
-  await page.getByText("Recent incident", { exact: true }).waitFor();
+  await page.locator("#main").getByText("Recent incident", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Load more" }).click();
   await page.getByText("Older critical incident", { exact: true }).waitFor();
-  assert.equal(await page.getByText("Recent incident", { exact: true }).count(), 1);
+  assert.equal(await page.locator("#main").getByText("Recent incident", { exact: true }).count(), 1);
   assert.equal(await page.getByRole("button", { name: "Load more" }).count(), 0);
 });

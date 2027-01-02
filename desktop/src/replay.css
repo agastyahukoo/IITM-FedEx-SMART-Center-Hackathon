@@ -35,15 +35,17 @@ body {
   background: var(--raised);
   cursor: pointer;
 }
-.decide {
-  bottom: 34px;
-}
 .rail-foot,
 a[href^="/api/v1/"][href$="/report.html"] {
   display: none;
 }
 @media (min-width: 861px) {
-  .rail {
+  .app {
     height: calc(100vh - 34px);
+  }
+}
+@media (max-width: 860px) {
+  .decide {
+    bottom: 34px;
   }
 }

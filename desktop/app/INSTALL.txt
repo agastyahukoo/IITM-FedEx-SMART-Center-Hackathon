@@ -12,8 +12,9 @@ Tracer for Windows 10 and 11 (64-bit)
 Tracer works without AI. It can also use a model on this computer through Ollama,
 llama.cpp or LM Studio, your own Claude Code or Codex, or a service with an API key.
 
-Try it: sign in as the reviewer, choose Demo > Break the demo parcel hub, and
-watch Tracer find the cause. File > Add a folder of exports reads your own files.
+Try it: sign in as the reviewer, click your name at the bottom left,
+choose Break the demo parcel hub, and watch Tracer find the cause. Add a folder of
+exports, in the same menu, reads your own files.
 
 Everything is stored on this computer, in %LOCALAPPDATA%\org.tracer.desktop.
 Nothing leaves it unless you connect a service. The uninstaller asks whether

@@ -1,0 +1,95 @@
+.welcome {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 100vh;
+  padding: 24px;
+  background: var(--deep);
+  text-align: center;
+}
+.leaving {
+  animation: leave 0.26s var(--ease) forwards;
+}
+.logo {
+  max-width: 60vw;
+  color: #fff;
+}
+.logo [data-part="shade"] {
+  opacity: 0.12;
+}
+.logo [data-part="line"] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation:
+    draw 1.3s var(--wait) cubic-bezier(0.5, 0.1, 0.2, 1) forwards,
+    fade 0.5s 1.9s reverse both;
+}
+.logo [data-part="crow"],
+.logo [data-part="letters"] {
+  animation: fade 0.7s 1.05s ease-out both;
+}
+.logo [data-part="letters"] {
+  animation-delay: 1.45s;
+}
+.welcome > :not(.logo) {
+  animation: rise 0.55s 1.75s var(--ease) both;
+}
+.welcome > h1 {
+  margin-top: 34px;
+  font-size: 2rem;
+}
+.welcome > p {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 1.071rem;
+}
+.welcome > button {
+  min-height: 42px;
+  margin-top: 30px;
+  padding: 0 22px;
+  border-radius: 999px;
+  animation-delay: 1.9s;
+}
+.welcome > small {
+  position: absolute;
+  bottom: 26px;
+  color: var(--ink-faint);
+  animation-delay: 2.1s;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo [data-part],
+  .welcome > :not(.logo) {
+    animation: none;
+  }
+  .logo [data-part="line"] {
+    opacity: 0;
+  }
+  .leaving {
+    animation-duration: 1ms;
+  }
+}

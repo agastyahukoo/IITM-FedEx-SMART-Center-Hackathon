@@ -31,10 +31,10 @@ export function FirstAccount({ token, onDone }: { token: string | null; onDone: 
     <SetupWindow stage="Account">
       <div className={styles.side}>
         <form className={styles.card} onSubmit={(event) => void submit(event)} noValidate>
-          <h1>Welcome to Tracer</h1>
+          <h1>Create your account</h1>
           {token ? (
             <>
-              <p>It finds why a data pipeline failed, with the evidence. It only reads, and a person decides. First, create the administrator account.</p>
+              <p>You will be the administrator. Tracer only reads your systems, and a person makes every decision.</p>
               <label className="field">
                 Username
                 <input value={username} onChange={(event) => setUsername(event.target.value.toLowerCase())} autoComplete="username" required />

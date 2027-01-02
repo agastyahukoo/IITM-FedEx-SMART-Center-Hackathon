@@ -1,16 +1,11 @@
-:global(html.windowed) {
-  --bar: 38px;
-  --side: 0px;
+/* Tracer's own window has no title bar. The buttons sit in the row that carries the page's name. */
+:global(html.windowed:not(.mac)) {
+  --bar: var(--top);
+  --buttons: 138px;
 }
-:global(html.windowed:has(.app)) {
-  --side: var(--rail-width);
-}
-/* A Mac draws its own buttons over the top left corner and has its own menu bar */
+/* A Mac draws its own buttons over the top left corner */
 :global(html.windowed.mac) {
-  --bar: 28px;
-}
-:global(html.windowed.mac .rail) {
-  padding-top: 40px;
+  --lights: 84px;
 }
 :global(html.windowed body) {
   height: 100vh;
@@ -20,52 +15,23 @@
   height: 100vh;
   overflow: auto;
 }
-.bar {
+.controls {
   position: fixed;
   top: 0;
   right: 0;
-  left: var(--side);
-  z-index: 85;
+  z-index: 98;
   display: flex;
-  align-items: stretch;
-  height: var(--bar);
-  padding-left: 10px;
-  background: var(--canvas);
+  height: var(--top);
   color: var(--ink-muted);
-  font-size: 13px;
-  user-select: none;
-  cursor: default;
-  pointer-events: auto;
 }
-.bar button {
+.controls button {
   display: grid;
+  width: 46px;
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
   place-items: center;
-}
-.bar button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -3px;
-}
-.menu {
-  align-self: center;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: var(--radius-sm);
-}
-.menu:hover,
-.menu[data-state="open"] {
-  background: var(--hover);
-  color: var(--ink);
-}
-.controls {
-  display: flex;
-  margin-left: auto;
-}
-.controls button {
-  width: 46px;
+  transition: background 0.1s;
 }
 .controls button:hover {
   background: var(--hover);
@@ -74,6 +40,9 @@
 .controls .close:hover {
   background: #c42b1c;
   color: #fff;
+}
+.controls button:focus-visible {
+  outline-offset: -3px;
 }
 .restore {
   transform: scaleX(-1);
@@ -118,9 +87,4 @@
   border: 0;
   background: none;
   color: var(--ink-muted);
-}
-@media (max-width: 860px) {
-  :global(html.windowed:has(.app)) {
-    --side: 0px;
-  }
 }

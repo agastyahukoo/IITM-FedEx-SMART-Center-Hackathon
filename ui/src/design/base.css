@@ -2,15 +2,15 @@
   color-scheme: dark;
   background: var(--canvas);
   color: var(--ink);
-  font: 400 100%/1.6 var(--font);
+  font: 400 87.5%/1.55 var(--font);
   -webkit-font-smoothing: antialiased;
   scrollbar-color: var(--line-strong) transparent;
 }
 html[data-text="compact"] {
-  font-size: 90.625%;
+  font-size: 81.25%;
 }
 html[data-text="large"] {
-  font-size: 112.5%;
+  font-size: 100%;
 }
 *,
 *::before,
@@ -24,10 +24,10 @@ body {
   margin: 0;
 }
 h1 {
-  font-size: 1.714rem;
+  font-size: 1.643rem;
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 h2 {
@@ -72,7 +72,7 @@ button:disabled {
   cursor: not-allowed;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 input,
@@ -93,8 +93,8 @@ select {
 }
 :is(input, textarea, select):focus-visible {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 1px var(--focus-ring);
 }
 textarea {
   resize: vertical;
@@ -160,13 +160,12 @@ summary {
 }
 .btn.primary {
   border-color: transparent;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+  background: var(--select);
+  color: var(--on-select);
 }
 .btn.primary:hover:not(:disabled) {
-  background: var(--accent-strong);
-  color: var(--on-accent);
+  background: #1a62d6;
+  color: var(--on-select);
 }
 .btn.ghost {
   border-color: transparent;

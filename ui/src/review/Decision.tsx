@@ -83,10 +83,48 @@ function origin(source: Pack["identity"]["input_source"]): string {
   return source?.mode === "none" ? "No evidence opened" : "Recorded case";
 }
 
+/** What can be done with a whole incident, shown beside its name. */
+export function IncidentActions({ pack: p }: { pack: Pack }) {
+  const { identity: id, observation: o, diagnosis: d } = p;
+  const failed = o.locations.first_failing_component && o.locations.first_failing_time;
+  const about: [string, string][] = [
+    ["Kind of failure", asSentence(pretty(d.failure_class)).replace(/\.$/, "")],
+    ["Verdict", asSentence(o.verdict_reason)],
+    ["Environment", id.environment === "unknown" ? "Not stated" : id.environment],
+    ...(failed ? [["First failure", `${moment(o.locations.first_failing_time)} UTC`] as [string, string]] : []),
+    ["Source", origin(id.input_source)],
+    ["Revision", String(id.revision)],
+    ["Incident", id.incident_id],
+  ];
+  return (
+    <>
+      <Popover.Root>
+        <Popover.Trigger className="btn ghost">
+          <Info size={15} aria-hidden="true" />
+          Details
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content className="popover" align="end" sideOffset={6} aria-label="Incident details">
+            <dl className="sheet">
+              {about.map(([name, value]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+      <Share base={`/api/v1/incidents/${id.incident_id}/packages/${id.revision}`} name={id.incident_id + ".json"} text={() => handover(p, briefFor(p), window.location.href)} />
+    </>
+  );
+}
+
 export function Decision({ pack: p, section, canReview, canEdit, reload }: { pack: Pack; section: Section; canReview: boolean; canEdit: boolean; reload: (notice?: string) => void }) {
   const [opened, open] = useState("");
   const bar = useRef<HTMLElement>(null);
-  const { identity: id, observation: o, investigation: i, diagnosis: d } = p;
+  const { identity: id, observation: o, investigation: i } = p;
   const base = `/api/v1/incidents/${id.incident_id}/packages/${id.revision}`;
   const run = `/api/v1/runs/${id.run_id}`;
   const show = (key: string) => {
@@ -112,16 +150,6 @@ export function Decision({ pack: p, section, canReview, canEdit, reload }: { pac
   const flagged = p.evidence.records.filter((e) => e.flags.length).length;
   const gaps = i.coverage_gaps.length;
   const mode = modeOf(p);
-  const failed = o.locations.first_failing_component && o.locations.first_failing_time;
-  const about: [string, string][] = [
-    ["Kind of failure", asSentence(pretty(d.failure_class)).replace(/\.$/, "")],
-    ["Verdict", asSentence(o.verdict_reason)],
-    ["Environment", id.environment === "unknown" ? "Not stated" : id.environment],
-    ...(failed ? [["First failure", `${moment(o.locations.first_failing_time)} UTC`] as [string, string]] : []),
-    ["Source", origin(id.input_source)],
-    ["Revision", String(id.revision)],
-    ["Incident", id.incident_id],
-  ];
   const group = GROUPS.find((g) => g.sections.includes(section)) ?? GROUPS[0]!;
   const notes: [string, "amber" | undefined, Section][] = [];
   if (mode !== "model") notes.push([MODES[mode].label, mode === "fallback" ? "amber" : undefined, "usage"]);
@@ -130,52 +158,20 @@ export function Decision({ pack: p, section, canReview, canEdit, reload }: { pac
   if (flagged > 0) notes.push([`${flagged} flagged ${flagged === 1 ? "record" : "records"}`, "amber", "evidence"]);
   return (
     <>
-      <div className="page-head incident-head">
-        <div>
-          <h1>
-            <span>{brief.component}</span>
-            <span className={`sev ${o.severity.level}`}>
-              <span className="unseen">Severity </span>
-              {o.severity.level}
-            </span>
-          </h1>
-          <ul className="facts-line" aria-label="Key facts">
-            <li>{verdictName(o.verdict)}</li>
-            <li>{delayOf(o)}</li>
-            <li>
-              {count("confirmed_affected")} affected, {count("at_risk")} at risk
-            </li>
-            {notes.map(([text, tone, to]) => (
-              <li key={text}>
-                <button className={tone} onClick={() => go(to)}>
-                  {text}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="actions">
-          <Popover.Root>
-            <Popover.Trigger className="btn ghost">
-              <Info size={15} aria-hidden="true" />
-              Details
-            </Popover.Trigger>
-            <Popover.Portal>
-              <Popover.Content className="popover" align="end" sideOffset={6} aria-label="Incident details">
-                <dl className="sheet">
-                  {about.map(([name, value]) => (
-                    <div key={name}>
-                      <dt>{name}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Popover.Content>
-            </Popover.Portal>
-          </Popover.Root>
-          <Share base={base} name={id.incident_id + ".json"} text={() => handover(p, brief, window.location.href)} />
-        </div>
-      </div>
+      <ul className="facts-line" aria-label="Key facts">
+        <li>{verdictName(o.verdict)}</li>
+        <li>{delayOf(o)}</li>
+        <li>
+          {count("confirmed_affected")} affected, {count("at_risk")} at risk
+        </li>
+        {notes.map(([text, tone, to]) => (
+          <li key={text}>
+            <button className={tone} onClick={() => go(to)}>
+              {text}
+            </button>
+          </li>
+        ))}
+      </ul>
       <Recorded review={p.review} />
       {(id.follow_up_question || id.what_changed) && (
         <div className="callout plain follow">

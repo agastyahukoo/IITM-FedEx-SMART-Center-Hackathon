@@ -1,8 +1,8 @@
 html {
   color-scheme: dark;
-  background: #1f1f1f;
-  color: #ececec;
-  font: 16px/1.6 system-ui, "Segoe UI", sans-serif;
+  background: #181818;
+  color: #f0f0f0;
+  font: 14px/1.55 system-ui, "Segoe UI", sans-serif;
 }
 body {
   display: flex;
@@ -11,12 +11,11 @@ body {
   margin: 0;
 }
 header {
+  position: fixed;
+  inset: 0 0 auto;
   display: flex;
-  flex: none;
   justify-content: flex-end;
-  height: 38px;
-  border-bottom: 1px solid #353535;
-  background: #181818;
+  height: 52px;
   user-select: none;
 }
 header button {
@@ -24,12 +23,12 @@ header button {
   width: 46px;
   border: 0;
   background: none;
-  color: #bdbdbd;
+  color: #bebebe;
   place-items: center;
 }
 header button:hover {
-  background: #383838;
-  color: #ececec;
+  background: #393939;
+  color: #f0f0f0;
 }
 header button:last-child:hover {
   background: #c42b1c;
@@ -41,11 +40,6 @@ header svg {
   stroke: currentColor;
   stroke-width: 1.2;
 }
-.mac header {
-  height: 28px;
-  border: 0;
-  background: none;
-}
 .mac header button {
   display: none;
 }
@@ -56,29 +50,35 @@ main {
   overflow: auto;
   text-align: center;
 }
-h1 {
-  margin: 14px 0 26px;
-  font-size: 28px;
-  font-weight: 600;
+/* The same logo at the same size as on the welcome screen, which then draws it in full. */
+img {
+  display: block;
+  margin: 0 auto 40px;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.wrong img {
+  opacity: 0.35;
+  animation: none;
 }
 p {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
+  color: #bebebe;
   overflow-wrap: anywhere;
 }
 .line {
   overflow: hidden;
-  width: 300px;
-  height: 3px;
+  width: 180px;
+  height: 2px;
   margin: auto;
   border-radius: 2px;
-  background: #383838;
+  background: #313131;
 }
 .line i {
   display: block;
   width: 35%;
   height: 100%;
   border-radius: 2px;
-  background: #e4e4e4;
+  background: #3a82f6;
   animation: along 1.4s ease-in-out infinite;
 }
 .wrong .line {
@@ -89,9 +89,9 @@ pre {
   margin: 18px 0 4px;
   padding: 12px 14px;
   overflow: auto;
-  border: 1px solid #353535;
+  border: 1px solid #373737;
   border-radius: 7px;
-  background: #1a1a1a;
+  background: #1b1b1b;
   color: #bdbdbd;
   font: 13px/1.6 Consolas, ui-monospace, monospace;
   text-align: left;
@@ -102,19 +102,27 @@ main button {
   height: 36px;
   margin: 16px 4px 0;
   padding: 0 16px;
-  border: 1px solid #4b4b4b;
-  border-radius: 5px;
-  background: #2f2f2f;
+  border: 1px solid #484848;
+  border-radius: 7px;
+  background: #313131;
   color: #ececec;
   font: inherit;
-  font-size: 15px;
 }
 main button:hover {
-  background: #383838;
+  background: #393939;
 }
 button:focus-visible {
-  outline: 2px solid #e4e4e4;
+  outline: 2px solid #6ea8ff;
   outline-offset: 1px;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
 @keyframes along {
   from {
@@ -125,6 +133,10 @@ button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  img {
+    opacity: 0.5;
+    animation: none;
+  }
   .line i {
     width: 100%;
     animation: none;

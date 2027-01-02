@@ -4,6 +4,7 @@ import { Button } from "../components/Button";
 import { ModelLogo } from "../components/ModelLogo";
 import { Notice } from "../components/Notice";
 import { Spinner } from "../components/Spinner";
+import { Page } from "../shell/Page";
 import { ActiveCard } from "./ActiveCard";
 import { modelsApi, problemText } from "./api";
 import { DeleteDialog } from "./DeleteDialog";
@@ -42,15 +43,10 @@ export function ReadOnlyModel() {
     void modelsApi.active().then(setState).catch(() => setFailed(true));
   }, []);
   return (
-    <div className={`page ${styles.page}`}>
-      <div className="page-head">
-        <div>
-          <h1>Model</h1>
-          <p>The model Tracer uses for new investigations. Only an administrator can change it.</p>
-        </div>
-      </div>
+    <Page title="Model" className={styles.page}>
+      <p className="intro">The model Tracer uses for new investigations. Only an administrator can change it.</p>
       {failed ? <Notice kind="error" title="Could not load the active model" /> : <ActiveCard state={state} />}
-    </div>
+    </Page>
   );
 }
 
@@ -224,14 +220,16 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
   };
 
   return (
-    <div className={`page ${styles.page}`}>
-      <div className="page-head">
-        <h1>Models</h1>
-        <label className={styles.search}>
-          <Search size={16} aria-hidden="true" />
+    <Page
+      title="Models"
+      className={styles.page}
+      actions={
+        <label className="search">
+          <Search size={15} aria-hidden="true" />
           <input type="search" aria-label="Search models" placeholder="Search for a model" value={words} onChange={(event) => setWords(event.target.value)} />
         </label>
-      </div>
+      }
+    >
       {locked && (
         <Notice kind="locked" title="Changes are turned off">
           The model is pinned for this evaluation, so it cannot be changed here.
@@ -249,7 +247,19 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
       )}
       {(problem ?? downloads.error) && <Notice kind="error" title="That did not work">{problem ?? downloads.error}</Notice>}
       {!wanted && <ActiveCard state={data.active} onRunSample={data.active?.active ? () => void runSample() : undefined} runningSample={runningSample} />}
-      {!wanted && tiles.length > 0 && (
+      {!wanted && !sources.loaded && !data.problem && (
+        <section aria-hidden="true">
+          <header>
+            <h2>Use what you already have</h2>
+          </header>
+          <div className={styles.sources} style={{ "--row": 6, "--half": 3 } as CSSProperties}>
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <div key={n} className={styles.skeleton} />
+            ))}
+          </div>
+        </section>
+      )}
+      {!wanted && sources.loaded && tiles.length > 0 && (
         <section aria-label="Use what you already have">
           <header>
             <h2>Use what you already have</h2>
@@ -349,7 +359,7 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
         onCancel={() => setDeleting(null)}
       />
       <Toast message={message} onDismiss={dismiss} />
-    </div>
+    </Page>
   );
 }
 

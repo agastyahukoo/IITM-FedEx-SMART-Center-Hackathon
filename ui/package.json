@@ -23,7 +23,7 @@
     "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
-    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.3",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@lezer/highlight": "^1.2.5",
     "@lobehub/icons-static-svg": "^1.107.0",

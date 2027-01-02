@@ -1,10 +1,11 @@
 .form {
   display: grid;
   gap: 14px;
-  max-width: 400px;
+  width: min(340px, 100%);
+  margin: 0 auto;
 }
 .form button {
-  justify-self: start;
+  min-height: 40px;
 }
 .rule {
   margin-top: -8px;
@@ -109,7 +110,7 @@
 }
 .chosen,
 .chosen:hover:not(.unavailable) {
-  border-color: var(--accent);
+  border-color: var(--select-strong);
   background: var(--accent-wash);
 }
 .unavailable {

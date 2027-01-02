@@ -1,34 +1,7 @@
 .page {
   display: grid;
   align-content: start;
-  gap: 26px;
-}
-.page > :global(.page-head) {
-  align-items: center;
-  margin: 0;
-}
-.search {
-  display: flex;
-  flex: 0 1 380px;
-  align-items: center;
-  gap: 9px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  color: var(--ink-faint);
-}
-.search:focus-within {
-  border-color: var(--accent);
-}
-.search input,
-.search input:focus-visible {
-  flex: 1;
-  min-height: 38px;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  box-shadow: none;
+  gap: 30px;
 }
 .page section > header {
   display: flex;
@@ -94,7 +67,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
-  gap: 15px;
+  gap: 8px 15px;
   padding: 17px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -131,7 +104,7 @@
 }
 .card p {
   display: -webkit-box;
-  margin: 2px 0 7px;
+  margin-top: 2px;
   overflow: hidden;
   color: var(--ink-muted);
   font-size: 0.929rem;
@@ -139,6 +112,7 @@
   -webkit-line-clamp: 2;
 }
 .card small {
+  grid-column: 2 / -1;
   color: var(--ink-faint);
 }
 .badge {

@@ -34,11 +34,10 @@ export function Progress({ runId, asset }: { runId: string; asset: string | null
     ["Open explanations", seen.open],
   ] as const;
   return (
-    <section className="progress" aria-labelledby="progress-title">
+    <section className="progress" aria-label="Progress">
       <div className="page-head">
         <div>
-          <h1 id="progress-title">Investigating</h1>
-          <p>{asset ?? "The affected component is not known yet."}</p>
+          <h2>{asset ?? "The affected component is not known yet"}</h2>
         </div>
         <dl className="facts">
           {facts.map(([name, value]) => (

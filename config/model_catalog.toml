@@ -15,7 +15,7 @@ kv_kib_per_token = 144
 min_memory_gb = 4
 recommended_memory_gb = 6
 structured_output = "supported"
-notes = "Fast and light, with enough reasoning for what Tracer asks."
+notes = "Fast and light. It reasons well enough for what Tracer asks."
 
 [[models]]
 id = "qwen3-8b"

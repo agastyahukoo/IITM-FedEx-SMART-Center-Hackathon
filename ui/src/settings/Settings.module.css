@@ -188,3 +188,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.about {
+  justify-items: start;
+}
+.about > svg {
+  color: #fff;
+}
+.about p + p {
+  display: flex;
+  gap: 20px;
+}

@@ -2,6 +2,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { call, type Bundle } from "../api";
 import { Spinner } from "../components/Spinner";
+import { Page } from "../shell/Page";
 import { asTitle, pretty } from "../review/text";
 
 export function Cases({ open }: { open: (id: string) => void }) {
@@ -37,17 +38,16 @@ export function Cases({ open }: { open: (id: string) => void }) {
     [asTitle(b.label), b.label, b.alert_asset, b.alert_rule, b.environment].join(" ").toLowerCase().includes(words),
   );
   return (
-    <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Recorded cases</h1>
-          <p>Saved evidence from past failures. Start one to watch a full investigation.</p>
-        </div>
+    <Page
+      title="Recorded cases"
+      actions={
         <label className="search">
-          <Search size={16} aria-hidden="true" />
+          <Search size={15} aria-hidden="true" />
           <input type="search" aria-label="Search cases" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search case, asset or rule" />
         </label>
-      </div>
+      }
+    >
+      <p className="intro">Saved evidence from past failures. Start one to watch a full investigation.</p>
       {error && <p role="alert" className="callout">{error}</p>}
       {!bundles && !error && <Spinner label="Loading recorded cases" />}
       {bundles && !shown.length && (
@@ -73,6 +73,6 @@ export function Cases({ open }: { open: (id: string) => void }) {
           ))}
         </ul>
       )}
-    </div>
+    </Page>
   );
 }

@@ -1,4 +1,6 @@
 import type { Session } from "../api";
+import { Page } from "../shell/Page";
+import { About } from "./About";
 import { Account } from "./Account";
 import { Appearance } from "./Appearance";
 import { Network } from "./Network";
@@ -12,16 +14,14 @@ const PANES = [
   { route: "/account/tools", label: "Connected tools", admin: false },
   { route: "/account/network", label: "Network", admin: true },
   { route: "/account/notifications", label: "Notifications", admin: true },
+  { route: "/account/about", label: "About", admin: false },
 ] as const;
 
 export function Settings({ session, route, onSession }: { session: Session; route: string; onSession: (session: Session) => void }) {
   const panes = PANES.filter((pane) => !pane.admin || session.role === "admin");
   const pane = panes.find((p) => p.route === route) ?? panes[0]!;
   return (
-    <div className="page">
-      <div className="page-head">
-        <h1>Settings</h1>
-      </div>
+    <Page title="Settings">
       <div className={styles.split}>
         <nav aria-label="Settings">
           {panes.map((p) => (
@@ -36,8 +36,9 @@ export function Settings({ session, route, onSession }: { session: Session; rout
           {pane.label === "Connected tools" && <Tools />}
           {pane.label === "Network" && <Network />}
           {pane.label === "Notifications" && <Notifications />}
+          {pane.label === "About" && <About />}
         </div>
       </div>
-    </div>
+    </Page>
   );
 }

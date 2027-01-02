@@ -11,8 +11,8 @@ interface Props {
 export function SignIn({ offline, notice, onSession }: Props) {
   return (
     <SignInForm
-      title="Welcome to Tracer"
-      text="Sign in as the administrator to set it up. It takes two short steps."
+      title="Sign in to set up Tracer"
+      text="Use the administrator account."
       notice={notice && <Notice kind="info" title="Sign-in did not finish">{notice}</Notice>}
       onDone={onSession}
     >

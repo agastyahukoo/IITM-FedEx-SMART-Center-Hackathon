@@ -8,8 +8,8 @@ On Windows, extract the zip and run the installer. Its last step creates the dat
 
 1. Create the administrator account and choose an AI, or **Rules only**. The [guide](../../docs/GUIDE.md#choosing-an-ai) compares the choices. To download models, install [Ollama](https://ollama.com). Tracer starts it if it isn't running.
 2. Add a reviewer and run the sample incident.
-3. Sign in as the reviewer. Choose **Demo > Break the demo parcel hub** and watch Tracer find the cause.
-4. Choose **File > Add a folder of exports** to investigate your own files. They appear under **Recorded cases**.
+3. Sign in as the reviewer. Click your name at the bottom left, choose **Break the demo parcel hub** (on a Mac it is in the **Demo** menu) and watch Tracer find the cause.
+4. Choose **Add a folder of exports** in the same menu (on a Mac in the **File** menu) to investigate your own files. They appear under **Recorded cases**.
 
 Everything stays in `%LOCALAPPDATA%\org.tracer.desktop` on Windows and in `~/Library/Application Support/org.tracer.desktop` on a Mac. The Windows uninstaller asks whether to delete it. If a start fails, the `logs` folder there says why.
 
@@ -19,7 +19,7 @@ The window is a small [Tauri](https://tauri.app) program. It starts `launcher.py
 
 - The page opens as soon as the database and the web service answer. The gateway, the investigation worker and the language model that masks personal data load behind it. An incident that arrives earlier waits for them.
 
-- The window is small during setup and grows once when you enter the app. On a Mac it has the usual buttons and a menu bar. On Windows the title bar is part of the page.
+- The window is small during setup and grows once when you enter the app. On a Mac it has the usual buttons and a menu bar. On Windows the buttons to minimise, maximise and close sit in the top row of the page.
 - The page gets no access to the computer: the window has no commands for it to call, and it shows only its own address. Its buttons open addresses under `/window/`, which the window recognises, acts on and never opens. The list is fixed: move, minimise, maximise, close, retry a failed start, open the data folder, ask for an import folder, and break or repair the demo.
 - Passwords and tokens are random for each computer and kept in the user's profile.
 - The first account can only be made from the window, with a token that changes at every start and stops working once an account exists.

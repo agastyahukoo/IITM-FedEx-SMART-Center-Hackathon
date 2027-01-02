@@ -18,12 +18,12 @@ export function StoreCard({ model, onOpen, ...getting }: Getting & { model: Card
           <h3>{model.display}</h3>
         </button>
         {model.badge && <span className={styles.badge}>{model.badge}</span>}
-        <p>{model.note}</p>
-        <small>{about(model)}</small>
+        <p>{model.note?.split(/(?<=\.)\s/)[0]}</p>
       </div>
       <div className={styles.get}>
         <GetButton model={model} {...getting} />
       </div>
+      <small>{about(model)}</small>
     </article>
   );
 }

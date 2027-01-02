@@ -1,5 +1,5 @@
 .incident-page {
-  padding-top: 18px;
+  padding-top: 4px;
   padding-bottom: 0;
 }
 .crumb {
@@ -22,42 +22,15 @@
 .crumb a:hover {
   color: var(--ink);
 }
-.crumb code {
-  overflow-wrap: anywhere;
-}
-.crumb select {
-  min-height: 30px;
-  margin-left: auto;
-  padding: 3px 8px;
-  font-size: 0.929rem;
-}
 .incident-page > .callout,
 .follow {
   margin-bottom: 14px;
-}
-.incident-head {
-  flex-wrap: nowrap;
-  margin-bottom: 14px;
-}
-.incident-head > div:first-child {
-  min-width: 0;
-}
-.incident-head h1 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  overflow-wrap: anywhere;
-}
-.incident-head > .actions {
-  flex: none;
-  flex-wrap: nowrap;
 }
 .facts-line {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 0;
-  margin-top: 4px;
+  margin: 4px 0 14px;
   padding: 0;
   color: var(--ink-muted);
   list-style: none;
@@ -176,7 +149,6 @@
 .sections {
   display: flex;
   gap: 28px;
-  margin-top: 12px;
   overflow-x: auto;
   border-bottom: 1px solid var(--line);
   scrollbar-width: none;
@@ -312,13 +284,13 @@
   display: flex;
   align-items: center;
   margin-top: 10px;
-  padding: 4px;
+  padding: 5px 5px 5px 7px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 .ask form:focus-within {
-  border-color: var(--accent);
+  border-color: var(--focus-ring);
 }
 .ask form input {
   flex: 1;
@@ -335,9 +307,9 @@
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-radius: 50%;
+  background: var(--select);
+  color: var(--on-select);
   cursor: pointer;
 }
 .ask form button:disabled {
@@ -497,14 +469,14 @@
 .story li {
   position: relative;
   display: grid;
-  grid-template-columns: 8.6rem minmax(0, 1fr);
+  grid-template-columns: 10.4rem minmax(0, 1fr);
   gap: 0 26px;
   padding: 8px 0;
 }
 .story li::before {
   position: absolute;
   top: 17px;
-  left: calc(8.6rem + 9px);
+  left: calc(10.4rem + 9px);
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -515,7 +487,7 @@
   position: absolute;
   top: 28px;
   bottom: -13px;
-  left: calc(8.6rem + 12px);
+  left: calc(10.4rem + 12px);
   width: 1px;
   background: var(--line-strong);
   content: "";
@@ -529,7 +501,7 @@
   line-height: 1.7;
 }
 .story.wide li {
-  grid-template-columns: 8.6rem minmax(0, 1fr) 150px;
+  grid-template-columns: 10.4rem minmax(0, 1fr) 150px;
 }
 .story small {
   color: var(--ink-faint);
@@ -754,7 +726,7 @@ details > :not(summary) {
 }
 .records button {
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 0.8fr) minmax(0, 2fr) 9rem;
+  grid-template-columns: 3.6rem minmax(0, 0.8fr) minmax(0, 2fr) 11rem;
   align-items: center;
   gap: 16px;
   width: 100%;
@@ -854,10 +826,20 @@ details > :not(summary) {
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  margin: 0 -40px;
-  padding: 13px 40px;
-  border-top: 1px solid var(--line);
-  background: var(--rail);
+  padding: 13px 0 12px;
+  background: var(--canvas);
+  /* Reaches both edges of the page, however wide the window is */
+  box-shadow: 0 0 0 100vmax var(--canvas);
+  clip-path: inset(0 -100vmax);
+}
+.decide::before {
+  position: absolute;
+  top: 0;
+  right: -100vmax;
+  left: -100vmax;
+  height: 1px;
+  background: var(--line);
+  content: "";
 }
 .decide > span {
   display: inline-flex;
@@ -980,7 +962,7 @@ details > :not(summary) {
   border-color: var(--line-strong);
 }
 .leave-out label:has(:checked) {
-  border-color: var(--accent);
+  border-color: var(--select-strong);
   background: var(--accent-wash);
 }
 .leave-out span {
@@ -994,7 +976,7 @@ input[type="radio"] {
   width: 16px;
   min-height: 16px;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--select-strong);
 }
 .versus {
   display: grid;
@@ -1270,10 +1252,6 @@ input[type="radio"] {
   .editor {
     height: 60vh;
   }
-  .decide {
-    margin: 0 -16px;
-    padding: 9px 16px;
-  }
   .decide .actions {
     width: 100%;
   }
@@ -1291,5 +1269,17 @@ input[type="radio"] {
     display: grid;
     justify-items: start;
     gap: 4px;
+  }
+}
+@media (max-width: 860px) {
+  .decide {
+    margin: 0 -16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    clip-path: none;
+  }
+  .decide::before {
+    display: none;
   }
 }
