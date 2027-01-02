@@ -32,6 +32,8 @@ The top of an incident names the failed component, its severity and one line of 
 
 A code such as **E12** opens the source record behind a statement. Where there are several, choose **records** to list them. Each opens with its time, its revision and the claims that use it.
 
+![The code view: the whole file with the proposed line, and the records behind it](example/change.png)
+
 **Code**, under the Change tab, shows the file as Tracer read it, not a snippet. Switch between the proposed change and the version that failed, which marks the failing line. Type in the editor to make your own draft, then:
 
 - **Test on made-up rows** runs the draft against the healthy version, and says whether it fails, returns something else or returns the same output. It works for whole SQL query files.
@@ -220,6 +222,8 @@ make alert ALERT=eval/live_example/alert.json
 ## Choosing an AI
 
 Tracer finds causes with fixed rules, so an AI is optional. With one, Tracer also suggests leads where the rules are stuck and replies to questions about an incident. It asks the model only where the rules leave something open, so most investigations take as long as they do without it.
+
+![The setup window: on this computer, Claude Code, Codex, an API key, a model server or rules only](example/setup.png)
 
 The setup window offers every choice below, and **Models** changes it later. Tracer uses a model only after it passes a short test. An administrator can change models but cannot approve reports.
 
