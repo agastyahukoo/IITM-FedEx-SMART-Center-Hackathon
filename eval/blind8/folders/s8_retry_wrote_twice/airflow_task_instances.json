@@ -1,0 +1,54 @@
+{
+ "task_instances": [
+  {
+   "dag_id": "billing",
+   "task_id": "append_invoices",
+   "dag_run_id": "scheduled__2026-05-18T03:00:00+00:00",
+   "execution_date": "2026-05-18T03:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-05-18T03:00:05+00:00",
+   "end_date": "2026-05-18T03:09:00+00:00"
+  },
+  {
+   "dag_id": "billing",
+   "task_id": "append_invoices",
+   "dag_run_id": "scheduled__2026-05-19T03:00:00+00:00",
+   "execution_date": "2026-05-19T03:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-05-19T03:00:05+00:00",
+   "end_date": "2026-05-19T03:09:00+00:00"
+  },
+  {
+   "dag_id": "billing",
+   "task_id": "append_invoices",
+   "dag_run_id": "scheduled__2026-05-20T03:00:00+00:00",
+   "execution_date": "2026-05-20T03:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-05-20T03:00:05+00:00",
+   "end_date": "2026-05-20T03:09:00+00:00"
+  },
+  {
+   "dag_id": "billing",
+   "task_id": "append_invoices",
+   "dag_run_id": "scheduled__2026-05-21T03:00:00+00:00",
+   "execution_date": "2026-05-21T03:00:00+00:00",
+   "state": "failed",
+   "try_number": 1,
+   "start_date": "2026-05-21T03:00:05+00:00",
+   "end_date": "2026-05-21T03:09:30+00:00"
+  },
+  {
+   "dag_id": "billing",
+   "task_id": "append_invoices",
+   "dag_run_id": "scheduled__2026-05-21T03:00:00+00:00",
+   "execution_date": "2026-05-21T03:00:00+00:00",
+   "state": "success",
+   "try_number": 2,
+   "start_date": "2026-05-21T03:14:30+00:00",
+   "end_date": "2026-05-21T03:23:00+00:00"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+table,partition_date,row_count,distinct_invoice_ids,measured_at
+billing.invoices,2026-05-14,47800,47800,2026-05-14T04:00:00Z
+billing.invoices,2026-05-15,48020,48020,2026-05-15T04:00:00Z
+billing.invoices,2026-05-16,47911,47911,2026-05-16T04:00:00Z
+billing.invoices,2026-05-17,48102,48102,2026-05-17T04:00:00Z
+billing.invoices,2026-05-18,47990,47990,2026-05-18T04:00:00Z
+billing.invoices,2026-05-19,48055,48055,2026-05-19T04:00:00Z
+billing.invoices,2026-05-20,48001,48001,2026-05-20T04:00:00Z
+billing.invoices,2026-05-21,96220,48110,2026-05-21T04:00:00Z

@@ -1,0 +1,2 @@
+service,version,deployed_at,summary
+fx_rates,1.14.0,2026-09-14T05:56:00Z,add currency column to output

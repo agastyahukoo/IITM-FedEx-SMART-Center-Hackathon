@@ -1,0 +1,5 @@
+table_name,column_name,data_type,is_nullable,captured_at
+landing.invoices,invoice_id,STRING,YES,2026-03-17T03:50:00Z
+landing.invoices,discount_pct,FLOAT64,YES,2026-03-17T03:50:00Z
+landing.invoices,invoice_id,STRING,YES,2026-03-18T03:50:00Z
+landing.invoices,discount_rate,FLOAT64,YES,2026-03-18T03:50:00Z

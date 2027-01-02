@@ -1,0 +1,14 @@
+commit 5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a
+Author: Lee K <lee@example.com>
+Date:   Mon Aug 10 14:03:00 2026 +0000
+
+    orders_daily: only count shipped orders
+
+diff --git a/sql/orders_daily.sql b/sql/orders_daily.sql
+--- a/sql/orders_daily.sql
++++ b/sql/orders_daily.sql
+@@ -3,4 +3,4 @@
+ from raw.orders
+-where status in ('paid', 'shipped')
++where status = 'shipped'
+ group by order_date

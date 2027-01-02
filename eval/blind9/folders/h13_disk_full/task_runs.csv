@@ -1,0 +1,11 @@
+pipeline,task,batch,attempt,status,started_at,ended_at,error
+gis,index_addresses,2026-03-09,1,success,2026-03-09T04:00:05Z,2026-03-09T04:08:00Z,
+gis,index_addresses,2026-03-10,1,success,2026-03-10T04:00:05Z,2026-03-10T04:08:00Z,
+gis,index_addresses,2026-03-11,1,success,2026-03-11T04:00:05Z,2026-03-11T04:08:00Z,
+gis,index_addresses,2026-03-12,1,success,2026-03-12T04:00:05Z,2026-03-12T04:08:00Z,
+gis,index_addresses,2026-03-13,1,success,2026-03-13T04:00:05Z,2026-03-13T04:08:00Z,
+gis,index_addresses,2026-03-14,1,success,2026-03-14T04:00:05Z,2026-03-14T04:08:00Z,
+gis,index_addresses,2026-03-15,1,success,2026-03-15T04:00:05Z,2026-03-15T04:08:00Z,
+gis,index_addresses,2026-03-16,1,success,2026-03-16T04:00:05Z,2026-03-16T04:08:00Z,
+gis,index_addresses,2026-03-17,1,success,2026-03-17T04:00:05Z,2026-03-17T04:08:00Z,
+gis,index_addresses,2026-03-18,1,failed,2026-03-18T04:00:05Z,2026-03-18T04:05:00Z,psycopg.errors.DiskFull: could not extend file base/16401/9120: No space left on device

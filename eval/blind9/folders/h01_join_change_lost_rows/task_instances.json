@@ -1,0 +1,92 @@
+[
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-09T04:00:00Z",
+  "start_date": "2026-03-09T04:00:08Z",
+  "end_date": "2026-03-09T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-10T04:00:00Z",
+  "start_date": "2026-03-10T04:00:08Z",
+  "end_date": "2026-03-10T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-11T04:00:00Z",
+  "start_date": "2026-03-11T04:00:08Z",
+  "end_date": "2026-03-11T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-12T04:00:00Z",
+  "start_date": "2026-03-12T04:00:08Z",
+  "end_date": "2026-03-12T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-13T04:00:00Z",
+  "start_date": "2026-03-13T04:00:08Z",
+  "end_date": "2026-03-13T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-14T04:00:00Z",
+  "start_date": "2026-03-14T04:00:08Z",
+  "end_date": "2026-03-14T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-15T04:00:00Z",
+  "start_date": "2026-03-15T04:00:08Z",
+  "end_date": "2026-03-15T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-16T04:00:00Z",
+  "start_date": "2026-03-16T04:00:08Z",
+  "end_date": "2026-03-16T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-17T04:00:00Z",
+  "start_date": "2026-03-17T04:00:08Z",
+  "end_date": "2026-03-17T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ },
+ {
+  "dag_id": "build_policy_daily_dag",
+  "task_id": "build_policy_daily",
+  "logical_date": "2026-03-18T04:00:00Z",
+  "start_date": "2026-03-18T04:00:08Z",
+  "end_date": "2026-03-18T04:09:00Z",
+  "state": "success",
+  "try_number": 1
+ }
+]

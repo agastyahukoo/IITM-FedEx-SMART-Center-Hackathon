@@ -1,0 +1,33 @@
+2026-03-18T10:00:00Z INFO session-store stored 900 sessions
+2026-03-18T10:01:00Z INFO session-store stored 901 sessions
+2026-03-18T10:02:00Z INFO session-store stored 902 sessions
+2026-03-18T10:03:00Z INFO session-store stored 903 sessions
+2026-03-18T10:04:00Z INFO session-store stored 904 sessions
+2026-03-18T10:05:00Z INFO session-store stored 905 sessions
+2026-03-18T10:06:00Z INFO session-store stored 906 sessions
+2026-03-18T10:07:00Z INFO session-store stored 907 sessions
+2026-03-18T10:08:00Z INFO session-store stored 908 sessions
+2026-03-18T10:09:00Z INFO session-store stored 909 sessions
+2026-03-18T10:10:00Z INFO session-store stored 910 sessions
+2026-03-18T10:11:00Z INFO session-store stored 911 sessions
+2026-03-18T10:12:00Z INFO session-store stored 912 sessions
+2026-03-18T10:13:00Z INFO session-store stored 913 sessions
+2026-03-18T10:14:00Z INFO session-store stored 914 sessions
+2026-03-18T10:15:00Z INFO session-store stored 915 sessions
+2026-03-18T10:16:00Z INFO session-store stored 916 sessions
+2026-03-18T10:17:00Z INFO session-store stored 917 sessions
+2026-03-18T10:18:00Z INFO session-store stored 918 sessions
+2026-03-18T10:19:00Z INFO session-store stored 919 sessions
+2026-03-18T10:20:00Z INFO session-store stored 920 sessions
+2026-03-18T10:21:00Z INFO session-store stored 921 sessions
+2026-03-18T10:22:00Z INFO session-store stored 922 sessions
+2026-03-18T10:23:00Z INFO session-store stored 923 sessions
+2026-03-18T10:24:00Z INFO session-store stored 924 sessions
+2026-03-18T10:25:00Z INFO session-store stored 925 sessions
+2026-03-18T10:26:00Z INFO session-store stored 926 sessions
+2026-03-18T10:27:00Z INFO session-store stored 927 sessions
+2026-03-18T10:28:00Z INFO session-store stored 928 sessions
+2026-03-18T10:29:00Z INFO session-store stored 929 sessions
+2026-03-18T10:30:12Z WARN session-store write latency rising
+2026-03-18T10:31:40Z ERROR session-store redis.exceptions.OutOfMemoryError: OOM command not allowed when used memory > 'maxmemory'.
+2026-03-18T10:32:02Z ERROR session-store write of batch 1041 failed, 1 of 1 attempts used

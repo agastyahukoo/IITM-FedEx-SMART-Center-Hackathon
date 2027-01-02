@@ -1,0 +1,64 @@
+{
+ "task_instances": [
+  {
+   "dag_id": "orders",
+   "task_id": "build_orders_daily",
+   "dag_run_id": "scheduled__2026-08-06T05:00:00+00:00",
+   "execution_date": "2026-08-06T05:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-08-06T05:00:10+00:00",
+   "end_date": "2026-08-06T05:20:00+00:00"
+  },
+  {
+   "dag_id": "orders",
+   "task_id": "build_orders_daily",
+   "dag_run_id": "scheduled__2026-08-07T05:00:00+00:00",
+   "execution_date": "2026-08-07T05:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-08-07T05:00:10+00:00",
+   "end_date": "2026-08-07T05:20:00+00:00"
+  },
+  {
+   "dag_id": "orders",
+   "task_id": "build_orders_daily",
+   "dag_run_id": "scheduled__2026-08-08T05:00:00+00:00",
+   "execution_date": "2026-08-08T05:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-08-08T05:00:10+00:00",
+   "end_date": "2026-08-08T05:20:00+00:00"
+  },
+  {
+   "dag_id": "orders",
+   "task_id": "build_orders_daily",
+   "dag_run_id": "scheduled__2026-08-09T05:00:00+00:00",
+   "execution_date": "2026-08-09T05:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-08-09T05:00:10+00:00",
+   "end_date": "2026-08-09T05:20:00+00:00"
+  },
+  {
+   "dag_id": "orders",
+   "task_id": "build_orders_daily",
+   "dag_run_id": "scheduled__2026-08-10T05:00:00+00:00",
+   "execution_date": "2026-08-10T05:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-08-10T05:00:10+00:00",
+   "end_date": "2026-08-10T05:20:00+00:00"
+  },
+  {
+   "dag_id": "orders",
+   "task_id": "build_orders_daily",
+   "dag_run_id": "scheduled__2026-08-11T05:00:00+00:00",
+   "execution_date": "2026-08-11T05:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-08-11T05:00:10+00:00",
+   "end_date": "2026-08-11T05:20:00+00:00"
+  }
+ ]
+}

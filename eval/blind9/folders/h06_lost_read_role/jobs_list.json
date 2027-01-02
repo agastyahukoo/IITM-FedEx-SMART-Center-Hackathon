@@ -1,0 +1,96 @@
+[
+ {
+  "kind": "bigquery#job",
+  "id": "fin-lake:EU.bqj_a1",
+  "jobReference": {
+   "projectId": "fin-lake",
+   "jobId": "bqj_a1",
+   "location": "EU"
+  },
+  "user_email": "stage-runner@fin-lake.iam.gserviceaccount.com",
+  "configuration": {
+   "jobType": "QUERY",
+   "labels": {
+    "airflow-dag": "nightly",
+    "airflow-task": "stage_invoices"
+   },
+   "query": {
+    "query": "select * from `fin-lake.landing.invoices`",
+    "destinationTable": {
+     "projectId": "fin-lake",
+     "datasetId": "stage",
+     "tableId": "invoices"
+    }
+   }
+  },
+  "status": {
+   "state": "DONE"
+  },
+  "statistics": {
+   "creationTime": "1773720000000",
+   "startTime": "1773720000500",
+   "endTime": "1773720009000",
+   "query": {
+    "referencedTables": [
+     {
+      "projectId": "fin-lake",
+      "datasetId": "landing",
+      "tableId": "invoices"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "kind": "bigquery#job",
+  "id": "fin-lake:EU.bqj_a2",
+  "jobReference": {
+   "projectId": "fin-lake",
+   "jobId": "bqj_a2",
+   "location": "EU"
+  },
+  "user_email": "stage-runner@fin-lake.iam.gserviceaccount.com",
+  "configuration": {
+   "jobType": "QUERY",
+   "labels": {
+    "airflow-dag": "nightly",
+    "airflow-task": "stage_invoices"
+   },
+   "query": {
+    "query": "select * from `fin-lake.landing.invoices`",
+    "destinationTable": {
+     "projectId": "fin-lake",
+     "datasetId": "stage",
+     "tableId": "invoices"
+    }
+   }
+  },
+  "status": {
+   "state": "DONE",
+   "errorResult": {
+    "reason": "accessDenied",
+    "message": "Access Denied: Table fin-lake:landing.invoices: User does not have permission to query table fin-lake:landing.invoices, or perhaps it does not exist."
+   },
+   "errors": [
+    {
+     "reason": "accessDenied",
+     "message": "Access Denied: Table fin-lake:landing.invoices: User does not have permission to query table fin-lake:landing.invoices, or perhaps it does not exist."
+    }
+   ]
+  },
+  "statistics": {
+   "creationTime": "1773806400000",
+   "startTime": "1773806400500",
+   "endTime": "1773806409000",
+   "query": {
+    "referencedTables": [
+     {
+      "projectId": "fin-lake",
+      "datasetId": "landing",
+      "tableId": "invoices"
+     }
+    ]
+   }
+  }
+ }
+]

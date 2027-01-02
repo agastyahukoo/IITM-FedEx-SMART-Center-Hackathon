@@ -1,0 +1,11 @@
+table,run_date,row_count,measured_at
+core.shipments_daily,2026-03-09,5200,2026-03-09T04:40:00Z
+core.shipments_daily,2026-03-10,5207,2026-03-10T04:40:00Z
+core.shipments_daily,2026-03-11,5214,2026-03-11T04:40:00Z
+core.shipments_daily,2026-03-12,5221,2026-03-12T04:40:00Z
+core.shipments_daily,2026-03-13,5228,2026-03-13T04:40:00Z
+core.shipments_daily,2026-03-14,5235,2026-03-14T04:40:00Z
+core.shipments_daily,2026-03-15,5242,2026-03-15T04:40:00Z
+core.shipments_daily,2026-03-16,5249,2026-03-16T04:40:00Z
+core.shipments_daily,2026-03-17,5256,2026-03-17T04:40:00Z
+core.shipments_daily,2026-03-18,10520,2026-03-18T04:40:00Z

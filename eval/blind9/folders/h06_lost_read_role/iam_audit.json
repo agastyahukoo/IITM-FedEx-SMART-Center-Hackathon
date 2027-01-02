@@ -1,0 +1,34 @@
+[
+ {
+  "logName": "projects/fin-lake/logs/cloudaudit.googleapis.com%2Factivity",
+  "insertId": "k2",
+  "timestamp": "2026-03-17T18:05:00Z",
+  "severity": "NOTICE",
+  "resource": {
+   "type": "project",
+   "labels": {
+    "project_id": "fin-lake"
+   }
+  },
+  "protoPayload": {
+   "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+   "serviceName": "cloudresourcemanager.googleapis.com",
+   "methodName": "SetIamPolicy",
+   "resourceName": "projects/fin-lake",
+   "authenticationInfo": {
+    "principalEmail": "ops@fin-lake.example"
+   },
+   "serviceData": {
+    "policyDelta": {
+     "bindingDeltas": [
+      {
+       "action": "REMOVE",
+       "role": "roles/bigquery.dataEditor",
+       "member": "serviceAccount:stage-runner@fin-lake.iam.gserviceaccount.com"
+      }
+     ]
+    }
+   }
+  }
+ }
+]

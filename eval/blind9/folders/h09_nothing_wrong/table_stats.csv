@@ -1,0 +1,11 @@
+table,run_date,row_count,measured_at
+mart.visits_daily,2026-03-09,8800,2026-03-09T04:20:00Z
+mart.visits_daily,2026-03-10,8837,2026-03-10T04:20:00Z
+mart.visits_daily,2026-03-11,8874,2026-03-11T04:20:00Z
+mart.visits_daily,2026-03-12,8821,2026-03-12T04:20:00Z
+mart.visits_daily,2026-03-13,8858,2026-03-13T04:20:00Z
+mart.visits_daily,2026-03-14,8805,2026-03-14T04:20:00Z
+mart.visits_daily,2026-03-15,8842,2026-03-15T04:20:00Z
+mart.visits_daily,2026-03-16,8879,2026-03-16T04:20:00Z
+mart.visits_daily,2026-03-17,8826,2026-03-17T04:20:00Z
+mart.visits_daily,2026-03-18,8863,2026-03-18T04:20:00Z

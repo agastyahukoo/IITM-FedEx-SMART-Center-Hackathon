@@ -1,0 +1,7 @@
+table_name,column_name,data_type,is_nullable,captured_at
+hubspot.contacts,contact_id,NUMBER,YES,2026-11-09T04:06:00Z
+hubspot.contacts,lifecycle_stage,VARCHAR,YES,2026-11-09T04:06:00Z
+hubspot.contacts,created_at,TIMESTAMP_NTZ,YES,2026-11-09T04:06:00Z
+hubspot.contacts,contact_id,NUMBER,YES,2026-11-10T04:06:11Z
+hubspot.contacts,hs_lifecycle_stage,VARCHAR,YES,2026-11-10T04:06:11Z
+hubspot.contacts,created_at,TIMESTAMP_NTZ,YES,2026-11-10T04:06:11Z

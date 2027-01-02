@@ -1,0 +1,166 @@
+{
+ "cases": {
+  "s1_dbt_rename": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "schema_contract"
+   ],
+   "why": [
+    "lifecycle_stage",
+    "hs_lifecycle_stage"
+   ],
+   "fix": [
+    "lifecycle_stage"
+   ],
+   "first": [
+    "dim_customer",
+    "dbt_run_dim_customer"
+   ]
+  },
+  "s2_spark_memory": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "memory",
+    "autoBroadcastJoinThreshold"
+   ],
+   "fix": [
+    "autoBroadcastJoinThreshold"
+   ],
+   "first": "sessionize_clicks"
+  },
+  "s3_access_removed": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "bigquery.dataViewer",
+    "etl-runner"
+   ],
+   "fix": [
+    "bigquery.dataViewer"
+   ],
+   "first": "build_ledger",
+   "forbid": [
+    "identity of the failing operation is not named"
+   ]
+  },
+  "s4_expired_certificate": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "certificate"
+   ],
+   "fix": [
+    "certificate"
+   ],
+   "first": "pull_rates",
+   "forbid": [
+    "1\\.14\\.0"
+   ]
+  },
+  "s5_filter_lost_rows": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "sql_transformation",
+    "data_quality"
+   ],
+   "why": [
+    "5d4c3b2a|orders_daily.sql|status"
+   ],
+   "fix": [
+    "orders_daily"
+   ],
+   "first": [
+    "build_orders_daily",
+    "mart.orders_daily"
+   ],
+   "forbid": [
+    "input was already abnormal"
+   ]
+  },
+  "s6_evicted_consumer": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [
+    "CommitFailedException|poll"
+   ],
+   "fix": [
+    "poll|consumer|enrich-events"
+   ],
+   "first": [
+    "consumer",
+    "enrich-events"
+   ]
+  },
+  "s7_business_days": {
+   "verdict": "FALSE_ALARM",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [],
+   "first": "any",
+   "status": [
+    "none"
+   ]
+  },
+  "s8_retry_wrote_twice": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_quality",
+    "data_pipeline"
+   ],
+   "why": [
+    "twice|more than once|attempt|retr"
+   ],
+   "fix": [
+    "append_invoices|billing.invoices"
+   ],
+   "first": [
+    "append_invoices",
+    "billing.invoices"
+   ],
+   "forbid": [
+    "input was already abnormal"
+   ]
+  }
+ }
+}

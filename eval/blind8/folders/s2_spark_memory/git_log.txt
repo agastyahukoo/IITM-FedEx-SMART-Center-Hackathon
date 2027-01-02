@@ -1,0 +1,17 @@
+commit 8f31c0a9d2b7e6f5a4b3c2d1e0f9a8b7c6d5e4f3
+Author: Priya N <priya@example.com>
+Date:   Tue Oct 20 15:42:10 2026 +0000
+
+    sessionize: raise broadcast threshold to speed up campaign join
+
+ conf/sessionize_clicks.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 11aa22bb33cc44dd55ee66ff77889900aabbccdd
+Author: Tom R <tom@example.com>
+Date:   Tue Oct 20 17:05:00 2026 +0000
+
+    docs: update README for clickstream
+
+ README.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)

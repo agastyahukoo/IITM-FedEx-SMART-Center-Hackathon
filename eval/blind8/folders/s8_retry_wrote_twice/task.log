@@ -1,0 +1,6 @@
+2026-05-21T03:00:05Z INFO append_invoices attempt 1 started
+2026-05-21T03:09:12Z INFO append_invoices INSERT INTO billing.invoices committed 48110 rows
+2026-05-21T03:09:30Z ERROR append_invoices attempt 1 failed: psycopg2.OperationalError: server closed the connection unexpectedly while updating audit table
+2026-05-21T03:14:30Z INFO append_invoices attempt 2 started
+2026-05-21T03:22:40Z INFO append_invoices INSERT INTO billing.invoices committed 48110 rows
+2026-05-21T03:23:00Z INFO append_invoices attempt 2 succeeded

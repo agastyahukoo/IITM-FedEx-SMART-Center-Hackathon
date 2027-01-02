@@ -1,0 +1,2 @@
+service,version,deployed_at,summary
+build_policy_daily,r118,2026-03-17T15:10:00Z,join brokers with INNER JOIN instead of LEFT JOIN

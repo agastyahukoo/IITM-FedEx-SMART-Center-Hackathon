@@ -1,0 +1,5 @@
+{
+ "title": "Row count of mart.policy_daily far below normal",
+ "fired_at": "2026-03-18T05:00:00Z",
+ "table": "mart.policy_daily"
+}

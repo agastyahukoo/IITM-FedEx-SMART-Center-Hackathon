@@ -1,0 +1,96 @@
+[
+ {
+  "kind": "bigquery#job",
+  "id": "fin-lake:EU.bqj_b1",
+  "jobReference": {
+   "projectId": "fin-lake",
+   "jobId": "bqj_b1",
+   "location": "EU"
+  },
+  "user_email": "stage-runner@fin-lake.iam.gserviceaccount.com",
+  "configuration": {
+   "jobType": "QUERY",
+   "labels": {
+    "airflow-dag": "nightly",
+    "airflow-task": "stage_invoices"
+   },
+   "query": {
+    "query": "select invoice_id, discount_pct from `fin-lake.landing.invoices`",
+    "destinationTable": {
+     "projectId": "fin-lake",
+     "datasetId": "stage",
+     "tableId": "invoices"
+    }
+   }
+  },
+  "status": {
+   "state": "DONE"
+  },
+  "statistics": {
+   "creationTime": "1773720000000",
+   "startTime": "1773720000500",
+   "endTime": "1773720009000",
+   "query": {
+    "referencedTables": [
+     {
+      "projectId": "fin-lake",
+      "datasetId": "landing",
+      "tableId": "invoices"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "kind": "bigquery#job",
+  "id": "fin-lake:EU.bqj_b2",
+  "jobReference": {
+   "projectId": "fin-lake",
+   "jobId": "bqj_b2",
+   "location": "EU"
+  },
+  "user_email": "stage-runner@fin-lake.iam.gserviceaccount.com",
+  "configuration": {
+   "jobType": "QUERY",
+   "labels": {
+    "airflow-dag": "nightly",
+    "airflow-task": "stage_invoices"
+   },
+   "query": {
+    "query": "select invoice_id, discount_pct from `fin-lake.landing.invoices`",
+    "destinationTable": {
+     "projectId": "fin-lake",
+     "datasetId": "stage",
+     "tableId": "invoices"
+    }
+   }
+  },
+  "status": {
+   "state": "DONE",
+   "errorResult": {
+    "reason": "invalidQuery",
+    "message": "Unrecognized name: discount_pct at [1:20]"
+   },
+   "errors": [
+    {
+     "reason": "invalidQuery",
+     "message": "Unrecognized name: discount_pct at [1:20]"
+    }
+   ]
+  },
+  "statistics": {
+   "creationTime": "1773806400000",
+   "startTime": "1773806400500",
+   "endTime": "1773806409000",
+   "query": {
+    "referencedTables": [
+     {
+      "projectId": "fin-lake",
+      "datasetId": "landing",
+      "tableId": "invoices"
+     }
+    ]
+   }
+  }
+ }
+]

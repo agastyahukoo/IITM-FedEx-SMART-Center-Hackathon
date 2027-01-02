@@ -1,0 +1,9 @@
+table,partition_date,row_count,measured_at
+mart.orders_daily,2026-08-03,10210,2026-08-04T05:30:00Z
+mart.orders_daily,2026-08-04,10355,2026-08-05T05:30:00Z
+mart.orders_daily,2026-08-05,10180,2026-08-06T05:30:00Z
+mart.orders_daily,2026-08-06,10422,2026-08-07T05:30:00Z
+mart.orders_daily,2026-08-07,10390,2026-08-08T05:30:00Z
+mart.orders_daily,2026-08-08,10277,2026-08-09T05:30:00Z
+mart.orders_daily,2026-08-09,10301,2026-08-10T05:30:00Z
+mart.orders_daily,2026-08-10,6120,2026-08-11T05:30:00Z

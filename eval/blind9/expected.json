@@ -1,0 +1,278 @@
+{
+ "cases": {
+  "h01_join_change_lost_rows": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "sql_transformation",
+    "data_quality"
+   ],
+   "why": [
+    "r118|INNER JOIN|build_policy_daily"
+   ],
+   "fix": [
+    "r118|build_policy_daily"
+   ],
+   "first": [
+    "build_policy_daily",
+    "mart.policy_daily"
+   ],
+   "forbid": [
+    "input was already abnormal"
+   ]
+  },
+  "h02_retry_wrote_twice": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_quality",
+    "data_pipeline"
+   ],
+   "why": [
+    "twice|more than once|attempt|retr"
+   ],
+   "fix": [
+    "load_shipments|core.shipments_daily"
+   ],
+   "first": [
+    "load_shipments",
+    "core.shipments_daily"
+   ],
+   "forbid": [
+    "input was already abnormal"
+   ]
+  },
+  "h03_quiet_saturday": {
+   "verdict": "FALSE_ALARM",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [],
+   "first": "any",
+   "status": [
+    "none"
+   ]
+  },
+  "h04_missed_monday": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_pipeline"
+   ],
+   "why": [
+    "did not start|never started",
+    "2026-03-16"
+   ],
+   "fix": [
+    "post_ledger"
+   ],
+   "first": "post_ledger"
+  },
+  "h05_source_really_dropped": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "data_quality",
+    "upstream_dependency",
+    "data_pipeline"
+   ],
+   "why": [
+    "raw.claims",
+    "3240"
+   ],
+   "fix": [
+    "raw.claims"
+   ],
+   "first": [
+    "raw.claims",
+    "mart.claims_daily",
+    "build_claims_daily"
+   ],
+   "forbid": [
+    "r77 (?:caused|changed)"
+   ]
+  },
+  "h06_lost_read_role": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "auth_permissions"
+   ],
+   "why": [
+    "bigquery.dataEditor",
+    "stage-runner"
+   ],
+   "fix": [
+    "bigquery.dataEditor"
+   ],
+   "first": "stage_invoices",
+   "forbid": [
+    "identity of the failing operation is not named"
+   ]
+  },
+  "h07_jobs_api_renamed_column": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "schema_contract"
+   ],
+   "why": [
+    "discount_pct",
+    "discount_rate"
+   ],
+   "fix": [
+    "discount_rate|discount_pct"
+   ],
+   "first": "stage_invoices"
+  },
+  "h08_cache_refuses_writes": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [],
+   "why": [
+    "memory|maxmemory"
+   ],
+   "fix": [
+    "memory|maxmemory|session-store"
+   ],
+   "first": "session-store"
+  },
+  "h09_nothing_wrong": {
+   "verdict": "FALSE_ALARM",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [],
+   "first": "any",
+   "status": [
+    "none"
+   ]
+  },
+  "h10_fewer_partitions": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config"
+   ],
+   "why": [
+    "memory",
+    "shuffle.partitions"
+   ],
+   "fix": [
+    "shuffle.partitions"
+   ],
+   "first": "rollup_events"
+  },
+  "h11_dbt_under_an_orchestrator": {
+   "verdict": "REAL",
+   "grades": [
+    "Medium",
+    "Low"
+   ],
+   "classes": [
+    "sql_transformation",
+    "data_quality"
+   ],
+   "why": [
+    "[Dd]ivision by zero|divi"
+   ],
+   "fix": [
+    "fct_margin|quantity|zero"
+   ],
+   "first": [
+    "fct_margin",
+    "dbt_build_finance"
+   ]
+  },
+  "h12_retry_did_no_harm": {
+   "verdict": "RECOVERED",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [],
+   "first": [
+    "load_tariffs"
+   ],
+   "forbid": [
+    "twice|more than once|duplicate"
+   ],
+   "status": [
+    "none",
+    "withheld_pending_evidence",
+    "proposed_not_applied"
+   ]
+  },
+  "h13_disk_full": {
+   "verdict": "REAL",
+   "grades": [
+    "High",
+    "Medium"
+   ],
+   "classes": [
+    "infra_config",
+    "data_pipeline"
+   ],
+   "why": [
+    "space|disk"
+   ],
+   "fix": [
+    "space|disk"
+   ],
+   "first": "index_addresses",
+   "forbid": [
+    "checkout-web"
+   ]
+  },
+  "h14_hourly_gap_is_normal": {
+   "verdict": "FALSE_ALARM",
+   "grades": [
+    "High",
+    "Medium",
+    "Low"
+   ],
+   "classes": [],
+   "why": [],
+   "fix": [],
+   "first": "any",
+   "status": [
+    "none"
+   ]
+  }
+ }
+}

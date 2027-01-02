@@ -1,0 +1,34 @@
+{
+ "task_instances": [
+  {
+   "dag_id": "fx_rates",
+   "task_id": "pull_rates",
+   "dag_run_id": "scheduled__2026-09-12T06:00:00+00:00",
+   "execution_date": "2026-09-12T06:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-09-12T06:00:02+00:00",
+   "end_date": "2026-09-12T06:00:20+00:00"
+  },
+  {
+   "dag_id": "fx_rates",
+   "task_id": "pull_rates",
+   "dag_run_id": "scheduled__2026-09-13T06:00:00+00:00",
+   "execution_date": "2026-09-13T06:00:00+00:00",
+   "state": "success",
+   "try_number": 1,
+   "start_date": "2026-09-13T06:00:02+00:00",
+   "end_date": "2026-09-13T06:00:21+00:00"
+  },
+  {
+   "dag_id": "fx_rates",
+   "task_id": "pull_rates",
+   "dag_run_id": "scheduled__2026-09-14T06:00:00+00:00",
+   "execution_date": "2026-09-14T06:00:00+00:00",
+   "state": "failed",
+   "try_number": 1,
+   "start_date": "2026-09-14T06:00:02+00:00",
+   "end_date": "2026-09-14T06:00:04+00:00"
+  }
+ ]
+}

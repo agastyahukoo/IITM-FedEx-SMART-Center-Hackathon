@@ -1,0 +1,2 @@
+upstream,downstream
+load_shipments,core.shipments_daily

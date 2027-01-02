@@ -1,0 +1,13 @@
+2026-07-02T11:00:00Z INFO enrich-events Committed offsets lag=10
+2026-07-02T11:01:00Z INFO enrich-events Committed offsets lag=11
+2026-07-02T11:02:00Z INFO enrich-events Committed offsets lag=12
+2026-07-02T11:03:00Z INFO enrich-events Committed offsets lag=13
+2026-07-02T11:04:00Z INFO enrich-events Committed offsets lag=14
+2026-07-02T11:05:00Z INFO enrich-events Committed offsets lag=15
+2026-07-02T11:06:00Z INFO enrich-events Committed offsets lag=16
+2026-07-02T11:07:00Z INFO enrich-events Committed offsets lag=17
+2026-07-02T11:08:00Z INFO enrich-events Committed offsets lag=18
+2026-07-02T11:09:00Z INFO enrich-events Committed offsets lag=19
+2026-07-02T11:12:31Z WARN enrich-events Member consumer-3 sending LeaveGroup request due to consumer poll timeout has expired. This means the time between subsequent calls to poll() was longer than the configured max.poll.interval.ms
+2026-07-02T11:12:32Z ERROR enrich-events org.apache.kafka.clients.consumer.CommitFailedException: Offset commit cannot be completed since the consumer is not part of an active group for auto partition assignment; it is likely that the consumer was kicked out of the group.
+2026-07-02T11:20:00Z ERROR enrich-events consumer lag 184233 above threshold 10000

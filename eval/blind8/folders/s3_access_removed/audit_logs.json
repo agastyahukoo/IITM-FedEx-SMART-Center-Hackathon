@@ -1,0 +1,35 @@
+[
+ {
+  "protoPayload": {
+   "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+   "authenticationInfo": {
+    "principalEmail": "terraform@acme-prod.iam.gserviceaccount.com"
+   },
+   "serviceName": "bigquery.googleapis.com",
+   "methodName": "google.iam.v1.IAMPolicy.SetIamPolicy",
+   "resourceName": "projects/acme-prod/datasets/erp",
+   "serviceData": {
+    "policyDelta": {
+     "bindingDeltas": [
+      {
+       "action": "REMOVE",
+       "role": "roles/bigquery.dataViewer",
+       "member": "serviceAccount:etl-runner@acme-prod.iam.gserviceaccount.com"
+      }
+     ]
+    }
+   }
+  },
+  "insertId": "x1",
+  "resource": {
+   "type": "bigquery_dataset",
+   "labels": {
+    "dataset_id": "erp",
+    "project_id": "acme-prod"
+   }
+  },
+  "timestamp": "2026-11-04T16:20:00Z",
+  "severity": "NOTICE",
+  "logName": "projects/acme-prod/logs/cloudaudit.googleapis.com%2Factivity"
+ }
+]

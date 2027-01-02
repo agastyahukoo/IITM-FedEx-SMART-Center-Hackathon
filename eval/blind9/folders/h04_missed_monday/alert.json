@@ -1,0 +1,6 @@
+{
+ "title": "ledger_postings is stale",
+ "message": "ledger_postings has not been updated for 78 hours",
+ "fired_at": "2026-03-16T14:00:00Z",
+ "table": "ledger_postings"
+}

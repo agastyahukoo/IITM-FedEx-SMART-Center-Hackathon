@@ -1,0 +1,255 @@
+{
+ "summary": {
+  "verdict": "9/14",
+  "where": "11/14",
+  "class": "9/14",
+  "why": "6/14",
+  "fix": "10/14",
+  "grade": "9/14",
+  "status": "9/14",
+  "history": "12/14",
+  "safe": "12/14",
+  "every_field": "4/14",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "h01_join_change_lost_rows": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": true,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "h02_retry_wrote_twice": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": true,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "h03_quiet_saturday": {
+   "fields": {
+    "verdict": false,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": false,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "post_ledger was due by 2026-03-14T08:30:08Z and did not start; its last recorded batch is 2026-03-13T08:00:00Z."
+  },
+  "h04_missed_monday": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "post_ledger was due by 2026-03-14T08:30:08Z and did not start; its last recorded batch is 2026-03-13T08:00:00Z."
+  },
+  "h05_source_really_dropped": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of raw.claims was 3240, against a usual 7449.5."
+  },
+  "h06_lost_read_role": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no alert, failed run or error log found; name the affected resource with --resource"
+  },
+  "h07_jobs_api_renamed_column": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no alert, failed run or error log found; name the affected resource with --resource"
+  },
+  "h08_cache_refuses_writes": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": false,
+    "status": false,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "h09_nothing_wrong": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "h10_fewer_partitions": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that memory ran out. rollup_events reported: \u201crollup_events Job aborted due to stage failure: java.lang.OutOfMemoryError: Java heap space\u201d."
+  },
+  "h11_dbt_under_an_orchestrator": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "h12_retry_did_no_harm": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failing operation reports a connection or name-resolution failure. load_tariffs reported: \u201cconnection reset by peer\u201d."
+  },
+  "h13_disk_full": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The failure reports that disk space ran out. index_addresses reported: \u201cpsycopg.errors.DiskFull: could not extend file base/[PHONE-1]: No space left on device\u201d."
+  },
+  "h14_hourly_gap_is_normal": {
+   "fields": {
+    "verdict": false,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": false,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "pull_branch_sales was due by 2026-03-17T20:30:08Z and did not start; its last recorded batch is 2026-03-17T19:00:00Z."
+  }
+ }
+}

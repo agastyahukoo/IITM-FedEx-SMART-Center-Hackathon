@@ -1,0 +1,6 @@
+{
+ "alert": "row_count_low",
+ "resource": "mart.orders_daily",
+ "fired_at": "2026-08-11T05:30:00Z",
+ "message": "mart.orders_daily row count is 40% lower than usual"
+}

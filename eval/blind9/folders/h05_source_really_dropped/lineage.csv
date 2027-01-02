@@ -1,0 +1,3 @@
+upstream,downstream
+raw.claims,build_claims_daily
+build_claims_daily,mart.claims_daily

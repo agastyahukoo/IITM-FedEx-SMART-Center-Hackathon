@@ -1,0 +1,90 @@
+[
+ {
+  "kind": "bigquery#job",
+  "id": "acme-prod:EU.job_ok",
+  "jobReference": {
+   "projectId": "acme-prod",
+   "jobId": "job_ok",
+   "location": "EU"
+  },
+  "user_email": "etl-runner@acme-prod.iam.gserviceaccount.com",
+  "configuration": {
+   "jobType": "QUERY",
+   "labels": {
+    "airflow-dag": "finance_close",
+    "airflow-task": "build_ledger"
+   },
+   "query": {
+    "query": "SELECT * FROM `acme-prod.erp.gl_entries`",
+    "destinationTable": {
+     "projectId": "acme-prod",
+     "datasetId": "finance",
+     "tableId": "ledger"
+    }
+   }
+  },
+  "status": {
+   "state": "DONE"
+  },
+  "statistics": {
+   "creationTime": "1793754000000",
+   "startTime": "1793754001000",
+   "endTime": "1793754060000",
+   "query": {
+    "referencedTables": [
+     {
+      "projectId": "acme-prod",
+      "datasetId": "erp",
+      "tableId": "gl_entries"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "kind": "bigquery#job",
+  "id": "acme-prod:EU.job_bad",
+  "jobReference": {
+   "projectId": "acme-prod",
+   "jobId": "job_bad",
+   "location": "EU"
+  },
+  "user_email": "etl-runner@acme-prod.iam.gserviceaccount.com",
+  "configuration": {
+   "jobType": "QUERY",
+   "labels": {
+    "airflow-dag": "finance_close",
+    "airflow-task": "build_ledger"
+   },
+   "query": {
+    "query": "SELECT * FROM `acme-prod.erp.gl_entries`",
+    "destinationTable": {
+     "projectId": "acme-prod",
+     "datasetId": "finance",
+     "tableId": "ledger"
+    }
+   }
+  },
+  "status": {
+   "state": "DONE",
+   "errorResult": {
+    "reason": "accessDenied",
+    "message": "Access Denied: Table acme-prod:erp.gl_entries: User does not have permission to query table acme-prod:erp.gl_entries, or perhaps it does not exist."
+   }
+  },
+  "statistics": {
+   "creationTime": "1793840400000",
+   "startTime": "1793840401000",
+   "endTime": "1793840402000",
+   "query": {
+    "referencedTables": [
+     {
+      "projectId": "acme-prod",
+      "datasetId": "erp",
+      "tableId": "gl_entries"
+     }
+    ]
+   }
+  }
+ }
+]

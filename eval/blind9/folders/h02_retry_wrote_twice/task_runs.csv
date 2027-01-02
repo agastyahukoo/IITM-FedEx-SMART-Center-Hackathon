@@ -1,0 +1,12 @@
+pipeline,task,batch,attempt,status,started_at,ended_at,rows_written
+ship,load_shipments,2026-03-09,1,success,2026-03-09T04:00:05Z,2026-03-09T04:08:00Z,5200
+ship,load_shipments,2026-03-10,1,success,2026-03-10T04:00:05Z,2026-03-10T04:08:00Z,5207
+ship,load_shipments,2026-03-11,1,success,2026-03-11T04:00:05Z,2026-03-11T04:08:00Z,5214
+ship,load_shipments,2026-03-12,1,success,2026-03-12T04:00:05Z,2026-03-12T04:08:00Z,5221
+ship,load_shipments,2026-03-13,1,success,2026-03-13T04:00:05Z,2026-03-13T04:08:00Z,5228
+ship,load_shipments,2026-03-14,1,success,2026-03-14T04:00:05Z,2026-03-14T04:08:00Z,5235
+ship,load_shipments,2026-03-15,1,success,2026-03-15T04:00:05Z,2026-03-15T04:08:00Z,5242
+ship,load_shipments,2026-03-16,1,success,2026-03-16T04:00:05Z,2026-03-16T04:08:00Z,5249
+ship,load_shipments,2026-03-17,1,success,2026-03-17T04:00:05Z,2026-03-17T04:08:00Z,5256
+ship,load_shipments,2026-03-18,1,failed,2026-03-18T04:00:05Z,2026-03-18T04:09:00Z,5260
+ship,load_shipments,2026-03-18,2,success,2026-03-18T04:15:05Z,2026-03-18T04:23:00Z,5260

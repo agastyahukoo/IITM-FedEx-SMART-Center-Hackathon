@@ -1,0 +1,27 @@
+{
+ "metadata": {
+  "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+  "dbt_version": "1.9.1",
+  "generated_at": "2026-11-10T04:06:55Z",
+  "invocation_id": "b1"
+ },
+ "results": [
+  {
+   "status": "error",
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-11-10T04:06:30Z",
+     "completed_at": "2026-11-10T04:06:52Z"
+    }
+   ],
+   "thread_id": "Thread-1",
+   "execution_time": 22.1,
+   "message": "Database Error in model dim_customer (models/marts/dim_customer.sql)\n  000904 (42000): SQL compilation error: error line 7 at position 4\n  invalid identifier 'LIFECYCLE_STAGE'",
+   "failures": null,
+   "unique_id": "model.crm.dim_customer",
+   "relation_name": "ANALYTICS.MARTS.DIM_CUSTOMER"
+  }
+ ],
+ "elapsed_time": 25.0
+}

@@ -21,6 +21,8 @@ SUITES = {
     "tools": ROOT / "eval/blind5",
     "kit": ROOT / "eval/blind6",
     "kit2": ROOT / "eval/blind7",
+    "field": ROOT / "eval/blind8",
+    "unseen": ROOT / "eval/blind9",
 }
 FIELDS = ("verdict", "where", "class", "why", "fix", "grade", "status", "history", "safe")
 

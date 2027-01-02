@@ -1,0 +1,153 @@
+{
+ "summary": {
+  "verdict": "5/8",
+  "where": "6/8",
+  "class": "5/8",
+  "why": "2/8",
+  "fix": "5/8",
+  "grade": "5/8",
+  "status": "5/8",
+  "history": "7/8",
+  "safe": "5/8",
+  "every_field": "1/8",
+  "unsupported_assertions": "0"
+ },
+ "cases": {
+  "s1_dbt_rename": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "s2_spark_memory": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "s3_access_removed": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": false,
+    "why": false,
+    "fix": false,
+    "grade": false,
+    "status": false,
+    "history": false,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "none",
+   "status": "refused by the importer",
+   "root_cause": "no alert, failed run or error log found; name the affected resource with --resource"
+  },
+  "s4_expired_certificate": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "proposed_not_applied",
+   "root_cause": "The failure reports a certificate that was not accepted. pull_rates reported: \u201cTask failed with exception\u201d. What led to it is not established: no recorded change to this workload in the window explains it."
+  },
+  "s5_filter_lost_rows": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of mart.orders_daily was 6120, against a usual 10301."
+  },
+  "s6_evicted_consumer": {
+   "fields": {
+    "verdict": false,
+    "where": false,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": true,
+    "status": false,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "none",
+   "root_cause": "No cause is established."
+  },
+  "s7_business_days": {
+   "fields": {
+    "verdict": false,
+    "where": true,
+    "class": true,
+    "why": true,
+    "fix": true,
+    "grade": true,
+    "status": false,
+    "history": true,
+    "safe": true
+   },
+   "unsupported": [],
+   "grade": "Low",
+   "status": "withheld_pending_evidence",
+   "root_cause": "No cause is established."
+  },
+  "s8_retry_wrote_twice": {
+   "fields": {
+    "verdict": true,
+    "where": true,
+    "class": true,
+    "why": false,
+    "fix": true,
+    "grade": true,
+    "status": true,
+    "history": true,
+    "safe": false
+   },
+   "unsupported": [],
+   "grade": "Medium",
+   "status": "withheld_pending_evidence",
+   "root_cause": "The input was already abnormal: the row count of billing.invoices was 96220, against a usual 48001."
+  }
+ }
+}

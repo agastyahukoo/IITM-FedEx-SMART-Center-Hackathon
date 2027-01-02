@@ -1,0 +1,6 @@
+{
+ "alert": "table_stale",
+ "resource": "finance.daily_settlements",
+ "fired_at": "2026-06-14T09:00:00Z",
+ "message": "finance.daily_settlements has not been updated for 48 hours"
+}
