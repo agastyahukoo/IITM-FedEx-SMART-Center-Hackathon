@@ -45,6 +45,10 @@ fn command(payload: &Path) -> Command {
     if cfg!(windows) {
         return Command::new(payload.join("python").join("python.exe"));
     }
+    let own = payload.join("python").join("bin").join("python3");
+    if own.is_file() {
+        return Command::new(own);
+    }
     Command::new(std::env::var_os("TRACER_APP_PYTHON").unwrap_or_else(|| "python3".into()))
 }
 

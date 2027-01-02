@@ -1,6 +1,7 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import { AlertTriangle, Copy, FolderInput, FolderOpen, Info, LogOut, Minus, Square, Wrench, X, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
+import { onMac } from "../shell/keys";
 import { ask, listen, type Told } from "./host";
 import styles from "./WindowBar.module.css";
 
@@ -52,7 +53,7 @@ export function WindowBar() {
   return (
     <>
       <header className={styles.bar} aria-label="Window" data-drag>
-        {MENUS.map((menu) => (
+        {!onMac && MENUS.map((menu) => (
           <Menu.Root key={menu.name} modal={false}>
             <Menu.Trigger className={styles.menu}>{menu.name}</Menu.Trigger>
             <Menu.Portal>
@@ -67,7 +68,7 @@ export function WindowBar() {
             </Menu.Portal>
           </Menu.Root>
         ))}
-        <div className={styles.controls}>
+        {!onMac && <div className={styles.controls}>
           <button type="button" aria-label="Minimise" onClick={() => ask("minimise")}>
             <Minus size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -77,7 +78,7 @@ export function WindowBar() {
           <button type="button" className={styles.close} aria-label="Close" onClick={() => ask("close")}>
             <X size={17} strokeWidth={1.5} aria-hidden="true" />
           </button>
-        </div>
+        </div>}
       </header>
       <div className={styles.said} role="status" aria-live="polite">
         {said && (

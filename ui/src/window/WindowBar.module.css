@@ -5,6 +5,13 @@
 :global(html.windowed:has(.app)) {
   --side: var(--rail-width);
 }
+/* A Mac draws its own buttons over the top left corner and has its own menu bar */
+:global(html.windowed.mac) {
+  --bar: 28px;
+}
+:global(html.windowed.mac .rail) {
+  padding-top: 40px;
+}
 :global(html.windowed body) {
   height: 100vh;
   overflow: hidden;

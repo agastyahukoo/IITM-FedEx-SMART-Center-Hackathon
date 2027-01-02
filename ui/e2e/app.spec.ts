@@ -85,7 +85,7 @@ async function signIn(user: string, password: string): Promise<void> {
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
-const GROUP: Record<string, string> = { Code: "Change", "Risks & checks": "Change", Evidence: "Investigation", Timeline: "Investigation", Hypotheses: "Investigation" };
+const GROUP: Record<string, string> = { Code: "Change", "Risks & checks": "Change", Records: "Investigation", Timeline: "Investigation", Explanations: "Investigation", Impact: "Investigation" };
 
 const section = (name: string) => page.getByRole("navigation", { name: GROUP[name] ? `${GROUP[name]} views` : "Investigation sections" }).getByRole("link", { name, exact: true });
 
@@ -117,7 +117,7 @@ async function openGolden(user: string, password: string): Promise<void> {
 async function open(viewport = { width: 1366, height: 768 }): Promise<void> {
   context = await browser.newContext({ viewport, deviceScaleFactor: shots ? 2 : 1, reducedMotion: shots ? "reduce" : "no-preference" });
   page = await context.newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(Number(process.env["E2E_PATIENCE"] ?? 15000));
 }
 
 before(async () => {
@@ -160,9 +160,10 @@ describe("Tracer's own window", () => {
     await page.goto(BASE);
     await page.getByLabel("Username").waitFor();
     await page.mouse.click(300, 12);
-    assert.deepEqual(await asked(), ["/window/drag"], "the space above the logo moves the window before sign-in");
+    assert.deepEqual(await asked(), ["/window/drag"], "the top of the setup window moves it");
     await signIn("rita", "rita-pass");
     await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
+    assert.deepEqual(await asked(), ["/window/app"], "the window grows when the app itself appears");
     await told({ maximised: false });
     for (const name of ["Minimise", "Maximise", "Close"]) await page.getByRole("button", { name, exact: true }).click();
     assert.deepEqual(await asked(), ["/window/minimise", "/window/maximise", "/window/close"]);
@@ -197,6 +198,24 @@ describe("Tracer's own window", () => {
     await page.mouse.click(rail.width - 20, 20);
     assert.deepEqual(await asked(), ["/window/drag"], "the top of the sidebar moves the window too");
   });
+
+  it("leaves the buttons and menus to macOS on a Mac", async () => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "platform", { value: "MacIntel" });
+      Object.assign(window, { tracerWindow: true, asked: [], open: () => undefined });
+    });
+    await page.goto(BASE);
+    await signIn("rita", "rita-pass");
+    await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
+    for (const name of ["Minimise", "Maximise", "Close", "File", "Demo"]) assert.equal(await page.getByRole("button", { name, exact: true }).count(), 0, name);
+    await page.getByText("⌘K").waitFor();
+    const logo = (await page.locator(".brand").boundingBox())!;
+    assert.ok(logo.y >= 34, "the logo clears the window buttons");
+    await told({ text: "The demo parcel hub runs normally again.", kind: "info" });
+    await page.getByText("runs normally again").waitFor();
+    await checkContrast();
+    await shot("window-mac");
+  });
 });
 
 describe("first-run onboarding", () => {
@@ -220,30 +239,32 @@ describe("first-run onboarding", () => {
     await page.getByRole("alert").getByText("do not match").waitFor();
     await page.getByLabel("Repeat the password").fill("correct horse 9");
     await create.click();
-    await page.getByRole("heading", { name: "Check this computer" }).waitFor();
+    await page.getByRole("heading", { name: "Choose your AI" }).waitFor();
     assert.doesNotMatch(page.url(), new RegExp(setupToken));
-    await page.getByText("An AI model is optional").waitFor();
-    await page.getByRole("button", { name: "Check again" }).waitFor();
+    await page.getByRole("button", { name: /On this computer/ }).click();
+    await page.getByText("One step first: install Ollama").waitFor();
+    assert.equal(await page.getByRole("button", { name: "Continue" }).isDisabled(), true);
     await checkContrast();
-    await page.getByRole("button", { name: "Set up without a model" }).click();
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.getByRole("button", { name: /Rules only/ }).click();
     await page.getByRole("heading", { name: "Create the first reviewer" }).waitFor();
   });
 
-  it("walks an administrator through the four steps to the sample incident", async () => {
+  it("walks an administrator from the kind of AI to the sample incident", async () => {
     await page.goto(BASE);
     await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
     await shot("0-sign-in");
     await checkContrast();
     await signIn("admin", "admin-pass");
 
-    await page.getByRole("heading", { name: "Check this computer" }).waitFor();
-    assert.equal(await page.locator('[aria-current="step"]').textContent(), "1Hardware");
+    await page.getByRole("heading", { name: "Choose your AI" }).waitFor();
+    assert.equal(await page.locator('[aria-current="step"]').textContent(), "AI");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
-    await page.getByRole("meter", { name: "Video memory free" }).waitFor();
-    await page.getByRole("meter", { name: "Disk free" }).waitFor();
-    await shot("1-hardware");
+    await page.getByRole("button", { name: /On this computer.*Recommended.*Qwen3 8B runs well here/ }).waitFor();
+    for (const name of [/Claude Code.*signed in/, /Codex.*Not on this computer/, /API key/, /model server/, /Rules only/]) await page.getByRole("button", { name }).waitFor();
+    await shot("1-kind");
     await checkContrast();
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
 
     await page.getByRole("heading", { name: "Choose a model" }).waitFor();
     assert.equal(await page.getByRole("radio", { name: /Qwen3 8B/ }).isChecked(), true);
@@ -251,7 +272,7 @@ describe("first-run onboarding", () => {
     await page.getByRole("group", { name: "Also fits" }).getByText("DeepSeek-R1 8B").waitFor();
     await page.getByText(/thinking model/).waitFor();
     await page.getByRole("img", { name: "Qwen logo" }).first().waitFor();
-    await page.getByRole("group", { name: "Recommended" }).getByText(/5.2 GB download, about 7 min at 100 Mbit\/s/).waitFor();
+    await page.getByRole("group", { name: "Recommended" }).getByText(/5.2 GB download, about 7 min at 100 Mbit\/s/).first().waitFor();
     await shot("2-choose");
     await page.getByRole("button", { name: "Show 1 model that is too large" }).click();
     const large = page.getByRole("group", { name: "Too large for this machine" });
@@ -295,7 +316,7 @@ describe("first-run onboarding", () => {
   it("resumes the same step and download after a refresh", async () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
     await page.getByRole("heading", { name: "Choose a model" }).waitFor();
     await page.getByRole("radio", { name: /Qwen3 4B/ }).check();
     await page.getByRole("button", { name: "Continue" }).click();
@@ -312,9 +333,9 @@ describe("first-run onboarding", () => {
     await reset({ installed: [QWEN8] });
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
     await page.getByRole("radio", { name: /Qwen3 8B/ }).waitFor();
-    await page.getByText("Already on this machine, no download needed.").waitFor();
+    await page.getByText("Already on this computer.").waitFor();
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByText("Already on this machine, so nothing was downloaded.").waitFor();
     await page.getByRole("heading", { name: "Qwen3 8B is ready" }).waitFor();
@@ -325,7 +346,7 @@ describe("first-run onboarding", () => {
     await reset({ failVerification: true, installed: [QWEN8] });
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByRole("heading", { name: "Qwen3 8B did not pass the test" }).waitFor();
     await page.getByText("Failed check: Returns valid structured output").waitFor();
@@ -341,7 +362,7 @@ describe("first-run onboarding", () => {
     await reset({ failDownload: true });
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByRole("heading", { name: "The download did not finish" }).waitFor();
     await page.getByText("The connection to the model library was lost at 30%.").waitFor();
@@ -356,11 +377,9 @@ describe("first-run onboarding", () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
     await page.getByText("Your PC can run small models on its processor.").waitFor();
-    await page.getByText("No graphics card found").first().waitFor();
-    assert.equal(await page.getByRole("meter", { name: "Video memory free" }).count(), 0);
     await shot("1b-no-gpu");
     await checkContrast();
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
     assert.equal(await page.getByRole("radio", { name: /Qwen3 4B/ }).isChecked(), true);
   });
 
@@ -369,8 +388,8 @@ describe("first-run onboarding", () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
-    assert.equal(await page.getByText("Not enough disk space").count(), 0);
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
+    assert.equal(await page.getByText("Not enough disk space", { exact: true }).count(), 0, "a smaller model still fits");
     assert.equal(await page.getByRole("radio", { name: /Qwen3 4B/ }).isChecked(), true);
     await page.getByRole("button", { name: /too large/ }).click();
     await page.getByText(/Not enough disk space: needs about 5.5 GB, and 3.0 GB is free/).first().waitFor();
@@ -378,14 +397,40 @@ describe("first-run onboarding", () => {
     await checkContrast();
   });
 
-  it("shows a loading state while the hardware check runs", async () => {
-    await reset({ hardwareDelayMs: 1500 });
+  it("uses the person's own Claude Code after one agreement and a test", async () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByText("Checking this computer…").waitFor();
-    assert.equal(await page.getByRole("button", { name: "Continue" }).isDisabled(), true);
-    await shot("1c-loading");
-    await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
+    await page.getByRole("button", { name: /Claude Code/ }).click();
+    await page.getByRole("heading", { name: "Connect Claude Code" }).waitFor();
+    await page.getByText(/sends evidence of new investigations to Anthropic/).waitFor();
+    await checkContrast();
+    await page.getByRole("button", { name: "Connect Claude Code" }).click();
+    await page.getByRole("button", { name: "Use Claude Sonnet" }).click();
+    await page.getByRole("heading", { name: "Create the first reviewer" }).waitFor();
+    assert.equal((await state()).active, "sonnet");
+  });
+
+  it("shows how to install an assistant that is missing", async () => {
+    await page.goto(BASE);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("button", { name: /Codex/ }).click();
+    await page.getByRole("heading", { name: "Connect Codex" }).waitFor();
+    assert.equal(await page.getByRole("link", { name: /Codex/ }).getAttribute("href"), "https://example.org/codex");
+    await checkContrast();
+  });
+
+  it("adds a model server, and allows its domain in the same step", async () => {
+    await page.goto(BASE);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("button", { name: /model server/ }).click();
+    await page.getByLabel("Address").fill("https://gpu.lab.example");
+    await page.getByRole("button", { name: "Add server" }).click();
+    await page.getByText("gpu.lab.example is not an allowed domain").waitFor();
+    await checkContrast();
+    await page.getByRole("button", { name: "Allow gpu.lab.example and add" }).click();
+    await page.getByRole("button", { name: "Use qwen3-30b" }).click();
+    await page.getByRole("heading", { name: "Create the first reviewer" }).waitFor();
+    assert.equal((await state()).active, "qwen3-30b");
   });
 
   it("works from the keyboard and fits a narrow screen at every step", async () => {
@@ -398,14 +443,13 @@ describe("first-run onboarding", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.type("admin-pass");
     await page.keyboard.press("Enter");
-    await page.getByText("Step 1 of 4 · Hardware").waitFor();
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
-    assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Check this computer");
-    assert.ok((await sideways()) <= 0, "hardware step scrolls sideways");
-    await shot("narrow-1-hardware");
-    await page.getByRole("button", { name: "Continue" }).focus();
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Choose your AI");
+    assert.ok((await sideways()) <= 0, "the first step scrolls sideways");
+    await shot("narrow-1-kind");
+    await page.getByRole("button", { name: /On this computer/ }).focus();
     await page.keyboard.press("Enter");
-    await page.getByText("Step 2 of 4 · Choose a model").waitFor();
+    await page.getByRole("heading", { name: "Choose a model" }).waitFor();
     assert.ok((await sideways()) <= 0, "choose step scrolls sideways");
     await shot("narrow-2-choose");
     await page.getByRole("radio", { name: /Qwen3 8B/ }).focus();
@@ -428,7 +472,7 @@ describe("first-run onboarding", () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
-    await page.getByRole("button", { name: "Set up without a model" }).click();
+    await page.getByRole("button", { name: /Rules only/ }).click();
     await page.getByLabel("Reviewer username").fill("maya");
     await page.getByLabel("Password", { exact: true }).fill("a long enough password");
     await page.getByLabel("Repeat the password").fill("a long enough password");
@@ -451,7 +495,7 @@ describe("first-run onboarding", () => {
     await page.getByText("Offline mode").waitFor();
     await signIn("admin", "admin-pass");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
     await page.getByText("No model can be used yet").waitFor();
     assert.equal(await page.getByRole("radio", { name: /Qwen3 8B/ }).isDisabled(), true);
     await page.getByText("Downloads are off while offline, so this model cannot be fetched.").first().waitFor();
@@ -461,38 +505,78 @@ describe("first-run onboarding", () => {
   });
 });
 
-describe("model manager", () => {
+describe("model store", () => {
   const seeded = { completed: true, installed: [QWEN8, QWEN4], active: QWEN8 };
+  const card = (name: string) => page.getByRole("article", { name });
+  const openStore = async () => {
+    await page.goto(`${BASE}/#/models`);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("heading", { name: "Models", exact: true }).waitFor();
+  };
 
-  it("lets an administrator test and switch the active model, then delete the old one", async () => {
+  it("tests and switches to another model in one step, then deletes the old one", async () => {
     await reset(seeded);
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
     await page.getByRole("button", { name: /Active model qwen3:8b/ }).click();
     await page.getByRole("menuitem", { name: "Manage models" }).click();
-    await page.getByRole("heading", { name: "Models", exact: true }).waitFor();
     await page.getByRole("region", { name: "Active model" }).getByText(QWEN8).waitFor();
-    await shot("manager-installed");
-
-    const card = page.getByRole("article", { name: "Qwen3 4B" });
-    await card.getByRole("button", { name: "Test model" }).click();
-    await page.getByRole("dialog").getByText("Passed").first().waitFor();
-    await shot("manager-verify");
-    await page.getByRole("dialog").getByRole("button", { name: "Set active" }).click();
-    await page.getByText(`${QWEN4} is now the active model`).waitFor();
+    await checkContrast();
+    await shot("store");
+    await card("Qwen3 4B").getByRole("button", { name: "Use Qwen3 4B" }).click();
+    await card("Qwen3 4B").getByText("Testing").waitFor();
+    await page.getByRole("region", { name: "Active model" }).getByText(QWEN4).waitFor();
     assert.equal((await state()).active, QWEN4);
-    await shot("manager-switched");
 
-    await page.getByRole("button", { name: "Qwen3 8B", exact: true }).click();
-    await page.getByRole("complementary", { name: "About Qwen3 8B" }).getByRole("button", { name: "Delete Qwen3 8B" }).click();
+    await card("Qwen3 8B").getByRole("button", { name: /Qwen3 8B/ }).first().click();
+    const sheet = page.getByRole("dialog");
+    await sheet.getByText("Licence").waitFor();
+    await checkContrast();
+    await shot("store-model");
+    await sheet.getByRole("button", { name: "Delete Qwen3 8B" }).click();
     await page.getByRole("alertdialog").getByText("Delete Qwen3 8B?").waitFor();
-    await shot("manager-delete");
     await page.getByRole("button", { name: "Delete model" }).click();
-    await page.getByText("Qwen3 8B was deleted.").waitFor();
+    await page.getByRole("alertdialog").waitFor({ state: "hidden" });
     assert.deepEqual((await state()).installed, [QWEN4]);
   });
 
-  it("switches between tested models from the header menu", async () => {
+  it("gets a model with its progress in the button", async () => {
+    await reset(seeded);
+    await openStore();
+    await card("Llama 3.1 8B").getByRole("button", { name: "Get Llama 3.1 8B" }).click();
+    await card("Llama 3.1 8B").getByRole("progressbar", { name: "Downloading Llama 3.1 8B" }).waitFor();
+    await shot("store-download");
+    await card("Llama 3.1 8B").getByRole("button", { name: "Use Llama 3.1 8B" }).waitFor();
+    assert.ok((await state()).installed.some((name) => name.startsWith("llama3.1")));
+  });
+
+  it("searches every library from one field", async () => {
+    await reset(seeded);
+    await openStore();
+    await page.getByLabel("Search models").fill("phi");
+    await page.getByRole("list", { name: "Search results" }).getByText("phi4").first().waitFor();
+    await checkContrast();
+    await shot("store-search");
+  });
+
+  it("explains that downloads are off when the system is offline", async () => {
+    await reset({ ...seeded, offline: true });
+    await openStore();
+    await page.getByText("Offline mode").first().waitFor();
+    assert.equal(await card("Llama 3.1 8B").getByRole("button", { name: "Get Llama 3.1 8B" }).isDisabled(), true);
+    await shot("store-offline");
+  });
+
+  it("explains a model that fails its test and keeps the active one", async () => {
+    await reset({ ...seeded, failVerification: true });
+    await openStore();
+    await card("Qwen3 4B").getByRole("button", { name: "Use Qwen3 4B" }).click();
+    await page.getByRole("dialog").getByText("The test did not pass").waitFor();
+    assert.equal((await state()).active, QWEN8);
+    await checkContrast();
+  });
+
+  it("switches between tested models from the side menu", async () => {
     await reset({ ...seeded, installed: [QWEN8, QWEN4, LLAMA], verified: [QWEN4] });
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
@@ -518,47 +602,6 @@ describe("model manager", () => {
     await page.getByRole("button", { name: `Active model ${QWEN4}. Choose model` }).waitFor();
   });
 
-  it("downloads a recommended model and shows its progress", async () => {
-    await reset(seeded);
-    await page.goto(`${BASE}/#/models`);
-    await signIn("admin", "admin-pass");
-    await page.getByRole("tab", { name: "Recommended" }).click();
-    await page.getByText("Best for this machine").first().waitFor();
-    await shot("manager-recommended");
-    await page.getByRole("article", { name: "Llama 3.1 8B" }).getByRole("button", { name: "Download" }).click();
-    await page.getByRole("progressbar", { name: "Downloading Llama 3.1 8B" }).waitFor();
-    await page.getByText("Download finished. Test the model before using it.").waitFor();
-    assert.ok((await state()).installed.some((name) => name.startsWith("llama3.1")));
-  });
-
-  it("keeps the browse tab behind an Advanced switch with a clear warning", async () => {
-    await reset(seeded);
-    await page.goto(`${BASE}/#/models`);
-    await signIn("admin", "admin-pass");
-    await page.getByRole("tab", { name: "Browse" }).click();
-    assert.equal(await page.getByText("Not verified by Tracer").count(), 0);
-    await page.getByRole("switch").click();
-    await page.getByText("Not verified by Tracer").first().waitFor();
-    await page.getByLabel("Search models").fill("phi");
-    await page.getByRole("button", { name: "Search" }).click();
-    await page.getByRole("list", { name: "Search results" }).waitFor();
-    await shot("manager-browse");
-  });
-
-  it("explains that downloads are off when the system is offline", async () => {
-    await reset({ ...seeded, offline: true });
-    await page.goto(`${BASE}/#/models`);
-    await signIn("admin", "admin-pass");
-    await page.getByText("Offline mode").first().waitFor();
-    await page.getByRole("tab", { name: "Recommended" }).click();
-    const button = page.getByRole("article", { name: "Llama 3.1 8B" }).getByRole("button", { name: "Downloads off" });
-    assert.equal(await button.isDisabled(), true);
-    await page.getByRole("tab", { name: "Browse" }).click();
-    await page.getByRole("switch").click();
-    await page.getByText("Browsing is off").waitFor();
-    await shot("manager-offline");
-  });
-
   it("shows reviewers the active model without any controls", async () => {
     await reset(seeded);
     await page.goto(BASE);
@@ -574,111 +617,163 @@ describe("model manager", () => {
     assert.equal(await page.getByRole("link", { name: "Models" }).count(), 0);
     await page.goto(`${BASE}/#/models`);
     await page.getByText("Only an administrator can change it.").waitFor();
-    assert.equal(await page.getByRole("button", { name: /Download|Set active|Delete/ }).count(), 0);
+    assert.equal(await page.getByRole("button", { name: /^(Get|Use|Delete)/ }).count(), 0);
     await shot("reviewer-readonly");
   });
 });
 
-describe("the model engine and online services", () => {
+describe("the model engine, services and settings", () => {
   const seeded = { completed: true, installed: [QWEN8], active: QWEN8 };
 
   it("offers Ollama when it is missing and starts it when it is only stopped", async () => {
     await reset({ completed: true, noEngine: true });
     await page.goto(`${BASE}/#/models`);
     await signIn("admin", "admin-pass");
-    const engine = page.getByRole("region", { name: "Model engine" });
-    await engine.getByText("Not installed").waitFor();
-    assert.equal(await engine.getByRole("link", { name: "Get Ollama" }).getAttribute("href"), "https://example.org/ollama");
+    await page.getByText("One step first: install Ollama").waitFor();
+    assert.equal(await page.getByRole("link", { name: "Get Ollama" }).getAttribute("href"), "https://example.org/ollama");
     assert.equal(await page.getByRole("alert").count(), 0, "a missing engine is a step to take, not an error");
-    await page.getByRole("tab", { name: "Recommended" }).click();
-    assert.equal(await page.getByRole("button", { name: "Needs Ollama" }).first().isDisabled(), true);
     await checkContrast();
     await shot("engine-missing");
     await reset({ ...seeded, stoppedEngine: true });
     await page.reload();
-    await engine.getByText("Not running", { exact: true }).waitFor();
-    await engine.getByRole("button", { name: "Start Ollama" }).click();
-    await engine.getByText("Running", { exact: true }).waitFor();
-    await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
+    await page.getByRole("button", { name: "Start Ollama" }).click();
+    await page.getByRole("button", { name: "Start Ollama" }).waitFor({ state: "hidden" });
+    await page.getByRole("article", { name: "Qwen3 8B" }).getByText("In use").waitFor();
   });
 
   it("waits for a model service that starts after the page", async () => {
     await reset({ lateRequests: 12 });
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByText("Checking this computer…").waitFor();
+    await page.getByText("Looking at this computer").waitFor();
     assert.equal(await page.getByRole("alert").count(), 0);
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
     await reset({ ...seeded, lateRequests: 12 });
     await page.goto(`${BASE}/#/models`);
     await page.reload();
-    await page.getByRole("region", { name: "Model engine" }).getByText("Running", { exact: true }).waitFor();
     await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
     assert.equal(await page.getByRole("alert").count(), 0);
   });
 
-  it("connects an online service only with a key and a clear agreement", async () => {
+  it("connects an online service only with a key, and says what it receives", async () => {
     await reset(seeded);
     await page.goto(`${BASE}/#/models`);
     await signIn("admin", "admin-pass");
-    await page.getByRole("tab", { name: "Online" }).click();
-    await page.getByRole("list", { name: "Online services" }).getByRole("button", { name: /OpenAI/ }).click();
-    await page.getByRole("list", { name: "Online services" }).getByRole("button", { name: /^Claude/ }).click();
-    const service = page.getByRole("region", { name: "Claude" });
-    const connect = service.getByRole("button", { name: "Connect" });
-    await service.getByLabel("API key").fill("short");
-    assert.equal(await connect.isDisabled(), true);
-    await service.getByRole("checkbox", { name: /send masked evidence.*api\.anthropic\.com/ }).check();
+    await page.getByRole("button", { name: /Claude API/ }).click();
+    const sheet = page.getByRole("dialog");
+    await sheet.getByText(/evidence of new investigations.*masked/).waitFor();
+    await sheet.getByText("api.anthropic.com").waitFor();
+    await sheet.getByLabel("API key").fill("short");
+    await sheet.getByRole("button", { name: "Connect" }).click();
+    await sheet.getByText("does not look like a complete key").waitFor();
     await checkContrast();
-    await shot("online-connect");
-    await connect.click();
-    await service.getByText("does not look like a complete key").waitFor();
-    await service.getByLabel("API key").fill("sk-example-000000000000000000004f2a");
-    await connect.click();
-    await service.getByText("4f2a").waitFor();
+    await shot("service-connect");
+    await sheet.getByLabel("API key").fill("sk-example-000000000000000000004f2a");
+    await sheet.getByRole("button", { name: "Connect" }).click();
+    await sheet.getByRole("button", { name: "Use Claude Opus 5.6" }).waitFor();
     assert.equal(await page.getByText("sk-example").count(), 0);
-    await service.getByRole("article", { name: "Claude Opus 5.6" }).getByRole("button", { name: "Test model" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Set active" }).click();
-    await page.getByText("claude-opus-5-6 is now the active model").waitFor();
-    await page.getByRole("region", { name: "Active model" }).getByText("Masked evidence of new investigations is sent to api.anthropic.com.").waitFor();
-    await checkContrast();
-    await shot("online-active");
-    await page.getByRole("button", { name: /Active model claude-opus-5-6/ }).click();
-    await page.getByRole("menu").getByText("Online, Claude").waitFor();
+    await sheet.getByRole("button", { name: "Use Claude Opus 5.6" }).click();
+    await page.getByRole("button", { name: /Active model claude-opus-5-6/, includeHidden: true }).waitFor({ state: "attached" });
     await page.keyboard.press("Escape");
-    await service.getByRole("button", { name: "Disconnect" }).click();
-    await service.getByLabel("API key").waitFor();
+    await page.getByRole("region", { name: "Active model" }).getByText(/api\.anthropic\.com/).waitFor();
+    await checkContrast();
+    await shot("service-active");
   });
 
-  it("lists every allowed connection in the settings and lets an administrator stop one", async () => {
+  it("lists every service and domain in the settings and lets an administrator change them", async () => {
     await reset({ ...seeded, connected: ["openai"] });
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
     await page.getByRole("link", { name: "Settings", exact: true }).click();
-    await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Connections" }).click();
-    const list = page.getByRole("list", { name: "Allowed connections" });
+    await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Network" }).click();
+    const list = page.getByRole("list", { name: "Allowed services" });
     for (const host of ["registry.ollama.ai", "huggingface.co", "api.anthropic.com", "api.openai.com"]) await list.getByText(host, { exact: true }).waitFor();
     assert.equal(await list.getByRole("switch", { name: "Allow Claude" }).isDisabled(), true);
     const openai = list.getByRole("switch", { name: "Allow OpenAI" });
     assert.equal(await openai.getAttribute("aria-checked"), "true");
     await openai.click();
+    await page.getByText("Recent changes").click();
     await page.getByText("OpenAI: stopped by admin").waitFor();
     assert.equal(await openai.getAttribute("aria-checked"), "false");
     await list.getByRole("switch", { name: "Allow Model downloads" }).click();
     await page.getByText("Model downloads: stopped by admin").waitFor();
+
+    const domains = page.getByRole("list", { name: "Allowed domains" });
+    await domains.getByText("models.corp.example").waitFor();
+    assert.equal(await domains.getByRole("button").count(), 0, "a domain from the configuration is fixed");
+    await page.getByLabel("Domain", { exact: true }).fill("nonsense");
+    await page.getByRole("button", { name: "Allow", exact: true }).click();
+    await page.getByRole("alert").getByText("Write a domain such as").waitFor();
+    await page.getByLabel("Domain", { exact: true }).fill("*.inference.example.com");
+    await page.getByLabel("Note", { exact: true }).fill("GPU cluster");
+    await page.getByRole("button", { name: "Allow", exact: true }).click();
+    await domains.getByText("GPU cluster · added by admin").waitFor();
     await checkContrast();
-    await shot("connections");
+    await shot("settings-network");
+    await domains.getByRole("button", { name: "Stop allowing *.inference.example.com" }).click();
+    await domains.getByText("GPU cluster").waitFor({ state: "hidden" });
     await page.goto(`${BASE}/#/models`);
-    await page.getByRole("tab", { name: "Recommended" }).click();
-    await page.getByRole("button", { name: "Downloads off" }).first().waitFor();
+    await page.getByRole("button", { name: "Get Llama 3.1 8B" }).waitFor();
+    await page.getByRole("button", { name: "Get Llama 3.1 8B" }).click();
+    await page.getByRole("dialog").getByText("Model downloads are turned off in Settings.").waitFor();
   });
 
-  it("keeps the connections away from a reviewer", async () => {
+  it("fits a phone in the store and in every settings page", async () => {
+    await context.close();
+    await open({ width: 390, height: 844 });
     await reset(seeded);
-    await page.goto(`${BASE}/#/account/connections`);
+    await page.goto(`${BASE}/#/models`);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
+    assert.ok((await sideways()) <= 0, "the store scrolls sideways");
+    await shot("narrow-store");
+    for (const [path, title] of [["", "Change your password"], ["/appearance", "Text size"], ["/tools", "Connected tools"], ["/network", "Allowed domains"], ["/notifications", "Add a channel"]] as const) {
+      await page.goto(`${BASE}/#/account${path}`);
+      await page.getByRole("heading", { name: title }).waitFor();
+      assert.ok((await sideways()) <= 0, `${title} scrolls sideways`);
+      await shot(`narrow-settings${path.replace("/", "-")}`);
+    }
+  });
+
+  it("adds a notification channel and shows its secret once", async () => {
+    await reset(seeded);
+    await page.goto(`${BASE}/#/account/notifications`);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("button", { name: "Webhook", exact: true }).click();
+    await page.getByLabel("Webhook address").fill("https://tickets.example.com/hook");
+    await page.getByLabel("Name", { exact: true }).fill("Tickets");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await page.getByText("an-example-secret").waitFor();
+    const list = page.getByRole("list", { name: "Notification channels" });
+    await list.getByText("Nothing sent yet").waitFor();
+    await list.getByRole("button", { name: "Test" }).click();
+    await list.getByText(/Last message arrived/).waitFor();
+    await checkContrast();
+    await shot("settings-notifications");
+    await list.getByRole("button", { name: "Remove Tickets" }).click();
+    await list.waitFor({ state: "hidden" });
+  });
+
+  it("gives Claude Code and Codex a read-only way in", async () => {
+    await reset(seeded);
+    await page.goto(`${BASE}/#/account/tools`);
+    await signIn("rita", "rita-pass");
+    await page.getByLabel("Name", { exact: true }).fill("My laptop");
+    await page.getByRole("button", { name: "Create access" }).click();
+    await page.getByText(`claude mcp add --transport http tracer ${BASE}/api/v1/mcp --header "Authorization: Bearer trc_example"`).waitFor();
+    await page.getByText(/codex mcp add tracer/).waitFor();
+    await checkContrast();
+    await shot("settings-tools");
+    await page.getByRole("button", { name: "Remove My laptop" }).click();
+    await page.getByRole("list", { name: "Access tokens" }).waitFor({ state: "hidden" });
+  });
+
+  it("keeps the network settings away from a reviewer", async () => {
+    await reset(seeded);
+    await page.goto(`${BASE}/#/account/network`);
     await signIn("rita", "rita-pass");
     await page.getByRole("heading", { name: "Change your password" }).waitFor();
-    assert.equal(await page.getByRole("link", { name: "Connections" }).count(), 0);
+    assert.equal(await page.getByRole("link", { name: "Network" }).count(), 0);
   });
 });
 
@@ -762,9 +857,9 @@ describe("incident review", () => {
     const { brief } = GOLDEN.review;
     await page.getByRole("heading", { level: 1, name: brief.component }).waitFor();
     const summary = page.getByRole("region", { name: "Summary of the incident" });
-    const key = page.getByLabel("Key facts");
-    await page.locator(".marks").getByText("Real incident").waitFor();
-    for (const label of ["Delay", "Impact", "Cause confidence", "Advice confidence"]) await key.getByText(label, { exact: true }).waitFor();
+    const key = page.getByRole("list", { name: "Key facts" });
+    for (const fact of ["Real incident", /late|delay/i, /affected, \d+ at risk/]) await key.getByText(fact).first().waitFor();
+    assert.ok((await summary.getByText(/confidence/).count()) >= 2, "the cause and the advice are both graded");
     for (const label of ["Strongest objection", "Settle first"]) await summary.getByText(label, { exact: true }).waitFor();
     await summary.getByText(brief.objection.text).waitFor();
     assert.equal(await summary.locator("figure").count(), 1, "the change stands beside the cause");
@@ -786,8 +881,8 @@ describe("incident review", () => {
     assert.ok(bar && bar.y + bar.height <= height, "the decision is out of view");
     for (const item of [
       page.getByRole("heading", { level: 1 }),
-      page.locator(".marks .sev"),
-      page.getByLabel("Key facts"),
+      page.locator(".incident-head .sev"),
+      page.getByRole("list", { name: "Key facts" }),
       page.getByRole("heading", { name: "Why it failed" }),
       page.getByRole("heading", { name: "Before you decide" }),
       page.locator(".summary .diff .add").first(),
@@ -802,7 +897,7 @@ describe("incident review", () => {
     await openGolden("rita", "rita-pass");
     const id = GOLDEN.identity.incident_id;
     const sizes = [{ width: 1366, height: 768 }, { width: 683, height: 384 }, { width: 390, height: 844 }];
-    for (const name of ["Overview", "Code", "Risks & checks", "Impact", "Timeline", "Hypotheses", "Evidence", "AI & activity"]) {
+    for (const name of ["Overview", "Code", "Risks & checks", "Records", "Timeline", "Explanations", "Impact", "AI & activity"]) {
       await openSection(name);
       for (const size of sizes) {
         await page.setViewportSize(size);
@@ -815,7 +910,7 @@ describe("incident review", () => {
     await page.goto(`${BASE}/#/incidents/${id}/evidence`);
     await page.reload();
     await page.getByRole("heading", { name: "Source records" }).waitFor();
-    assert.equal(await section("Evidence").getAttribute("aria-current"), "page");
+    assert.equal(await section("Records").getAttribute("aria-current"), "page");
     await page.goBack();
     await page.waitForFunction(() => document.querySelector(".sections [aria-current=page]")?.textContent === "AI & activity");
   });
@@ -834,7 +929,7 @@ describe("incident review", () => {
     await editor.pressSequentially("\nlimit limit");
     await page.getByText("Your draft", { exact: true }).waitFor();
     await page.getByText("You have edited the draft since this test. Test it again.").waitFor();
-    await openSection("Evidence");
+    await openSection("Records");
     await openSection("Code");
     await page.getByText("limit limit").waitFor();
     const saved = page.waitForEvent("download");
@@ -853,6 +948,19 @@ describe("incident review", () => {
     await page.getByRole("button", { name: /Data contract ct-orders-214/ }).click();
     await page.getByRole("textbox", { name: "Data contract, read only" }).waitFor();
     await page.getByRole("button", { name: "Approve recommendation" }).waitFor();
+  });
+
+  it("replies to a question with the records behind it", async () => {
+    await reset(seeded);
+    await openGolden("rita", "rita-pass");
+    const ask = page.getByRole("region", { name: "Ask about this incident" });
+    await ask.getByRole("button", { name: "What changed before the failure?" }).click();
+    await ask.getByText("The code was changed 20 minutes before the failure.").waitFor();
+    await ask.getByText("Written by the model").waitFor();
+    await checkContrast();
+    await shot("ask");
+    await ask.getByRole("button", { name: "Evidence E20" }).click();
+    await page.getByRole("dialog").getByRole("heading", { name: "Evidence E20" }).waitFor();
   });
 
   it("names the claims that use a record and returns focus to the citation", async () => {
@@ -891,6 +999,7 @@ describe("incident review", () => {
   it("challenges the fix from the keyboard and leaves the official decision alone", async () => {
     await reset(seeded);
     await openGolden("rita", "rita-pass");
+    await page.getByRole("region", { name: "Ask about this incident" }).waitFor();
     const before = await page.getByRole("region", { name: "Summary of the incident" }).innerText();
     const opener = page.getByRole("button", { name: "Challenge this fix" });
     await opener.focus();
@@ -1190,6 +1299,23 @@ describe("evaluation lock", () => {
     }
     assert.equal((await state()).active, QWEN8);
   });
+});
+
+it("finds a page or an incident from the keyboard", async () => {
+  await reset({ inbox: true, completed: true });
+  await page.goto(BASE);
+  await signIn("rita", "rita-pass");
+  await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("combobox");
+  await search.fill("recorded");
+  await page.getByRole("option", { name: /Recorded cases/ }).waitFor();
+  await checkContrast();
+  await shot("palette");
+  await page.keyboard.press("Enter");
+  await page.getByRole("heading", { name: "Recorded cases" }).waitFor();
+  await page.keyboard.press("Control+1");
+  await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
 });
 
 it("loads older incidents from the inbox cursor without replacing the first page", async () => {

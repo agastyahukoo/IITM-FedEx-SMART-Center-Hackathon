@@ -167,6 +167,10 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
   const mine = installed.filter(matches);
   const open = [...installed, ...shelf].find((card) => card.name === opened);
 
+  const failed = flow.work?.phase === "failed" && !flow.work.target.provider ? flow.work.target.name : null;
+  useEffect(() => {
+    if (failed) setOpened(failed);
+  }, [failed]);
   const getting: Getting = {
     locked,
     blocked,

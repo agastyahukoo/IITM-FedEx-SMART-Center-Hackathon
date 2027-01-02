@@ -64,6 +64,11 @@ export function ModelSheet({ model, hardware, flow, onDelete, status, engineRead
       <div className={styles.primary}>
         <GetButton model={model} large {...getting} />
         <Going getting={getting} name={model.name} />
+        {engineReady && !model.installed && getting.blocked && (
+          <p className="muted">
+            {getting.blocked} <a href="#/account/network">Open the network settings</a>
+          </p>
+        )}
       </div>
       {work && (work.job || work.problem) && (
         <section aria-label="Test">

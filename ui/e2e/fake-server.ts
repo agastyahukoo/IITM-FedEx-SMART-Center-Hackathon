@@ -66,6 +66,7 @@ interface Options {
   defaultAdmin: boolean;
   noEngine: boolean;
   stoppedEngine: boolean;
+  noAgents: boolean;
   lateRequests: number;
   connected: string[];
   online: { name: string; provider: string } | null;
@@ -140,6 +141,11 @@ const SERVICES = [
   { connection_id: "ollama_cloud", label: "Ollama Cloud", hosts: ["ollama.com"], purpose: "Answers with a large open model that Ollama hosts.", sends: "Masked evidence and findings of each new investigation.", needs_key: true, key_url: "https://example.org/keys" },
 ];
 
+const AGENTS = [
+  { provider: "claude_code", label: "Claude Code", sign_in_command: "claude auth login", install_page: "https://example.org/claude-code", model: { name: "sonnet", display: "Claude Sonnet" } },
+  { provider: "codex", label: "Codex", sign_in_command: "codex login", install_page: "https://example.org/codex", model: { name: "default", display: "Codex default" } },
+];
+
 const ONLINE_MODELS: Record<string, { name: string; display: string }[]> = {
   anthropic: [
     { name: "claude-opus-5-6", display: "Claude Opus 5.6" },
@@ -167,9 +173,15 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
   let failures = 0;
   let expired = false;
   let passwords: Record<string, string>;
+  let agentsAllowed: Set<string>;
+  let servers: { address: string; key: string }[];
+  let domains: { domain: string; note: string; added_by: string | null; added_at: string | null; fixed: boolean }[];
+  let channels: Record<string, unknown>[];
+  let tokens: Record<string, unknown>[];
+  let questions: Record<string, unknown>[];
 
   const reset = (next: Partial<Options> = {}) => {
-    options = { inbox: false, locked: false, takenByOther: false, modelled: false, offline: false, failVerification: false, failDownload: false, sso: undefined, ssoRefused: undefined, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, noEngine: false, stoppedEngine: false, lateRequests: 0, connected: [], online: null, setupToken: null, installed: [], verified: [], completed: false, active: null, ...next };
+    options = { inbox: false, locked: false, takenByOther: false, modelled: false, offline: false, failVerification: false, failDownload: false, sso: undefined, ssoRefused: undefined, noGpu: false, smallDisk: false, hardwareDelayMs: 0, demoHint: false, defaultAdmin: false, noEngine: false, stoppedEngine: false, noAgents: false, lateRequests: 0, connected: [], online: null, setupToken: null, installed: [], verified: [], completed: false, active: null, ...next };
     setup = { step: 1, model_name: null, completed: options.completed };
     decided = null;
     writes = 0;
@@ -186,6 +198,12 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     reviewers = [];
     failures = 0;
     expired = false;
+    agentsAllowed = new Set();
+    servers = [];
+    domains = [{ domain: "models.corp.example", note: "Set in the configuration", added_by: null, added_at: null, fixed: true }];
+    channels = [];
+    tokens = [];
+    questions = [];
     passwords = { admin: "admin-pass", rita: "rita-pass" };
     if (timer) clearInterval(timer);
     timer = setInterval(tick, 200);
@@ -432,6 +450,29 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       };
       return json(response, 200, { decision: sent["decision"], outcome, replayed: false });
     }
+    if (path === `/incidents/${GOLDEN.identity.incident_id}/questions`) {
+      if (method === "POST") {
+        const asked = String((await body(request))["question"]);
+        questions.push({
+          question_id: `q${questions.length + 1}`,
+          revision: 1,
+          question: asked,
+          answer: { source: "model", sentences: [{ text: "The code was changed 20 minutes before the failure.", cites: ["E20"] }], missing: null, note: null, records: [] },
+        });
+        return json(response, 200, questions.at(-1));
+      }
+      return json(response, 200, questions);
+    }
+    if (path === "/tokens" && method === "GET") return json(response, 200, { tokens });
+    if (path === "/tokens" && method === "POST") {
+      const next = await body(request);
+      tokens.push({ token_id: `t${tokens.length + 1}`, label: next["label"], created_at: "2026-12-14T09:30:00Z", expires_at: "2027-03-14T09:30:00Z", last_seen_at: null });
+      return json(response, 200, { token: "trc_example", tokens });
+    }
+    if (path.startsWith("/tokens/") && method === "DELETE") {
+      tokens = tokens.filter((t) => t["token_id"] !== path.split("/")[2]);
+      return json(response, 200, { tokens });
+    }
     if (path === "/projects") {
       return json(response, 200, [{ project: "parcel-hub", monitored: true, checked_at: "2026-12-14T09:30:00Z", note: "2 abnormal signals" }]);
     }
@@ -491,9 +532,61 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
       options.stoppedEngine = false;
       return json(response, 200, { ollama_state: "running" });
     }
+    if (path === "/models/agents") {
+      const agents = AGENTS.map(({ model, ...agent }) => {
+        const installedHere = agent.provider === "claude_code" && !options.noAgents;
+        const usable = installedHere && agentsAllowed.has(agent.provider);
+        return { ...agent, installed: installedHere, signed_in: installedHere, version: installedHere ? "2.1.0" : null, allowed: usable, models: usable ? [{ ...model, provider: agent.provider, active: active?.name === model.name, verification: null }] : [] };
+      });
+      return json(response, 200, { agents });
+    }
+    const serverJson = () => ({
+      custom: true,
+      servers: servers.map((s, n) => ({ server_id: `srv_${n + 1}`, address: s.address, label: "", configured: false, key_hint: null, outside: null, kind: "llamacpp", version: "b7000", state: "running", problem: null, models: [{ name: "qwen3-30b", display: "qwen3-30b", provider: `srv_${n + 1}`, active: active?.name === "qwen3-30b", verification: null }] })),
+    });
+    if (path === "/models/servers" && method === "GET") return json(response, 200, serverJson());
+    if (path === "/models/servers" && method === "POST") {
+      const next = await body(request);
+      const host = new URL(String(next["address"])).hostname;
+      if (host.endsWith(".example") && !domains.some((d) => d.domain === host)) return json(response, 409, { detail: `${host} is not an allowed domain. Add it in Settings under Network access.` });
+      servers.push({ address: String(next["address"]), key: "" });
+      return json(response, 200, serverJson());
+    }
+    const networkJson = () => ({ domains, editable: true, offline: options.offline });
+    if (path === "/models/network" && method === "GET") return json(response, 200, networkJson());
+    if (path === "/models/network" && method === "POST") {
+      const next = await body(request);
+      const domain = String(next["domain"]).toLowerCase();
+      if (!domain.includes(".")) return json(response, 422, { detail: "Write a domain such as models.example.com." });
+      domains.push({ domain, note: String(next["note"] ?? ""), added_by: "admin", added_at: "2026-12-14T09:30:00Z", fixed: false });
+      return json(response, 200, { added: domain, ...networkJson() });
+    }
+    if (path === "/models/network" && method === "DELETE") {
+      domains = domains.filter((d) => d.domain !== url.searchParams.get("domain"));
+      return json(response, 200, networkJson());
+    }
+    if (path === "/models/notifications" && method === "GET") return json(response, 200, { channels });
+    if (path === "/models/notifications" && method === "POST") {
+      const next = await body(request);
+      channels.push({ channel_id: `ntf_${channels.length + 1}`, kind: next["kind"], label: next["label"] || "Webhook", host: "tickets.example.com", project_scope: null, when_to_send: next["when"], with_detail: next["detail"], signed: true, last: null });
+      return json(response, 200, { channel_id: "ntf_1", signing_secret: "an-example-secret", channels });
+    }
+    if (/^\/models\/notifications\/\w+\/test$/.test(path)) {
+      channels[0]!["last"] = { status: "sent", problem: null, at: "2026-12-14T09:31:00Z" };
+      return json(response, 200, { channels });
+    }
+    if (path.startsWith("/models/notifications/") && method === "DELETE") {
+      channels = [];
+      return json(response, 200, { channels });
+    }
     if (path === "/models/connections") return json(response, 200, connectionsJson());
     const connection = /^\/models\/connections\/([a-z_]+)(\/key)?$/.exec(path);
     if (connection) {
+      if (AGENTS.some((a) => a.provider === connection[1])) {
+        if (Boolean((await body(request))["allowed"])) agentsAllowed.add(connection[1]!);
+        else agentsAllowed.delete(connection[1]!);
+        return json(response, 200, connectionsJson());
+      }
       const held = connections.get(connection[1] ?? "");
       if (!held) return json(response, 404, { detail: "unknown connection" });
       const next = method === "PUT" ? await body(request) : {};

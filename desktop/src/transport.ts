@@ -50,7 +50,7 @@ function queue(cases: ReplayCase[], params: URLSearchParams): IncidentPage {
   const wanted = (params.get("search") ?? "").trim().toLowerCase();
   const rows = cases.map(row);
   const shown = rows.filter((r) =>
-    [r.asset, r.recorded?.note, r.severity, r.failure_class, r.environment, r.incident_id].join(" ").toLowerCase().includes(wanted),
+    [r.headline, r.component, r.asset, r.recorded?.note, r.severity, r.failure_class, r.environment, r.incident_id].join(" ").toLowerCase().includes(wanted),
   );
   return { items: shown, next_cursor: null, all_count: rows.length, pending_count: 0, active_count: 0, recorded: true };
 }

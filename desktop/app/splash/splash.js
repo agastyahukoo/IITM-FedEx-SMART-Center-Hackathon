@@ -1,6 +1,7 @@
 const ask = (action) => window.open(`/window/${action}`);
 const at = (id) => document.getElementById(id);
 
+if (/mac/i.test(navigator.platform)) document.documentElement.classList.add("mac");
 at("bar").addEventListener("mousedown", (event) => {
   if (event.button !== 0 || event.target.closest("button")) return;
   event.preventDefault();

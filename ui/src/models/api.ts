@@ -88,7 +88,7 @@ export const modelsApi = {
 export function problemText(error: unknown, fallback = "Something went wrong. Please try again."): string {
   if (error instanceof ApiError) {
     const body = error.body as { detail?: unknown } | null;
-    if (body && typeof body.detail === "string") return body.detail;
+    if (body && typeof body.detail === "string") return body.detail.charAt(0).toUpperCase() + body.detail.slice(1);
     if (error.status === 423) return "Models are locked for evaluation.";
     if (error.status === 403) return "Only an administrator can do that.";
   }

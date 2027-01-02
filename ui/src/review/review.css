@@ -266,6 +266,7 @@
 }
 .summary > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 28px;
 }
@@ -274,6 +275,7 @@
 }
 .summary .aside {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 32px;
 }

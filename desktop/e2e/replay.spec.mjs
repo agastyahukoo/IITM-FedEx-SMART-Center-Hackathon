@@ -11,7 +11,7 @@ const { app } = JSON.parse(readFileSync(join(root, "src-tauri/tauri.conf.json"),
 const policy = Object.entries(app.security.csp).map(([name, value]) => `${name} ${value}`).join("; ");
 const { cases } = JSON.parse(readFileSync(join(root, "cases/index.json"), "utf8"));
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" };
-const TABS = [["Overview"], ["Change", "Code"], ["Change", "Risks & checks"], ["Impact"], ["Investigation", "Timeline"], ["Investigation", "Hypotheses"], ["Investigation", "Evidence"], ["AI & activity"]];
+const TABS = [["Overview"], ["Change", "Code"], ["Change", "Risks & checks"], ["Investigation", "Records"], ["Investigation", "Timeline"], ["Investigation", "Explanations"], ["Investigation", "Impact"], ["AI & activity"]];
 const shots = process.env.SHOTS;
 
 let server, browser, origin;

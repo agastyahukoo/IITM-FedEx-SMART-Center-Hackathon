@@ -9,7 +9,10 @@ use std::sync::{Mutex, OnceLock};
 use backend::{Backend, Event};
 use serde_json::{json, Value};
 use tauri::webview::{NewWindowResponse, PageLoadEvent};
-use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
+use tauri::{
+    AppHandle, LogicalSize, Manager, RunEvent, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+    WindowEvent,
+};
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_opener::OpenerExt;
 use url::Url;
@@ -18,8 +21,13 @@ const TOLD: &str = "Object.defineProperty(window, 'tracerWindow', { value: true 
 
 static OWN: OnceLock<Url> = OnceLock::new();
 
+/// The window opens at the size of the setup pages and grows once, when the app itself appears.
+const SETUP: (f64, f64) = (980.0, 740.0);
+const WHOLE: (f64, f64) = (1440.0, 900.0);
+
 #[derive(Default)]
 struct Held {
+    grown: AtomicBool,
     backend: Mutex<Option<Backend>>,
     failed: AtomicBool,
 }
@@ -149,6 +157,67 @@ fn start(app: &AppHandle) {
     }
 }
 
+fn grow(app: &AppHandle, window: &WebviewWindow) {
+    if app.state::<Held>().grown.swap(true, Ordering::Relaxed)
+        || window.is_maximized().unwrap_or(false)
+    {
+        return;
+    }
+    let (mut wide, mut high) = WHOLE;
+    if let Ok(Some(screen)) = window.current_monitor() {
+        let space = screen
+            .work_area()
+            .size
+            .to_logical::<f64>(screen.scale_factor());
+        wide = wide.min(space.width * 0.94);
+        high = high.min(space.height * 0.94);
+    }
+    let _ = window.set_size(LogicalSize::new(wide, high));
+    let _ = window.center();
+}
+
+/// The menu bar at the top of a Mac screen. Without an Edit menu, copy and paste would not work.
+#[cfg(target_os = "macos")]
+fn menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
+    use tauri::menu::{MenuBuilder, SubmenuBuilder};
+    let tracer = SubmenuBuilder::new(app, "Tracer")
+        .about(None)
+        .separator()
+        .hide()
+        .hide_others()
+        .show_all()
+        .separator()
+        .quit()
+        .build()?;
+    let file = SubmenuBuilder::new(app, "File")
+        .text("import", "Add a Folder of Exports…")
+        .text("data", "Open the Data Folder")
+        .separator()
+        .close_window()
+        .build()?;
+    let edit = SubmenuBuilder::new(app, "Edit")
+        .undo()
+        .redo()
+        .separator()
+        .cut()
+        .copy()
+        .paste()
+        .select_all()
+        .build()?;
+    let demo = SubmenuBuilder::new(app, "Demo")
+        .text("break", "Break the Demo Parcel Hub")
+        .text("repair", "Repair the Demo Parcel Hub")
+        .build()?;
+    let window = SubmenuBuilder::new(app, "Window")
+        .minimize()
+        .maximize()
+        .fullscreen()
+        .build()?;
+    MenuBuilder::new(app)
+        .items(&[&tracer, &file, &edit, &demo, &window])
+        .build()
+}
+
 fn act(app: &AppHandle, action: &str) {
     let Some(window) = main_window(app) else {
         return;
@@ -159,6 +228,7 @@ fn act(app: &AppHandle, action: &str) {
         "maximise" if window.is_maximized().unwrap_or(false) => drop(window.unmaximize()),
         "maximise" => drop(window.maximize()),
         "close" => leave(app),
+        "app" => grow(app, &window),
         "import" => {
             let handle = app.clone();
             app.dialog().file().pick_folder(move |folder| {
@@ -234,15 +304,27 @@ fn main() {
         .setup(|app| {
             let (going, opening) = (app.handle().clone(), app.handle().clone());
             let begun = AtomicBool::new(false);
-            WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
+            #[cfg(target_os = "macos")]
+            {
+                app.set_menu(menu(app.handle())?)?;
+                app.on_menu_event(|app, event| act(app, event.id().as_ref()));
+            }
+            let window =
+                WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()));
+            #[cfg(target_os = "macos")]
+            let window = window
+                .title_bar_style(tauri::TitleBarStyle::Overlay)
+                .hidden_title(true);
+            #[cfg(not(target_os = "macos"))]
+            let window = window.decorations(false);
+            window
                 .title("Tracer")
                 .theme(Some(tauri::Theme::Dark))
                 .background_color(tauri::window::Color(0x1f, 0x1f, 0x1f, 0xff))
-                .decorations(false)
                 .shadow(true)
                 .center()
-                .inner_size(1440.0, 900.0)
-                .min_inner_size(960.0, 640.0)
+                .inner_size(SETUP.0, SETUP.1)
+                .min_inner_size(860.0, 600.0)
                 .disable_drag_drop_handler()
                 .zoom_hotkeys_enabled(true)
                 .initialization_script(TOLD)
@@ -275,8 +357,15 @@ fn main() {
                 .build()?;
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("Tracer could not start");
+        .build(tauri::generate_context!())
+        .expect("Tracer could not start")
+        .run(|app, event| {
+            if let RunEvent::Exit = event {
+                if let Some(backend) = app.state::<Held>().put(None) {
+                    backend.stop();
+                }
+            }
+        });
 }
 
 #[cfg(test)]

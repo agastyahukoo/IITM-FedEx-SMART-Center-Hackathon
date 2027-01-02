@@ -11,16 +11,15 @@ export function Cases({ open }: { open: (id: string) => void }) {
   const [error, setError] = useState("");
   const empty = !bundles?.length;
   useEffect(() => {
-    if (!empty) return;
     const load = () =>
       call<Bundle[]>("/bundles")
         .then((found) => {
           setBundles(found);
           setError("");
         })
-        .catch(() => setError("The recorded cases could not be loaded. Reload the page to try again."));
+        .catch(() => empty && setError("The recorded cases could not be loaded. Reload the page to try again."));
     void load();
-    const timer = setInterval(() => void load(), 5000);
+    const timer = setInterval(() => document.visibilityState === "visible" && void load(), 5000);
     return () => clearInterval(timer);
   }, [empty]);
   const run = async (handle: string) => {

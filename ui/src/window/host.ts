@@ -1,4 +1,4 @@
-export type Action = "minimise" | "maximise" | "close" | "drag" | "setup" | "app" | "import" | "data" | "break" | "repair";
+export type Action = "minimise" | "maximise" | "close" | "drag" | "app" | "import" | "data" | "break" | "repair";
 
 export interface Told {
   maximised?: boolean;
@@ -8,13 +8,9 @@ export interface Told {
 
 export const inOwnWindow = () => "tracerWindow" in window;
 
-let shape: Action | null = null;
-
-/** The first screens fit a small window; the app itself gets a large one. */
-export function shapeWindow(next: "setup" | "app"): void {
-  if (!inOwnWindow() || shape === next) return;
-  shape = next;
-  ask(next);
+/** The first screens fit a small window. The host makes it larger once, when the app itself appears. */
+export function growWindow(): void {
+  if (inOwnWindow()) ask("app");
 }
 
 export function ask(action: Action): void {

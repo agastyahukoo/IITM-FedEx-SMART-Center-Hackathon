@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { call, EXPIRED_EVENT, setCsrf, type Session } from "./api";
+import { Caught } from "./components/Caught";
 import { Spinner } from "./components/Spinner";
 import { Cases } from "./inbox/Cases";
 import { Inbox } from "./inbox/Inbox";
@@ -11,7 +12,7 @@ import { incidentAt, startToken } from "./shell/routes";
 import { forgetAll } from "./review/code/drafts";
 import { Shell } from "./shell/Shell";
 import { signInReason } from "./shell/signInText";
-import { shapeWindow } from "./window/host";
+import { growWindow } from "./window/host";
 import { useHashRoute } from "./shell/useHashRoute";
 
 const ModelsPage = lazy(() => import("./models/ModelsPage").then((m) => ({ default: m.ModelsPage })));
@@ -53,9 +54,9 @@ export function App() {
       setBooted(true);
     });
   }, []);
-  const inside = Boolean(session) && !status?.needs_setup;
+  const inside = session !== null && !(status?.needs_setup && !status.eval_locked && session.role === "admin");
   useEffect(() => {
-    if (booted) shapeWindow(inside ? "app" : "setup");
+    if (booted && inside) growWindow();
   }, [booted, inside]);
   const signOut = () => {
     void call("/auth/logout", { method: "POST" }).finally(() => {
@@ -111,7 +112,9 @@ export function App() {
   };
   return (
     <Shell session={session} route={route} onSignOut={signOut}>
-      <Suspense fallback={<Spinner label="Loading" />}>{page()}</Suspense>
+      <Caught key={incident?.id ?? route}>
+        <Suspense fallback={<Spinner label="Loading" />}>{page()}</Suspense>
+      </Caught>
     </Shell>
   );
 }

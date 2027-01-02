@@ -10,6 +10,16 @@ out.mkdir(exist_ok=True)
 base = os.environ.get("TRACER_URL", "http://127.0.0.1:8080").rstrip("/")
 
 
+GROUP = {
+    "Code": "Change",
+    "Risks & checks": "Change",
+    "Records": "Investigation",
+    "Timeline": "Investigation",
+    "Explanations": "Investigation",
+    "Impact": "Investigation",
+}
+
+
 def main() -> None:
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
@@ -26,7 +36,11 @@ def main() -> None:
             p.get_by_role("button", name=name, exact=True).first.click()
 
         def section(name: str) -> None:
-            p.get_by_label("Investigation sections").get_by_role("link", name=name, exact=True).click()
+            group = GROUP.get(name)
+            if group:
+                p.get_by_label("Investigation sections").get_by_role("link", name=group, exact=True).click()
+            place = f"{group} views" if group else "Investigation sections"
+            p.get_by_label(place).get_by_role("link", name=name, exact=True).click()
 
         def opened() -> str:
             return f"{base}/api/v1/incidents/{p.url.split('/')[-1]}/packages/1"
@@ -72,7 +86,8 @@ def main() -> None:
         (out / "package.json").write_text(json.dumps(pack, indent=2))
         (out / "report.html").write_text(report.text())
         print("Verified queue, refresh, recommendation, exports, trace, usage", flush=True)
-        click("Evidence D1")
+        p.locator(".summary .why .refs .count").click()
+        p.locator(".summary .why .refs button").first.click()
         click("Close evidence")
         section("Code")
         tried = pack["recommendation"]["rehearsal"]
@@ -83,7 +98,7 @@ def main() -> None:
         p.get_by_text("Same output as before the failure").wait_for()
         assert p.request.get(api).json() == pack, "testing a draft changed the stored package"
         shot("code")
-        for name in ("Risks & checks", "Timeline", "Impact", "Hypotheses", "AI & activity", "Evidence"):
+        for name in ("Risks & checks", "Timeline", "Impact", "Explanations", "AI & activity", "Records"):
             section(name)
             if name == "Risks & checks":
                 p.get_by_role("region", name="Catch it next time").wait_for()

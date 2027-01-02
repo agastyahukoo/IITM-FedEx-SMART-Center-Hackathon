@@ -117,6 +117,7 @@ class Dbt(Connector):
             def fill(into: Collected, row: Row = row, number: int = number, unique: str = unique) -> None:
                 dbt_results({"metadata": metadata, "results": [row]}, "dbt", into)
                 [made] = into.runs
+                made.pop("ran_inside", None)
                 made["run_id"] = f"{run['id']}:{number}"
                 made["batch"] = timestamp(run.get("created_at"))
                 self.attach_code(made, unique, revision)

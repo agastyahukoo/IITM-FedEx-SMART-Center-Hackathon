@@ -1,0 +1,16 @@
+Tracer for Macs with Apple silicon (macOS 12 or later)
+
+1. Open the disk image and drag Tracer to Applications.
+2. Open Tracer. The app is not notarised by Apple, so macOS blocks the first start.
+   Go to System Settings, Privacy & Security, and choose "Open Anyway".
+3. Create the administrator account, choose an AI or "Rules only", then add a reviewer.
+
+Tracer works without AI. It can also use a model on this Mac through Ollama, llama.cpp
+or LM Studio, your own Claude Code or Codex, or a service with an API key.
+
+Try it: sign in as the reviewer, choose Demo, Break the Demo Parcel Hub, and watch
+Tracer find the cause. File, Add a Folder of Exports reads your own files.
+
+Everything is stored on this Mac, in ~/Library/Application Support/org.tracer.desktop.
+Nothing leaves it unless you connect a service. To remove Tracer, delete the app and
+that folder. Tracer needs about 2 GB of disk and works best with 8 GB of memory.

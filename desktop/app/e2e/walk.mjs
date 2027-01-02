@@ -82,16 +82,15 @@ try {
   await page.getByText("Open Tracer from its own window").waitFor();
   await page.goto(url);
   await page.reload();
-  await page.getByText("Create the administrator account").waitFor();
+  await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
   await shot("1-account");
   await page.getByLabel("Password", { exact: true }).fill(ADMIN);
   await page.getByLabel("Repeat the password").fill(ADMIN);
   await page.getByRole("button", { name: "Create account" }).click();
-  await page.getByRole("heading", { name: "Check this computer" }).waitFor();
-  await page.getByText("Memory free").waitFor();
-  assert.doesNotMatch(await page.getByRole("list", { name: "This computer" }).innerText(), /Unknown processor/);
-  await shot("2-computer");
-  await page.getByRole("button", { name: "Set up without a model" }).click();
+  await page.getByRole("heading", { name: "Choose your AI" }).waitFor();
+  await page.getByRole("button", { name: /On this computer/ }).waitFor();
+  await shot("2-ai");
+  await page.getByRole("button", { name: /Rules only/ }).click();
   await page.getByLabel("Reviewer username").fill("rita");
   await page.getByLabel("Password", { exact: true }).fill(REVIEWER);
   await page.getByLabel("Repeat the password").fill(REVIEWER);
@@ -103,21 +102,23 @@ try {
   console.log("sample investigated");
 
   await page.getByRole("link", { name: "Models", exact: true }).click();
-  await page.getByRole("region", { name: "Model engine" }).getByText(/^(Not installed|Not running|Running)$/).waitFor();
+  await page.getByRole("button", { name: /^Get / }).first().waitFor();
   assert.equal(await page.getByRole("alert").count(), 0);
   await shot("3b-models");
-  await page.getByRole("tab", { name: "Online" }).click();
-  await page.getByRole("region", { name: "Claude" }).getByLabel("API key").waitFor();
-  await shot("3c-online");
+  await page.getByRole("button", { name: /Claude API/ }).click();
+  await page.getByRole("dialog").getByLabel("API key").waitFor();
+  await shot("3c-service");
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Settings", exact: true }).click();
-  await page.getByRole("link", { name: "Connections" }).click();
+  await page.getByRole("link", { name: "Network" }).click();
   const downloads = page.getByRole("switch", { name: "Allow Model downloads" });
   assert.equal(await downloads.getAttribute("aria-checked"), "true");
   await downloads.click();
+  await page.getByText("Recent changes").click();
   await page.getByText(/Model downloads: stopped by admin/).waitFor();
   await downloads.click();
   await page.getByText(/Model downloads: allowed by admin/).waitFor();
-  await shot("3d-connections");
+  await shot("3d-network");
   console.log("models and connections shown");
 
   await page.getByRole("button", { name: "Sign out" }).click();
@@ -136,10 +137,7 @@ try {
   app.say(`import ${join(payload, "app/samples/memory_limit_lowered")}`);
   assert.match((await app.next("notice", "problem")).text, /was added/);
   await page.getByRole("link", { name: "Recorded cases" }).click();
-  await page.getByText(/memory limit lowered \d+/i).first().waitFor({ timeout: 60000 }).catch(async (error) => {
-    await page.reload();
-    await page.getByText(/memory limit lowered \d+/i).first().waitFor({ timeout: 30000 }).catch(() => Promise.reject(error));
-  });
+  await page.getByText(/memory limit lowered \d+/i).first().waitFor({ timeout: 60000 });
   console.log("own folder added");
   await page.locator("li", { hasText: /renamed field with an agreed/i }).getByRole("button").first().click();
   await page.getByRole("heading", { name: "Why it failed" }).waitFor({ timeout: 90000 });

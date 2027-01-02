@@ -192,3 +192,60 @@ def test_the_language_libraries_load_only_when_text_is_masked() -> None:
 def test_the_database_gets_the_folder_as_it_is_outside_windows(tmp_path: Path, launcher: ModuleType) -> None:
     folder = tmp_path / "Zoë Ünder"
     assert launcher.plain(folder) == folder
+
+
+@pytest.mark.parametrize(
+    ("name", "shared", "kept"),
+    [
+        ("pgsql/bin/postgres", ".dylib", True),
+        ("pgsql/bin/postgres.exe", ".dll", True),
+        ("pgsql/bin/libpq.dll", ".dll", True),
+        ("pgsql/bin/wxbase.dll", ".dll", False),
+        ("pgsql/bin/psql", ".dylib", False),
+        ("pgsql/lib/libpq.5.dylib", ".dylib", True),
+        ("pgsql/lib/libpq.a", ".dylib", False),
+        ("pgsql/share/postgresql/postgres.bki", ".dylib", True),
+        ("pgsql/share/locale/de/postgres.mo", ".dylib", False),
+        ("pgsql/pgAdmin 4.app/Contents/Info.plist", ".dylib", False),
+    ],
+)
+def test_only_what_runs_a_database_is_taken_from_postgresql(name: str, shared: str, kept: bool) -> None:
+    from pathlib import PurePosixPath
+
+    assert load("build").needed(PurePosixPath(name), shared) is kept
+
+
+def test_links_and_modes_survive_and_no_link_leaves_its_folder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import zipfile
+
+    build = load("build")
+    monkeypatch.setattr(build, "PAYLOAD", tmp_path / "payload")
+    (tmp_path / "payload").mkdir()
+    with zipfile.ZipFile(tmp_path / "a.zip", "w") as archive:
+        for name, mode, text in (
+            ("pgsql/bin/postgres", 0o100755, "program"),
+            ("pgsql/lib/a.1.dylib", 0o100644, "library"),
+            ("pgsql/lib/a.dylib", 0o120755, "a.1.dylib"),
+            ("pgsql/lib/bad.dylib", 0o120755, "../../outside"),
+        ):
+            entry = zipfile.ZipInfo(name)
+            entry.external_attr = mode << 16
+            archive.writestr(entry, text)
+    with zipfile.ZipFile(tmp_path / "a.zip") as archive:
+        good, bad = archive.infolist()[:3], archive.infolist()[3]
+        for entry in good:
+            build.unpack(archive, entry)
+        with pytest.raises(SystemExit, match="points outside"):
+            build.unpack(archive, bad)
+    held = tmp_path / "payload/pgsql"
+    assert (held / "bin/postgres").stat().st_mode & 0o111
+    assert (held / "lib/a.dylib").is_symlink() and (held / "lib/a.dylib").read_text() == "library"
+
+
+def test_a_mac_gets_its_own_bundle_settings() -> None:
+    settings = json.loads((APP / "src-tauri/tauri.macos.conf.json").read_text())["bundle"]
+    assert settings["targets"] == ["app"] and settings["resources"] is None
+    for icon in settings["icon"]:
+        assert (APP / "src-tauri" / icon).is_file(), icon
