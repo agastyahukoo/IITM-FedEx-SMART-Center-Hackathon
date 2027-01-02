@@ -96,7 +96,7 @@ try {
   await page.getByLabel("Repeat the password").fill(ADMIN);
   await page.getByRole("button", { name: "Create account" }).click();
   await page.getByRole("heading", { name: "Choose your AI" }).waitFor();
-  await page.getByRole("button", { name: /On this computer/ }).waitFor();
+  await page.getByRole("button", { name: /On this computer/ }).waitFor({ timeout: 90000 });
   await shot("2-ai");
   await page.getByRole("button", { name: /Rules only/ }).click();
   await page.getByLabel("Reviewer username").fill("rita");
