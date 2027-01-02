@@ -168,11 +168,20 @@ describe("Tracer's own window", () => {
     });
     await page.goto(BASE);
     await page.getByRole("heading", { name: "Welcome to Tracer" }).waitFor();
+    assert.deepEqual(await asked(), ["/window/zoom/100"]);
     await page.mouse.click(300, 12);
     assert.deepEqual(await asked(), ["/window/drag"], "the top of the setup window moves it");
     await signIn("rita", "rita-pass");
     await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
     assert.deepEqual(await asked(), ["/window/app"], "the window grows when the app itself appears");
+    for (const modifiers of [["Shift"], ["ControlOrMeta"]] as const) {
+      await page.getByRole("link", { name: "Settings", exact: true }).click({ modifiers: [...modifiers] });
+      await page.getByRole("heading", { name: "Settings", exact: true }).waitFor();
+      await page.getByRole("link", { name: "Incidents", exact: true }).click({ button: "middle" });
+      await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
+    }
+    assert.equal(context.pages().length, 1, "a link never opens a second window");
+    assert.deepEqual(await asked(), []);
     await told({ maximised: false });
     for (const name of ["Minimise", "Maximise", "Close"]) await page.getByRole("button", { name, exact: true }).click();
     assert.deepEqual(await asked(), ["/window/minimise", "/window/maximise", "/window/close"]);
@@ -224,18 +233,146 @@ describe("Tracer's own window", () => {
     await page.getByTitle("Search (⌘K)").waitFor();
     const hide = (await page.getByRole("button", { name: "Hide the sidebar" }).boundingBox())!;
     assert.ok(hide.x >= 80, "the window buttons of macOS take the corner");
+    await page.getByRole("link", { name: "Settings", exact: true }).waitFor();
     await page.getByRole("button", { name: "Account menu for rita" }).click();
     assert.equal(await page.getByRole("menuitem", { name: "Quit Tracer" }).count(), 0, "a Mac has this in its menu bar");
     await page.keyboard.press("Escape");
     await page.keyboard.press("Meta+b");
     const show = (await page.getByRole("button", { name: "Show the sidebar" }).boundingBox())!;
-    assert.deepEqual([show.x, show.y], [hide.x, hide.y], "the button stays where it was");
+    const strip = (await page.locator(".rail").boundingBox())!;
+    assert.ok(show.y >= 50 && strip.width >= 80, "the strip leaves the corner to the window buttons of macOS");
+    await page.getByRole("link", { name: "Settings", exact: true }).waitFor();
     await shot("window-mac-folded");
+    await page.keyboard.press("Meta+=");
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--lights")), "76px", "the room for them keeps its size on the screen");
+    await page.keyboard.press("Meta+0");
     await page.keyboard.press("Meta+b");
     await told({ text: "The demo parcel hub runs normally again.", kind: "info" });
     await page.getByText("runs normally again").waitFor();
     await checkContrast();
     await shot("window-mac");
+  });
+});
+
+describe("the look and the notifications", () => {
+  const desktop = async () => {
+    await page.addInitScript(() => {
+      const seen: string[] = [];
+      Object.assign(window, { tracerWindow: true, asked: seen, open: (address: string) => void seen.push(address) });
+    });
+  };
+  const asked = () => page.evaluate(() => (window as unknown as { asked: string[] }).asked.splice(0));
+  const style = (name: string) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+
+  it("changes the accent, the background, the corners and the size, and keeps them", async () => {
+    await desktop();
+    await reset({ completed: true });
+    await page.goto(`${BASE}/#/account/appearance`);
+    await signIn("rita", "rita-pass");
+    await page.getByRole("heading", { name: "Appearance" }).waitFor();
+    await checkContrast();
+    await shot("settings-appearance");
+    await page.getByRole("button", { name: "Orange" }).click();
+    for (const [group, choice] of [["Background", "Black"], ["Corners", "Round"], ["Animations", "Off"], ["Text size", "Large"]] as const) await page.getByRole("group", { name: group }).getByRole("button", { name: choice }).click();
+    await asked();
+    await page.getByRole("button", { name: "Larger" }).click();
+    await page.keyboard.press("Control+=");
+    assert.deepEqual(await asked(), ["/window/zoom/110", "/window/zoom/125"]);
+    await page.getByText("125%").waitFor();
+    await checkContrast();
+    await shot("settings-appearance-changed");
+    await page.reload();
+    await page.getByRole("heading", { name: "Appearance" }).waitFor();
+    assert.deepEqual(await asked(), ["/window/zoom/125", "/window/app"]);
+    assert.deepEqual([await style("--select"), await style("--canvas"), await style("--radius")], ["#f08c2e", "#0c0c0c", "15px"]);
+    await page.getByLabel("Your own colour").fill("#00ccaa");
+    assert.equal(await style("--on-select"), "#111111", "words on a light accent are dark");
+    await page.getByRole("button", { name: "Back to the usual look" }).click();
+    assert.equal(await style("--select"), "#1f6fee");
+    for (const shade of ["Soft grey", "Black"]) {
+      await page.getByRole("button", { name: shade }).click();
+      for (const place of ["/", "/models", "/account/about", "/account"]) {
+        await page.goto(`${BASE}/#${place}`);
+        await page.getByRole("heading").first().waitFor();
+        await checkContrast();
+      }
+      await page.goto(`${BASE}/#/account/appearance`);
+    }
+  });
+
+  it("asks Windows or macOS to tell a person who is elsewhere that a report is ready", async () => {
+    await desktop();
+    await reset({ inbox: true, completed: true });
+    await page.goto(`${BASE}/#/account/notifications`);
+    await signIn("rita", "rita-pass");
+    await page.getByRole("switch", { name: "A report is ready" }).waitFor();
+    assert.equal(await page.getByRole("heading", { name: "For your team" }).count(), 0, "channels belong to an administrator");
+    await asked();
+    await page.getByRole("button", { name: "Send a test" }).click();
+    assert.match((await asked())[0]!, /^\/window\/notify\?title=Tracer/);
+    await shot("settings-desktop-notices");
+
+    let status = "investigating";
+    await page.route("**/api/v1/incidents/page?*", async (route) => {
+      const response = await route.fetch();
+      const found = (await response.json()) as { items: { incident_id: string; status: string }[] };
+      found.items[0]!.status = status;
+      await route.fulfill({ response, json: found });
+    });
+    await page.reload();
+    await page.getByRole("navigation", { name: "Recent incidents" }).waitFor();
+    await page.evaluate(() => void (document.hasFocus = () => false));
+    status = "complete";
+    await page.waitForFunction(() => (window as unknown as { asked: string[] }).asked.some((a) => a.startsWith("/window/notify")));
+    const sent = new URL((await asked()).find((a) => a.startsWith("/window/notify"))!, BASE).searchParams;
+    assert.equal(sent.get("title"), "A report is ready");
+    await page.evaluate((open) => window.dispatchEvent(new CustomEvent("tracer-window", { detail: { open } })), sent.get("open"));
+    await page.waitForFunction((open) => location.hash === `#${open}`, sent.get("open"));
+    await page.unrouteAll({ behavior: "wait" });
+  });
+});
+
+describe("the setup demo", () => {
+  it("shows the whole first setup again and changes nothing", async () => {
+    await reset({ completed: true, installed: [QWEN8], active: QWEN8, noAgents: true });
+    await page.goto(`${BASE}/#/account/setup`);
+    await signIn("admin", "admin-pass");
+    const before = await state();
+    await page.getByRole("link", { name: "Start the demo" }).click();
+    await welcome();
+    await page.getByRole("heading", { name: "Create your account" }).waitFor();
+    await checkContrast();
+    await shot("demo-account");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await page.getByRole("button", { name: /^Claude/ }).click();
+    await page.getByRole("button", { name: "Connect Claude Code" }).click();
+    await page.getByRole("button", { name: "Use Claude Sonnet" }).waitFor();
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.getByRole("button", { name: /On this computer/ }).click();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("heading", { name: "Downloading Qwen3 8B" }).waitFor();
+    await shot("demo-download");
+    await page.getByRole("heading", { name: "Qwen3 8B is ready" }).waitFor({ timeout: 15000 });
+    await page.getByRole("button", { name: "Use this model" }).click();
+    await page.getByRole("button", { name: "Create reviewer" }).click();
+    await page.getByRole("button", { name: "Go to Tracer" }).click();
+    await page.getByRole("heading", { name: "Show the first setup again" }).waitFor();
+    assert.deepEqual(await state(), before);
+    await page.getByRole("link", { name: "Models", exact: true }).click();
+    await page.getByRole("region", { name: "Active model" }).getByText(QWEN8).waitFor();
+  });
+
+  it("can be left at any moment, and is not offered to a reviewer", async () => {
+    await reset({ completed: true });
+    await page.goto(`${BASE}/#/setup-demo`);
+    await signIn("admin", "admin-pass");
+    await page.getByRole("button", { name: "Leave" }).click();
+    await page.getByRole("heading", { name: "Show the first setup again" }).waitFor();
+    await page.getByRole("button", { name: /Account menu/ }).click();
+    await page.getByRole("menuitem", { name: "Sign out" }).click();
+    await signIn("rita", "rita-pass");
+    await page.goto(`${BASE}/#/setup-demo`);
+    await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
   });
 });
 
@@ -264,7 +401,7 @@ describe("first-run onboarding", () => {
     await page.getByRole("heading", { name: "Choose your AI" }).waitFor();
     assert.doesNotMatch(page.url(), new RegExp(setupToken));
     await page.getByRole("button", { name: /On this computer/ }).click();
-    await page.getByText("One step first: install Ollama").waitFor();
+    await page.getByText("Ollama is missing").waitFor();
     assert.equal(await page.getByRole("button", { name: "Continue" }).isDisabled(), true);
     await checkContrast();
     await page.getByRole("button", { name: "Back" }).click();
@@ -285,7 +422,13 @@ describe("first-run onboarding", () => {
     assert.equal(await page.locator('[aria-current="step"]').innerText().then((text) => text.replace(/\s+/g, " ")), "2 AI");
     await page.getByText("Your PC can run mid-size models on its GPU.").waitFor();
     await page.getByRole("button", { name: /On this computer.*Recommended.*Qwen3 8B runs well here/ }).waitFor();
-    for (const name of [/Claude Code.*signed in/, /Codex.*Not on this computer/, /API key/, /model server/, /Rules only/]) await page.getByRole("button", { name }).waitFor();
+    for (const name of [/^Claude.*Your Claude plan works here/, /^OpenAI.*ChatGPT plan or an API key/, /Ollama Cloud.*Needs an API key/, /model server/, /Rules only/]) await page.getByRole("button", { name }).waitFor();
+    const [circle, digit] = await page.locator('[aria-current="step"] i').evaluate((i) => {
+      const range = document.createRange();
+      range.selectNodeContents(i);
+      return [i.getBoundingClientRect(), range.getBoundingClientRect()].map((b) => [b.x + b.width / 2, b.y + b.height / 2]);
+    });
+    assert.ok(Math.abs(circle![0]! - digit![0]!) < 0.6 && Math.abs(circle![1]! - digit![1]!) < 0.6, "the number sits in the middle of its circle");
     await shot("1-kind");
     await checkContrast();
     await page.getByRole("button", { name: /On this computer/ }).click();
@@ -424,8 +567,8 @@ describe("first-run onboarding", () => {
   it("uses the person's own Claude Code after one agreement and a test", async () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: /Claude Code/ }).click();
-    await page.getByRole("heading", { name: "Connect Claude Code" }).waitFor();
+    await page.getByRole("button", { name: /^Claude/ }).click();
+    await page.getByRole("heading", { name: "Connect Claude" }).waitFor();
     await page.getByText(/sends evidence of new investigations to Anthropic/).waitFor();
     await checkContrast();
     await page.getByRole("button", { name: "Connect Claude Code" }).click();
@@ -437,8 +580,9 @@ describe("first-run onboarding", () => {
   it("shows how to install an assistant that is missing", async () => {
     await page.goto(BASE);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: /Codex/ }).click();
-    await page.getByRole("heading", { name: "Connect Codex" }).waitFor();
+    await page.getByRole("button", { name: /^OpenAI/ }).click();
+    await page.getByRole("heading", { name: "Connect OpenAI" }).waitFor();
+    await page.getByRole("button", { name: /Your ChatGPT plan/ }).click();
     assert.equal(await page.getByRole("link", { name: /Codex/ }).getAttribute("href"), "https://example.org/codex");
     await checkContrast();
   });
@@ -536,6 +680,7 @@ describe("first-run onboarding", () => {
 describe("model store", () => {
   const seeded = { completed: true, installed: [QWEN8, QWEN4], active: QWEN8 };
   const card = (name: string) => page.getByRole("article", { name });
+  const mine = (name: string) => page.getByRole("region", { name: "On this computer" }).getByRole("listitem", { name });
   const openStore = async () => {
     await page.goto(`${BASE}/#/models`);
     await signIn("admin", "admin-pass");
@@ -551,12 +696,12 @@ describe("model store", () => {
     await page.getByRole("region", { name: "Active model" }).getByText(QWEN8).waitFor();
     await checkContrast();
     await shot("store");
-    await card("Qwen3 4B").getByRole("button", { name: "Use Qwen3 4B" }).click();
-    await card("Qwen3 4B").getByText("Testing").waitFor();
+    await mine("Qwen3 4B").getByRole("button", { name: "Use Qwen3 4B" }).click();
+    await mine("Qwen3 4B").getByText("Testing").waitFor();
     await page.getByRole("region", { name: "Active model" }).getByText(QWEN4).waitFor();
     assert.equal((await state()).active, QWEN4);
 
-    await card("Qwen3 8B").getByRole("button", { name: /Qwen3 8B/ }).first().click();
+    await mine("Qwen3 8B").getByRole("button", { name: "Qwen3 8B", exact: true }).click();
     const sheet = page.getByRole("dialog");
     await sheet.getByText("Licence").waitFor();
     await checkContrast();
@@ -572,19 +717,54 @@ describe("model store", () => {
     await reset(seeded);
     await openStore();
     await card("Llama 3.1 8B").getByRole("button", { name: "Get Llama 3.1 8B" }).click();
-    await card("Llama 3.1 8B").getByRole("progressbar", { name: "Downloading Llama 3.1 8B" }).waitFor();
+    await page.getByRole("region", { name: "On this computer" }).getByRole("progressbar").waitFor();
     await shot("store-download");
-    await card("Llama 3.1 8B").getByRole("button", { name: "Use Llama 3.1 8B" }).waitFor();
+    await mine("Llama 3.1 8B").getByRole("button", { name: "Use Llama 3.1 8B" }).waitFor();
     assert.ok((await state()).installed.some((name) => name.startsWith("llama3.1")));
   });
 
-  it("searches every library from one field", async () => {
+  it("gives the memory of a loaded model back", async () => {
     await reset(seeded);
     await openStore();
-    await page.getByLabel("Search models").fill("phi");
-    await page.getByRole("list", { name: "Search results" }).getByText("phi4").first().waitFor();
+    await mine("Qwen3 8B").getByText("5.9 GB in memory").waitFor();
+    await page.getByRole("region", { name: "Active model" }).getByRole("button", { name: /Eject/ }).click();
+    await page.getByText("Qwen3 8B was ejected. 5.9 GB of memory is free again.").waitFor();
+    await mine("Qwen3 8B").getByText("in memory").waitFor({ state: "hidden" });
+    assert.equal(await page.getByRole("button", { name: /Eject/ }).count(), 0);
+    await mine("Qwen3 8B").getByText("In use").waitFor();
+  });
+
+  it("searches every library from one window, with filters", async () => {
+    await reset(seeded);
+    await openStore();
+    await page.getByRole("button", { name: "Search for a model" }).click();
+    const finder = page.getByRole("dialog", { name: "Find a model" });
+    const results = finder.getByRole("list", { name: "Search results" });
+    const details = finder.getByRole("region", { name: "Chosen model" });
+    await results.getByText("gpt-oss").waitFor();
+    await checkContrast();
+    await shot("finder");
+    await finder.getByLabel("Search models").fill("phi");
+    await results.getByText("gpt-oss").waitFor({ state: "hidden" });
+    await results.getByRole("button", { name: /phi4 Ollama/ }).click();
+    await details.getByText("Phi-4 is an open model from Microsoft.").waitFor();
+    await details.getByText("Best for this computer").waitFor();
+    assert.match(await details.getByRole("listitem").first().innerText(), /14b/, "the largest version that fits comes first");
     await checkContrast();
     await shot("store-search");
+    await page.keyboard.press("Tab");
+    await finder.getByLabel("Search models").press("ArrowDown");
+    await details.getByRole("heading", { name: "bartowski/Phi-4-mini-GGUF" }).waitFor();
+    await finder.getByRole("button", { name: "Ollama", exact: true }).click();
+    await results.getByText("bartowski/Phi-4-mini-GGUF").waitFor({ state: "hidden" });
+    await finder.getByLabel("Search models").fill("kimi");
+    await finder.getByText("No model matches.").waitFor();
+    await finder.getByRole("button", { name: "Show every size and library" }).click();
+    await results.getByText("kimi-k2").waitFor();
+    await finder.getByLabel("Size").selectOption("Up to 4B");
+    await results.getByText("kimi-k2").waitFor({ state: "hidden" });
+    await page.keyboard.press("Escape");
+    await finder.waitFor({ state: "hidden" });
   });
 
   it("explains that downloads are off when the system is offline", async () => {
@@ -598,7 +778,7 @@ describe("model store", () => {
   it("explains a model that fails its test and keeps the active one", async () => {
     await reset({ ...seeded, failVerification: true });
     await openStore();
-    await card("Qwen3 4B").getByRole("button", { name: "Use Qwen3 4B" }).click();
+    await mine("Qwen3 4B").getByRole("button", { name: "Use Qwen3 4B" }).click();
     await page.getByRole("dialog").getByText("The test did not pass").waitFor();
     assert.equal((await state()).active, QWEN8);
     await checkContrast();
@@ -657,16 +837,16 @@ describe("the model engine, services and settings", () => {
     await reset({ completed: true, noEngine: true });
     await page.goto(`${BASE}/#/models`);
     await signIn("admin", "admin-pass");
-    await page.getByText("One step first: install Ollama").waitFor();
+    await page.getByText("Ollama is missing").waitFor();
     assert.equal(await page.getByRole("link", { name: "Get Ollama" }).getAttribute("href"), "https://example.org/ollama");
     assert.equal(await page.getByRole("alert").count(), 0, "a missing engine is a step to take, not an error");
     await checkContrast();
     await shot("engine-missing");
     await reset({ ...seeded, stoppedEngine: true });
     await page.reload();
-    await page.getByRole("button", { name: "Start Ollama" }).click();
-    await page.getByRole("button", { name: "Start Ollama" }).waitFor({ state: "hidden" });
-    await page.getByRole("article", { name: "Qwen3 8B" }).getByText("In use").waitFor();
+    await page.getByRole("button", { name: "Start it" }).click();
+    await page.getByRole("button", { name: "Start it" }).waitFor({ state: "hidden" });
+    await page.getByRole("region", { name: "On this computer" }).getByRole("listitem", { name: "Qwen3 8B" }).getByText("In use").waitFor();
   });
 
   it("waits for a model service that starts after the page", async () => {
@@ -679,7 +859,7 @@ describe("the model engine, services and settings", () => {
     await reset({ ...seeded, lateRequests: 12 });
     await page.goto(`${BASE}/#/models`);
     await page.reload();
-    await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
+    await page.getByRole("region", { name: "On this computer" }).getByRole("listitem", { name: "Qwen3 8B" }).waitFor();
     assert.equal(await page.getByRole("alert").count(), 0);
   });
 
@@ -687,16 +867,22 @@ describe("the model engine, services and settings", () => {
     await reset(seeded);
     await page.goto(`${BASE}/#/models`);
     await signIn("admin", "admin-pass");
-    await page.getByRole("button", { name: /Claude API/ }).click();
+    await page.getByRole("button", { name: /^Claude/ }).waitFor();
+    assert.equal(await page.getByRole("button", { name: /Claude|OpenAI|Codex/ }).count(), 2, "one entry for each company");
+    await page.getByRole("button", { name: /^Claude/ }).click();
     const sheet = page.getByRole("dialog");
+    await sheet.getByText("No key is needed").waitFor();
+    await checkContrast();
+    await shot("service-plan");
+    await sheet.getByRole("button", { name: /^API key/ }).click();
     await sheet.getByText(/evidence of new investigations.*masked/).waitFor();
     await sheet.getByText("api.anthropic.com").waitFor();
-    await sheet.getByLabel("API key").fill("short");
+    await sheet.getByRole("textbox", { name: "API key" }).fill("short");
     await sheet.getByRole("button", { name: "Connect" }).click();
     await sheet.getByText("does not look like a complete key").waitFor();
     await checkContrast();
     await shot("service-connect");
-    await sheet.getByLabel("API key").fill("sk-example-000000000000000000004f2a");
+    await sheet.getByRole("textbox", { name: "API key" }).fill("sk-example-000000000000000000004f2a");
     await sheet.getByRole("button", { name: "Connect" }).click();
     await sheet.getByRole("button", { name: "Use Claude Opus 5.6" }).waitFor();
     assert.equal(await page.getByText("sk-example").count(), 0);
@@ -752,10 +938,10 @@ describe("the model engine, services and settings", () => {
     await reset(seeded);
     await page.goto(`${BASE}/#/models`);
     await signIn("admin", "admin-pass");
-    await page.getByRole("article", { name: "Qwen3 8B" }).waitFor();
+    await page.getByRole("region", { name: "On this computer" }).getByRole("listitem", { name: "Qwen3 8B" }).waitFor();
     assert.ok((await sideways()) <= 0, "the store scrolls sideways");
     await shot("narrow-store");
-    for (const [path, title] of [["", "Change your password"], ["/appearance", "Text size"], ["/tools", "Connected tools"], ["/network", "Allowed domains"], ["/notifications", "Add a channel"]] as const) {
+    for (const [path, title] of [["", "Change your password"], ["/appearance", "Appearance"], ["/tools", "Connected tools"], ["/network", "Allowed domains"], ["/notifications", "Add a channel"], ["/setup", "Show the first setup again"], ["/about", "Tracer"]] as const) {
       await page.goto(`${BASE}/#/account${path}`);
       await page.getByRole("heading", { name: title }).waitFor();
       assert.ok((await sideways()) <= 0, `${title} scrolls sideways`);
@@ -1341,6 +1527,12 @@ it("moves between incidents from the sidebar, which can be hidden", async () => 
   await page.getByRole("button", { name: "Hide the sidebar" }).click();
   await recent.waitFor({ state: "hidden" });
   await page.reload();
+  const strip = (await page.locator(".rail").boundingBox())!;
+  assert.ok(strip.width > 40 && strip.width < 80, "a strip of icons stays");
+  await page.getByRole("link", { name: "Incidents", exact: true }).click();
+  await page.getByRole("heading", { name: "Incidents", exact: true }).waitFor();
+  await checkContrast();
+  await shot("sidebar-folded");
   await page.getByRole("button", { name: "Show the sidebar" }).click();
   await recent.waitFor();
 });

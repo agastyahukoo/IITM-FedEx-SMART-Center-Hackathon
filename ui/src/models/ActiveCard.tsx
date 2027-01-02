@@ -1,7 +1,7 @@
-import { Lock, PlayCircle } from "lucide-react";
+import { CircleArrowUp, Lock, PlayCircle } from "lucide-react";
 import { Button } from "../components/Button";
 import { ModelLogo } from "../components/ModelLogo";
-import { familyOf } from "./format";
+import { familyOf, formatBytes } from "./format";
 import { isServer, placeOf, serviceOf } from "./services";
 import type { ActiveState } from "./types";
 import styles from "./ActiveCard.module.css";
@@ -10,9 +10,13 @@ interface Props {
   state: ActiveState | null;
   onRunSample?: () => void;
   runningSample?: boolean;
+  /** The bytes of memory that the model holds now. */
+  held?: number;
+  onEject?: () => void;
+  ejecting?: boolean;
 }
 
-export function ActiveCard({ state, onRunSample, runningSample }: Props) {
+export function ActiveCard({ state, onRunSample, runningSample, held = 0, onEject, ejecting }: Props) {
   const active = state?.active ?? null;
   const service = serviceOf(active?.provider);
   if (!active)
@@ -44,6 +48,11 @@ export function ActiveCard({ state, onRunSample, runningSample }: Props) {
         </h2>
         <p>{facts.join(" · ")}</p>
       </div>
+      {held > 0 && onEject && (
+        <Button icon={<CircleArrowUp size={16} aria-hidden="true" />} onClick={onEject} busy={ejecting} title="Gives the memory back. The model loads again by itself when an investigation needs it.">
+          Eject, frees {formatBytes(held)}
+        </Button>
+      )}
       {onRunSample && (
         <Button variant="ghost" icon={<PlayCircle size={16} aria-hidden="true" />} onClick={onRunSample} busy={runningSample}>
           Try it on a sample

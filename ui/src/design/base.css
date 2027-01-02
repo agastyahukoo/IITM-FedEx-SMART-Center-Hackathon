@@ -164,7 +164,7 @@ summary {
   color: var(--on-select);
 }
 .btn.primary:hover:not(:disabled) {
-  background: #1a62d6;
+  background: var(--select-hover);
   color: var(--on-select);
 }
 .btn.ghost {
@@ -371,16 +371,14 @@ button.tag:hover {
   align-items: center;
   gap: 8px;
 }
+/* A panel that floats beside the page, clear of the window buttons above it */
 .drawer {
-  inset: var(--bar) 0 0 auto;
+  inset: calc(var(--bar) + 8px) 8px 8px auto;
   display: block;
-  width: min(100%, 520px);
-  height: calc(100dvh - var(--bar));
+  width: min(100% - 16px, 520px);
   max-height: none;
   padding: 0 0 32px;
   transform: none;
-  border-width: 0 0 0 1px;
-  border-radius: 0;
   animation: slide 0.18s var(--ease);
 }
 .popover {
@@ -447,6 +445,12 @@ pre {
     transform: translateX(24px);
     opacity: 0;
   }
+}
+html[data-motion="off"] :is(*, *::before, *::after) {
+  animation-delay: 0s !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

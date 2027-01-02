@@ -1,5 +1,6 @@
 import { CheckCircle2, Circle, Loader2, X, XCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { rehearsing } from "../api";
 import { Button } from "../components/Button";
 import { ModelLogo } from "../components/ModelLogo";
 import { Notice } from "../components/Notice";
@@ -116,7 +117,9 @@ export function PrepareStep({ name, entry, installed, offline, downloads, verifi
       ? "Tracer asks the model a short question and checks that the answer is usable."
       : downloadPhase === "failed"
         ? "Nothing was installed. Try again, or choose another model."
-        : `The download keeps going if you leave this page. ${entry ? `Expect ${downloadTime(entry.size_gb)}.` : ""}`;
+        : rehearsing()
+          ? "In this demo it takes a few seconds, and nothing is downloaded."
+          : `The download keeps going if you leave this page. ${entry ? `Expect ${downloadTime(entry.size_gb)}.` : ""}`;
   const next = passed
     ? { label: "Use this model", onClick: () => void activate(), busy: activating }
     : testFailed
@@ -181,9 +184,9 @@ export function PrepareStep({ name, entry, installed, offline, downloads, verifi
           {verification.error ? <Notice kind="error" title="The test could not run">{verification.error}</Notice> : <VerifyChecklist job={verification.job} explain={false} />}
           {result && (
             <dl className="facts">
-              <div><dt>Speed</dt><dd>{result.tokens_per_second ? `${result.tokens_per_second} tokens/s` : "not measured"}</dd></div>
-              <div><dt>Digest</dt><dd>{result.digest ? shortDigest(result.digest) : "none"}</dd></div>
-              <div><dt>Ollama</dt><dd>{result.ollama_version ?? "unknown"}</dd></div>
+              {result.tokens_per_second !== null && <div><dt>Speed</dt><dd>{result.tokens_per_second} tokens/s</dd></div>}
+              {result.digest && <div><dt>Digest</dt><dd>{shortDigest(result.digest)}</dd></div>}
+              {result.ollama_version && <div><dt>Ollama</dt><dd>{result.ollama_version}</dd></div>}
             </dl>
           )}
         </>

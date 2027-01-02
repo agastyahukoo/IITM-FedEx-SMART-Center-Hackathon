@@ -1,0 +1,29 @@
+/* In the title row, on the side where the system has no window buttons */
+.demo {
+  position: fixed;
+  top: 0;
+  left: 18px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--top);
+  color: var(--ink-faint);
+}
+:global(html.mac) .demo {
+  right: 18px;
+  left: auto;
+}
+.demo strong {
+  margin-right: 5px;
+  color: var(--warn);
+}
+@media (max-width: 860px) {
+  .demo {
+    top: auto;
+    bottom: 0;
+  }
+  .demo span {
+    display: none;
+  }
+}

@@ -38,15 +38,19 @@
   transition: color 0.2s;
 }
 .screen > header i {
-  display: grid;
-  place-items: center;
-  width: 19px;
-  height: 19px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--raised);
-  font-size: 0.786rem;
+  font-size: 11px;
   font-style: normal;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
+  line-height: 1;
   transition: background 0.2s;
 }
 .screen > header li[aria-current] {

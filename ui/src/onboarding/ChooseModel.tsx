@@ -81,8 +81,8 @@ export function ChooseModel({ catalogue, hardware, status, loading, offline, sel
       next={{ label: "Continue", onClick: onNext, disabled: !selected || !engine }}
     >
       {!engine && status && (
-        <Notice title={engineState(status) === "missing" ? "One step first: install Ollama" : engineState(status) === "starting" ? "Ollama is starting" : "Start Ollama first"} action={<EngineActions status={status} onChange={onRetry} primary />}>
-          It is free and runs the models. This page continues by itself.
+        <Notice title={engineState(status) === "missing" ? "Ollama is missing" : engineState(status) === "starting" ? "The model runner is starting" : "Start the model runner first"} action={<EngineActions status={status} onChange={onRetry} primary />}>
+          {engineState(status) === "missing" ? "It runs the models on this computer, and it is free." : "Tracer runs the models on this computer with Ollama."} This page continues by itself.
         </Notice>
       )}
       {shortBy !== null && (

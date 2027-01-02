@@ -4,6 +4,7 @@ import type {
   ActiveProfile,
   ActiveState,
   BrowseItem,
+  BrowseSort,
   Channel,
   Catalogue,
   Connections,
@@ -74,8 +75,13 @@ export const modelsApi = {
   removeChannel: (id: string) => call<{ channels: Channel[] }>(`/models/notifications/${id}`, { method: "DELETE" }),
   remove: (name: string) =>
     call<{ deleted: string }>(`/models/installed?name=${encodeURIComponent(name)}`, { method: "DELETE" }),
-  browse: (source: string, query: string) =>
-    call<{ items: BrowseItem[] }>(`/models/browse?source=${source}&q=${encodeURIComponent(query)}`),
+  eject: async (name: string) => {
+    const done = await call<{ freed: boolean }>("/models/installed/eject", post({ name }));
+    window.dispatchEvent(new Event(CHANGED));
+    return done;
+  },
+  browse: (source: string, query: string, sort: BrowseSort) =>
+    call<{ items: BrowseItem[] }>(`/models/browse?source=${source}&sort=${sort}&q=${encodeURIComponent(query)}`),
   variants: (source: string, ref: string) =>
     call<{ items: BrowseItem[] }>(`/models/browse/variants?source=${source}&ref=${encodeURIComponent(ref)}`),
   runSample: async () => {

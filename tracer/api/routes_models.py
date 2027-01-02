@@ -394,6 +394,13 @@ async def set_active(
     return await forward(request, "POST", "/active", principal, json=body.model_dump(exclude_defaults=True))
 
 
+@router.post("/models/installed/eject", dependencies=Locked)
+async def eject_model(
+    body: NameIn, request: Request, principal: Annotated[Principal, Depends(require_admin)]
+) -> Response:
+    return await forward(request, "POST", "/installed/eject", principal, json={"name": body.name})
+
+
 @router.delete("/models/installed", dependencies=Locked)
 async def delete_model(
     name: ModelName, request: Request, principal: Annotated[Principal, Depends(require_admin)]

@@ -69,6 +69,7 @@ MUTATIONS = [
     ("POST", "/api/v1/models/verifications", {"name": "qwen3:8b"}),
     ("POST", "/api/v1/models/active", {"name": "qwen3:8b"}),
     ("DELETE", "/api/v1/models/installed?name=qwen3:8b", None),
+    ("POST", "/api/v1/models/installed/eject", {"name": "qwen3:8b"}),
     ("PUT", "/api/v1/setup/state", {"step": 2}),
     ("POST", "/api/v1/setup/reviewer", {"username": "newbie", "password": "long enough pw"}),
     ("POST", "/api/v1/setup/complete", None),

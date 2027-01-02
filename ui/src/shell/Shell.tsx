@@ -51,7 +51,7 @@ export function Shell({ session, route, onSignOut, children }: Props) {
   }, [places]);
   const [settings] = places.slice(-1);
   const link = (place: Place) => (
-    <a key={place.path} href={"#" + place.path} aria-label={place.label} aria-current={within(place.path, route) ? "page" : undefined}>
+    <a key={place.path} href={"#" + place.path} title={folded ? place.label : undefined} aria-label={place.label} aria-current={within(place.path, route) ? "page" : undefined}>
       {place.icon}
       <span>{place.label}</span>
     </a>
@@ -76,10 +76,9 @@ export function Shell({ session, route, onSignOut, children }: Props) {
       }}>
         Skip to content
       </a>
-      {folded && fold}
       <header className="rail">
         <div className="rail-top">
-          {!folded && fold}
+          {fold}
           <button type="button" className="icon-btn" aria-label="Search" title={`Search (${shortcut("K")})`} onClick={() => setSearching(true)}>
             <Search size={16} aria-hidden="true" />
           </button>

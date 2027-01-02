@@ -66,8 +66,8 @@ export function Notifications() {
   };
   return (
     <section aria-labelledby="notify-title">
-      <h2 id="notify-title">Notifications</h2>
-      <p className="muted">Tell a team when a report is ready. A webhook can open a ticket in Jira, ServiceNow or any other system.</p>
+      <h2 id="notify-title">For your team</h2>
+      <p className="muted">Tell Slack, Teams or another system when a report is ready. A webhook can open a ticket in Jira, ServiceNow or any other system.</p>
       {problem && <Notice kind="error" title="That did not work">{problem}</Notice>}
       {!channels && !problem && <Spinner label="Loading notifications" />}
       {channels && channels.length > 0 && (

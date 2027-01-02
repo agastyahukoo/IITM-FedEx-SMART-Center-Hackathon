@@ -101,3 +101,37 @@
   color: var(--ink-faint);
   overflow-wrap: anywhere;
 }
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ways button {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 11px 14px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.ways button:hover {
+  background: var(--raised);
+}
+.ways button[aria-pressed="true"] {
+  border-color: var(--select-strong);
+  background: var(--raised);
+}
+.ways strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ways strong svg {
+  color: var(--good);
+}
+.ways small {
+  color: var(--ink-faint);
+}

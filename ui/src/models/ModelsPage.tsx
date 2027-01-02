@@ -1,27 +1,27 @@
-import { ChevronRight, RefreshCw, Search } from "lucide-react";
+import { ArrowRight, CircleArrowUp, RefreshCw, Search, X } from "lucide-react";
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "../components/Button";
 import { ModelLogo } from "../components/ModelLogo";
 import { Notice } from "../components/Notice";
-import { Spinner } from "../components/Spinner";
+import { ProgressBar } from "../components/ProgressBar";
 import { Page } from "../shell/Page";
 import { ActiveCard } from "./ActiveCard";
 import { modelsApi, problemText } from "./api";
 import { DeleteDialog } from "./DeleteDialog";
 import { EngineActions, engineState } from "./Engine";
+import { Finder } from "./Finder";
 import { useFlow } from "./flow";
-import { familyOf, formatGigabytes } from "./format";
-import type { Getting } from "./GetButton";
+import { familyOf, formatBytes, formatEta, formatGigabytes, formatSpeed, isRunning } from "./format";
+import { GetButton, type Getting } from "./GetButton";
 import { useDownloads, useModelData } from "./hooks";
-import { FoundSheet, ModelSheet } from "./ModelSheet";
-import { kindOf, serviceOf } from "./services";
+import { FoundDetails, ModelDetails, ModelSheet } from "./ModelSheet";
+import { kindOf, PROVIDERS } from "./services";
 import { Sheet } from "./Sheet";
-import { AgentPanel, answering, connected, ServersPanel, ServicePanel } from "./Sources";
-import { StoreCard } from "./StoreCard";
+import { answering, ProviderPanel, providerState, ServersPanel } from "./Sources";
+import { about, StoreCard } from "./StoreCard";
 import { Toast } from "./Toast";
-import type { ActiveState, BrowseItem, CatalogModel, Hardware, ServiceStatus } from "./types";
+import type { ActiveState, CatalogModel, Hardware, ServiceStatus } from "./types";
 import { useSources, type SourceData } from "./useSources";
-import { useStoreSearch } from "./useStoreSearch";
 import { fromCatalogue, fromInstalled, type CardModel } from "./view";
 import styles from "./Store.module.css";
 
@@ -68,48 +68,32 @@ interface Tile {
   on: boolean;
 }
 
-export function tilesOf({ agents, connections, servers }: SourceData, active: ActiveState | null): Tile[] {
+export function tilesOf(data: SourceData, active: ActiveState | null): Tile[] {
   const using = active?.active?.provider;
-  const found = servers?.servers.filter(answering) ?? [];
+  const found = data.servers?.servers.filter(answering) ?? [];
+  const servers: Tile = {
+    id: "servers",
+    vendor: found[0] ? kindOf(found[0]).vendor : "llamacpp",
+    label: found.length === 1 && found[0] ? kindOf(found[0]).label : "Model servers",
+    on: found.length > 0,
+    said: found.some((s) => s.server_id === using) ? "In use" : found.length ? (found.length === 1 ? "Running" : `${found.length} running`) : "llama.cpp, vLLM, LM Studio",
+  };
   return [
-    ...agents.map((a) => ({
-      id: a.provider,
-      vendor: serviceOf(a.provider)?.vendor ?? a.provider,
-      label: a.label,
-      on: a.allowed && a.signed_in,
-      said: using === a.provider ? "In use" : !a.installed ? "Not installed" : !a.signed_in ? "Sign in needed" : a.allowed ? "Connected" : "Ready to connect",
-    })),
-    ...connections
-      .filter((c) => c.needs_key)
-      .map((c) => ({
-        id: c.connection_id,
-        vendor: serviceOf(c.connection_id)?.vendor ?? c.label,
-        label: c.connection_id === "anthropic" ? "Claude API" : c.label,
-        on: connected(c),
-        said: using === c.connection_id ? "In use" : c.blocked ? "Not available" : connected(c) ? "Connected" : "Needs a key",
-      })),
-    ...(servers
-      ? [
-          {
-            id: "servers",
-            vendor: found[0] ? kindOf(found[0]).vendor : "llamacpp",
-            label: found.length === 1 && found[0] ? kindOf(found[0]).label : "Model servers",
-            on: found.length > 0,
-            said: found.some((s) => s.server_id === using) ? "In use" : found.length ? `${found.length === 1 ? "Running" : `${found.length} running`}` : "llama.cpp, vLLM",
-          },
-        ]
-      : []),
+    ...PROVIDERS.map((p) => ({ provider: p, state: providerState(data, p, using) }))
+      .filter(({ state }) => state.offered)
+      .map(({ provider, state }) => ({ id: provider.id, vendor: provider.vendor, label: provider.label, on: state.on, said: state.said })),
+    ...(data.servers ? [servers] : []),
   ];
 }
 
 export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: string) => void }) {
   const data = useModelData();
   const sources = useSources(data.status !== null);
-  const [words, setWords] = useState("");
+  const [finding, setFinding] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
-  const [item, setItem] = useState<BrowseItem | null>(null);
+  const [ejecting, setEjecting] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<CardModel | null>(null);
   const [removing, setRemoving] = useState(false);
@@ -146,7 +130,6 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
       : engine !== "running"
         ? "Ollama has to run before a model can be downloaded."
         : null;
-  const found = useStoreSearch(words, !offline && permitted("model_search"));
 
   const catalogue = data.catalogue?.models ?? [];
   const picks = data.catalogue?.recommendations ?? { best: null, faster: null, higher_quality: null };
@@ -155,29 +138,41 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
     const order = (card: CardModel) => Object.values(SLOT_LABEL).indexOf(card.badge ?? "") >>> 0;
     return catalogue.map((model) => fromCatalogue(model, data.installed, slotFor(model, picks))).sort((a, b) => order(a) - order(b));
   }, [catalogue, data.installed, picks]);
-  const wanted = words.trim().toLowerCase();
-  const matches = (card: CardModel) => `${card.display} ${card.name} ${card.family}`.toLowerCase().includes(wanted);
-  const offered = shelf.filter((card) => !card.installed && matches(card));
-  const fitting = offered.filter((card) => card.fit?.verdict !== "wont_fit");
-  const tooLarge = offered.filter((card) => card.fit?.verdict === "wont_fit");
-  const mine = installed.filter(matches);
-  const open = [...installed, ...shelf].find((card) => card.name === opened);
+  const offered = shelf.filter((card) => !card.installed && card.fit?.verdict !== "wont_fit");
+  const suggested = offered.slice(0, 3);
+  const everything = [...installed, ...shelf.filter((card) => !card.installed)];
+  const open = everything.find((card) => card.name === opened);
 
   const failed = flow.work?.phase === "failed" && !flow.work.target.provider ? flow.work.target.name : null;
   useEffect(() => {
-    if (failed) setOpened(failed);
+    if (!failed) return;
+    setFinding(false);
+    setOpened(failed);
   }, [failed]);
   const getting: Getting = {
     locked,
     blocked,
     download: downloads.download,
     work: flow.work,
-    onBlocked: offline ? undefined : (model) => setOpened(model.name),
+    onBlocked: offline || finding ? undefined : (model) => setOpened(model.name),
     onGet: (model) => void downloads.start(model.name),
     onCancel: () => void downloads.cancel(),
     onUse: (model) => void flow.use({ name: model.name, display: model.display }, model.verified),
   };
   const sheet = { status: data.status, engineReady: engine === "running", onEngine: () => void reload(), getting };
+  const eject = async (model: { name: string; display: string; held: number }) => {
+    setEjecting(model.name);
+    setProblem(null);
+    try {
+      await modelsApi.eject(model.name);
+      setMessage(`${model.display} was ejected. ${formatBytes(model.held)} of memory is free again.`);
+      await reload();
+    } catch (error) {
+      setProblem(problemText(error));
+    } finally {
+      setEjecting(null);
+    }
+  };
   const confirmDelete = async () => {
     if (!deleting) return;
     setRemoving(true);
@@ -204,17 +199,11 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
       setRunningSample(false);
     }
   };
-  const cards = (models: CardModel[]) => (
-    <div className={styles.grid}>
-      {models.map((model) => (
-        <StoreCard key={model.key} model={model} onOpen={() => setOpened(model.name)} {...getting} />
-      ))}
-    </div>
-  );
   const tiles = tilesOf(sources.data, data.active);
+  const provider = PROVIDERS.find((p) => p.id === source);
   const tile = tiles.find((t) => t.id === source);
-  const agent = sources.data.agents.find((a) => a.provider === source);
-  const service = sources.data.connections.find((c) => c.connection_id === source);
+  const loaded = installed.find((m) => m.held > 0 && m.active);
+  const job = isRunning(downloads.download) ? downloads.download : null;
   const change = async () => {
     await Promise.all([look(), reload()]);
   };
@@ -224,10 +213,10 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
       title="Models"
       className={styles.page}
       actions={
-        <label className="search">
+        <button type="button" className={styles.find} onClick={() => setFinding(true)}>
           <Search size={15} aria-hidden="true" />
-          <input type="search" aria-label="Search models" placeholder="Search for a model" value={words} onChange={(event) => setWords(event.target.value)} />
-        </label>
+          Search for a model
+        </button>
       }
     >
       {locked && (
@@ -246,27 +235,34 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
         </Notice>
       )}
       {(problem ?? downloads.error) && <Notice kind="error" title="That did not work">{problem ?? downloads.error}</Notice>}
-      {!wanted && <ActiveCard state={data.active} onRunSample={data.active?.active ? () => void runSample() : undefined} runningSample={runningSample} />}
-      {!wanted && !sources.loaded && !data.problem && (
+      <ActiveCard
+        state={data.active}
+        onRunSample={data.active?.active ? () => void runSample() : undefined}
+        runningSample={runningSample}
+        held={locked ? 0 : loaded?.held}
+        onEject={loaded && (() => void eject(loaded))}
+        ejecting={loaded !== undefined && ejecting === loaded.name}
+      />
+      {!sources.loaded && !data.problem && (
         <section aria-hidden="true">
           <header>
-            <h2>Use what you already have</h2>
+            <h2>Claude, OpenAI and other services</h2>
           </header>
-          <div className={styles.sources} style={{ "--row": 6, "--half": 3 } as CSSProperties}>
-            {[0, 1, 2, 3, 4, 5].map((n) => (
+          <div className={styles.sources} style={{ "--row": 4, "--half": 2 } as CSSProperties}>
+            {[0, 1, 2, 3].map((n) => (
               <div key={n} className={styles.skeleton} />
             ))}
           </div>
         </section>
       )}
-      {!wanted && sources.loaded && tiles.length > 0 && (
-        <section aria-label="Use what you already have">
+      {sources.loaded && tiles.length > 0 && (
+        <section aria-label="Claude, OpenAI and other services">
           <header>
-            <h2>Use what you already have</h2>
+            <h2>Claude, OpenAI and other services</h2>
           </header>
           <ul
             className={styles.sources}
-            style={{ "--row": Math.max(tiles.length, 4), "--half": tiles.length % 3 ? 2 : 3 } as CSSProperties}
+            style={{ "--row": tiles.length, "--half": tiles.length % 2 && tiles.length > 1 ? 3 : 2 } as CSSProperties}
           >
             {tiles.map((t) => (
               <li key={t.id}>
@@ -280,75 +276,90 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
           </ul>
         </section>
       )}
-      {mine.length > 0 && (
+      {(installed.length > 0 || job) && (
         <section aria-label="On this computer">
           <header>
             <h2>On this computer</h2>
+            <p>{machineOf(data.hardware)}</p>
           </header>
-          {cards(mine)}
+          <ul className={styles.mine}>
+            {job && !installed.some((m) => m.name === job.name) && (
+              <li>
+                <ModelLogo family={familyOf(job.name)} size={36} />
+                <div className={styles.coming}>
+                  <strong>{everything.find((m) => m.name === job.name)?.display ?? job.name}</strong>
+                  <ProgressBar percent={job.percent} label={`Downloading ${job.name}`} />
+                  <small>{job.total_bytes ? `${formatBytes(job.completed_bytes)} of ${formatBytes(job.total_bytes)} · ${formatSpeed(job.speed_bps)} · ${formatEta(job.eta_s)}` : job.phase}</small>
+                </div>
+                <button type="button" className="icon-btn" aria-label={`Cancel the download of ${job.name}`} onClick={() => void downloads.cancel()}>
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </li>
+            )}
+            {installed.map((model) => (
+              <li key={model.key} aria-label={model.display}>
+                <ModelLogo family={model.family} size={36} />
+                <div>
+                  <button type="button" onClick={() => setOpened(model.name)}>
+                    <strong>{model.display}</strong>
+                  </button>
+                  <small>
+                    {model.held > 0 && <em>{formatBytes(model.held)} in memory</em>}
+                    {about(model)}
+                  </small>
+                </div>
+                <span className={styles.get}>
+                  {model.held > 0 && !locked && (
+                    <Button size="sm" variant="ghost" icon={<CircleArrowUp size={15} aria-hidden="true" />} busy={ejecting === model.name} onClick={() => void eject(model)} aria-label={`Eject ${model.display}`}>
+                      Eject
+                    </Button>
+                  )}
+                  <GetButton model={model} {...getting} />
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
-      <section aria-label="Download to this computer">
+      <section aria-label="Suggested for this computer">
         <header>
-          <h2>{wanted ? "Recommended by Tracer" : "Download to this computer"}</h2>
-          <p>{machineOf(data.hardware)}</p>
+          <h2>Suggested for this computer</h2>
+          <button type="button" className={`link ${styles.all}`} onClick={() => setFinding(true)}>
+            Browse all models
+            <ArrowRight size={14} aria-hidden="true" />
+          </button>
         </header>
         {data.status && engine !== "running" && !offline && !locked && <EngineNotice status={data.status} onChange={() => void reload()} />}
         {data.loading ? (
           <div className={styles.grid} aria-busy="true" aria-label="Loading models">
-            {[0, 1, 2, 3].map((n) => (
+            {[0, 1, 2].map((n) => (
               <div key={n} className={styles.skeleton} />
             ))}
           </div>
+        ) : suggested.length ? (
+          <div className={styles.grid}>
+            {suggested.map((model) => (
+              <StoreCard key={model.key} model={model} onOpen={() => setOpened(model.name)} {...getting} />
+            ))}
+          </div>
         ) : (
-          cards(fitting)
-        )}
-        {!data.loading && !offered.length && <p className="muted">{wanted ? "No recommended model matches." : "Every recommended model is on this computer."}</p>}
-        {tooLarge.length > 0 && (
-          <details className={styles.large} open={Boolean(wanted) && !fitting.length}>
-            <summary>
-              {tooLarge.length} {tooLarge.length === 1 ? "model is" : "models are"} too large for this computer
-            </summary>
-            {cards(tooLarge)}
-          </details>
+          <p className="muted">{shelf.some((card) => card.installed) ? "The best models for this computer are already on it." : "None of Tracer's own models fits the free memory. Search for a smaller one, or use a service above."}</p>
         )}
       </section>
-      {wanted.length > 1 && !offline && (
-        <section aria-label="More models">
-          <header>
-            <h2>More from Ollama and Hugging Face</h2>
-          </header>
-          {!permitted("model_search") && <p className="muted">Searching other libraries is turned off in Settings.</p>}
-          {found.looking && !found.items.length && <Spinner label="Searching" />}
-          {found.problem && <Notice kind="error" title="The search did not work">{found.problem}</Notice>}
-          {!found.looking && !found.problem && !found.items.length && permitted("model_search") && <p className="muted">Nothing else matches.</p>}
-          {found.items.length > 0 && (
-            <ul className={styles.found} aria-label="Search results">
-              {found.items.map((result) => (
-                <li key={`${result.source}/${result.name ?? result.repo ?? result.title}`}>
-                  <button type="button" onClick={() => setItem(result)}>
-                    <ModelLogo family={familyOf(result.repo ?? result.name ?? result.title)} size={34} />
-                    <span>
-                      {result.title}
-                      <small>
-                        {result.source === "huggingface" ? "Hugging Face" : "Ollama library"}
-                        {result.downloads !== undefined && ` · ${result.downloads.toLocaleString()} downloads`}
-                      </small>
-                    </span>
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+      {finding && (
+        <Finder
+          shelf={everything}
+          closed={offline ? "Searching online is off in offline mode." : permitted("model_search") ? null : "Searching online is turned off under Settings, Network."}
+          machine={machineOf(data.hardware)}
+          onClose={() => setFinding(false)}
+          pickDetails={(model) => <ModelDetails model={model} hardware={data.hardware} flow={flow} onDelete={setDeleting} onEject={(m) => void eject(m)} {...sheet} />}
+          foundDetails={(item) => <FoundDetails item={item} installed={data.installed} {...sheet} />}
+        />
       )}
-      {open && <ModelSheet model={open} hardware={data.hardware} flow={flow} onDelete={setDeleting} onClose={() => setOpened(null)} {...sheet} />}
-      {item && <FoundSheet key={item.name ?? item.repo} item={item} installed={data.installed} onClose={() => setItem(null)} {...sheet} />}
+      {open && <ModelSheet model={open} hardware={data.hardware} flow={flow} onDelete={setDeleting} onEject={(m) => void eject(m)} onClose={() => setOpened(null)} {...sheet} />}
       {tile && (
-        <Sheet open logo={<ModelLogo family={tile.vendor} size={56} />} title={tile.label} note={service?.purpose ?? "Runs models on this computer or in your network"} onClose={() => setSource(null)}>
-          {agent && <AgentPanel agent={agent} flow={flow} locked={locked} onChange={change} />}
-          {!agent && service && <ServicePanel service={service} flow={flow} locked={locked} onChange={change} />}
+        <Sheet open logo={<ModelLogo family={tile.vendor} size={48} />} title={tile.label} note={provider?.note ?? "Runs models on this computer or in your network"} onClose={() => setSource(null)}>
+          {provider && <ProviderPanel provider={provider} sources={sources.data} using={data.active?.active?.provider} flow={flow} locked={locked} onChange={change} />}
           {source === "servers" && sources.data.servers && <ServersPanel found={sources.data.servers} flow={flow} locked={locked} onChange={change} />}
         </Sheet>
       )}
@@ -366,8 +377,8 @@ export function ModelsPage({ onOpenIncident }: { onOpenIncident: (incidentId: st
 function EngineNotice({ status, onChange }: { status: ServiceStatus; onChange: () => void }) {
   const state = engineState(status);
   return (
-    <Notice title={state === "missing" ? "One step first: install Ollama" : state === "starting" ? "Ollama is starting" : "Start Ollama to download models"} action={<EngineActions status={status} onChange={onChange} primary />}>
-      It is free and runs models on this computer.
+    <Notice title={state === "missing" ? "Ollama is missing" : state === "starting" ? "The model runner is starting" : "Start the model runner first"} action={<EngineActions status={status} onChange={onChange} primary />}>
+      {state === "missing" ? "It runs the models on this computer, and it is free." : "Tracer runs the models on this computer with Ollama."}
     </Notice>
   );
 }

@@ -27,6 +27,12 @@ class InstalledModel:
     remote: str | None = None
 
 
+@dataclass(frozen=True)
+class LoadedModel:
+    size_bytes: int
+    gpu_share: float
+
+
 def unreachable(error: Exception) -> str:
     if isinstance(error, httpx.ConnectError):
         return NOT_RUNNING
@@ -95,6 +101,25 @@ class OllamaAdmin:
                 )
             )
         return found
+
+    async def loaded(self) -> dict[str, LoadedModel]:
+        """The models that hold memory now."""
+        found = {}
+        for item in (await self.get_json("/api/ps")).get("models") or []:
+            size = int(item.get("size", 0))
+            share = int(item.get("size_vram", 0)) / size if size else 0.0
+            found[str(item.get("name", ""))] = LoadedModel(size, round(min(share, 1.0), 2))
+        return found
+
+    async def eject(self, name: str) -> None:
+        """Give the memory of a model back. Ollama first finishes the answer it is writing."""
+        try:
+            response = await self.client.post(
+                "/api/generate", json={"model": name, "keep_alive": 0}, timeout=30
+            )
+            response.raise_for_status()
+        except httpx.HTTPError as error:
+            raise OllamaError(unreachable(error)) from error
 
     async def delete(self, name: str) -> None:
         try:

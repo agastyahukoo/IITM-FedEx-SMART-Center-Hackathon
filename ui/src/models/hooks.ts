@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { rehearsing } from "../api";
 import { modelsApi, problemText } from "./api";
+import { notice } from "../window/notices";
 import { isRunning } from "./format";
 import type {
   ActiveState,
@@ -23,6 +25,8 @@ export interface ModelData {
 }
 
 const PATIENCE_MS = 30000;
+const MEMORY_MS = 6000;
+const REHEARSAL_MS = 120;
 
 export function useModelData(enabled = true): ModelData {
   const [active, setActive] = useState<ActiveState | null>(null);
@@ -64,6 +68,15 @@ export function useModelData(enabled = true): ModelData {
     const timer = setTimeout(() => void reload(), Date.now() - began.current < PATIENCE_MS ? 1000 : 4000);
     return () => clearTimeout(timer);
   }, [missed, status, reload]);
+  // A model is loaded and let go by itself, so the memory it holds is looked at again while the page is open.
+  const runs = Boolean(status?.ollama_reachable);
+  useEffect(() => {
+    if (!enabled || !runs) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") void modelsApi.installed().then(setInstalled).catch(() => undefined);
+    }, MEMORY_MS);
+    return () => clearInterval(timer);
+  }, [enabled, runs]);
   const waiting = status !== null && !status.ollama_reachable;
   useEffect(() => {
     if (!waiting) return;
@@ -124,19 +137,21 @@ export function useDownloads(onComplete: (name: string) => void, preferName?: st
 
   useEffect(() => {
     if (!id) return;
-    const source = new EventSource(`/api/v1/models/downloads/${id}/events`);
+    const source = rehearsing() ? null : new EventSource(`/api/v1/models/downloads/${id}/events`);
     const accept = (job: Download) => {
       setDownload(job);
       if (!isRunning(job)) {
-        source.close();
-        if (job.state === "complete" && completed.current !== job.download_id) {
-          completed.current = job.download_id;
+        stop();
+        if (completed.current === job.download_id) return;
+        completed.current = job.download_id;
+        if (job.state === "failed") notice("downloads", "The download did not finish", job.name, "/models");
+        if (job.state === "complete") {
+          notice("downloads", "A model has arrived", `${job.name} is on this computer. Tracer tests it next.`, "/models");
           notify.current(job.name);
         }
       }
     };
-    source.onmessage = (event: MessageEvent<string>) => accept(JSON.parse(event.data) as Download);
-    source.onerror = () => {
+    const look = () => {
       void modelsApi
         .downloads()
         .then((jobs) => {
@@ -145,7 +160,15 @@ export function useDownloads(onComplete: (name: string) => void, preferName?: st
         })
         .catch(() => undefined);
     };
-    return () => source.close();
+    const timer = source ? 0 : window.setInterval(look, REHEARSAL_MS);
+    const stop = () => {
+      source?.close();
+      window.clearInterval(timer);
+    };
+    if (!source) return stop;
+    source.onmessage = (event: MessageEvent<string>) => accept(JSON.parse(event.data) as Download);
+    source.onerror = look;
+    return stop;
   }, [id]);
 
   const start = useCallback(async (name: string) => {

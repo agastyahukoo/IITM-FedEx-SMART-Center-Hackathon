@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useReturnFocus } from "../components/useReturnFocus";
 import styles from "./Sheet.module.css";
 
-/** A panel at the side for one model or service, so the store behind it stays in place. */
+/** A window in the middle for one model or company. It covers nothing of the title row. */
 export function Sheet({ open, logo, title, note, onClose, children }: { open: boolean; logo: ReactNode; title: string; note: string; onClose: () => void; children: ReactNode }) {
   const focus = useReturnFocus();
   return (

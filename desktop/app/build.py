@@ -7,6 +7,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tarfile
 import urllib.request
 import zipfile
 from dataclasses import dataclass
@@ -20,6 +21,8 @@ PYTHON = "3.12.13"
 RUNTIME = "msvc-runtime==14.51.36231"
 RUNTIME_FILES = ("msvcp140.dll", "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll")
 PROGRAMS = {"postgres", "initdb", "pg_ctl"}
+OLLAMA = "0.40.26"
+OLLAMA_FILES = f"https://github.com/ollama/ollama/releases/download/v{OLLAMA}"
 
 
 @dataclass(frozen=True)
@@ -30,6 +33,7 @@ class System:
     python: str
     wheels: str
     postgres: tuple[str, str]
+    ollama: tuple[str, str]
     library: str
     shared: str
     unused: tuple[str, ...]
@@ -44,6 +48,10 @@ SYSTEMS = {
             "https://get.enterprisedb.com/postgresql/postgresql-17.6-1-windows-x64-binaries.zip",
             "d378882abd001a186735acd6f6ba716bca6ccd192e800412d4fd15ed25376b3e",
         ),
+        (
+            f"{OLLAMA_FILES}/ollama-windows-amd64.zip",
+            "29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891",
+        ),
         "Lib",
         ".dll",
         ("tcl", "include", "libs", "Scripts"),
@@ -55,6 +63,10 @@ SYSTEMS = {
         (
             "https://get.enterprisedb.com/postgresql/postgresql-17.6-1-osx-binaries.zip",
             "5afb85f5d764176bb00a527cfc5dd9127b9f8efaa33f5a9afbedbf6ceb985fcc",
+        ),
+        (
+            f"{OLLAMA_FILES}/ollama-darwin.tgz",
+            "9398294c675959cbe0e01aa87682dc01efd36a38d307eaa7ce1ba4bae040ab3c",
         ),
         "lib/python3.12",
         ".dylib",
@@ -175,6 +187,25 @@ def add_postgres(cache: Path, system: System) -> None:
                 unpack(archive, entry)
 
 
+def add_ollama(cache: Path, system: System) -> None:
+    """The program that runs open models, so that nobody has to install it first.
+
+    Its CUDA libraries take 1.7 GB, more than an installer can hold. The Vulkan ones take 10 MB and
+    use NVIDIA, AMD and Intel cards. An Ollama that the person installed is preferred, CUDA and all.
+    """
+    target, path = PAYLOAD / "ollama", fetched(*system.ollama, cache)
+    target.mkdir()
+    shutil.copy2(HERE / "OLLAMA-LICENSE.txt", target / "LICENSE.txt")
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            files = [e for e in archive.infolist() if not e.filename.startswith("lib/ollama/cuda")]
+            archive.extractall(target, files)
+        return
+    with tarfile.open(path) as archive:
+        members = [e for e in archive.getmembers() if not PurePosixPath(e.name).name.startswith("._")]
+        archive.extractall(target, members, filter="data")
+
+
 def add_tracer() -> None:
     app = PAYLOAD / "app"
     skipped = shutil.ignore_patterns("__pycache__", "*.pyc")
@@ -192,6 +223,7 @@ def add_tracer() -> None:
 def add_notices(system: System) -> None:
     lines = ["Tracer includes the software below. Each part keeps its own licence.", ""]
     lines += [f"Python {PYTHON}: Python Software Foundation License", "PostgreSQL 17: PostgreSQL Licence"]
+    lines.append(f"Ollama {OLLAMA}: MIT. Its licence and those of its parts are in the ollama folder")
     if system.shared == ".dll":
         lines.append("Microsoft Visual C++ runtime files: Microsoft redistributable terms")
     lines.append("")
@@ -229,6 +261,7 @@ def main() -> None:
     shutil.rmtree(PAYLOAD, ignore_errors=True)
     PAYLOAD.mkdir()
     add_postgres(args.cache, system)
+    add_ollama(args.cache, system)
     add_python(args.cache.resolve(), system)
     add_tracer()
     compile_all(system)

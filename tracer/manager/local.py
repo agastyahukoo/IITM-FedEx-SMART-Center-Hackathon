@@ -16,6 +16,7 @@ LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 
 class Started(Protocol):
     def poll(self) -> int | None: ...
+    def terminate(self) -> None: ...
 
 
 Launch = Callable[[list[str], dict[str, str]], Started]
@@ -47,6 +48,8 @@ def places(environment: Mapping[str, str]) -> list[Path]:
 
 
 class LocalOllama:
+    """An Ollama the person installed, or else the one that comes with the desktop app."""
+
     def __init__(
         self,
         url: str,
@@ -54,11 +57,13 @@ class LocalOllama:
         environment: Mapping[str, str] | None = None,
         launch: Launch = launch_quietly,
         which: Callable[[str], str | None] = shutil.which,
+        own: Path | None = None,
     ) -> None:
         self.url = url
         self.environment = dict(os.environ if environment is None else environment)
         self.launch = launch
         self.which = which
+        self.own = own
         self.managed = managed and urlsplit(url).hostname in LOOPBACK
         self.running: Started | None = None
 
@@ -68,6 +73,8 @@ class LocalOllama:
         known = next((path for path in places(self.environment) if path.is_file()), None)
         if known is None and (listed := self.which("ollama")):
             known = Path(listed)
+        if known is None and self.own is not None and self.own.is_file():
+            known = self.own
         return known
 
     def state(self, reachable: bool) -> str:
@@ -89,8 +96,16 @@ class LocalOllama:
             }
             address = urlsplit(self.url)
             environment["OLLAMA_HOST"] = f"{address.hostname}:{address.port or 11434}"
+            if program == self.own:
+                # The app carries the Vulkan parts, which reach NVIDIA, AMD and Intel cards alike.
+                environment.setdefault("OLLAMA_VULKAN", "1")
             self.running = self.launch([str(program), "serve"], environment)
         return True
+
+    def stop(self) -> None:
+        """End only what this service started itself."""
+        if self.running is not None and self.running.poll() is None:
+            self.running.terminate()
 
     def install_page(self) -> str:
         return INSTALL_PAGES.get(sys.platform, "https://ollama.com/download")

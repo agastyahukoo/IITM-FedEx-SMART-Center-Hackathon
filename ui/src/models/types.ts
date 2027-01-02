@@ -76,6 +76,8 @@ export interface InstalledModel {
   catalogued: boolean;
   verification: VerificationSummary | null;
   active: boolean;
+  /** The memory it holds now, or null when it is only on the disk. */
+  loaded?: { size_bytes: number; gpu_share: number } | null;
 }
 
 export interface ActiveProfile {
@@ -269,7 +271,16 @@ export interface BrowseItem {
   likes?: number;
   fit?: Fit | null;
   verified: boolean;
+  summary?: string;
+  updated?: string | null;
+  /** Billions of parameters of each size it comes in. */
+  parameters_b?: number[];
+  abilities?: string[];
+  /** Whether at least one size runs on this computer. Null when its sizes are not known. */
+  fits?: boolean | null;
 }
+
+export type BrowseSort = "downloads" | "likes" | "updated";
 
 export interface SetupStatus {
   eval_locked: boolean;

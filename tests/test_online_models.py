@@ -321,6 +321,9 @@ class Running:
     def poll(self) -> int | None:
         return self.ended
 
+    def terminate(self) -> None:
+        self.ended = 0
+
 
 def test_an_installed_ollama_is_found_and_started_once(tmp_path: Path) -> None:
     program = tmp_path / "Programs/Ollama/ollama.exe"
@@ -346,3 +349,25 @@ def test_an_installed_ollama_is_found_and_started_once(tmp_path: Path) -> None:
     assert local.state(False) == "stopped" and local.start() and len(begun) == 2
     assert LocalOllama("http://ollama:11434", True, held, launch).start() is False
     assert LocalOllama("http://127.0.0.1:11434", False, held, launch).start() is False
+
+
+def test_the_ollama_that_comes_with_the_app_steps_in_when_none_is_installed(tmp_path: Path) -> None:
+    own, theirs = tmp_path / "app/ollama.exe", tmp_path / "Programs/Ollama/ollama.exe"
+    begun: list[tuple[list[str], dict[str, str]]] = []
+    running = Running()
+
+    def launch(command: list[str], environment: dict[str, str]) -> Running:
+        begun.append((command, environment))
+        return running
+
+    held = {"LOCALAPPDATA": str(tmp_path)}
+    local = LocalOllama("http://127.0.0.1:11434", True, held, launch, lambda _: None, own)
+    assert local.state(False) == "missing"
+    own.parent.mkdir()
+    own.touch()
+    assert local.start() and begun[0][0] == [str(own), "serve"] and begun[0][1]["OLLAMA_VULKAN"] == "1"
+    local.stop()
+    assert running.ended == 0
+    theirs.parent.mkdir(parents=True)
+    theirs.touch()
+    assert local.start() and begun[1][0] == [str(theirs), "serve"] and "OLLAMA_VULKAN" not in begun[1][1]

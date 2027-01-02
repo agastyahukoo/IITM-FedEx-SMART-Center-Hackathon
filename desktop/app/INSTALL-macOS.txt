@@ -5,8 +5,9 @@ Tracer for Macs with Apple silicon (macOS 12 or later)
    Go to System Settings, Privacy & Security, and choose "Open Anyway".
 3. Create the administrator account, choose an AI or "Rules only", then add a reviewer.
 
-Tracer works without AI. It can also use a model on this Mac through Ollama, llama.cpp
-or LM Studio, your own Claude Code or Codex, or a service with an API key.
+Tracer works without AI. It can also download a model and run it on this Mac: Ollama,
+which does that, is part of the app. Or connect Claude or OpenAI with your own plan or
+an API key, or a model server such as llama.cpp or LM Studio.
 
 Try it: sign in as the reviewer, choose Demo, Break the Demo Parcel Hub, and watch
 Tracer find the cause. File, Add a Folder of Exports reads your own files.

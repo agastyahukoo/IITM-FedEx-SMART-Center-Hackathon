@@ -21,6 +21,10 @@ export interface CardModel {
   unverifiedSource: boolean;
   facts: [string, string][];
   sizeGb: number | null;
+  /** Billions of parameters, when it is known. */
+  weight: number | null;
+  /** The memory it holds now, in bytes. Zero when it is only on the disk. */
+  held: number;
 }
 
 const FORMAT = { supported: "Supported", partial: "Partly supported", unknown: "Not known" } as const;
@@ -65,6 +69,8 @@ export function fromCatalogue(model: CatalogModel, installed: InstalledModel[], 
     unverifiedSource: false,
     facts: [...catalogueFacts(model), ...installedFacts(local)],
     sizeGb: model.size_gb,
+    weight: model.parameters_b,
+    held: local?.loaded?.size_bytes ?? 0,
   };
 }
 
@@ -96,6 +102,8 @@ export function fromInstalled(model: InstalledModel, catalogue: CatalogModel[]):
       ...installedFacts(model),
     ],
     sizeGb: model.size_bytes / 1e9,
+    weight: entry?.parameters_b ?? null,
+    held: model.loaded?.size_bytes ?? 0,
   };
 }
 
@@ -122,5 +130,22 @@ export function fromBrowse(item: BrowseItem, installed: InstalledModel[]): CardM
     unverifiedSource: true,
     facts: installedFacts(local),
     sizeGb: item.size_gb ?? null,
+    weight: null,
+    held: local?.loaded?.size_bytes ?? 0,
   };
+}
+
+const USUAL_TAG = /(?:^|:)(?:[\d.]+[bm]|Q4_K_M)$/i;
+const RANK = { gpu: 0, cpu: 1, wont_fit: 3 } as const;
+const rank = (card: CardModel) => (card.fit ? RANK[card.fit.verdict] : 2);
+
+/** The versions of one model, with the one to take first: the largest usual one that the graphics card holds. */
+export function orderVersions(cards: CardModel[]): { best: CardModel | null; ordered: CardModel[] } {
+  const largest = (from: CardModel[]) => [...from].sort((a, b) => (b.sizeGb ?? 0) - (a.sizeGb ?? 0))[0] ?? null;
+  const usable = cards.filter((c) => c.fit && c.fit.verdict !== "wont_fit" && c.fit.disk_ok);
+  const onCard = usable.filter((c) => c.fit?.verdict === "gpu");
+  const usual = onCard.filter((c) => USUAL_TAG.test(c.name));
+  const best = largest(usual) ?? largest(onCard) ?? largest(usable.filter((c) => USUAL_TAG.test(c.name))) ?? usable[0] ?? null;
+  const rest = cards.filter((c) => c !== best).sort((a, b) => rank(a) - rank(b));
+  return { best, ordered: best ? [best, ...rest] : rest };
 }

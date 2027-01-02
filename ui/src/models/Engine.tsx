@@ -28,7 +28,7 @@ export function EngineActions({ status, onChange, primary = false }: { status: S
     <div className="actions">
       {status.can_start_ollama && (
         <Button size="sm" variant={primary ? "primary" : "secondary"} busy={busy || state === "starting"} icon={<Play size={14} aria-hidden="true" />} onClick={() => void start()}>
-          Start Ollama
+          Start it
         </Button>
       )}
       {state === "missing" && status.install_page && (

@@ -11,7 +11,7 @@ from sqlalchemy import Engine
 from tests.fakes import FakeOllama
 from tests.helpers import make_settings
 from tracer.manager.app import create_app
-from tracer.manager.browse import Browser
+from tracer.manager.browse import Browser, parse_hf_search, parse_library_search, parse_library_tags
 from tracer.manager.probe import Completed
 
 TOKEN = {"x-tracer-internal": "dev-internal-token", "x-tracer-user": "ada"}
@@ -196,6 +196,20 @@ async def test_the_active_model_cannot_be_deleted(rig: Rig) -> None:
     assert other in rig.ollama.deleted
 
 
+async def test_a_loaded_model_shows_its_memory_and_can_be_ejected(rig: Rig) -> None:
+    await rig.install_and_verify()
+    await rig.call("POST", "/active", json={"name": QWEN})
+    assert (await rig.call("GET", "/installed")).json()[0]["loaded"] is None
+    rig.ollama.loaded = [QWEN]
+    held = (await rig.call("GET", "/installed")).json()[0]["loaded"]
+    assert held == {"size_bytes": 6_000_000_000, "gpu_share": 0.75}
+    for _ in range(2):
+        done = await rig.call("POST", "/installed/eject", json={"name": QWEN})
+        assert done.json() == {"ejected": QWEN, "freed": True}
+    assert (await rig.call("GET", "/installed")).json()[0]["loaded"] is None
+    assert (await rig.call("GET", "/active")).json()["active"]["name"] == QWEN
+
+
 async def test_invalid_model_names_are_rejected(rig: Rig) -> None:
     for name in ("", "a b", "x;rm -rf", "../etc", "a" * 300):
         assert (await rig.call("POST", "/downloads", json={"name": name})).status_code == 422
@@ -209,6 +223,7 @@ async def test_evaluation_lock_rejects_every_change(tmp_path: Path, models_db: E
         ("POST", "/verifications", {"json": {"name": QWEN}}),
         ("POST", "/active", {"json": {"name": QWEN}}),
         ("DELETE", "/installed", {"params": {"name": QWEN}}),
+        ("POST", "/installed/eject", {"json": {"name": QWEN}}),
     ]
     for method, path, kwargs in attempts:
         response = await rig.call(method, path, **kwargs)
@@ -244,6 +259,35 @@ async def test_browse_is_labelled_unverified_and_estimates_fit(rig: Rig) -> None
     assert item["name"] == "hf.co/acme/tiny-GGUF:Q4_K_M" and item["fit"]["verdict"] == "gpu"
     library = (await rig.call("GET", "/browse", params={"source": "ollama", "q": "llama"})).json()
     assert [i["name"] for i in library["items"]] == ["llama3.2"]
+    assert library["items"][0]["fits"] is None
+
+
+def test_a_library_page_gives_what_a_list_can_be_narrowed_by() -> None:
+    page = """<a href="/library/qwen9" class="x"><span class="t" title="Updated December 15, 2026">2w</span>
+      <span class="c">tools</span><p class="p">Alibaba&#39;s open model.</p>
+      <span title="10,007,466 downloads"><span >10M</span></span><span class="s">4b</span><span class="s">270m</span></a>
+      <a href="/library/hosted"><span class="s">cloud</span></a>
+      <a href="/library/bare">bare</a>"""
+    full, bare = parse_library_search(page)
+    assert (full["downloads"], full["updated"], full["abilities"]) == (10_007_466, "2026-12-15", ["tools"])
+    assert full["parameters_b"] == [4.0, 0.27] and full["summary"] == "Alibaba's open model."
+    assert bare["name"] == "bare" and bare["downloads"] is None and bare["parameters_b"] == []
+    found = parse_hf_search(
+        [
+            {"id": "acme/x-GGUF", "gguf": {"total": 8_190_000_000}},
+            {"id": "acme/y", "gguf": None},
+            {"id": "acme/Q4-35B-A3B-GGUF", "gguf": {"total": 30_000_000}},
+        ]
+    )
+    assert [f["parameters_b"] for f in found] == [[8.19], [], [35.0]]
+
+
+def test_each_version_has_its_own_size_however_far_from_its_name() -> None:
+    def row(tag: str, size: str) -> str:
+        return f'<a href="/library/q:{tag}">q</a>{"<i>" * 400}<b>{size}</b><a href="/library/q:{tag}">q</a>'
+
+    tags = parse_library_tags("q", row("8b", "5.2GB") + row("cloud", "") + row("small", "512MB"))
+    assert [(t["tag"], t["size_gb"]) for t in tags] == [("8b", 5.2), ("cloud", None), ("small", 0.5)]
 
 
 async def test_fit_endpoint_explains_the_estimate(rig: Rig) -> None:

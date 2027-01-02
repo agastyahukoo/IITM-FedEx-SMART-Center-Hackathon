@@ -78,7 +78,7 @@
 .bar > * {
   height: 100%;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--select-strong);
   transition: transform 0.4s var(--ease);
 }
 .facts {

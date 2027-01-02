@@ -8,6 +8,6 @@ Parts that are not under a permissive licence, all unmodified:
 
 - psycopg, LGPL-3.0: loaded as a separate library, so it can be replaced.
 - Tinyproxy, GPL-2.0: a separate program in the Docker setups only.
-- Inter and IBM Plex Mono, SIL Open Font License 1.1.
+- Inter, IBM Plex Mono and Caveat, SIL Open Font License 1.1.
 
 Model and service names and logos belong to their owners, who do not endorse this project.

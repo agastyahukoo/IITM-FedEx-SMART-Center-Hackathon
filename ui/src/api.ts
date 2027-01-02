@@ -481,7 +481,24 @@ export function setCsrf(token: string): void {
   csrf = token;
 }
 
-export async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+export type Answer = (method: string, path: string, body: unknown, real: () => Promise<unknown>) => Promise<unknown>;
+
+let stand: Answer | null = null;
+
+/** While the first setup is shown again, something else answers in place of the server. */
+export function rehearse(answer: Answer | null): void {
+  stand = answer;
+}
+
+export const rehearsing = () => stand !== null;
+
+export function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (!stand) return send<T>(path, init);
+  const body: unknown = typeof init.body === "string" ? JSON.parse(init.body) : undefined;
+  return stand(init.method ?? "GET", path, body, () => send(path, init)) as Promise<T>;
+}
+
+async function send<T>(path: string, init: RequestInit): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body) headers.set("Content-Type", "application/json");
   if (init.method && init.method !== "GET") headers.set("X-CSRF-Token", csrf);

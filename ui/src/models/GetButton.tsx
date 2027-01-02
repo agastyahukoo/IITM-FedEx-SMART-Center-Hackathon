@@ -20,7 +20,7 @@ export interface Getting {
 }
 
 /** One button from the shelf to daily use: Get, the download, the test, Use, In use. */
-export function GetButton({ model, large = false, locked, blocked, download, work, onBlocked, onGet, onCancel, onUse }: Getting & { model: CardModel; large?: boolean }) {
+export function GetButton({ model, large = false, prominent = large, locked, blocked, download, work, onBlocked, onGet, onCancel, onUse }: Getting & { model: CardModel; large?: boolean; prominent?: boolean }) {
   const size = large ? "md" : "sm";
   const job = download?.name === model.name && isRunning(download) ? download : null;
   const mine = sameTarget(work, { name: model.name });
@@ -59,7 +59,7 @@ export function GetButton({ model, large = false, locked, blocked, download, wor
   return (
     <Button
       size={size}
-      variant={large ? "primary" : "secondary"}
+      variant={prominent ? "primary" : "secondary"}
       icon={<Download size={15} aria-hidden="true" />}
       aria-label={`Get ${model.display}`}
       disabled={(Boolean(blocked) && !explain) || isRunning(download)}

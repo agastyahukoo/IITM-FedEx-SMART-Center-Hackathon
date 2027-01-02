@@ -1,4 +1,4 @@
-import { ExternalLink, KeyRound, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Check, ExternalLink, KeyRound, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError } from "../api";
 import { Button } from "../components/Button";
@@ -9,8 +9,9 @@ import { modelsApi, problemText } from "./api";
 import { Command } from "./Command";
 import { sameTarget, type Flow } from "./flow";
 import { familyOf } from "./format";
-import { kindOf, serviceOf } from "./services";
+import { kindOf, serviceOf, type Provider } from "./services";
 import type { Agent, Connection, ModelServer, ModelServers, OnlineModel } from "./types";
+import type { SourceData } from "./useSources";
 import styles from "./Sources.module.css";
 
 const SHOWN = 12;
@@ -239,6 +240,63 @@ export function ServicePanel({ service, flow, locked, onChange }: { service: Con
           </div>
         </form>
       )}
+    </div>
+  );
+}
+
+/** What a tile or a choice says about one company. */
+export function providerState({ agents, connections }: Pick<SourceData, "agents" | "connections">, provider: Provider, using?: string) {
+  const agent = agents.find((a) => a.provider === provider.agent);
+  const service = connections.find((c) => c.connection_id === provider.key);
+  const byPlan = Boolean(agent?.allowed && agent.signed_in);
+  const byKey = Boolean(service && connected(service));
+  const found = Boolean(agent?.installed && agent.signed_in);
+  const inUse = using !== undefined && (using === provider.agent || using === provider.key);
+  const said = inUse
+    ? "In use"
+    : byPlan
+      ? "Connected with your plan"
+      : byKey
+        ? "Connected with a key"
+        : found
+          ? "Ready with your plan"
+          : service?.blocked
+            ? "Not available"
+            : agent
+              ? "Plan or API key"
+              : "Needs a key";
+  return { agent, service, byPlan, byKey, found, on: byPlan || byKey, said, offered: Boolean(agent || service) };
+}
+
+/** One company with both ways in: the plan the person already has, or a key that is paid per use. */
+export function ProviderPanel({ provider, sources, using, ...panel }: { provider: Provider; sources: SourceData; using?: string; flow: Flow; locked: boolean; onChange: () => Promise<void> }) {
+  const { agent, service, byPlan, byKey, found } = providerState(sources, provider);
+  const first = using === provider.key || (using !== provider.agent && !byPlan && (byKey || !agent || (!found && Boolean(service) && !service?.blocked))) ? "key" : "plan";
+  const [chosen, choose] = useState<"plan" | "key">(first);
+  const way = agent && service ? chosen : agent ? "plan" : "key";
+  return (
+    <div className={styles.panel}>
+      {agent && service && (
+        <div className={styles.ways} role="group" aria-label={`How to use ${provider.label}`}>
+          {(
+            [
+              ["plan", `Your ${provider.plan}`, `Through ${agent.label}. No key needed.`, byPlan],
+              ["key", "API key", "Billed for each use. Good for teams.", byKey],
+            ] as const
+          ).map(([id, label, text, on]) => (
+            <button key={id} type="button" aria-pressed={way === id} onClick={() => choose(id)}>
+              <strong>
+                {label}
+                {on && <Check size={14} aria-label="Connected" />}
+              </strong>
+              <small>{text}</small>
+            </button>
+          ))}
+        </div>
+      )}
+      {way === "plan" && agent && <AgentPanel agent={agent} {...panel} />}
+      {way === "key" && service && <ServicePanel service={service} {...panel} />}
+      {!agent && !service && <Notice kind="error" title="This is not available here" />}
     </div>
   );
 }

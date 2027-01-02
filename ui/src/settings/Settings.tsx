@@ -3,8 +3,10 @@ import { Page } from "../shell/Page";
 import { About } from "./About";
 import { Account } from "./Account";
 import { Appearance } from "./Appearance";
+import { Desktop } from "./Desktop";
 import { Network } from "./Network";
 import { Notifications } from "./Notifications";
+import { SetupDemo } from "./SetupDemo";
 import { Tools } from "./Tools";
 import styles from "./Settings.module.css";
 
@@ -13,7 +15,8 @@ const PANES = [
   { route: "/account/appearance", label: "Appearance", admin: false },
   { route: "/account/tools", label: "Connected tools", admin: false },
   { route: "/account/network", label: "Network", admin: true },
-  { route: "/account/notifications", label: "Notifications", admin: true },
+  { route: "/account/notifications", label: "Notifications", admin: false },
+  { route: "/account/setup", label: "Setup demo", admin: true },
   { route: "/account/about", label: "About", admin: false },
 ] as const;
 
@@ -35,7 +38,9 @@ export function Settings({ session, route, onSession }: { session: Session; rout
           {pane.label === "Appearance" && <Appearance />}
           {pane.label === "Connected tools" && <Tools />}
           {pane.label === "Network" && <Network />}
-          {pane.label === "Notifications" && <Notifications />}
+          {pane.label === "Notifications" && <Desktop />}
+          {pane.label === "Notifications" && session.role === "admin" && <Notifications />}
+          {pane.label === "Setup demo" && <SetupDemo />}
           {pane.label === "About" && <About />}
         </div>
       </div>

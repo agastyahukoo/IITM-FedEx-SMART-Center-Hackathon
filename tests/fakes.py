@@ -85,6 +85,7 @@ class FakeOllama:
         self.pause_s = 0.0
         self.structured_reply: str | None = None
         self.deleted: list[str] = []
+        self.loaded: list[str] = []
 
     def valid_reply(self) -> str:
         return json.dumps(
@@ -117,6 +118,14 @@ class FakeOllama:
             name = json.loads(request.content)["model"]
             self.installed[name] = "sha256:" + hashlib.sha256(name.encode()).hexdigest()
             return httpx.Response(200, stream=PullStream(self.pull_events, self.pause_s))
+        if path == "/api/ps":
+            held = [{"name": n, "size": 6_000_000_000, "size_vram": 4_500_000_000} for n in self.loaded]
+            return httpx.Response(200, json={"models": held})
+        if path == "/api/generate":
+            asked = json.loads(request.content)
+            if asked.get("keep_alive") == 0:
+                self.loaded.remove(asked["model"])
+            return httpx.Response(200, json={"done": True})
         if path == "/api/delete":
             name = json.loads(request.content)["model"]
             self.deleted.append(name)

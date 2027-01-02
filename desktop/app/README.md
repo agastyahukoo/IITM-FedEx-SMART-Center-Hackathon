@@ -6,7 +6,7 @@ This is the whole of Tracer as an app for one person, on Windows 10 or 11 and on
 
 On Windows, extract the zip and run the installer. Its last step creates the database and loads every part once, so that the first start doesn't have to. On a Mac, open the disk image, drag Tracer to Applications and follow `README.txt` for the first start. Then:
 
-1. Create the administrator account and choose an AI, or **Rules only**. The [guide](../../docs/GUIDE.md#choosing-an-ai) compares the choices. To download models, install [Ollama](https://ollama.com). Tracer starts it if it isn't running.
+1. Create the administrator account and choose an AI, or **Rules only**. The [guide](../../docs/GUIDE.md#choosing-an-ai) compares the choices. [Ollama](https://ollama.com), which downloads and runs models, is part of the app.
 2. Add a reviewer and run the sample incident.
 3. Sign in as the reviewer. Click your name at the bottom left, choose **Break the demo parcel hub** (on a Mac it is in the **Demo** menu) and watch Tracer find the cause.
 4. Choose **Add a folder of exports** in the same menu (on a Mac in the **File** menu) to investigate your own files. They appear under **Recorded cases**.
@@ -20,7 +20,9 @@ The window is a small [Tauri](https://tauri.app) program. It starts `launcher.py
 - The page opens as soon as the database and the web service answer. The gateway, the investigation worker and the language model that masks personal data load behind it. An incident that arrives earlier waits for them.
 
 - The window is small during setup and grows once when you enter the app. On a Mac it has the usual buttons and a menu bar. On Windows the buttons to minimise, maximise and close sit in the top row of the page.
-- The page gets no access to the computer: the window has no commands for it to call, and it shows only its own address. Its buttons open addresses under `/window/`, which the window recognises, acts on and never opens. The list is fixed: move, minimise, maximise, close, retry a failed start, open the data folder, ask for an import folder, and break or repair the demo.
+- The page gets no access to the computer: the window has no commands for it to call, and it shows only its own address. Its buttons open addresses under `/window/`, which the window recognises, acts on and never opens. The list is fixed: move, minimise, maximise, close, retry a failed start, open the data folder, ask for an import folder, break or repair the demo, resize the interface, and show a notification. A link never opens a second window.
+- Ollama comes with the app. If you have installed your own, Tracer uses that one instead, with the models it already holds. On Windows the app's copy reaches graphics cards through Vulkan. Ollama's CUDA files, which are faster on NVIDIA cards, add 1.8 GB, so they are left out. To get them, install Ollama from its site.
+- Notifications come from Windows or macOS itself. The page asks for them through the same kind of address, with a title and one line of text.
 - Passwords and tokens are random for each computer and kept in the user's profile.
 - The first account can only be made from the window, with a token that changes at every start and stops working once an account exists.
 - An online model is off until you connect one. Its key is encrypted on your computer, and **Settings > Network** shows and stops every outside connection.

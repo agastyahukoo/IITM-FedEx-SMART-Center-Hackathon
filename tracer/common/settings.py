@@ -115,6 +115,7 @@ class ManagerConfig(BaseModel):
     model_dir: Path = Path("/root/.ollama")
     search_proxy: str = ""
     start_ollama: bool = False
+    ollama_program: Path | None = None
     agents: bool = False
     verify_timeout_s: float = 240
     pull_idle_timeout_s: float = 120

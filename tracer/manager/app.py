@@ -6,6 +6,7 @@ import shutil
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from typing import Annotated, Any, Literal
 
 import httpx
@@ -31,7 +32,7 @@ from tracer.manager.downloads import TERMINAL, DownloadManager
 from tracer.manager.fit import assess, headline, kv_for_size, recommend, score
 from tracer.manager.local import LocalOllama
 from tracer.manager.notify import BadChannel, Notifier
-from tracer.manager.ollama import InstalledModel, OllamaAdmin, OllamaError
+from tracer.manager.ollama import InstalledModel, LoadedModel, OllamaAdmin, OllamaError
 from tracer.manager.probe import Disk, Runner, probe, run_command
 from tracer.manager.store import Store
 from tracer.manager.verify import Verification, verify_model, verify_online, verify_server
@@ -42,6 +43,8 @@ from tracer.model.server import LABELS, ServerClient
 MODEL_NAME = r"^[A-Za-z0-9][A-Za-z0-9._:/\-]{0,200}$"
 STREAM_TICK_S = 0.25
 OLLAMA_WAIT = 30
+EJECT_WAIT = 20
+GB_PER_BILLION = 0.62
 UNTESTED = "the model must pass verification before it can be activated"
 log = structlog.get_logger()
 
@@ -119,7 +122,10 @@ class Services:
         self.downloads = DownloadManager(ollama)
         self.verifications: dict[str, dict[str, Any]] = {}
         self.connections = ConnectionStore(engine, settings)
-        self.local = local or LocalOllama(settings.manager.ollama_url, settings.manager.start_ollama)
+        manager = settings.manager
+        self.local = local or LocalOllama(
+            manager.ollama_url, manager.start_ollama, own=manager.ollama_program
+        )
         self.transports = transports or {}
         self.servers = ServerStore(engine, settings)
         self.notifier = Notifier(engine, settings, self.transports.get("notices"))
@@ -219,7 +225,11 @@ User = Annotated[str, Depends(acting_user)]
 
 
 def installed_json(
-    model: InstalledModel, svc: Svc, verified: dict[tuple[str, str], dict[str, Any]], active: str | None
+    model: InstalledModel,
+    svc: Svc,
+    verified: dict[tuple[str, str], dict[str, Any]],
+    active: str | None,
+    loaded: dict[str, LoadedModel],
 ) -> dict[str, Any]:
     entry = next((e for e in svc.catalog if e.name == model.name), None)
     check = verified.get((model.name, model.digest))
@@ -238,6 +248,7 @@ def installed_json(
         "verification": check,
         "active": model.name == active,
         "remote": model.remote,
+        "loaded": asdict(loaded[model.name]) if model.name in loaded else None,
     }
 
 
@@ -302,7 +313,7 @@ def start_if_needed(svc: Services) -> None:
         httpx.get(f"{svc.local.url}/api/version", timeout=1).raise_for_status()
     except httpx.HTTPError:
         if svc.local.start():
-            log.info("started the installed Ollama")
+            log.info("started Ollama", program=str(svc.local.program()))
 
 
 def create_app(
@@ -326,6 +337,7 @@ def create_app(
             await asyncio.to_thread(start_if_needed, svc)
         yield
         sending.cancel()
+        svc.local.stop()
 
     app = FastAPI(
         title="tracer-models",
@@ -628,7 +640,25 @@ def create_app(
             raise HTTPException(status_code=502, detail=str(error)) from error
         active = svc.store.active()
         verified = svc.store.verifications()
-        return [installed_json(m, svc, verified, local_name(active)) for m in models]
+        try:
+            loaded = await svc.ollama.loaded()
+        except OllamaError:
+            loaded = {}
+        return [installed_json(m, svc, verified, local_name(active), loaded) for m in models]
+
+    @app.post("/installed/eject", dependencies=[Depends(mutable)])
+    async def eject(body: NameIn, svc: Svc) -> dict[str, Any]:
+        try:
+            if body.name not in await svc.ollama.loaded():
+                return {"ejected": body.name, "freed": True}
+            await svc.ollama.eject(body.name)
+            for _ in range(EJECT_WAIT):
+                if body.name not in await svc.ollama.loaded():
+                    return {"ejected": body.name, "freed": True}
+                await asyncio.sleep(0.25)
+        except OllamaError as error:
+            raise HTTPException(status_code=502, detail=str(error)) from error
+        return {"ejected": body.name, "freed": False}
 
     @app.get("/active")
     async def active(svc: Svc) -> dict[str, Any]:
@@ -654,14 +684,23 @@ def create_app(
     async def browse(
         svc: Svc,
         source: Annotated[str, Query(pattern="^(ollama|huggingface)$")],
-        q: Annotated[str, Query(min_length=2, max_length=80)],
+        q: Annotated[str, Query(max_length=80)] = "",
+        sort: Annotated[str, Query(pattern="^(downloads|likes|updated)$")] = "downloads",
     ) -> dict[str, Any]:
         try:
             items = await (
-                svc.browser.search_ollama(q) if source == "ollama" else svc.browser.search_huggingface(q)
+                svc.browser.search_ollama(q, sort)
+                if source == "ollama"
+                else svc.browser.search_huggingface(q, sort)
             )
         except BrowseError as error:
             raise HTTPException(status_code=502, detail=str(error)) from error
+        found = await asyncio.to_thread(probe, svc.settings.manager.model_dir, svc.runner, disk=svc.disk)
+        for item in items:
+            # The size of a usual four-bit version, so that a list can be narrowed before one is opened.
+            sizes = [round(b * GB_PER_BILLION, 2) for b in item["parameters_b"]]
+            fits = [assess(s, kv_for_size(s), found, svc.settings.model.num_ctx) for s in sizes]
+            item["fits"] = any(f.verdict != "wont_fit" and f.disk_ok for f in fits) if fits else None
         return {"items": items, "verified": False}
 
     @app.get("/browse/variants", dependencies=[Depends(downloadable), permitted("model_search")])

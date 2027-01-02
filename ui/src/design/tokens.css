@@ -41,6 +41,7 @@
   /* The one colour: the chosen place and the main button of a screen */
   --select: #1f6fee;
   --select-strong: #3a82f6;
+  --select-hover: #1a62d6;
   --on-select: #ffffff;
   --focus-ring: #6ea8ff;
   --deep: #181818;
@@ -61,4 +62,43 @@
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "Plex Mono", ui-monospace, Consolas, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The shades a person can choose under Settings, Appearance. shell/look.ts sets the accent colours. */
+html[data-shade="black"] {
+  --canvas: #0c0c0c;
+  --rail: #141414;
+  --code: #070707;
+  --surface: #161616;
+  --raised: #1f1f1f;
+  --hover: #292929;
+  --line: #272727;
+  --line-strong: #3b3b3b;
+  --accent-wash: #232323;
+  --accent-line: #484848;
+  --deep: #060606;
+}
+html[data-shade="dim"] {
+  --canvas: #2b2b2b;
+  --rail: #333333;
+  --code: #242424;
+  --surface: #333333;
+  --raised: #3c3c3c;
+  --hover: #454545;
+  --line: #434343;
+  --line-strong: #575757;
+  --ink-muted: #cccccc;
+  --ink-faint: #b8b8b8;
+  --accent-wash: #414141;
+  --accent-line: #636363;
+  --deep: #222222;
+}
+html[data-corners="square"] {
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-lg: 5px;
+}
+html[data-corners="round"] {
+  --radius-sm: 11px;
+  --radius: 15px;
+  --radius-lg: 20px;
 }

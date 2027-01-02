@@ -11,6 +11,7 @@ import { Welcome, welcomed } from "./onboarding/Welcome";
 import { Login } from "./shell/Login";
 import { incidentAt, startToken } from "./shell/routes";
 import { forgetAll } from "./review/code/drafts";
+import { DEMO } from "./settings/SetupDemo";
 import { Shell } from "./shell/Shell";
 import { signInReason } from "./shell/signInText";
 import { growWindow } from "./window/host";
@@ -19,6 +20,7 @@ import { useHashRoute } from "./shell/useHashRoute";
 const ModelsPage = lazy(() => import("./models/ModelsPage").then((m) => ({ default: m.ModelsPage })));
 const ReadOnlyModel = lazy(() => import("./models/ModelsPage").then((m) => ({ default: m.ReadOnlyModel })));
 const Wizard = lazy(() => import("./onboarding/Wizard").then((m) => ({ default: m.Wizard })));
+const Rehearsal = lazy(() => import("./onboarding/Rehearsal").then((m) => ({ default: m.Rehearsal })));
 const Incident = lazy(() => import("./review/Incident").then((m) => ({ default: m.Incident })));
 const Settings = lazy(() => import("./settings/Settings").then((m) => ({ default: m.Settings })));
 
@@ -103,6 +105,12 @@ export function App() {
           if (signInReason(route)) navigate("/");
         }}
       />
+    );
+  if (route === DEMO && session.role === "admin")
+    return (
+      <Suspense fallback={<Boot />}>
+        <Rehearsal session={session} onDone={(id) => navigate(id ? "/incidents/" + id : "/account/setup")} />
+      </Suspense>
     );
   const open = (id: string) => navigate("/incidents/" + id);
   const incident = incidentAt(route);

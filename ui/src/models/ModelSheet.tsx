@@ -1,4 +1,4 @@
-import { ExternalLink, FlaskConical, Trash2 } from "lucide-react";
+import { CircleArrowUp, ExternalLink, FlaskConical, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
 import { FitBadge } from "../components/FitBadge";
@@ -9,29 +9,30 @@ import { Spinner } from "../components/Spinner";
 import { modelsApi, problemText } from "./api";
 import { EngineActions } from "./Engine";
 import { sameTarget, type Flow } from "./flow";
-import { familyOf, formatBytes, formatEta, formatGigabytes, formatSpeed, isRunning } from "./format";
+import { FIT_LABEL, formatBytes, formatCount, formatDate, formatEta, formatGigabytes, formatSpeed, isRunning } from "./format";
 import { GetButton, type Getting } from "./GetButton";
 import { Sheet } from "./Sheet";
 import type { BrowseItem, Hardware, InstalledModel, ServiceStatus } from "./types";
 import { VerifyChecklist } from "./VerifyChecklist";
-import { fromBrowse, type CardModel } from "./view";
+import { fromBrowse, orderVersions, type CardModel } from "./view";
 import styles from "./Store.module.css";
+
+const FIRST = 6;
 
 interface Shared {
   status: ServiceStatus | null;
   engineReady: boolean;
   onEngine: () => void;
   getting: Getting;
-  onClose: () => void;
 }
 
 function EngineFirst({ status, onEngine }: { status: ServiceStatus; onEngine: () => void }) {
   return (
     <Notice
-      title={status.ollama_state === "missing" ? "Install Ollama first" : "Start Ollama first"}
+      title={status.ollama_state === "missing" ? "Ollama is missing" : "Start the model runner first"}
       below={<EngineActions status={status} onChange={onEngine} primary />}
     >
-      Ollama is a free program that runs models on this computer. Tracer sees it as soon as it runs.
+      Tracer runs models on this computer with Ollama, a free program. It sees it as soon as it runs.
     </Notice>
   );
 }
@@ -52,13 +53,30 @@ function Going({ getting, name }: { getting: Getting; name: string }) {
   );
 }
 
-export function ModelSheet({ model, hardware, flow, onDelete, status, engineReady, onEngine, getting, onClose }: Shared & { model: CardModel; hardware: Hardware | null; flow: Flow; onDelete: (model: CardModel) => void }) {
+interface Own extends Shared {
+  model: CardModel;
+  hardware: Hardware | null;
+  flow: Flow;
+  onDelete: (model: CardModel) => void;
+  onEject: (model: CardModel) => void;
+}
+
+export function ModelSheet({ onClose, ...own }: Own & { onClose: () => void }) {
+  return (
+    <Sheet open logo={<ModelLogo family={own.model.family} size={48} />} title={own.model.display} note={own.model.subtitle} onClose={onClose}>
+      <ModelDetails {...own} />
+    </Sheet>
+  );
+}
+
+/** Everything about one model that is on this computer or on Tracer's own list. */
+export function ModelDetails({ model, hardware, flow, onDelete, onEject, status, engineReady, onEngine, getting }: Own) {
   const gpu = hardware?.gpus[0];
   const onGpu = gpu && model.fit?.verdict === "gpu";
   const free = onGpu ? gpu.vram_free_mb / 1024 : (hardware?.ram_free_gb ?? 0);
   const work = sameTarget(flow.work, { name: model.name }) ? flow.work : null;
   return (
-    <Sheet open logo={<ModelLogo family={model.family} size={56} />} title={model.display} note={model.subtitle} onClose={onClose}>
+    <>
       {model.note && <p>{model.note}</p>}
       {!model.installed && !engineReady && status && !getting.locked && !status.offline && <EngineFirst status={status} onEngine={onEngine} />}
       <div className={styles.primary}>
@@ -122,6 +140,11 @@ export function ModelSheet({ model, hardware, flow, onDelete, status, engineRead
           <Button size="sm" variant="ghost" disabled={flow.work !== null && flow.work.phase !== "failed"} icon={<FlaskConical size={15} aria-hidden="true" />} onClick={() => void flow.prepare(model)}>
             Test {model.tested ? "again" : "only"}
           </Button>
+          {model.held > 0 && (
+            <Button size="sm" variant="ghost" icon={<CircleArrowUp size={15} aria-hidden="true" />} onClick={() => onEject(model)}>
+              Eject, frees {formatBytes(model.held)}
+            </Button>
+          )}
           {!model.active && (
             <Button size="sm" variant="danger" icon={<Trash2 size={15} aria-hidden="true" />} onClick={() => onDelete(model)} aria-label={`Delete ${model.display}`}>
               Delete
@@ -129,12 +152,12 @@ export function ModelSheet({ model, hardware, flow, onDelete, status, engineRead
           )}
         </div>
       )}
-    </Sheet>
+    </>
   );
 }
 
-/** A model found in a public library: its versions, the ones that fit first. */
-export function FoundSheet({ item, installed, status, engineReady, onEngine, getting, onClose }: Shared & { item: BrowseItem; installed: InstalledModel[] }) {
+/** A model found in a public library: its versions, the one to take first. */
+export function FoundDetails({ item, installed, status, engineReady, onEngine, getting }: Shared & { item: BrowseItem; installed: InstalledModel[] }) {
   const [versions, setVersions] = useState<BrowseItem[] | null>(null);
   const [problem, setProblem] = useState("");
   const [all, setAll] = useState(false);
@@ -149,41 +172,58 @@ export function FoundSheet({ item, installed, status, engineReady, onEngine, get
       live = false;
     };
   }, [item.source, ref]);
-  const rank = { gpu: 0, cpu: 1, wont_fit: 3 } as const;
-  const cards = (versions ?? []).map((v) => fromBrowse(v, installed)).sort((a, b) => (a.fit ? rank[a.fit.verdict] : 2) - (b.fit ? rank[b.fit.verdict] : 2));
-  const shown = all ? cards : cards.slice(0, 6);
+  const { best, ordered } = orderVersions((versions ?? []).map((v) => fromBrowse(v, installed)));
+  const shown = all ? ordered : ordered.slice(0, FIRST);
+  const facts = [
+    item.downloads ? ["Downloads", formatCount(item.downloads)] : null,
+    item.likes ? ["Likes", formatCount(item.likes)] : null,
+    item.updated ? ["Updated", formatDate(item.updated)] : null,
+    item.abilities?.length ? ["Can use", item.abilities.join(", ")] : null,
+  ].filter((fact): fact is string[] => fact !== null);
   return (
-    <Sheet open logo={<ModelLogo family={familyOf(ref)} size={56} />} title={item.title} note={item.source === "huggingface" ? "Hugging Face" : "Ollama library"} onClose={onClose}>
+    <>
+      {item.summary && <p>{item.summary}</p>}
+      {facts.length > 0 && (
+        <dl className="facts">
+          {facts.map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {!engineReady && status && !getting.locked && <EngineFirst status={status} onEngine={onEngine} />}
       {problem && <Notice kind="error" title="That did not work">{problem}</Notice>}
       {!versions && !problem && <Spinner label="Loading versions" />}
       {versions && (
         <section aria-label="Versions">
           <h3>Versions</h3>
-          {cards.length === 0 && <p className="muted">No version with a known size was found.</p>}
+          {ordered.length === 0 && <p className="muted">No version with a known size was found.</p>}
           <ul className={styles.versions}>
-            {shown.map((v, n) => (
+            {shown.map((v) => (
               <li key={v.key}>
                 <span>
-                  {versions[0]?.tag ? v.display.split(" · ").at(-1) : v.display}
+                  {v.name.split(":").at(-1)}
                   <small>
                     {v.size}
-                    {v.fit && v.fit.verdict !== "wont_fit" && (n === 0 ? " · Best for this computer" : v.fit.verdict === "gpu" ? " · Runs on GPU" : " · Runs on CPU")}
+                    {v === best && <em>Best for this computer</em>}
                   </small>
                 </span>
-                <GetButton model={v} {...getting} />
+                {v !== best && v.fit && v.fit.verdict !== "wont_fit" && <small>{FIT_LABEL[v.fit.verdict]}</small>}
+                <GetButton model={v} prominent={v === best} {...getting} />
                 <Going getting={getting} name={v.name} />
               </li>
             ))}
           </ul>
-          {cards.length > shown.length && (
+          {ordered.length > shown.length && (
             <button type="button" className="link" onClick={() => setAll(true)}>
-              Show all {cards.length} versions
+              Show all {ordered.length} versions
             </button>
           )}
         </section>
       )}
-      <p className={styles.caution}>This model is not on Tracer's own list. Check its licence first. Tracer tests every model before it is used.</p>
-    </Sheet>
+      <p className={styles.caution}>This model is not on Tracer's own list, so check its licence first. Tracer tests every model before it is used.</p>
+    </>
   );
 }

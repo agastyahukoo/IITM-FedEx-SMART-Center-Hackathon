@@ -13,6 +13,11 @@ export function formatGigabytes(gigabytes: number): string {
   return gigabytes >= 100 ? `${gigabytes.toFixed(0)} GB` : `${gigabytes.toFixed(1)} GB`;
 }
 
+/** 33,176,925 as 33M. */
+export const formatCount = (count: number) => new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: count < 1e6 ? 0 : 1 }).format(count);
+
+export const formatWeight = (billions: number) => (billions < 1 ? `${Math.round(billions * 1000)}M` : `${Number(billions.toFixed(1))}B`);
+
 export function formatSpeed(bytesPerSecond: number): string {
   return bytesPerSecond > 0 ? `${formatBytes(bytesPerSecond)}/s` : "starting";
 }

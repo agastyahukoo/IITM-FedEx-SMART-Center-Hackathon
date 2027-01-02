@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod backend;
+mod notice;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -74,6 +75,20 @@ fn asked(url: &Url, own: Option<&Url>) -> Option<String> {
         .flatten()
 }
 
+/// One value that came with an action, such as the text of a notification.
+fn value(url: &Url, name: &str) -> String {
+    url.query_pairs()
+        .find(|(key, _)| key == name)
+        .map(|(_, held)| held.chars().take(240).collect())
+        .unwrap_or_default()
+}
+
+/// The size of the whole interface, from a percentage.
+fn scale(percent: &str) -> Option<f64> {
+    let asked: f64 = percent.parse().ok()?;
+    (50.0..=200.0).contains(&asked).then_some(asked / 100.0)
+}
+
 fn outside(app: &AppHandle, url: &Url) {
     if url.scheme() == "https" {
         let _ = app.opener().open_url(url.as_str(), None::<&str>);
@@ -89,6 +104,18 @@ fn tell(app: &AppHandle, detail: &Value) {
         let _ = window.eval(format!(
             "window.dispatchEvent(new CustomEvent('tracer-window', {{ detail: {detail} }}))"
         ));
+    }
+}
+
+/// Bring the window to the front, at the page that a notification was about.
+fn show(app: &AppHandle, page: &str) {
+    if let Some(window) = main_window(app) {
+        let _ = window.unminimize();
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
+    if page.starts_with('/') {
+        tell(app, &json!({ "open": page }));
     }
 }
 
@@ -183,6 +210,8 @@ fn menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     let tracer = SubmenuBuilder::new(app, "Tracer")
         .about(None)
         .separator()
+        .text("settings", "Settings…")
+        .separator()
         .hide()
         .hide_others()
         .show_all()
@@ -218,6 +247,20 @@ fn menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
         .build()
 }
 
+fn notify(app: &AppHandle, url: &Url) {
+    notice::send(
+        app,
+        &value(url, "title"),
+        &value(url, "body"),
+        value(url, "open"),
+    );
+    if let Some(window) = main_window(app) {
+        if !window.is_focused().unwrap_or(true) {
+            let _ = window.request_user_attention(Some(tauri::UserAttentionType::Informational));
+        }
+    }
+}
+
 fn act(app: &AppHandle, action: &str) {
     let Some(window) = main_window(app) else {
         return;
@@ -229,6 +272,7 @@ fn act(app: &AppHandle, action: &str) {
         "maximise" => drop(window.maximize()),
         "close" => leave(app),
         "app" => grow(app, &window),
+        "settings" => show(app, "/account"),
         "import" => {
             let handle = app.clone();
             app.dialog().file().pick_folder(move |folder| {
@@ -256,7 +300,11 @@ fn act(app: &AppHandle, action: &str) {
                 start(&handle);
             });
         }
-        _ => {}
+        _ => {
+            if let Some(factor) = action.strip_prefix("zoom/").and_then(scale) {
+                let _ = window.set_zoom(factor);
+            }
+        }
     }
 }
 
@@ -274,12 +322,9 @@ fn leave(app: &AppHandle) {
 }
 
 fn main() {
-    tauri::Builder::default()
+    notice::ready(tauri::Builder::default())
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-            if let Some(window) = main_window(app) {
-                let _ = window.unminimize();
-                let _ = window.set_focus();
-            }
+            show(app, "")
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(
@@ -328,7 +373,6 @@ fn main() {
                 .inner_size(SETUP.0, SETUP.1)
                 .min_inner_size(900.0, 620.0)
                 .disable_drag_drop_handler()
-                .zoom_hotkeys_enabled(true)
                 .initialization_script(TOLD)
                 .on_page_load(move |window, load| {
                     if load.event() == PageLoadEvent::Finished {
@@ -345,15 +389,13 @@ fn main() {
                     }
                     ours
                 })
+                // Tracer has one window. Shift, Ctrl or the middle button on a link opens no other.
                 .on_new_window(move |url, _| {
-                    if let Some(action) = asked(&url, OWN.get()) {
-                        act(&opening, &action);
-                        return NewWindowResponse::Deny;
+                    match asked(&url, OWN.get()).as_deref() {
+                        Some("notify") => notify(&opening, &url),
+                        Some(action) => act(&opening, action),
+                        None => outside(&opening, &url),
                     }
-                    if served(&url, OWN.get()) {
-                        return NewWindowResponse::Allow;
-                    }
-                    outside(&opening, &url);
                     NewWindowResponse::Deny
                 })
                 .build()?;
@@ -372,7 +414,7 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{asked, local, served, splash};
+    use super::{asked, local, scale, served, splash, value};
     use url::Url;
 
     #[test]
@@ -407,6 +449,24 @@ mod tests {
         ] {
             let url = Url::parse(address).expect("a valid address");
             assert_eq!(asked(&url, Some(&own)).as_deref(), action, "{address}");
+        }
+    }
+
+    #[test]
+    fn a_notification_and_a_size_arrive_whole_and_within_limits() {
+        let long = "x".repeat(900);
+        let url = Url::parse(&format!(
+            "http://127.0.0.1:5000/window/notify?title=A%20%26%20B&body={long}&open=%2Fincidents%2FINC-1"
+        ))
+        .expect("a valid address");
+        assert_eq!(asked(&url, Some(&url)).as_deref(), Some("notify"));
+        assert_eq!(value(&url, "title"), "A & B");
+        assert_eq!(value(&url, "body").len(), 240);
+        assert_eq!(value(&url, "open"), "/incidents/INC-1");
+        assert_eq!(value(&url, "nothing"), "");
+        assert_eq!(scale("125"), Some(1.25));
+        for wrong in ["", "10", "900", "NaN", "x"] {
+            assert!(scale(wrong).is_none(), "{wrong}");
         }
     }
 

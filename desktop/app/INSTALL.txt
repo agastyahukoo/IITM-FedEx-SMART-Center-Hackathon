@@ -9,8 +9,9 @@ Tracer for Windows 10 and 11 (64-bit)
 3. Open Tracer from the Start menu.
 4. Create the administrator account, follow the setup, then add a reviewer.
 
-Tracer works without AI. It can also use a model on this computer through Ollama,
-llama.cpp or LM Studio, your own Claude Code or Codex, or a service with an API key.
+Tracer works without AI. It can also download a model and run it on this computer:
+Ollama, which does that, is part of the app. Or connect Claude or OpenAI with your own
+plan or an API key, or a model server such as llama.cpp or LM Studio.
 
 Try it: sign in as the reviewer, click your name at the bottom left,
 choose Break the demo parcel hub, and watch Tracer find the cause. Add a folder of

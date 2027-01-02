@@ -12,6 +12,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Allowed domains.** Administrators choose which hosts Tracer may reach. Everything else is refused.
 - **Notifications** to Slack, Microsoft Teams and signed webhooks.
 - **Connected tools.** Personal read-only tokens and a Model Context Protocol address for coding assistants.
+- **Ollama is part of the desktop app**, so a model can be downloaded and run without installing anything else.
+- **Eject** gives the memory of a loaded model back.
+- **Notifications from Windows and macOS** when a report is ready or a model has arrived.
+- **Appearance:** accent colour, background, interface size, text size, corners and animations.
+- **Setup demo** shows the first setup again without changing anything.
 - **A Mac app**, with its own title bar and menus, next to the Windows app. It has to be built on a Mac.
 - Learning of the days and hours on which a job runs.
 - Several copies of the API can share one database.
@@ -20,10 +25,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - A new look: black and dark grey, one typeface, and one blue for the chosen place and the main button. Each page has one top row with its name and its buttons. In the Windows app, minimise, maximise and close are part of that row, and the File and Demo menus moved under your name at the bottom left.
-- The sidebar lists recent incidents and can be hidden with Ctrl+B, or ⌘B on a Mac.
+- The sidebar lists recent incidents and folds to a strip of icons with Ctrl+B, or ⌘B on a Mac.
 - The first start opens with an animated welcome.
 - One setup window takes you from the first account to an AI and a reviewer, and then opens the app.
-- The model page works like a store: search, get, use.
+- The model page works like a store: search, get, use. The search has filters for the library, the size and what runs on this computer, and shows each model's versions beside the list.
+- Claude and OpenAI are one entry each, with your own plan or an API key.
 - The incident page shows the cause, the change and what to settle first. Everything else is one step away.
 - The model is asked only where the rules leave something open, so most runs no longer wait for it.
 - Tracer checks a job's own changes, its retries and its schedule before it blames the input.
@@ -37,6 +43,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A retry that wrote the rows of a failed attempt again was missed when the failed attempt came first.
 - "No incident" was possible although the records showed a large drop or logged errors.
 - The incident page was wider than a phone.
+- Shift and a click on a link opened a second window of the app.
+- The size of each model version in the Ollama library was missing.
 - A failure on one screen no longer leaves the window empty.
 
 ## 1.0.0

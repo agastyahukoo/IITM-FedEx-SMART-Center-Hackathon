@@ -18,7 +18,7 @@ Start with the [README](../README.md) to get the app running. Come here when you
 
 ## Using the review page
 
-**Incidents** lists what Tracer has investigated, each with its cause in one line and the most urgent first. Press `Ctrl K`, or `⌘ K` on a Mac, to search incidents and pages from anywhere, and `Ctrl B` or `⌘ B` to hide the sidebar. A short **Get started** panel shows the first steps until you have done them or hidden it. **Recorded cases** holds saved evidence from past failures: choose **Investigate** to watch a full investigation. **Report a problem** starts one from your own description.
+**Incidents** lists what Tracer has investigated, each with its cause in one line and the most urgent first. Press `Ctrl K`, or `⌘ K` on a Mac, to search incidents and pages from anywhere, and `Ctrl B` or `⌘ B` to fold the sidebar. A short **Get started** panel shows the first steps until you have done them or hidden it. **Recorded cases** holds saved evidence from past failures: choose **Investigate** to watch a full investigation. **Report a problem** starts one from your own description.
 
 The top of an incident names the failed component, its severity and one line of facts. **Details** holds the rest: times, owners, grades and identifiers. There are two confidence grades, one for the cause and one for the advice. Below are the tabs:
 
@@ -52,7 +52,9 @@ A draft stays in your browser tab until you close it or sign out. Tracer doesn't
 
 **Catch it next time**, on the same tab, names one check that would have caught the incident earlier, and when it would have fired. Tracer doesn't set it up for you.
 
-To change the text size, open **Settings > Appearance**.
+**Settings > Appearance** changes the accent colour, the background, the size of the interface and the text, the corners and the animations.
+
+**Settings > Setup demo** shows the first setup again, for showing Tracer to other people. Its download and test are played in a few seconds, and nothing is saved.
 
 Under **Share**, **Copy handover** copies a short summary in plain text for a chat or a ticket. The other items download the report as a page, Markdown or JSON.
 
@@ -223,25 +225,27 @@ make alert ALERT=eval/live_example/alert.json
 
 Tracer finds causes with fixed rules, so an AI is optional. With one, Tracer also suggests leads where the rules are stuck and replies to questions about an incident. It asks the model only where the rules leave something open, so most investigations take as long as they do without it.
 
-![The setup window: on this computer, Claude Code, Codex, an API key, a model server or rules only](example/setup.png)
+![The setup window: on this computer, Claude, OpenAI, Ollama Cloud, a model server or rules only](example/setup.png)
 
 The setup window offers every choice below, and **Models** changes it later. Tracer uses a model only after it passes a short test. An administrator can change models but cannot approve reports.
 
 | Choice | Good for | Needs | Your records go to |
 |---|---|---|---|
-| On this computer | most people | [Ollama](https://ollama.com) | nobody |
+| On this computer | most people | [Ollama](https://ollama.com), which is part of the desktop app | nobody |
 | llama.cpp | a computer with no graphics card, or any GGUF file | `llama-server` | nobody, if you run it yourself |
 | vLLM | a team with an NVIDIA card: it handles many requests at once | a Linux server | nobody, if you run it yourself |
 | LM Studio, SGLang, LocalAI and others | anything that speaks the OpenAI chat format | that server | the server |
-| Claude Code or Codex | people who already use one | the program, installed and signed in | Anthropic or OpenAI |
-| API key | the strongest models | a key for Claude, OpenAI or Ollama Cloud | that service |
+| Claude or OpenAI with your plan | people who already pay for one | Claude Code or Codex, installed and signed in | Anthropic or OpenAI |
+| Claude, OpenAI or Ollama Cloud with an API key | the strongest models, billed for each use | a key | that service |
 | Rules only | sealed networks, or no wish for AI | nothing | nobody |
 
 Whatever you choose, records are masked first, and the model can't raise a confidence grade, change a proposed edit or approve anything.
 
 ### Download a model
 
-Search under **Models**, then choose **Get**. Tracer shows the size of each model and whether this computer can run it, downloads it, tests it and switches to it. Results come from the Ollama library and from GGUF models on Hugging Face.
+Open **Models** and choose **Search for a model**. The list covers Tracer's own choices, the Ollama library and GGUF models on Hugging Face, and the filters narrow it by library, size and what runs on this computer. Each model shows its versions, with the best one for this computer first. **Get** downloads it, and Tracer tests it before it can be used.
+
+A model stays in memory for a while after its last reply. **Eject** gives the memory back at once, and the model loads again when it is needed.
 
 | Free memory, or graphics memory | A model that fits |
 |---|---|
@@ -273,9 +277,9 @@ In Docker, two extra files start the server for you. The first line of each file
 | [compose.llamacpp.yaml](../compose.llamacpp.yaml) | llama.cpp on the processor, with a GGUF file you already have |
 | [compose.vllm.yaml](../compose.vllm.yaml) | vLLM on an NVIDIA card. It downloads the model once |
 
-### Claude Code and Codex
+### Your Claude or ChatGPT plan
 
-Tracer finds the copy on your computer and uses its sign-in, so there is no key to paste. It starts one short process for each question, in an empty folder, with every tool, plugin and hook switched off. The program gets the masked text and nothing else. Your plan's limits apply.
+Tracer reaches your plan through Claude Code or Codex. It finds the copy on your computer and uses its sign-in, so there is no key to paste. It starts one short process for each question, in an empty folder, with every tool, plugin and hook switched off. The program gets the masked text and nothing else. Your plan's limits apply.
 
 This works in the desktop app and with `start.py`. The Docker setups can't see programs on your computer, so use an API key there.
 
@@ -316,7 +320,9 @@ ALLOWED_DOMAINS=hooks.slack.com,gpu.example.com
 
 ## Notifications and other tools
 
-**Settings > Notifications** sends a note to Slack, Microsoft Teams or your own webhook when a report is ready. Choose which reports to hear about, and whether the note names the component and cause or only links to the report. Nobody can approve a report from a chat.
+In the desktop app, Windows or macOS tells you when a report is ready or a model has arrived while you do something else. **Settings > Notifications** turns this off.
+
+For a team, the same page sends a note to Slack, Microsoft Teams or your own webhook when a report is ready. Choose which reports to hear about, and whether the note names the component and cause or only links to the report. Nobody can approve a report from a chat.
 
 A webhook receives JSON with the headers `X-Tracer-Timestamp` and `X-Tracer-Signature`, built [the same way as for alerts](#receiving-alerts) with the secret you set for it. Use it to open tickets. Failed messages are tried again, and the page shows the last result.
 
@@ -387,14 +393,14 @@ Tracer can be installed as a normal app for one person on Windows or a Mac, with
 | Finding secrets | detect-secrets | Apache-2.0 |
 | Review page | React, Radix UI, Vite, Lucide | MIT, ISC |
 | Code editor | CodeMirror | MIT |
-| Typefaces (unmodified) | Inter and IBM Plex Mono, packaged by Fontsource | OFL-1.1 |
+| Typefaces (unmodified) | Inter, IBM Plex Mono and Caveat, packaged by Fontsource | OFL-1.1 |
 | Model and service logos | @lobehub/icons-static-svg | MIT |
 | Local AI model | Qwen3 by Alibaba Cloud | Apache-2.0 |
 | Running the model | Ollama | MIT |
 | Browser tests | Playwright | Apache-2.0 |
 | Desktop app and viewer (optional) | Tauri | MIT, Apache-2.0 |
 | Model servers (optional) | llama.cpp, vLLM | MIT, Apache-2.0 |
-| Included in the desktop app | Python, PostgreSQL, Microsoft Visual C++ runtime | PSF-2.0, PostgreSQL Licence, Microsoft terms |
+| Included in the desktop app | Python, PostgreSQL, Ollama, Microsoft Visual C++ runtime | PSF-2.0, PostgreSQL Licence, MIT, Microsoft terms |
 
 Exact versions of everything are in `uv.lock`, `ui/package-lock.json`, `desktop/package-lock.json` and the two `Cargo.lock` files under `desktop/`. Model names and logos belong to their owners, who do not endorse this project.
 

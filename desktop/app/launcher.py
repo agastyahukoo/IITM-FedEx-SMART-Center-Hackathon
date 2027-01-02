@@ -36,6 +36,7 @@ SERVICES = {
 SERVICE = "import sys; from {} import run; sys.stdin.readline() and run()"
 # Where llama.cpp, vLLM and LM Studio listen unless they are told otherwise
 MODEL_SERVERS = ["http://127.0.0.1:8080", "http://127.0.0.1:8000", "http://127.0.0.1:1234"]
+OLLAMA = "ollama.exe" if sys.platform == "win32" else "ollama"
 RESTARTS = 3
 LOG_BYTES = 5_000_000
 READY_S = 240
@@ -257,6 +258,7 @@ class App:
                 "TRACER_MANAGER__CATALOG_PATH": str(ROOT / "config/model_catalog.toml"),
                 "TRACER_MANAGER__MODEL_DIR": str(Path.home() / ".ollama"),
                 "TRACER_MANAGER__START_OLLAMA": "true",
+                "TRACER_MANAGER__OLLAMA_PROGRAM": str(ROOT.parent / "ollama" / OLLAMA),
                 "TRACER_MANAGER__AGENTS": "true",
                 "TRACER_ONLINE__AVAILABLE": "true",
                 "TRACER_SERVERS__ADDRESSES": json.dumps(MODEL_SERVERS),

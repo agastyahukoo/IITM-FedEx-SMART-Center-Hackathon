@@ -13,6 +13,24 @@ export const SERVICES: Record<string, Service> = {
   codex: { label: "Codex", company: "OpenAI", host: "chatgpt.com", vendor: "codex" },
 };
 
+/** One company, however it is reached. Most people have a plan already; a key is the other way in. */
+export interface Provider {
+  id: "claude" | "openai" | "ollama_cloud";
+  label: string;
+  vendor: string;
+  note: string;
+  /** The assistant on this computer that carries the person's own plan, and the name of that plan. */
+  agent: string | null;
+  plan: string;
+  key: string;
+}
+
+export const PROVIDERS: readonly Provider[] = [
+  { id: "claude", label: "Claude", vendor: "claude", note: "Models from Anthropic", agent: "claude_code", plan: "Claude plan", key: "anthropic" },
+  { id: "openai", label: "OpenAI", vendor: "openai", note: "GPT and Codex models from OpenAI", agent: "codex", plan: "ChatGPT plan", key: "openai" },
+  { id: "ollama_cloud", label: "Ollama Cloud", vendor: "ollama", note: "Large open models that Ollama hosts", agent: null, plan: "", key: "ollama_cloud" },
+];
+
 const SERVER_KINDS = {
   llamacpp: { label: "llama.cpp", vendor: "llamacpp" },
   vllm: { label: "vLLM", vendor: "vllm" },
@@ -32,6 +50,8 @@ export const isServer = (provider: string | null | undefined) => Boolean(provide
 
 /** Where the questions of a model go, in the words the person sees. */
 export function placeOf(provider: string | null | undefined): string {
-  const service = serviceOf(provider);
-  return service ? service.label : isServer(provider) ? "Model server" : "On this computer";
+  if (isServer(provider)) return "Model server";
+  const from = PROVIDERS.find((p) => p.agent === provider || p.key === provider);
+  if (!from) return "On this computer";
+  return from.agent === provider ? `${from.label}, with your plan through ${serviceOf(provider)?.label}` : `${from.label}, with an API key`;
 }

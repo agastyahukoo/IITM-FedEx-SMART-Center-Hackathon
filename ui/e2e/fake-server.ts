@@ -156,11 +156,19 @@ const ONLINE_MODELS: Record<string, { name: string; display: string }[]> = {
   ollama_cloud: [{ name: "gpt-oss:120b", display: "gpt-oss:120b" }],
 };
 
+const LIBRARY = [
+  { source: "ollama", name: "phi4", title: "phi4", summary: "Phi-4 is an open model from Microsoft.", downloads: 9100000, updated: "2026-09-10", parameters_b: [3.8, 14], abilities: ["tools"], fits: true },
+  { source: "ollama", name: "gpt-oss", title: "gpt-oss", summary: "Open models from OpenAI.", downloads: 31000000, updated: "2026-08-20", parameters_b: [20, 120], abilities: ["tools", "thinking"], fits: true },
+  { source: "ollama", name: "kimi-k2", title: "kimi-k2", summary: "A very large model.", downloads: 800000, updated: "2026-11-02", parameters_b: [1000], abilities: [], fits: false },
+  { source: "huggingface", repo: "bartowski/Phi-4-mini-GGUF", title: "bartowski/Phi-4-mini-GGUF", downloads: 52000, likes: 140, updated: "2026-07-01", parameters_b: [3.8], abilities: [], fits: true },
+].map((item) => ({ ...item, verified: false }));
+
 export function startFakeServer(port: number, distDir: string): Promise<FakeServer> {
   let options: Options;
   let decided: Record<string, unknown> | null = null;
   let writes = 0;
   let setup: { step: number; model_name: string | null; completed: boolean; rules_only?: boolean };
+  let loaded = new Set<string>();
   let installed: Map<string, string>;
   let active: { name: string; digest: string; tokens_per_second: number; verified_at: string; provider?: string } | null;
   let downloads: DownloadJob[];
@@ -186,6 +194,7 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     decided = null;
     writes = 0;
     installed = new Map(options.installed.map((name) => [name, digestOf(name)]));
+    loaded = new Set(options.active ? [options.active] : []);
     active = options.active
       ? { name: options.active, digest: digestOf(options.active), tokens_per_second: 41.7, verified_at: "2026-12-01T10:00:00Z" }
       : null;
@@ -307,6 +316,7 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
           ? { verification_id: "v1", passed: true, tokens_per_second: 41.7, verified_at: "2026-12-01T10:00:00Z" }
           : null,
         active: active?.name === name,
+        loaded: loaded.has(name) ? { size_bytes: 5900000000, gpu_share: 1 } : null,
       };
     });
 
@@ -613,6 +623,11 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     if (path === "/models/catalogue") return json(response, 200, catalogueJson());
     if (path === "/models/installed" && method === "GET" && !engineRuns()) return json(response, 502, { detail: "Ollama is not running." });
     if (path === "/models/installed" && method === "GET") return json(response, 200, installedJson());
+    if (path === "/models/installed/eject") {
+      const name = String((await body(request))["name"]);
+      loaded.delete(name);
+      return json(response, 200, { ejected: name, freed: true });
+    }
     if (path === "/models/installed" && method === "DELETE") {
       const name = url.searchParams.get("name") ?? "";
       if (active?.name === name) return json(response, 409, { detail: "the active model cannot be deleted" });
@@ -691,7 +706,15 @@ export function startFakeServer(port: number, distDir: string): Promise<FakeServ
     }
     if (path === "/models/browse") {
       if (options.offline) return json(response, 409, { detail: "browsing is disabled because the system is offline" });
-      return json(response, 200, { items: [{ source: "ollama", name: "phi4", title: "phi4", size_gb: null, verified: false }], verified: false });
+      const words = (url.searchParams.get("q") ?? "").toLowerCase();
+      const source = url.searchParams.get("source");
+      return json(response, 200, { items: LIBRARY.filter((item) => item.source === source && item.title.toLowerCase().includes(words)), verified: false });
+    }
+    if (path === "/models/browse/variants") {
+      const ref = url.searchParams.get("ref") ?? "";
+      const fit = (verdict: string, size: number) => ({ verdict, estimate_gb: size + 1, explanation: "", disk_ok: true, disk_needed_gb: size });
+      const version = (tag: string, size: number, verdict: string) => ({ source: url.searchParams.get("source"), title: ref, name: `${ref}:${tag}`, tag, size_gb: size, verified: false, fit: fit(verdict, size) });
+      return json(response, 200, { items: [version("3.8b", 2.5, "gpu"), version("14b", 9.1, "gpu"), version("14b-fp16", 29, "wont_fit")] });
     }
     return json(response, 404, { detail: "unknown route" });
   };

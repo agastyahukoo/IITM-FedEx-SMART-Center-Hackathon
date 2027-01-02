@@ -5,17 +5,40 @@
   height: 100dvh;
   overflow: hidden;
 }
+/* Folded, the sidebar is a strip of icons. On a Mac it is as wide as the window buttons above it. */
 .app.folded {
-  grid-template-columns: minmax(0, 1fr);
+  --rail-width: max(58px, var(--lights, 0px));
 }
 .folded > .rail {
+  align-items: center;
+  padding-inline: 0;
+}
+.folded .rail-top {
+  flex-direction: column;
+  justify-content: start;
+  gap: 1px;
+  height: auto;
+  padding: calc((var(--top) - 34px) / 2) 0 1px;
+}
+html.windowed.mac .folded .rail-top {
+  padding-top: var(--top);
+}
+.folded .rail :is(.icon-btn, nav a, .who, .rail-foot > button) {
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+}
+.folded .rail :is(nav a > span, .recent, .name, .who > svg, .rail-foot > button > :not(:first-child)) {
   display: none;
 }
-.folded > .fold-rail {
-  position: fixed;
-  top: calc((var(--top) - 30px) / 2);
-  left: calc(14px + var(--lights, 0px));
-  z-index: 30;
+.folded .rail-foot {
+  justify-items: center;
+}
+.folded .who {
+  height: 38px;
+  margin-top: 2px;
 }
 .rail {
   display: flex;
@@ -78,14 +101,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rail nav:first-of-type:has(+ .recent [aria-current]) a[aria-current] {
+.app:not(.folded) .rail nav:first-of-type:has(+ .recent [aria-current]) a[aria-current] {
   background: none;
 }
+.folded .rail nav a[aria-current="page"],
 .rail .recent a[aria-current],
 .rail nav:not(:has(+ .recent [aria-current])) a[aria-current="page"] {
   background: var(--select);
   color: var(--on-select);
 }
+.folded .rail nav a[aria-current="page"] svg,
 .rail nav:not(:has(+ .recent [aria-current])) a[aria-current="page"] svg {
   color: inherit;
 }
@@ -243,9 +268,6 @@
 html.windowed:not(.mac) .top {
   padding-right: calc(var(--buttons) + 12px);
 }
-.folded .top {
-  padding-left: calc(54px + var(--lights, 0px));
-}
 .top h1 {
   overflow: hidden;
   font-size: 1.071rem;
@@ -325,7 +347,6 @@ html.windowed:not(.mac) .top {
     height: auto;
     overflow: visible;
   }
-  .app > .fold-rail,
   .rail .fold-rail,
   .rail .recent {
     display: none;
@@ -343,7 +364,10 @@ html.windowed:not(.mac) .top {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
-  .rail-top {
+  .rail-top,
+  .folded .rail-top,
+  html.windowed.mac .folded .rail-top {
+    flex-direction: row;
     height: auto;
     padding: 0;
   }
@@ -376,8 +400,7 @@ html.windowed:not(.mac) .top {
   #main {
     display: block;
   }
-  .top,
-  .folded .top {
+  .top {
     flex-wrap: wrap;
     height: auto;
     min-height: var(--top);

@@ -29,7 +29,7 @@ export function ReviewerStep({ modelName, onBack, onFinished }: Props) {
     setError("");
     try {
       await modelsApi.createReviewer(username, password);
-      setReviewer(username);
+      setReviewer(username || "maya");
     } catch (problem) {
       setError(problemText(problem));
     } finally {

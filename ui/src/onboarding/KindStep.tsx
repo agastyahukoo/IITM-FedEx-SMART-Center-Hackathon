@@ -2,15 +2,15 @@ import { Gauge, MonitorDown, ScrollText } from "lucide-react";
 import type { ReactNode } from "react";
 import { ModelLogo } from "../components/ModelLogo";
 import { Spinner } from "../components/Spinner";
-import { kindOf } from "../models/services";
-import { answering } from "../models/Sources";
-import type { Agent, Catalogue, Hardware } from "../models/types";
+import { kindOf, PROVIDERS, type Provider } from "../models/services";
+import { answering, providerState } from "../models/Sources";
+import type { Catalogue, Hardware } from "../models/types";
 import type { SourceData } from "../models/useSources";
 import { planChoices } from "./plan";
 import { StepFrame } from "./StepFrame";
 import styles from "./Steps.module.css";
 
-export type Kind = "local" | "claude_code" | "codex" | "service" | "servers" | "rules";
+export type Kind = "local" | Provider["id"] | "servers" | "rules";
 
 interface Props {
   sources: SourceData;
@@ -29,17 +29,21 @@ interface Option {
   best?: boolean;
 }
 
-const stateOf = (agent: Agent) => (!agent.installed ? "Not on this computer yet." : agent.signed_in ? "Found here and signed in. No key needed." : "Found here. Sign in to use it.");
+function stateOf(provider: Provider, { agent, service, found }: ReturnType<typeof providerState>): string {
+  if (found) return `Your ${provider.plan} works here. ${agent?.label} is signed in.`;
+  const key = service && !service.blocked;
+  if (agent) return key ? `With your ${provider.plan} or an API key.` : `With your ${provider.plan}, through ${agent.label}.`;
+  return `${provider.note}. Needs an API key.`;
+}
 
 export function KindStep({ sources, loaded, catalogue, hardware, offline, onKind }: Props) {
   const { recommended, fits } = planChoices(catalogue, hardware, offline);
   const best = [...recommended, ...fits].find((o) => o.reason === null)?.model;
   const running = sources.servers?.servers.find(answering);
-  const keyed = sources.connections.some((c) => c.needs_key && !c.blocked);
+  const online = PROVIDERS.map((p) => ({ p, state: providerState(sources, p) })).filter(({ state }) => state.agent || (state.service && !state.service.blocked && !offline));
   const options: Option[] = [
     { kind: "local", logo: <span className={styles.plain}><MonitorDown size={20} aria-hidden="true" /></span>, title: "On this computer", text: best ? `Free and private. ${best.display} runs well here.` : "Free and private, with an open model.", best: Boolean(best) },
-    ...sources.agents.map((a) => ({ kind: a.provider as Kind, logo: <ModelLogo family={a.provider === "claude_code" ? "claudecode" : a.provider} size={40} />, title: a.label, text: stateOf(a), best: !best && a.installed && a.signed_in })),
-    ...(keyed && !offline ? [{ kind: "service" as const, logo: <ModelLogo family="claude" size={40} />, title: "With an API key", text: "Claude, OpenAI or Ollama Cloud." }] : []),
+    ...online.map(({ p, state }) => ({ kind: p.id, logo: <ModelLogo family={p.vendor} size={40} />, title: p.label, text: stateOf(p, state), best: !best && state.found })),
     ...(sources.servers
       ? [{ kind: "servers" as const, logo: <ModelLogo family={running ? kindOf(running).vendor : "server"} size={40} />, title: "A model server", text: running ? `${kindOf(running).label} is running on this computer.` : "llama.cpp, vLLM or LM Studio." }]
       : []),

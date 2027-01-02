@@ -49,7 +49,7 @@ uv run --frozen --python 3.12 start.py --bundle path/to/exports
 
 ![The model page: a model in use, a search field and models that fit the computer](docs/example/models.png)
 
-The setup window asks once, and **Models** changes it at any time. Search for a model, choose **Get**, and Tracer downloads, tests and switches to it. The [guide](docs/GUIDE.md#choosing-an-ai) says which one suits which computer.
+The setup window asks once, and **Models** changes it at any time. Search for a model, choose **Get**, and Tracer downloads and tests it. The desktop app needs nothing else for this. Claude and OpenAI work with the plan you have or with an API key. The [guide](docs/GUIDE.md#choosing-an-ai) says which one suits which computer.
 
 ## How well does it work?
 
