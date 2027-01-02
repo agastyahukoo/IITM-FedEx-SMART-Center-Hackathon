@@ -42,7 +42,7 @@ python desktop/app/package.py
 
 For the Mac, use `--for macos` in the first command. The first command collects Python, PostgreSQL and Tracer into `payload/`. The second builds the installer, or the Mac app in a disk image, and puts it in `release/Tracer-<version>-<system>.zip`. Compressing takes about 15 minutes. Nearly half of the size is the language model that masks personal data.
 
-The **desktop app** workflow builds both on GitHub. It only starts by hand, because it uses your Actions minutes.
+The **desktop app** workflow builds both on GitHub. It starts when a file under `desktop/app` changes, or by hand from the Actions page. Public repositories do not pay for it; a private one uses your Actions minutes.
 
 The Windows installer is unsigned. To sign it, use Authenticode on your own computer and zip it again. The Mac app is signed for the computer that runs it only, so macOS asks before the first start. With an Apple Developer ID, set `TRACER_SIGNING_IDENTITY` before packaging, then notarise the disk image with `xcrun notarytool`.
 
